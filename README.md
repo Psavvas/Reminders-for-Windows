@@ -190,7 +190,8 @@ Cache and account operations execute off the UI dispatcher. Local reads remain
 available during network requests. Edits and outbox entries commit together;
 upload acknowledgments preserve and rebase newer queued edits. Sync has bounded
 responses, pagination and a ten-minute deadline. Due dates preserve Apple's
-floating wall-clock representation and daylight-saving behavior.
+absolute timestamps, while recurrence calculations retain their timezone-aware
+wall-clock behavior across daylight-saving changes.
 
 Unpackaged data is under `%LOCALAPPDATA%\RemindersSync`; Windows may virtualize
 LocalAppData for packaged installations. Passwords and session tokens remain in

@@ -6,8 +6,9 @@ details of private Apple interfaces, not a supported Apple service contract.
 ## Records and synchronization
 
 - Reminders use the private `com.apple.reminders` CloudKit container. Titles and
-  notes use Apple's document encoding; dates preserve floating wall-clock values
-  and the reminder's time zone.
+  notes use Apple's document encoding; due dates and repeat end dates are absolute
+  CloudKit timestamps. The reminder's time zone preserves calendar-based repeat
+  behavior across daylight-saving changes.
 - Sync requests Reminder, List, Hashtag and RecurrenceRule records in one paginated
   zone-change stream. Batch application and cursor updates are transactional.
 - Mutations use current revision tags and preserve fields outside the requested

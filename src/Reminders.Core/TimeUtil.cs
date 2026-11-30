@@ -27,8 +27,8 @@ internal static class TimeUtil
     public static string Iso(DateTimeOffset value) => value.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", CultureInfo.InvariantCulture);
     public static string Now => Iso(DateTimeOffset.UtcNow);
     public static string Tomorrow => Iso(Anchor(TimeZoneInfo.ConvertTime(DateTimeOffset.Now, Zone()).Date.AddDays(1), Zone()));
-    public static DateTimeOffset FromFloating(long ms, string? zone) => Anchor(DateTimeOffset.FromUnixTimeMilliseconds(ms).UtcDateTime, Zone(zone));
-    public static long ToFloating(DateTimeOffset instant, string? zone) => new DateTimeOffset(DateTime.SpecifyKind(TimeZoneInfo.ConvertTime(instant, Zone(zone)).DateTime, DateTimeKind.Utc)).ToUnixTimeMilliseconds();
+    public static DateTimeOffset FromCloudTimestamp(long ms) => DateTimeOffset.FromUnixTimeMilliseconds(ms);
+    public static long ToCloudTimestamp(DateTimeOffset instant) => instant.ToUnixTimeMilliseconds();
     public static string? Normalize(JsonNode? value, bool allDay)
     {
         if (value is null || value.ToString() == "") return null;
