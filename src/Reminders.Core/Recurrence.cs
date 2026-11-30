@@ -64,7 +64,7 @@ internal static class Recurrence
             consumed++;
             if (count > 0 && consumed >= count) return null;
             var next = TimeUtil.Anchor(wall, zone);
-            if (CloudKit.Field(rule, "EndDate") is JsonValue end && end.TryGetValue<long>(out var endMs) && next > TimeUtil.FromFloating(endMs, zoneName)) return null;
+            if (CloudKit.Field(rule, "EndDate") is JsonValue end && end.TryGetValue<long>(out var endMs) && next > TimeUtil.FromCloudTimestamp(endMs)) return null;
             if (next > completedAt) return TimeUtil.Iso(next);
         }
         throw CoreException.Bad("The next repeat is outside the supported date range.").WithPresentation("ErrorRepeatOutsideDateRange");
