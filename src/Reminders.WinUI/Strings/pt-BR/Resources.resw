@@ -1,0 +1,2078 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="AboutAppDisclaimer" xml:space="preserve">
+    <value>Reminders for Windows é um aplicativo independente, sem afiliação, endosso ou patrocínio da Apple Inc. ou da Microsoft Corporation. iCloud é uma marca comercial da Apple Inc e Windows é uma marca comercial da Microsoft Corporation. A sincronização usa interfaces não oficiais do iCloud que podem mudar ou parar de funcionar sem aviso prévio.</value>
+  </data>
+  <data name="AboutSettingsDescription" xml:space="preserve">
+    <value>Informações e suporte do aplicativo.</value>
+  </data>
+  <data name="AboutThisApp" xml:space="preserve">
+    <value>Sobre este aplicativo</value>
+  </data>
+  <data name="AcceptAndContinue" xml:space="preserve">
+    <value>Aceite e continue</value>
+  </data>
+  <data name="AcceptingTerms" xml:space="preserve">
+    <value>Aceitando os termos…</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Conta</value>
+  </data>
+  <data name="AccountFreePopupTest" xml:space="preserve">
+    <value>Teste pop-up sem conta</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Adicionar lembrete</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Adicionar lembrete (Ctrl+N)</value>
+  </data>
+  <data name="AddLabel.Text" xml:space="preserve">
+    <value>Adicionar lembrete</value>
+  </data>
+  <data name="AddReminder" xml:space="preserve">
+    <value>Adicionar lembrete</value>
+  </data>
+  <data name="AddSubtask" xml:space="preserve">
+    <value>Adicionar subtarefa</value>
+  </data>
+  <data name="AddSubtaskButton.Content" xml:space="preserve">
+    <value>Adicionar subtarefa</value>
+  </data>
+  <data name="AddSubtaskParentChanged" xml:space="preserve">
+    <value>A tarefa pai foi alterada. Abra-o novamente antes de adicionar uma subtarefa.</value>
+  </data>
+  <data name="AddSubtaskUnsavedChangesWarning" xml:space="preserve">
+    <value>Salve a tarefa aberta antes de adicionar uma subtarefa.</value>
+  </data>
+  <data name="AllDay" xml:space="preserve">
+    <value>Dia inteiro</value>
+  </data>
+  <data name="AllDayTextBlock.Text" xml:space="preserve">
+    <value>Dia inteiro</value>
+  </data>
+  <data name="AllNavigationViewItem.Content" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="AnimateRemindersWhenCompleted" xml:space="preserve">
+    <value>Animar lembretes quando concluídos.</value>
+  </data>
+  <data name="AppCache" xml:space="preserve">
+    <value>Cache do aplicativo</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Aparência</value>
+  </data>
+  <data name="AppleAccountServiceUnavailable" xml:space="preserve">
+    <value>O serviço de conta iCloud da Apple retornou HTTP {0}. Recarregue o login da Apple para tentar novamente ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppleAccountSettingsDescription" xml:space="preserve">
+    <value>Gerencie a conta Apple usada para seus lembretes.</value>
+  </data>
+  <data name="AppleClearDue.Content" xml:space="preserve">
+    <value>Limpar data de vencimento</value>
+  </data>
+  <data name="AppleCompletionButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Marcar lembrete como concluído</value>
+  </data>
+  <data name="AppleConflicts.Content" xml:space="preserve">
+    <value>Conflitos de sincronização</value>
+  </data>
+  <data name="AppleDeleteButton.Content" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="AppleDeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Excluir lembrete</value>
+  </data>
+  <data name="AppleDeviceSignIn.Content" xml:space="preserve">
+    <value>Faça login com um dispositivo Apple</value>
+  </data>
+  <data name="AppleIdBox.Header" xml:space="preserve">
+    <value>ID Apple</value>
+  </data>
+  <data name="AppleIdBox.PlaceholderText" xml:space="preserve">
+    <value>you@icloud.com</value>
+  </data>
+  <data name="AppleInterfaceStyle" xml:space="preserve">
+    <value>Estilo Apple</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Alternar barra lateral</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Alternar barra lateral</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Buscar lembretes</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buscar lembretes (Ctrl+F)</value>
+  </data>
+  <data name="AppleShowCompleted.Content" xml:space="preserve">
+    <value>Mostrar concluídos</value>
+  </data>
+  <data name="AppleSidebarLists.Text" xml:space="preserve">
+    <value>LISTAS</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Configurações (Ctrl+,)</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sincronizar agora</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sincronizar agora</value>
+  </data>
+  <data name="AppleSidebarTags.Text" xml:space="preserve">
+    <value>ETIQUETAS</value>
+  </data>
+  <data name="AppleSidebarTitle.Text" xml:space="preserve">
+    <value>Lembretes</value>
+  </data>
+  <data name="AppleSignInConnecting" xml:space="preserve">
+    <value>Conectando sua sessão da Apple ao aplicativo…</value>
+  </data>
+  <data name="AppleSignInCouldNotOpen" xml:space="preserve">
+    <value>O login da Apple não pôde ser aberto. Marque Microsoft Edge WebView2 Runtime ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppleSignInDialogTitle" xml:space="preserve">
+    <value>Login da Apple · icloud.com</value>
+  </data>
+  <data name="AppleSignInImportFailed" xml:space="preserve">
+    <value>O aplicativo não conseguiu ler ou salvar a sessão de login da Apple. Recarregue o login da Apple para tentar novamente ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppleSignInImportNetwork" xml:space="preserve">
+    <value>A página da Apple concluiu a verificação, mas o aplicativo não conseguiu se conectar a iCloud para salvar a sessão. Recarregue o login da Apple e tente novamente ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppleSignInImportPending" xml:space="preserve">
+    <value>A Apple não concluiu a verificação desta sessão. Conclua o login na página da Apple e escolha Continuar no aplicativo.</value>
+  </data>
+  <data name="AppleSignInImportRejected" xml:space="preserve">
+    <value>iCloud não aceitou a sessão retornada pela página da Apple. Recarregue o login da Apple e tente novamente.</value>
+  </data>
+  <data name="AppleSignInImportTerms" xml:space="preserve">
+    <value>A Apple exige termos iCloud atualizados. Conclua aqueles na página da Apple e tente novamente.</value>
+  </data>
+  <data name="AppleSignInInstructions" xml:space="preserve">
+    <value>Faça login na página da Apple abaixo. Escolha Confiar quando solicitado a lembrar deste PC. A janela será fechada quando conectado; se seus lembretes aparecerem aqui, escolha Continuar no aplicativo.</value>
+  </data>
+  <data name="AppleSignInNavigationBlocked" xml:space="preserve">
+    <value>Esta página não pode abrir no login da Apple. Retorne à página de login ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppleSignInNavigationFailed" xml:space="preserve">
+    <value>A página de login da Apple não pôde ser carregada. Atualize para tentar novamente ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppleSignInPopupFailed" xml:space="preserve">
+    <value>A janela de login da Apple não pôde abrir. Atualize e tente novamente ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppleSignInRateLimited" xml:space="preserve">
+    <value>A Apple está limitando as solicitações de login (HTTP 429). Espere um pouco e recarregue o login da Apple.</value>
+  </data>
+  <data name="AppleSignInServiceUnavailable" xml:space="preserve">
+    <value>O serviço de login da Apple retornou HTTP {0}. Recarregue o login da Apple para tentar novamente ou cancele e use a verificação de texto.</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>Idioma do aplicativo</value>
+    <comment>Label for the setting that selects the application's display language.</comment>
+  </data>
+  <data name="AppLanguageMatchWindows" xml:space="preserve">
+    <value>Usar o idioma do Windows</value>
+  </data>
+  <data name="AppLanguageRestartDescription" xml:space="preserve">
+    <value>O idioma selecionado será aplicado na próxima vez que você abrir o aplicativo.</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ordenar lembretes</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ordenar lembretes</value>
+  </data>
+  <data name="AppleSyncStatus.Text" xml:space="preserve">
+    <value>Pronto para sincronizar</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Voltar aos lembretes</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Voltar aos lembretes</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="CacheCleared" xml:space="preserve">
+    <value>Cache limpo</value>
+  </data>
+  <data name="CacheClearedSignInPrompt" xml:space="preserve">
+    <value>Cache limpo. Faça login para baixar seus lembretes.</value>
+  </data>
+  <data name="CacheClearPendingChangesWarning" xml:space="preserve">
+    <value>{0} alterações ou conflitos não sincronizados. Limpar o cache perguntará antes de descartá-los.</value>
+  </data>
+  <data name="CachedRemindersAvailable" xml:space="preserve">
+    <value>Os lembretes armazenados em cache e as edições na fila permanecem disponíveis.</value>
+  </data>
+  <data name="CacheRefreshInProgress" xml:space="preserve">
+    <value>Baixando uma nova cópia de seus lembretes iCloud…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ChangeIconAndColor" xml:space="preserve">
+    <value>Alterar ícone e cor</value>
+  </data>
+  <data name="ChangesDiscarded" xml:space="preserve">
+    <value>Alterações descartadas</value>
+  </data>
+  <data name="ChangesDiscardedRefreshFailed" xml:space="preserve">
+    <value>Alterações descartadas; falha na atualização</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Verificar atualizações</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Verificando…</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Verificando atualizações</value>
+  </data>
+  <data name="CheckingICloudForChanges" xml:space="preserve">
+    <value>Verificando iCloud para alterações…</value>
+  </data>
+  <data name="CheckingYourAccount" xml:space="preserve">
+    <value>Verificando sua conta…</value>
+  </data>
+  <data name="ClearAppCache" xml:space="preserve">
+    <value>Limpar cache do aplicativo?</value>
+  </data>
+  <data name="ClearAppCacheAction" xml:space="preserve">
+    <value>Limpar cache do aplicativo</value>
+  </data>
+  <data name="ClearCache" xml:space="preserve">
+    <value>Limpar cache</value>
+  </data>
+  <data name="ClearCacheDescription" xml:space="preserve">
+    <value>Remova os lembretes baixados e o histórico de sincronização deste PC e, em seguida, baixe uma nova cópia de iCloud. Suas preferências de login e de aplicativo são mantidas.</value>
+  </data>
+  <data name="ClearCacheLocalChangesWarning" xml:space="preserve">
+    <value>Os lembretes já salvos em iCloud permanecerão lá. As alterações salvas apenas neste PC serão perdidas.</value>
+  </data>
+  <data name="ClearCachePendingChangesDescription" xml:space="preserve">
+    <value>Estes serão descartados. Limpe o cache somente se você não precisar mais deles ou iCloud continuar recusando-os.</value>
+  </data>
+  <data name="ClearCacheSettingsDescription" xml:space="preserve">
+    <value>Remova os lembretes baixados e o histórico de sincronização e baixe uma nova cópia. As preferências de login e de aplicativo são mantidas.</value>
+  </data>
+  <data name="ClearCacheUnsavedEditorWarning" xml:space="preserve">
+    <value>As edições não salvas no lembrete aberto também serão descartadas.</value>
+  </data>
+  <data name="ClearingTheAppCache" xml:space="preserve">
+    <value>Limpando o cache do aplicativo…</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>Limpar seleção</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="CodeBox.Header" xml:space="preserve">
+    <value>Código de verificação</value>
+  </data>
+  <data name="CollapseSubtasksOf" xml:space="preserve">
+    <value>Recolher subtarefas de {0}</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="CompletedNavigationViewItem.Content" xml:space="preserve">
+    <value>Concluídos</value>
+  </data>
+  <data name="CompleteParentWithRepeatingSubtasks" xml:space="preserve">
+    <value>Conclua as subtarefas repetidas individualmente antes de concluir as tarefas principais.</value>
+  </data>
+  <data name="CompletionAnimation" xml:space="preserve">
+    <value>Animação de conclusão</value>
+  </data>
+  <data name="ConflictCountMany" xml:space="preserve">
+    <value>{0} conflitos</value>
+  </data>
+  <data name="ConflictCountOne" xml:space="preserve">
+    <value>{0} conflito</value>
+  </data>
+  <data name="ConflictItem.Content" xml:space="preserve">
+    <value>Conflitos de sincronização</value>
+  </data>
+  <data name="ContactPaulSavvas" xml:space="preserve">
+    <value>Contato Paulo Savvas</value>
+  </data>
+  <data name="ContinueInApp" xml:space="preserve">
+    <value>Continuar no aplicativo</value>
+  </data>
+  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
+    <value>Continue na página de login da Apple.</value>
+  </data>
+  <data name="CopiedSignInError" xml:space="preserve">
+    <value>Reminders for Windows {0}
+{1}
+{2}
+{3}</value>
+    <comment>{0} app version, {1} error title, {2} error reason, {3} next step.</comment>
+  </data>
+  <data name="CopyErrorDetailsButton.Content" xml:space="preserve">
+    <value>Copiar detalhes do erro</value>
+  </data>
+  <data name="CouldNotCheckForUpdates" xml:space="preserve">
+    <value>Não foi possível verificar atualizações</value>
+  </data>
+  <data name="CouldNotInstallUpdate" xml:space="preserve">
+    <value>Não foi possível instalar a atualização</value>
+  </data>
+  <data name="CouldntAddReminder" xml:space="preserve">
+    <value>Não foi possível adicionar o lembrete</value>
+  </data>
+  <data name="CouldntClearCache" xml:space="preserve">
+    <value>Não foi possível limpar o cache</value>
+  </data>
+  <data name="CouldntCompleteAction" xml:space="preserve">
+    <value>Não foi possível concluir a ação</value>
+  </data>
+  <data name="CouldntCopyTheError" xml:space="preserve">
+    <value>Não foi possível copiar o erro</value>
+  </data>
+  <data name="CouldntCustomizeList" xml:space="preserve">
+    <value>Não foi possível personalizar a lista</value>
+  </data>
+  <data name="CouldntDeleteReminder" xml:space="preserve">
+    <value>Não foi possível excluir o lembrete</value>
+  </data>
+  <data name="CouldntDiscardChanges" xml:space="preserve">
+    <value>Não foi possível descartar as alterações</value>
+  </data>
+  <data name="CouldntLeaveTask" xml:space="preserve">
+    <value>Não foi possível sair da tarefa</value>
+  </data>
+  <data name="CouldntLoadChanges" xml:space="preserve">
+    <value>Não foi possível carregar as alterações</value>
+  </data>
+  <data name="CouldntLoadReminders" xml:space="preserve">
+    <value>Não foi possível carregar os lembretes</value>
+  </data>
+  <data name="CouldntOpenPrivacyPolicy" xml:space="preserve">
+    <value>Não foi possível abrir a política de privacidade</value>
+  </data>
+  <data name="CouldntOpenReleases" xml:space="preserve">
+    <value>Não foi possível abrir lançamentos</value>
+  </data>
+  <data name="CouldntOpenSettings" xml:space="preserve">
+    <value>Não foi possível abrir as configurações</value>
+  </data>
+  <data name="CouldntOpenTheBrowser" xml:space="preserve">
+    <value>Não foi possível abrir o navegador</value>
+  </data>
+  <data name="CouldntSaveListOrder" xml:space="preserve">
+    <value>Não foi possível salvar a ordem da lista</value>
+  </data>
+  <data name="CouldntSaveReminder" xml:space="preserve">
+    <value>Não foi possível salvar o lembrete</value>
+  </data>
+  <data name="CouldntSignIn" xml:space="preserve">
+    <value>Não foi possível fazer login</value>
+  </data>
+  <data name="CouldntSignOut" xml:space="preserve">
+    <value>Não foi possível sair</value>
+  </data>
+  <data name="CouldntUpdateReminder" xml:space="preserve">
+    <value>Não foi possível atualizar o lembrete</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="CustomRepeat" xml:space="preserve">
+    <value>Repetição personalizada</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>Diariamente</value>
+  </data>
+  <data name="DailyComboBoxItem.Content" xml:space="preserve">
+    <value>Diariamente</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="DefaultList" xml:space="preserve">
+    <value>Lista padrão</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="DeletedNavigationViewItem.Content" xml:space="preserve">
+    <value>Excluídos</value>
+  </data>
+  <data name="DeleteReminder" xml:space="preserve">
+    <value>Excluir lembrete?</value>
+  </data>
+  <data name="DeleteReminderDetails" xml:space="preserve">
+    <value>{0}
+
+Quaisquer subtarefas também serão excluídas.</value>
+    <comment>{0} is the user-entered reminder title.</comment>
+  </data>
+  <data name="DeleteTaskMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Excluir tarefa</value>
+  </data>
+  <data name="DemoMode" xml:space="preserve">
+    <value>Modo de demonstração</value>
+  </data>
+  <data name="DemoModeDescription" xml:space="preserve">
+    <value>Os dados de amostra permanecem na memória. Nada está conectado a iCloud.</value>
+  </data>
+  <data name="DemoSyncUnavailable" xml:space="preserve">
+    <value>Os lembretes de amostra não são sincronizados com iCloud.</value>
+  </data>
+  <data name="DetailAllDay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Dia inteiro</value>
+  </data>
+  <data name="DetailDate.Header" xml:space="preserve">
+    <value>Data de vencimento</value>
+  </data>
+  <data name="DetailDate.PlaceholderText" xml:space="preserve">
+    <value>Sem data</value>
+  </data>
+  <data name="DetailFlagged.Header" xml:space="preserve">
+    <value>Sinalizado</value>
+  </data>
+  <data name="DetailList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Lista de tarefas</value>
+  </data>
+  <data name="DetailList.Header" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="DetailList.PlaceholderText" xml:space="preserve">
+    <value>Escolha uma lista</value>
+  </data>
+  <data name="DetailMore.Header" xml:space="preserve">
+    <value>Mais opções</value>
+  </data>
+  <data name="DetailNotes.Header" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="DetailNotes.PlaceholderText" xml:space="preserve">
+    <value>Adicionar notas…</value>
+  </data>
+  <data name="DetailPriority.Header" xml:space="preserve">
+    <value>Prioridade</value>
+  </data>
+  <data name="DetailRepeatChoice.Header" xml:space="preserve">
+    <value>Repetição</value>
+  </data>
+  <data name="DetailRepeatChoice.PlaceholderText" xml:space="preserve">
+    <value>Repetição personalizada</value>
+  </data>
+  <data name="DetailRepeatInterval.Header" xml:space="preserve">
+    <value>A cada</value>
+  </data>
+  <data name="DetailsPane" xml:space="preserve">
+    <value>Painel de detalhes</value>
+  </data>
+  <data name="DetailsPaneSizingDescription" xml:space="preserve">
+    <value>As divisões permanecem legíveis. Em qualquer extremidade do controle deslizante, a abertura de uma tarefa preenche a área de conteúdo. Use Voltar para retornar à lista.</value>
+  </data>
+  <data name="DetailTime.Header" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="DetailTitle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Título da tarefa</value>
+  </data>
+  <data name="DetailTitle.PlaceholderText" xml:space="preserve">
+    <value>Título da tarefa</value>
+  </data>
+  <data name="DiscardCancelled" xml:space="preserve">
+    <value>Descarte cancelado</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>Descartar alterações</value>
+  </data>
+  <data name="DiscardChangesCheckingICloud" xml:space="preserve">
+    <value>Verificando as últimas cópias de iCloud…</value>
+  </data>
+  <data name="DiscardChangesOpenEditorWarning" xml:space="preserve">
+    <value>Se você selecionar o lembrete aberto, as alterações não salvas do editor também serão descartadas.</value>
+  </data>
+  <data name="DiscardChangesRefreshPrompt" xml:space="preserve">
+    <value>Atualize a lista para ver os lembretes restaurados.</value>
+  </data>
+  <data name="DiscardChangesResult" xml:space="preserve">
+    <value>{0} tarefas somente locais removidas e tarefas {1} iCloud restauradas. Seus outros lembretes e cache foram mantidos.</value>
+    <comment>{0} is the number of removed local-only tasks. {1} is the number restored from iCloud.</comment>
+  </data>
+  <data name="DiscardChangesReviewInstructions" xml:space="preserve">
+    <value>Escolha as alterações locais a serem descartadas. Novas tarefas que existem apenas neste PC serão removidas. As tarefas que já estão em iCloud retornarão para sua versão iCloud mais recente. Isso não exclui tarefas de iCloud.</value>
+  </data>
+  <data name="DiscardSelected" xml:space="preserve">
+    <value>Descartar selecionado</value>
+  </data>
+  <data name="DiscardSelectedChangesDescription" xml:space="preserve">
+    <value>Remova tarefas selecionadas somente locais ou restaure tarefas selecionadas de iCloud sem limpar o cache do aplicativo.</value>
+  </data>
+  <data name="DiscardSelectedWithCount" xml:space="preserve">
+    <value>Descartar selecionado ({0})</value>
+  </data>
+  <data name="DiscardUnsyncedChanges" xml:space="preserve">
+    <value>Descartar alterações não sincronizadas</value>
+  </data>
+  <data name="DiscardUnsyncedChangesAndConflicts" xml:space="preserve">
+    <value>Descartar alterações e conflitos não sincronizados</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Concluir</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>Baixando atualização</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>Data de vencimento</value>
+  </data>
+  <data name="DueDateAllDay" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="DueDateAndTime" xml:space="preserve">
+    <value>{0:ddd d MMM} · {0:t}</value>
+  </data>
+  <data name="DueDateNotifications" xml:space="preserve">
+    <value>Notificações de data de vencimento</value>
+  </data>
+  <data name="DueDateRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Data de vencimento</value>
+  </data>
+  <data name="DueTodayAt" xml:space="preserve">
+    <value>Hoje, {0:t}</value>
+  </data>
+  <data name="DueTomorrowAt" xml:space="preserve">
+    <value>Amanhã, {0:t}</value>
+  </data>
+  <data name="EditCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>Edite esta repetição personalizada em um dispositivo Apple para preservar sua programação.</value>
+  </data>
+  <data name="EditorPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Visualização do editor</value>
+  </data>
+  <data name="EditorUnsavedChangesWarning" xml:space="preserve">
+    <value>As alterações nesta tarefa não foram salvas.</value>
+  </data>
+  <data name="EmptyServiceResponse" xml:space="preserve">
+    <value>A resposta {0} estava vazia.</value>
+  </data>
+  <data name="EmptyStateMessage.Text" xml:space="preserve">
+    <value>Adicione um lembrete para começar.</value>
+  </data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve">
+    <value>Ainda não há lembretes</value>
+  </data>
+  <data name="EnterAppleDeviceCode" xml:space="preserve">
+    <value>Digite o código de verificação mostrado no seu dispositivo Apple</value>
+  </data>
+  <data name="EnterCodeForPhoneNumber" xml:space="preserve">
+    <value>Digite o código que enviamos para {0}</value>
+    <comment>{0} is the masked phone number supplied by Apple.</comment>
+  </data>
+  <data name="EnterGenericVerificationCode" xml:space="preserve">
+    <value>Digite o código de seis dígitos que a Apple enviou para você</value>
+  </data>
+  <data name="EnterTextedCode" xml:space="preserve">
+    <value>Digite o código que enviamos para você</value>
+  </data>
+  <data name="ErrorAppleAccountMismatch" xml:space="preserve">
+    <value>A Apple retornou uma conta diferente. Faça login novamente.</value>
+  </data>
+  <data name="ErrorCacheClearNeedsConfirmation" xml:space="preserve">
+    <value>Confirme o descarte de alterações e conflitos não sincronizados antes de limpar o cache.</value>
+  </data>
+  <data name="ErrorCouldNotReachICloud" xml:space="preserve">
+    <value>Não foi possível acessar iCloud</value>
+  </data>
+  <data name="ErrorCredentialTooLarge" xml:space="preserve">
+    <value>A credencial é muito grande para Windows Credential Manager</value>
+  </data>
+  <data name="ErrorCustomRepeatCompletion" xml:space="preserve">
+    <value>Este lembrete tem uma regra de repetição personalizada. Conclua-o em um dispositivo Apple para preservar sua programação.</value>
+  </data>
+  <data name="ErrorCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>Conclua esta repetição personalizada em um dispositivo Apple para preservar sua programação.</value>
+  </data>
+  <data name="ErrorDeviceCodeUnsupported" xml:space="preserve">
+    <value>A Apple não verificará um código de dispositivo deste aplicativo. Escolha Envie-me um código.</value>
+  </data>
+  <data name="ErrorDiscardDuplicateSelection" xml:space="preserve">
+    <value>Selecione cada lembrete apenas uma vez.</value>
+  </data>
+  <data name="ErrorDiscardNeedsConfirmation" xml:space="preserve">
+    <value>Confirme quais alterações não sincronizadas serão descartadas.</value>
+  </data>
+  <data name="ErrorDiscardNoSelection" xml:space="preserve">
+    <value>Selecione os lembretes a serem descartados.</value>
+  </data>
+  <data name="ErrorDiscardRefreshRequired" xml:space="preserve">
+    <value>Atualize iCloud antes de descartar essas alterações.</value>
+  </data>
+  <data name="ErrorDiscardReminderIncomplete" xml:space="preserve">
+    <value>iCloud retornou um lembrete incompleto. Nenhuma alteração local foi descartada.</value>
+  </data>
+  <data name="ErrorDiscardRemindersMissing" xml:space="preserve">
+    <value>iCloud não retornou todos os lembretes solicitados. Nenhuma alteração local foi descartada.</value>
+  </data>
+  <data name="ErrorDiscardSelectionChanged" xml:space="preserve">
+    <value>Esses lembretes foram alterados enquanto você os revisava. Atualize a lista e escolha novamente.</value>
+  </data>
+  <data name="ErrorDiscardSelectionSize" xml:space="preserve">
+    <value>Selecione entre 1 e 1.000 lembretes para descartar.</value>
+  </data>
+  <data name="ErrorDiscardSubtasksRequired" xml:space="preserve">
+    <value>Selecione também as subtarefas antes de descartar uma nova tarefa pai.</value>
+  </data>
+  <data name="ErrorDueDateOutsideRange" xml:space="preserve">
+    <value>a data de vencimento está fora do intervalo suportado</value>
+  </data>
+  <data name="ErrorFieldMustBeText" xml:space="preserve">
+    <value>{0} deve ser texto</value>
+  </data>
+  <data name="ErrorFieldTooLong" xml:space="preserve">
+    <value>{0} é maior que os bytes {1} suportados</value>
+  </data>
+  <data name="ErrorFinishVerificationInAppleWindow" xml:space="preserve">
+    <value>Conclua a verificação na janela de login da Apple.</value>
+  </data>
+  <data name="ErrorICloudAcknowledgmentIncomplete" xml:space="preserve">
+    <value>iCloud não reconheceu todos os registros alterados. A operação será repetida.</value>
+  </data>
+  <data name="ErrorICloudPaginationLimit" xml:space="preserve">
+    <value>A paginação iCloud parou de avançar ou ultrapassou 1.000 páginas</value>
+  </data>
+  <data name="ErrorICloudResponseTooLarge" xml:space="preserve">
+    <value>iCloud retornou uma resposta inesperadamente grande</value>
+  </data>
+  <data name="ErrorICloudSessionExpired" xml:space="preserve">
+    <value>Sua sessão iCloud expirou.</value>
+  </data>
+  <data name="ErrorICloudSessionExpiredSignIn" xml:space="preserve">
+    <value>Sua sessão iCloud expirou. Faça login novamente.</value>
+  </data>
+  <data name="ErrorICloudSessionTooLarge" xml:space="preserve">
+    <value>A sessão iCloud é inesperadamente grande</value>
+  </data>
+  <data name="ErrorICloudSignInFailed" xml:space="preserve">
+    <value>iCloud login falhou</value>
+  </data>
+  <data name="ErrorICloudSignInRejected" xml:space="preserve">
+    <value>iCloud rejeitou o login</value>
+  </data>
+  <data name="ErrorICloudTermsNotAccepted" xml:space="preserve">
+    <value>A Apple não aceitou os termos iCloud atualizados.</value>
+  </data>
+  <data name="ErrorICloudUnavailableWillRetry" xml:space="preserve">
+    <value>Não foi possível acessar iCloud. A sincronização tentará novamente em breve.</value>
+  </data>
+  <data name="ErrorInsecureICloudUrl" xml:space="preserve">
+    <value>Um URL iCloud inseguro foi rejeitado</value>
+  </data>
+  <data name="ErrorInvalidCloudKitResponse" xml:space="preserve">
+    <value>Resposta inválida do CloudKit</value>
+  </data>
+  <data name="ErrorInvalidDueDate" xml:space="preserve">
+    <value>data de vencimento inválida</value>
+  </data>
+  <data name="ErrorInvalidDueDateFormat" xml:space="preserve">
+    <value>a data de vencimento deve ser ISO-8601 ou época em milissegundos</value>
+  </data>
+  <data name="ErrorInvalidICloudReminder" xml:space="preserve">
+    <value>iCloud retornou um lembrete inválido.</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInChallenge" xml:space="preserve">
+    <value>iCloud retornou um desafio de login inválido</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInParameters" xml:space="preserve">
+    <value>iCloud retornou parâmetros de login inválidos</value>
+  </data>
+  <data name="ErrorInvalidListOrder" xml:space="preserve">
+    <value>A ordem da lista deve conter identificadores de lista.</value>
+  </data>
+  <data name="ErrorInvalidLocalCredentials" xml:space="preserve">
+    <value>O nome de usuário ou senha está incorreto.</value>
+  </data>
+  <data name="ErrorInvalidRepeatInterval" xml:space="preserve">
+    <value>Escolha uma repetição diária, semanal, mensal ou anual com intervalo de 1 a 999.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotClearCache" xml:space="preserve">
+    <value>Os lembretes de contas locais são armazenados apenas neste PC e não são um cache para download.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotRestore" xml:space="preserve">
+    <value>Os lembretes de conta local não têm cópia iCloud para restaurar.</value>
+  </data>
+  <data name="ErrorLocalAccountNoICloud" xml:space="preserve">
+    <value>Esta conta armazena apenas lembretes neste PC.</value>
+  </data>
+  <data name="ErrorLocalAccountStillActive" xml:space="preserve">
+    <value>Saia da conta local antes de fazer login novamente.</value>
+  </data>
+  <data name="ErrorLocalSignInRequired" xml:space="preserve">
+    <value>Use o fluxo de login local para esta conta.</value>
+  </data>
+  <data name="ErrorMissingAppleSession" xml:space="preserve">
+    <value>Sessão Apple perdida.</value>
+  </data>
+  <data name="ErrorMissingConflictId" xml:space="preserve">
+    <value>ID de conflito ausente</value>
+  </data>
+  <data name="ErrorMissingField" xml:space="preserve">
+    <value>faltando {0}</value>
+  </data>
+  <data name="ErrorMissingSavedICloudCredential" xml:space="preserve">
+    <value>Nenhuma credencial iCloud salva está disponível</value>
+  </data>
+  <data name="ErrorMissingWebAuthToken" xml:space="preserve">
+    <value>A Apple não emitiu um token de autenticação da web</value>
+  </data>
+  <data name="ErrorNoAppleIDProvided" xml:space="preserve">
+    <value>Nenhum ID Apple fornecido</value>
+  </data>
+  <data name="ErrorNoSuchReminder" xml:space="preserve">
+    <value>Não existe esse lembrete: {0}</value>
+  </data>
+  <data name="ErrorNotSignedInToICloud" xml:space="preserve">
+    <value>Não fez login em iCloud</value>
+  </data>
+  <data name="ErrorReminderDocumentEditUnsafe" xml:space="preserve">
+    <value>Não foi possível editar o documento de texto deste lembrete com segurança. Atualize ou edite o texto em um dispositivo Apple.</value>
+  </data>
+  <data name="ErrorReminderDocumentTooLarge" xml:space="preserve">
+    <value>Edite o documento de texto grande deste lembrete em um dispositivo Apple.</value>
+  </data>
+  <data name="ErrorReminderEditConflict" xml:space="preserve">
+    <value>Este lembrete foi alterado em outro dispositivo enquanto você o editava.</value>
+  </data>
+  <data name="ErrorReminderListUnavailable" xml:space="preserve">
+    <value>Escolha uma lista de lembretes existente.</value>
+  </data>
+  <data name="ErrorReminderOperationRefused" xml:space="preserve">
+    <value>iCloud recusou uma operação de lembrete. Revise as alterações não sincronizadas em Sincronização e armazenamento em Configurações.</value>
+  </data>
+  <data name="ErrorReminderOperationRejected" xml:space="preserve">
+    <value>iCloud rejeitou uma operação de lembrete</value>
+  </data>
+  <data name="ErrorRemindersServiceUnavailable" xml:space="preserve">
+    <value>Esta sessão iCloud não expôs o serviço Lembretes</value>
+  </data>
+  <data name="ErrorReminderUnavailable" xml:space="preserve">
+    <value>Esta tarefa não está mais disponível.</value>
+  </data>
+  <data name="ErrorRepeatCompletionConflict" xml:space="preserve">
+    <value>Este lembrete repetido foi alterado em outro dispositivo.</value>
+  </data>
+  <data name="ErrorRepeatCompletionLargeDocument" xml:space="preserve">
+    <value>Complete este lembrete com um documento de texto grande em um dispositivo Apple.</value>
+  </data>
+  <data name="ErrorRepeatCompletionMultipleRules" xml:space="preserve">
+    <value>Complete lembretes com múltiplas regras de repetição em um dispositivo Apple para preservar sua programação.</value>
+  </data>
+  <data name="ErrorRepeatCompletionNeedsDueDate" xml:space="preserve">
+    <value>Defina uma data de vencimento antes de concluir este lembrete repetido.</value>
+  </data>
+  <data name="ErrorRepeatCompletionRefreshRequired" xml:space="preserve">
+    <value>Atualize este lembrete antes de concluir sua repetição.</value>
+  </data>
+  <data name="ErrorRepeatEditConflict" xml:space="preserve">
+    <value>Este lembrete ou sua repetição foi alterado em outro dispositivo. Revise o conflito antes de tentar novamente.</value>
+  </data>
+  <data name="ErrorRepeatEditRefreshRequired" xml:space="preserve">
+    <value>Atualize este lembrete antes de alterar sua repetição.</value>
+  </data>
+  <data name="ErrorRepeatEditReminderConflict" xml:space="preserve">
+    <value>Este lembrete foi alterado em outro dispositivo enquanto você editava sua repetição.</value>
+  </data>
+  <data name="ErrorRepeatNeedsDueDate" xml:space="preserve">
+    <value>Um lembrete repetido precisa de uma data de vencimento.</value>
+  </data>
+  <data name="ErrorRepeatOutsideDateRange" xml:space="preserve">
+    <value>A próxima repetição está fora do período compatível.</value>
+  </data>
+  <data name="ErrorRepeatRuleMissing" xml:space="preserve">
+    <value>iCloud não retornou a regra de repetição deste lembrete.</value>
+  </data>
+  <data name="ErrorRepeatWithSubtasksCompletion" xml:space="preserve">
+    <value>Conclua uma tarefa repetida com subtarefas em um dispositivo Apple para preservar sua programação.</value>
+  </data>
+  <data name="ErrorSavedICloudSessionUnreadable" xml:space="preserve">
+    <value>Não foi possível ler a sessão iCloud salva</value>
+  </data>
+  <data name="ErrorSaveRepeatChangeBeforeCompletion" xml:space="preserve">
+    <value>Salve a alteração repetida antes de concluir este lembrete.</value>
+  </data>
+  <data name="ErrorSignInAttemptExpired" xml:space="preserve">
+    <value>Essa tentativa de login expirou. Digite sua senha novamente.</value>
+  </data>
+  <data name="ErrorSubtaskListMismatch" xml:space="preserve">
+    <value>Uma subtarefa deve usar a lista de seus pais.</value>
+  </data>
+  <data name="ErrorSubtaskParentMustBeUnfinished" xml:space="preserve">
+    <value>Escolha uma tarefa pai inacabada.</value>
+  </data>
+  <data name="ErrorSubtaskParentUnavailable" xml:space="preserve">
+    <value>A tarefa pai não está mais disponível nesta lista. Atualize antes de adicionar uma subtarefa.</value>
+  </data>
+  <data name="ErrorSubtaskReparentingUnsupported" xml:space="preserve">
+    <value>Crie uma subtarefa a partir de sua tarefa pai. Não há suporte para alterar o pai de uma tarefa.</value>
+  </data>
+  <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
+    <value>Algumas subtarefas estão aguardando a sincronização de suas tarefas pai. Revise as alterações não sincronizadas nas configurações.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
+    <value>Sincronize as alterações na fila com esta conta antes de trocar de conta.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSyncOrCacheClear" xml:space="preserve">
+    <value>Sincronize as alterações na fila ou saia e limpe o cache antes de trocar de conta.</value>
+  </data>
+  <data name="ErrorSyncConflictNeedsReview" xml:space="preserve">
+    <value>Revise as alterações conflitantes em Configurações.</value>
+  </data>
+  <data name="ErrorSyncOperationFailed" xml:space="preserve">
+    <value>A operação de sincronização falhou</value>
+  </data>
+  <data name="ErrorSyncRequestRejected" xml:space="preserve">
+    <value>iCloud rejeitou a solicitação de sincronização (HTTP {0}).</value>
+  </data>
+  <data name="ErrorSyncTimedOut" xml:space="preserve">
+    <value>A sincronização expirou após 10 minutos. Lembretes armazenados em cache estão disponíveis; tente sincronizar novamente.</value>
+  </data>
+  <data name="ErrorTagEditingUnavailable" xml:space="preserve">
+    <value>A edição de tags não está disponível. Gerencie tags em Apple Reminders.</value>
+  </data>
+  <data name="ErrorTrustedPhoneMissing" xml:space="preserve">
+    <value>A Apple não possui um número de telefone confiável para esta conta. Adicione um em appleid.apple.com.</value>
+  </data>
+  <data name="ErrorTwoFactorAuthenticationRequired" xml:space="preserve">
+    <value>Autenticação de dois fatores necessária</value>
+  </data>
+  <data name="ErrorUnknownMethod" xml:space="preserve">
+    <value>método desconhecido '{0}'</value>
+  </data>
+  <data name="ErrorUnsafeICloudServiceUrl" xml:space="preserve">
+    <value>iCloud retornou um URL de serviço inseguro</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatFrequency" xml:space="preserve">
+    <value>Escolha uma repetição diária, semanal, mensal ou anual.</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatInterval" xml:space="preserve">
+    <value>O intervalo de repetição deste lembrete não é suportado.</value>
+  </data>
+  <data name="ErrorUnsupportedUpdateArchitecture" xml:space="preserve">
+    <value>Arquitetura de atualização não suportada.</value>
+  </data>
+  <data name="ErrorUpdateAssetSource" xml:space="preserve">
+    <value>O download da atualização não é um ativo de lançamento deste repositório.</value>
+  </data>
+  <data name="ErrorUpdateChecksumMissing" xml:space="preserve">
+    <value>Esta versão não possui checksum SHA-256 válido. Baixe-o manualmente no GitHub.</value>
+  </data>
+  <data name="ErrorUpdatedICloudTermsRequired" xml:space="preserve">
+    <value>A Apple exige que você aceite os termos iCloud atualizados.</value>
+  </data>
+  <data name="ErrorUpdatedReminderMissing" xml:space="preserve">
+    <value>iCloud não retornou o lembrete alterado.</value>
+  </data>
+  <data name="ErrorUpdateInstallationUnavailable" xml:space="preserve">
+    <value>A instalação automática está disponível apenas para compilações do instalador.</value>
+  </data>
+  <data name="ErrorUpdateInstallerLaunch" xml:space="preserve">
+    <value>O Windows não conseguiu iniciar o instalador da atualização.</value>
+  </data>
+  <data name="ErrorUpdateInstallerMissing" xml:space="preserve">
+    <value>Esta versão ainda não inclui o instalador {0}.</value>
+  </data>
+  <data name="ErrorUpdateInstallerSize" xml:space="preserve">
+    <value>O tamanho do instalador de atualização é inválido.</value>
+  </data>
+  <data name="ErrorUpdateSizeExceeded" xml:space="preserve">
+    <value>A atualização baixada excede o tamanho esperado.</value>
+  </data>
+  <data name="ErrorUpdateVerificationFailed" xml:space="preserve">
+    <value>Falha na verificação da atualização. O instalador não foi executado.</value>
+  </data>
+  <data name="ErrorVerificationAccepted" xml:space="preserve">
+    <value>A Apple aceitou o código de verificação, mas iCloud falha no login da conta{0}. Tente novamente ou faça login em iCloud.com para verificar sua conta.</value>
+    <comment>{0} is an optional HTTP status suffix, including the leading space and parentheses.</comment>
+  </data>
+  <data name="ErrorVerificationAppleReason" xml:space="preserve">
+    <value>{0} Use o código da mensagem mais recente.</value>
+  </data>
+  <data name="ErrorVerificationCodeLength" xml:space="preserve">
+    <value>O código de verificação deve conter seis dígitos</value>
+  </data>
+  <data name="ErrorVerificationCodeRequired" xml:space="preserve">
+    <value>Digite o código de verificação para concluir o login.</value>
+  </data>
+  <data name="ErrorVerificationIncomplete" xml:space="preserve">
+    <value>A Apple não concluiu a verificação desta sessão. Tente fazer login novamente.</value>
+  </data>
+  <data name="ErrorVerificationNoAppleReason" xml:space="preserve">
+    <value>A Apple recusou esse código sem dizer o porquê (HTTP {0}). Use o código da mensagem mais recente.</value>
+  </data>
+  <data name="ErrorVerificationTrustFailed" xml:space="preserve">
+    <value>A Apple aceitou o código, mas não estabeleceu a confiança da sessão. Faça login novamente.</value>
+  </data>
+  <data name="ErrorVerificationWrongCode" xml:space="preserve">
+    <value>Código de verificação incorreto. Verifique os seis dígitos ou peça um novo código.</value>
+  </data>
+  <data name="Every" xml:space="preserve">
+    <value>A cada</value>
+  </data>
+  <data name="EveryDays" xml:space="preserve">
+    <value>Todos (dias)</value>
+  </data>
+  <data name="EveryMonths" xml:space="preserve">
+    <value>Todos (meses)</value>
+  </data>
+  <data name="EveryWeeks" xml:space="preserve">
+    <value>A cada (semanas)</value>
+  </data>
+  <data name="EveryYears" xml:space="preserve">
+    <value>A cada (anos)</value>
+  </data>
+  <data name="ExpandSubtasksOf" xml:space="preserve">
+    <value>Expanda subtarefas de {0}</value>
+  </data>
+  <data name="FilteredByTag" xml:space="preserve">
+    <value>Filtrado por tag</value>
+  </data>
+  <data name="FirstListInSidebar" xml:space="preserve">
+    <value>Primeira lista na barra lateral</value>
+  </data>
+  <data name="Flagged" xml:space="preserve">
+    <value>Sinalizado</value>
+  </data>
+  <data name="GateStatus.Text" xml:space="preserve">
+    <value>Iniciando o serviço de sincronização…</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Geral</value>
+  </data>
+  <data name="GeneralSettingsDescription" xml:space="preserve">
+    <value>Padrões de aparência e lembrete.</value>
+  </data>
+  <data name="Gray" xml:space="preserve">
+    <value>Cinza</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="Heart" xml:space="preserve">
+    <value>Coração</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>Alta prioridade</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Lar</value>
+  </data>
+  <data name="ICloudAccount" xml:space="preserve">
+    <value>iCloud conta</value>
+  </data>
+  <data name="ICloudSetup" xml:space="preserve">
+    <value>configuração iCloud</value>
+  </data>
+  <data name="ICloudSetupAndTroubleshooting" xml:space="preserve">
+    <value>iCloud configuração e solução de problemas</value>
+  </data>
+  <data name="ICloudSync" xml:space="preserve">
+    <value>iCloud sincronização</value>
+  </data>
+  <data name="ICloudTermsDescription" xml:space="preserve">
+    <value>A Apple precisa que você aceite os termos atualizados antes de sincronizar.</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Ícone</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>Caixa de entrada</value>
+  </data>
+  <data name="InstallAndRestart" xml:space="preserve">
+    <value>Instale e reinicie</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>Instalar atualização?</value>
+  </data>
+  <data name="InterfaceStyle" xml:space="preserve">
+    <value>Estilo de interface</value>
+  </data>
+  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
+    <value>Seus detalhes aparecerão aqui.</value>
+  </data>
+  <data name="KeepICloud" xml:space="preserve">
+    <value>Mantenha iCloud</value>
+  </data>
+  <data name="KeepThisPC" xml:space="preserve">
+    <value>Mantenha este PC</value>
+  </data>
+  <data name="LastSyncedAt" xml:space="preserve">
+    <value>Última sincronização {0:g}</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Mais tarde</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="LeaveLocalAccount" xml:space="preserve">
+    <value>Sair da conta local</value>
+  </data>
+  <data name="LeaveSampleData" xml:space="preserve">
+    <value>Deixe dados de amostra</value>
+  </data>
+  <data name="LeaveSessionDescription" xml:space="preserve">
+    <value>Saia desta sessão para retornar ao login.</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="ListAppearanceStorageDescription" xml:space="preserve">
+    <value>Ícone, cor e ordem da lista são salvos neste PC.</value>
+  </data>
+  <data name="LocalAccount" xml:space="preserve">
+    <value>Conta local</value>
+  </data>
+  <data name="LocalAccountClearCacheUnavailable" xml:space="preserve">
+    <value>Esses lembretes existem apenas neste PC, portanto, a limpeza do cache baixado não está disponível.</value>
+  </data>
+  <data name="LocalAccountRecoveryDescription" xml:space="preserve">
+    <value>Esses lembretes existem apenas neste PC. Não há cópia iCloud para restaurar.</value>
+  </data>
+  <data name="LocalAccountSettingsDescription" xml:space="preserve">
+    <value>Gerencie sua sessão local.</value>
+  </data>
+  <data name="LocalAccountStartedDescription" xml:space="preserve">
+    <value>Os lembretes são salvos neste PC. A sincronização iCloud está desativada.</value>
+  </data>
+  <data name="LocalAccountSyncDisabled" xml:space="preserve">
+    <value>Esta conta armazena lembretes neste PC. A sincronização iCloud está desativada.</value>
+  </data>
+  <data name="LocalStorage" xml:space="preserve">
+    <value>Armazenamento local</value>
+  </data>
+  <data name="LogFolder" xml:space="preserve">
+    <value>Pasta de registro</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Baixa</value>
+  </data>
+  <data name="LowPriority" xml:space="preserve">
+    <value>Baixa prioridade</value>
+  </data>
+  <data name="ManageTagsInAppleRemindersTextBlock.Text" xml:space="preserve">
+    <value>Gerencie tags em Apple Reminders.</value>
+  </data>
+  <data name="ManualRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="MarkReminderCompleteCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Marcar lembrete como concluído</value>
+  </data>
+  <data name="MatchingReminderCountMany" xml:space="preserve">
+    <value>{0:N0} lembretes correspondentes</value>
+  </data>
+  <data name="MatchingReminderCountOne" xml:space="preserve">
+    <value>{0} lembrete correspondente</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>Usar as configurações do Windows</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="MediumPriority" xml:space="preserve">
+    <value>Prioridade média</value>
+  </data>
+  <data name="MinutesBetweenAutomaticSyncs" xml:space="preserve">
+    <value>Minutos entre sincronizações automáticas.</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Mensalmente</value>
+  </data>
+  <data name="MonthlyComboBoxItem.Content" xml:space="preserve">
+    <value>Mensalmente</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Mais opções</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Mover para baixo</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="MyListsNavigationViewItemHeader.Content" xml:space="preserve">
+    <value>Minhas listas</value>
+  </data>
+  <data name="Navigation.PaneTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nunca</value>
+  </data>
+  <data name="NeverComboBoxItem.Content" xml:space="preserve">
+    <value>Nunca</value>
+  </data>
+  <data name="NeverSynced" xml:space="preserve">
+    <value>Nenhuma sincronização concluída ainda</value>
+  </data>
+  <data name="NewReminder" xml:space="preserve">
+    <value>Novo lembrete</value>
+  </data>
+  <data name="NewReminderTitlePlaceholder" xml:space="preserve">
+    <value>O que precisa ser feito?</value>
+  </data>
+  <data name="NewSubtask" xml:space="preserve">
+    <value>Nova subtarefa</value>
+  </data>
+  <data name="NewTask" xml:space="preserve">
+    <value>Nova tarefa</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Avançar</value>
+  </data>
+  <data name="NoChangesToDiscard" xml:space="preserve">
+    <value>Não há alterações não sincronizadas para descartar.</value>
+  </data>
+  <data name="NoChangesWereDiscarded" xml:space="preserve">
+    <value>Nenhuma alteração foi descartada.</value>
+  </data>
+  <data name="NoMatchingReminders" xml:space="preserve">
+    <value>Nenhum lembrete correspondente</value>
+  </data>
+  <data name="NoPriority" xml:space="preserve">
+    <value>Sem prioridade</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Nenhum</value>
+  </data>
+  <data name="NoRemindersHere" xml:space="preserve">
+    <value>Nenhum lembrete aqui</value>
+  </data>
+  <data name="NotifyAllDayDate" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="NotifyDueMany" xml:space="preserve">
+    <value>{0} lembretes estão no horário</value>
+  </data>
+  <data name="NotifyMissedMany" xml:space="preserve">
+    <value>{0} lembretes venceram enquanto você estava ausente</value>
+  </data>
+  <data name="NotifyMissedOne" xml:space="preserve">
+    <value>{0} lembrete venceu enquanto você estava ausente</value>
+  </data>
+  <data name="NotifyNamesAndMore" xml:space="preserve">
+    <value>{0} e {1} mais</value>
+    <comment>{0} is a list of reminder titles. {1} is the number of additional reminders.</comment>
+  </data>
+  <data name="NotifyNameSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="NotifyTimedDate" xml:space="preserve">
+    <value>{0:ddd d MMM}, {0:t}</value>
+  </data>
+  <data name="NoUnsyncedChangesOrConflicts" xml:space="preserve">
+    <value>Nenhuma alteração ou conflito não sincronizado.</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Nenhuma versão estável mais recente está disponível.</value>
+  </data>
+  <data name="OpenAddressInBrowser" xml:space="preserve">
+    <value>Abra este endereço no seu navegador: {0}</value>
+  </data>
+  <data name="OpenDiagnosticLogFolderButton.Content" xml:space="preserve">
+    <value>Abra a pasta de log de diagnóstico</value>
+  </data>
+  <data name="OpenFolderInExplorer" xml:space="preserve">
+    <value>Abra esta pasta em File Explorer: {0}</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>Ver versões</value>
+  </data>
+  <data name="OpenYourBrowser" xml:space="preserve">
+    <value>Abra seu navegador</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Laranja</value>
+  </data>
+  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
+    <value>Ou insira sua conta para verificação de texto</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Atrasados</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Redimensionar detalhes do lembrete</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Arraste para redimensionar. Em qualquer uma das extremidades, a seleção de uma tarefa abre detalhes completos. Clique duas vezes ou pressione Home para dimensionamento automático. Redimensionamento das teclas de seta.</value>
+  </data>
+  <data name="PasswordBox.Header" xml:space="preserve">
+    <value>Senha</value>
+  </data>
+  <data name="PendingChangesOrConflictMany" xml:space="preserve">
+    <value>{0} alterações ou conflitos não sincronizados</value>
+  </data>
+  <data name="PendingChangesOrConflictOne" xml:space="preserve">
+    <value>{0} alteração ou conflito não sincronizado</value>
+  </data>
+  <data name="PendingICloudSync" xml:space="preserve">
+    <value>Sincronização pendente para iCloud.</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="PreferredDetailsWidth" xml:space="preserve">
+    <value>Largura de detalhes preferida (%)</value>
+  </data>
+  <data name="PreparingDownload" xml:space="preserve">
+    <value>Preparando download…</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>Prioridade</value>
+  </data>
+  <data name="PriorityRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Prioridade</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="PrivacyPolicyHyperlinkButton.Content" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="PrivacyPolicyMissing" xml:space="preserve">
+    <value>A política de privacidade incluída está faltando.</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Roxo</value>
+  </data>
+  <data name="QueuedChangeCountMany" xml:space="preserve">
+    <value>{0} alterações na fila</value>
+  </data>
+  <data name="QueuedChangeCountOne" xml:space="preserve">
+    <value>{0} alteração na fila</value>
+  </data>
+  <data name="QueuedChangesReviewDescription" xml:space="preserve">
+    <value>{0} alterações ou conflitos na fila. Revise as tarefas afetadas antes de descartar qualquer coisa.</value>
+  </data>
+  <data name="RecoveryPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Visualização da recuperação</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Vermelho</value>
+  </data>
+  <data name="RefreshList" xml:space="preserve">
+    <value>Atualizar lista</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Recarregar</value>
+  </data>
+  <data name="Reminder" xml:space="preserve">
+    <value>Lembrete</value>
+  </data>
+  <data name="ReminderCountMany" xml:space="preserve">
+    <value>{0:N0} lembretes</value>
+  </data>
+  <data name="ReminderCountOne" xml:space="preserve">
+    <value>{0} lembrete</value>
+  </data>
+  <data name="ReminderListEmptyDescription" xml:space="preserve">
+    <value>Adicione um lembrete sempre que precisar.</value>
+  </data>
+  <data name="ReminderMetadataSeparator" xml:space="preserve">
+    <value>  ·  </value>
+  </data>
+  <data name="ReminderTitle" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Reminders" xml:space="preserve">
+    <value>Lembretes</value>
+  </data>
+  <data name="RemindersAppearWhenCompleted" xml:space="preserve">
+    <value>Os lembretes aparecerão aqui quando você os concluir.</value>
+  </data>
+  <data name="RemindersAppearWhenDeleted" xml:space="preserve">
+    <value>Os lembretes aparecerão aqui quando você os excluir.</value>
+  </data>
+  <data name="ReminderSavedRefreshFailed" xml:space="preserve">
+    <value>Lembrete salvo; falha na atualização</value>
+  </data>
+  <data name="ReminderSectionAfternoon" xml:space="preserve">
+    <value>Tarde</value>
+  </data>
+  <data name="ReminderSectionAllDay" xml:space="preserve">
+    <value>Dia inteiro</value>
+  </data>
+  <data name="ReminderSectionEvening" xml:space="preserve">
+    <value>Noite</value>
+  </data>
+  <data name="ReminderSectionLater" xml:space="preserve">
+    <value>Mais tarde</value>
+  </data>
+  <data name="ReminderSectionMorning" xml:space="preserve">
+    <value>Manhã</value>
+  </data>
+  <data name="ReminderSectionNextMonth" xml:space="preserve">
+    <value>Próximo mês</value>
+  </data>
+  <data name="ReminderSectionNextWeek" xml:space="preserve">
+    <value>Próxima semana</value>
+  </data>
+  <data name="ReminderSectionNextYear" xml:space="preserve">
+    <value>Próximo ano</value>
+  </data>
+  <data name="ReminderSectionNoDate" xml:space="preserve">
+    <value>Sem data</value>
+  </data>
+  <data name="ReminderSectionOverdue" xml:space="preserve">
+    <value>Atrasados</value>
+  </data>
+  <data name="ReminderSectionThisMonth" xml:space="preserve">
+    <value>Este mês</value>
+  </data>
+  <data name="ReminderSectionThisWeek" xml:space="preserve">
+    <value>Essa semana</value>
+  </data>
+  <data name="ReminderSectionThisYear" xml:space="preserve">
+    <value>Este ano</value>
+  </data>
+  <data name="ReminderSectionToday" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="ReminderSectionTomorrow" xml:space="preserve">
+    <value>Amanhã</value>
+  </data>
+  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ícone Reminders for Windows</value>
+  </data>
+  <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="RemindersStayOnThisPC" xml:space="preserve">
+    <value>Os lembretes permanecem neste PC.</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Repetição</value>
+  </data>
+  <data name="RepeatEveryDays" xml:space="preserve">
+    <value>A cada {0} dias</value>
+  </data>
+  <data name="RepeatEveryIntervals" xml:space="preserve">
+    <value>A cada intervalo {0}</value>
+  </data>
+  <data name="RepeatEveryMonths" xml:space="preserve">
+    <value>A cada {0} meses</value>
+  </data>
+  <data name="RepeatEveryWeeks" xml:space="preserve">
+    <value>A cada {0} semanas</value>
+  </data>
+  <data name="RepeatEveryYears" xml:space="preserve">
+    <value>A cada {0} anos</value>
+  </data>
+  <data name="RepeatNeedsDueDate" xml:space="preserve">
+    <value>Defina uma data de vencimento para esta repetição.</value>
+  </data>
+  <data name="Repeats" xml:space="preserve">
+    <value>Repete</value>
+  </data>
+  <data name="ResendCode.Content" xml:space="preserve">
+    <value>Envie um novo código</value>
+  </data>
+  <data name="ResolveConflictDescription" xml:space="preserve">
+    <value>Manter a versão editada neste PC ou a versão iCloud atual?</value>
+  </data>
+  <data name="ResolveSyncConflict" xml:space="preserve">
+    <value>Resolver conflito de sincronização</value>
+  </data>
+  <data name="RestartSignIn.Content" xml:space="preserve">
+    <value>Iniciar um novo login</value>
+  </data>
+  <data name="RestoringSelectedReminders" xml:space="preserve">
+    <value>Restaurando lembretes selecionados</value>
+  </data>
+  <data name="ReturnToReminders" xml:space="preserve">
+    <value>Voltar aos lembretes</value>
+  </data>
+  <data name="ReturnToSignIn" xml:space="preserve">
+    <value>Voltar para fazer login</value>
+  </data>
+  <data name="ReviewICloudSetupButton.Content" xml:space="preserve">
+    <value>Revise a configuração de iCloud</value>
+  </data>
+  <data name="ReviewSyncSettings" xml:space="preserve">
+    <value>Revise as configurações de sincronização</value>
+  </data>
+  <data name="SampleData" xml:space="preserve">
+    <value>Dados de amostra</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>Salvar alterações</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>Salvar alterações</value>
+  </data>
+  <data name="SaveTaskChanges" xml:space="preserve">
+    <value>Salvar alterações de tarefas?</value>
+  </data>
+  <data name="SaveYourChangesFirst" xml:space="preserve">
+    <value>Salve suas alterações primeiro</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Agendar</value>
+  </data>
+  <data name="ScheduleTextBlock.Text" xml:space="preserve">
+    <value>Agendar</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>Escola</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Buscar lembretes</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Buscar lembretes</value>
+  </data>
+  <data name="SearchEmptyDescription" xml:space="preserve">
+    <value>Tente outra pesquisa ou limpe o campo de pesquisa.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Selecionar tudo</value>
+  </data>
+  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
+    <value>Selecione um lembrete</value>
+  </data>
+  <data name="SelectedChangesDiscarded" xml:space="preserve">
+    <value>Alterações selecionadas descartadas</value>
+  </data>
+  <data name="SetADueDate" xml:space="preserve">
+    <value>Defina uma data de vencimento</value>
+  </data>
+  <data name="SetDueDate" xml:space="preserve">
+    <value>Definir data de vencimento</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
+    <value>Configurações e armazenamento</value>
+  </data>
+  <data name="SettingsCategories" xml:space="preserve">
+    <value>Categorias de configurações</value>
+  </data>
+  <data name="SettingsCategory" xml:space="preserve">
+    <value>Categoria de configurações</value>
+  </data>
+  <data name="SetupAndHelp" xml:space="preserve">
+    <value>Configuração e ajuda</value>
+  </data>
+  <data name="SetupBack.Content" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="SetupDataProtectionDetails" xml:space="preserve">
+    <value>No Mac, abra Configurações do sistema → seu nome → iCloud → Proteção avançada de dados. Se estiver ativado, revise as orientações da Apple antes de decidir se deseja desligá-lo.</value>
+  </data>
+  <data name="SetupDataProtectionDetailsHeading" xml:space="preserve">
+    <value>Instruções para Mac</value>
+  </data>
+  <data name="SetupDataProtectionInstructions" xml:space="preserve">
+    <value>No iPhone ou iPad
+Configurações → seu nome → iCloud → Proteção Avançada de Dados</value>
+  </data>
+  <data name="SetupDataProtectionLink" xml:space="preserve">
+    <value>Leia as orientações de proteção da Apple</value>
+  </data>
+  <data name="SetupDataProtectionNote" xml:space="preserve">
+    <value>Desativar isso altera a proteção de criptografia para toda a sua conta iCloud. Você pode mantê-lo ativado e usar os Lembretes da Apple.</value>
+  </data>
+  <data name="SetupDataProtectionSummary" xml:space="preserve">
+    <value>Atualmente, este aplicativo requer que a Proteção Avançada de Dados esteja desativada.</value>
+  </data>
+  <data name="SetupDataProtectionTitle" xml:space="preserve">
+    <value>Verifique a proteção avançada de dados</value>
+  </data>
+  <data name="SetupDemo.Content" xml:space="preserve">
+    <value>Experimente dados de amostra</value>
+  </data>
+  <data name="SetupGuideHeading.Text" xml:space="preserve">
+    <value>configuração iCloud</value>
+  </data>
+  <data name="SetupHelpLink.Content" xml:space="preserve">
+    <value>iCloud configuração e solução de problemas</value>
+  </data>
+  <data name="SetupImportantNote.Title" xml:space="preserve">
+    <value>Antes de mudar isso</value>
+  </data>
+  <data name="SetupNext.Content" xml:space="preserve">
+    <value>Avançar</value>
+  </data>
+  <data name="SetupRemindersDetails" xml:space="preserve">
+    <value>No Mac, abra Configurações do sistema → seu nome → iCloud e ative Lembretes. Se você nunca usou iCloud Lembretes antes, crie uma lista na seção iCloud do aplicativo Lembretes da Apple.</value>
+  </data>
+  <data name="SetupRemindersDetailsHeading" xml:space="preserve">
+    <value>Detalhes do Mac e da conta</value>
+  </data>
+  <data name="SetupRemindersInstructions" xml:space="preserve">
+    <value>No iPhone ou iPad
+Configurações → seu nome → iCloud → Ver tudo (ou Mostrar tudo)
+Ative os lembretes.</value>
+  </data>
+  <data name="SetupRemindersLink" xml:space="preserve">
+    <value>Abra lembretes iCloud</value>
+  </data>
+  <data name="SetupRemindersNote" xml:space="preserve">
+    <value>Faça login com a senha normal da sua conta Apple. As senhas específicas do aplicativo não funcionam com este aplicativo.</value>
+  </data>
+  <data name="SetupRemindersSummary" xml:space="preserve">
+    <value>Use a conta Apple que contém suas listas de lembretes.</value>
+  </data>
+  <data name="SetupRemindersTitle" xml:space="preserve">
+    <value>Ative os lembretes iCloud</value>
+  </data>
+  <data name="SetupReturn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Fechar configuração</value>
+  </data>
+  <data name="SetupStepCount" xml:space="preserve">
+    <value>Etapa {0} de {1}</value>
+    <comment>{0} current step, {1} total steps.</comment>
+  </data>
+  <data name="SetupSupportActions.Header" xml:space="preserve">
+    <value>Obtenha ajuda com este erro</value>
+  </data>
+  <data name="SetupVerificationDetails" xml:space="preserve">
+    <value>Abra Configurações → seu nome → Login e segurança → Autenticação de dois fatores em seu dispositivo Apple. Ative a autenticação de dois fatores e verifique se um número de telefone confiável pode receber mensagens de texto. Você também pode gerenciar números confiáveis ​​em account.apple.com.</value>
+  </data>
+  <data name="SetupVerificationDetailsHeading" xml:space="preserve">
+    <value>Opções de verificação</value>
+  </data>
+  <data name="SetupVerificationInstructions" xml:space="preserve">
+    <value>Mantenha um dispositivo ou telefone Apple confiável por perto.
+Você escolherá um método de verificação ao fazer login.</value>
+  </data>
+  <data name="SetupVerificationLink" xml:space="preserve">
+    <value>Gerencie sua conta Apple</value>
+  </data>
+  <data name="SetupVerificationNote" xml:space="preserve">
+    <value>Escolha Entrar com um dispositivo Apple para usar os prompts do dispositivo Apple e escolha Confiar quando oferecido. Para verificação de texto nativo, use os seis dígitos do SMS mais recente. Sua sessão confiável será lembrada neste PC até que a Apple expire ou a revogue.</value>
+  </data>
+  <data name="SetupVerificationSummary" xml:space="preserve">
+    <value>Verifique com um dispositivo Apple ou uma mensagem de texto.</value>
+  </data>
+  <data name="SetupVerificationTitle" xml:space="preserve">
+    <value>Escolha a verificação</value>
+  </data>
+  <data name="SetupVerifyListsDetails" xml:space="preserve">
+    <value>Abra iCloud Lembretes usando o link abaixo. Conclua qualquer configuração de conta e aceite quaisquer termos iCloud atualizados que a Apple mostre. Confirme se suas listas iCloud aparecem e volte aqui para fazer login. Mantenha um dispositivo ou telefone Apple confiável por perto para verificação.</value>
+  </data>
+  <data name="SetupVerifyListsDetailsHeading" xml:space="preserve">
+    <value>Solução de problemas</value>
+  </data>
+  <data name="SetupVerifyListsInstructions" xml:space="preserve">
+    <value>Abra iCloud Lembretes abaixo e faça login.
+Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
+  </data>
+  <data name="SetupVerifyListsLink" xml:space="preserve">
+    <value>Abra lembretes iCloud</value>
+  </data>
+  <data name="SetupVerifyListsNote" xml:space="preserve">
+    <value>Se o navegador funcionar, mas o aplicativo falhar, revise o erro exato e o guia de configuração. O aplicativo não pode inspecionar essas configurações da conta, portanto, uma falha de login por si só não prova que alguém esteja errado. A solução de problemas também permite abrir a pasta de log de diagnóstico.</value>
+  </data>
+  <data name="SetupVerifyListsSummary" xml:space="preserve">
+    <value>Certifique-se de que seus lembretes estejam disponíveis em iCloud.com.</value>
+  </data>
+  <data name="SetupVerifyListsTitle" xml:space="preserve">
+    <value>Verifique suas listas</value>
+  </data>
+  <data name="SetupWebAccessDetails" xml:space="preserve">
+    <value>Nas configurações iCloud do seu dispositivo Apple, ative Acessar dados iCloud na Web. Em versões mais recentes, abra iCloud.com (ou Acesso a dados em iCloud.com) nessas configurações e ative Permitir acesso a dados.</value>
+  </data>
+  <data name="SetupWebAccessDetailsHeading" xml:space="preserve">
+    <value>Outros rótulos de configurações</value>
+  </data>
+  <data name="SetupWebAccessInstructions" xml:space="preserve">
+    <value>Nas configurações iCloud do seu dispositivo Apple, ative Acessar dados iCloud na Web.</value>
+  </data>
+  <data name="SetupWebAccessLink" xml:space="preserve">
+    <value>Leia as orientações de acesso à web da Apple</value>
+  </data>
+  <data name="SetupWebAccessNote" xml:space="preserve">
+    <value>A Proteção Avançada de Dados normalmente desativa o acesso à web. Verifique o acesso à web separadamente, mesmo após alterar a Proteção Avançada de Dados. Se o acesso do navegador solicitar aprovação extra do dispositivo, este aplicativo não lidará com esse fluxo de aprovação.</value>
+  </data>
+  <data name="SetupWebAccessSummary" xml:space="preserve">
+    <value>Deixe este aplicativo alcançar seus lembretes por meio dos serviços da web de iCloud.</value>
+  </data>
+  <data name="SetupWebAccessTitle" xml:space="preserve">
+    <value>Permitir acesso à web</value>
+  </data>
+  <data name="ShareTheErrorAndAppTextBlock.Text" xml:space="preserve">
+    <value>Compartilhe o erro e app.log com o suporte. Não envie senhas ou códigos de verificação.</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>Compras</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mostrar lembretes concluídos</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mostrar lembretes concluídos</value>
+  </data>
+  <data name="ShowCompleted.OffContent" xml:space="preserve">
+    <value>Concluídos</value>
+  </data>
+  <data name="ShowCompleted.OnContent" xml:space="preserve">
+    <value>Concluídos</value>
+  </data>
+  <data name="SidebarLastSynced" xml:space="preserve">
+    <value>Sincronizado {0:t}</value>
+  </data>
+  <data name="SidebarListAccessibleName" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="SidebarLocalAccount" xml:space="preserve">
+    <value>Conta local · A sincronização de iCloud está desativada</value>
+  </data>
+  <data name="SidebarNeverSynced" xml:space="preserve">
+    <value>Ainda não sincronizado</value>
+  </data>
+  <data name="SidebarPendingSync" xml:space="preserve">
+    <value>{0} · {1} pendente</value>
+  </data>
+  <data name="SidebarReadyToSync" xml:space="preserve">
+    <value>Pronto para sincronizar</value>
+  </data>
+  <data name="SidebarSampleData" xml:space="preserve">
+    <value>Dados de amostra · sem conexão iCloud</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="SignInCodeAcceptedNext" xml:space="preserve">
+    <value>O código foi aceito. Verifique se esta conta pode abrir Lembretes em iCloud.com e concluir qualquer configuração de conta ou termos atualizados lá. Revise o acesso à Web e tente fazer login novamente.</value>
+  </data>
+  <data name="SignInCodeAcceptedTitle" xml:space="preserve">
+    <value>Código aceito; falha no login da conta</value>
+  </data>
+  <data name="SignInDeliveryNext" xml:space="preserve">
+    <value>Verifique se o seu número de telefone confiável pode receber SMS e tente novamente. Revise o guia de configuração se uma mensagem de texto chegar, mas a verificação ainda falhar.</value>
+  </data>
+  <data name="SignInDeliveryTitle" xml:space="preserve">
+    <value>Não foi possível solicitar um código de verificação</value>
+  </data>
+  <data name="SignInErrorCopied" xml:space="preserve">
+    <value>Erro copiado</value>
+  </data>
+  <data name="SignInErrorCopiedDescription" xml:space="preserve">
+    <value>Cole-o em sua mensagem de suporte. Você também pode anexar app.log da pasta de log de diagnóstico.</value>
+  </data>
+  <data name="SignInErrorCopyFailedDescription" xml:space="preserve">
+    <value>Selecione e copie a mensagem de erro ou use app.log da pasta de log de diagnóstico.</value>
+  </data>
+  <data name="SignInFailureDetails" xml:space="preserve">
+    <value>{0}
+
+{1}</value>
+    <comment>{0} error reason. {1} troubleshooting instructions.</comment>
+  </data>
+  <data name="SigningIn" xml:space="preserve">
+    <value>Fazendo login…</value>
+  </data>
+  <data name="SigningOut" xml:space="preserve">
+    <value>Saindo…</value>
+  </data>
+  <data name="SigningYouBackIn" xml:space="preserve">
+    <value>Fazendo login novamente…</value>
+  </data>
+  <data name="SignInMissingPhoneNext" xml:space="preserve">
+    <value>Escolha Usar verificação de dispositivo Apple para finalizar a página de login da Apple ou adicione um número de telefone confiável que possa receber SMS nas configurações da sua conta Apple.</value>
+  </data>
+  <data name="SignInMissingPhoneTitle" xml:space="preserve">
+    <value>É necessário um número de telefone confiável</value>
+  </data>
+  <data name="SignInNeeded" xml:space="preserve">
+    <value>É necessário fazer login</value>
+  </data>
+  <data name="SignInNetworkNext" xml:space="preserve">
+    <value>Verifique sua conexão com a Internet e tente novamente. Se iCloud.com funcionar, mas este aplicativo ainda falhar, revise o guia de configuração e abra a pasta de log de diagnóstico. Este erro não confirma que sua senha ou configurações de conta estejam erradas.</value>
+  </data>
+  <data name="SignInNetworkTitle" xml:space="preserve">
+    <value>Não foi possível concluir a conexão com iCloud</value>
+  </data>
+  <data name="SignInReasonUnknown" xml:space="preserve">
+    <value>O login não foi concluído.</value>
+  </data>
+  <data name="SignInReasonWithHttpStatus" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} error reason. {1} HTTP status, such as HTTP 503.</comment>
+  </data>
+  <data name="SignInRejectedNext" xml:space="preserve">
+    <value>Verifique a conta Apple e a senha normal em iCloud.com. Uma sessão de verificação também pode ter expirado; inicie um novo login, se necessário. Revise a configuração da conta antes de tentar novamente.</value>
+  </data>
+  <data name="SignInRejectedTitle" xml:space="preserve">
+    <value>A Apple rejeitou esta tentativa de login</value>
+  </data>
+  <data name="SignInRequestTimedOut" xml:space="preserve">
+    <value>A solicitação iCloud expirou. Por favor, tente novamente.</value>
+  </data>
+  <data name="SignInTermsNext" xml:space="preserve">
+    <value>Abra iCloud.com com a mesma conta, revise e aceite os termos atualizados da Apple e faça login aqui novamente.</value>
+  </data>
+  <data name="SignInTermsTitle" xml:space="preserve">
+    <value>Termos iCloud atualizados precisam de atenção</value>
+  </data>
+  <data name="SignInTestWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Teste de login</value>
+  </data>
+  <data name="SignInToICloud" xml:space="preserve">
+    <value>Faça login em iCloud</value>
+  </data>
+  <data name="SignInToResumeSyncing" xml:space="preserve">
+    <value>Faça login para retomar a sincronização</value>
+  </data>
+  <data name="SignInUnknownNext" xml:space="preserve">
+    <value>O aplicativo não conseguiu determinar a causa exata. Verifique a mesma conta em iCloud.com, revise o guia de configuração e use o log de diagnóstico se o problema persistir.</value>
+  </data>
+  <data name="SignInUnknownTitle" xml:space="preserve">
+    <value>O login não foi concluído</value>
+  </data>
+  <data name="SignInVerificationNext" xml:space="preserve">
+    <value>Para verificação de texto, insira os seis dígitos do SMS mais recente. Para usar um código de outro dispositivo Apple, escolha Usar verificação de dispositivo Apple e finalize na página da Apple. Revise o guia de configuração se a verificação ainda falhar.</value>
+  </data>
+  <data name="SignInVerificationTitle" xml:space="preserve">
+    <value>A verificação não foi concluída</value>
+  </data>
+  <data name="SignInWithTextVerificationButton.Content" xml:space="preserve">
+    <value>Faça login com verificação de texto</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="SignOutDescription" xml:space="preserve">
+    <value>Saia deste PC. Os lembretes baixados e as edições na fila serão mantidos até que você faça login novamente ou limpe o cache.</value>
+  </data>
+  <data name="SignOutUnsavedChangesWarning" xml:space="preserve">
+    <value>As alterações no lembrete aberto não foram salvas.</value>
+  </data>
+  <data name="SignOutWithoutSaving" xml:space="preserve">
+    <value>Sair sem salvar?</value>
+  </data>
+  <data name="SizePanesAutomaticallyMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Ajustar painéis automaticamente</value>
+  </data>
+  <data name="SomeChangesHaventSynced" xml:space="preserve">
+    <value>Algumas alterações não foram sincronizadas</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ordenar</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ordenar lembretes</value>
+  </data>
+  <data name="Star" xml:space="preserve">
+    <value>Estrela</value>
+  </data>
+  <data name="SubtaskOf" xml:space="preserve">
+    <value>Subtarefa de {0}</value>
+  </data>
+  <data name="SyncConflict" xml:space="preserve">
+    <value>Conflito de sincronização</value>
+  </data>
+  <data name="SyncConflictCountMany" xml:space="preserve">
+    <value>{0} conflitos de sincronização</value>
+  </data>
+  <data name="SyncConflictCountOne" xml:space="preserve">
+    <value>1 conflito de sincronização</value>
+  </data>
+  <data name="SyncConflictDescription" xml:space="preserve">
+    <value>Este lembrete também mudou em iCloud. Abra conflitos de sincronização para escolher qual versão manter.</value>
+  </data>
+  <data name="SyncDownloadPreview" xml:space="preserve">
+    <value>Baixando lembretes, listas, tags e programações repetidas…</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>Falha na sincronização</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Sincronizando</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>Intervalo de sincronização</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sincronizar agora</value>
+  </data>
+  <data name="SyncNowNavigationViewItem.Content" xml:space="preserve">
+    <value>Sincronizar agora</value>
+  </data>
+  <data name="SyncProgressDownloadingAll" xml:space="preserve">
+    <value>Baixando lembretes, listas, tags e programações repetidas...</value>
+  </data>
+  <data name="SyncProgressDownloadingChanges" xml:space="preserve">
+    <value>Baixando lembretes alterados...</value>
+  </data>
+  <data name="SyncProgressFallback" xml:space="preserve">
+    <value>Processando {0}...</value>
+  </data>
+  <data name="SyncProgressFallbackReminders" xml:space="preserve">
+    <value>Processando lembretes...</value>
+  </data>
+  <data name="SyncProgressUploading" xml:space="preserve">
+    <value>Fazendo upload de alterações na fila...</value>
+  </data>
+  <data name="SyncRequestedNotice" xml:space="preserve">
+    <value>Sincronização solicitada. As alterações serão verificadas em segundo plano.</value>
+  </data>
+  <data name="SyncServiceNotRunning" xml:space="preserve">
+    <value>O serviço de sincronização não está em execução.</value>
+  </data>
+  <data name="SyncServiceStarting" xml:space="preserve">
+    <value>Iniciando o serviço de sincronização…</value>
+  </data>
+  <data name="SyncServiceUnavailable" xml:space="preserve">
+    <value>O serviço de sincronização não está disponível.</value>
+  </data>
+  <data name="SyncSettingsDescription" xml:space="preserve">
+    <value>Mantenha seus lembretes atualizados e recupere problemas de sincronização.</value>
+  </data>
+  <data name="SyncStorage" xml:space="preserve">
+    <value>Sincronização e armazenamento</value>
+  </data>
+  <data name="SyncWarningConflictDescription" xml:space="preserve">
+    <value>Revise os conflitos de sincronização para escolher qual versão manter.</value>
+  </data>
+  <data name="SyncWarningRejectedChangeDescription" xml:space="preserve">
+    <value>iCloud recusou uma alteração na fila. Suas edições são salvas neste PC. Revise Sincronização e armazenamento para obter detalhes.</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Etiquetas</value>
+  </data>
+  <data name="TagsTextBlock.Text" xml:space="preserve">
+    <value>Etiquetas</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ações de tarefa</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ações de tarefa</value>
+  </data>
+  <data name="TaskDetailsTextBlock.Text" xml:space="preserve">
+    <value>Detalhes da tarefa</value>
+  </data>
+  <data name="TaskSavedRefreshFailed" xml:space="preserve">
+    <value>Tarefa salva; falha na atualização</value>
+  </data>
+  <data name="TaskTitle" xml:space="preserve">
+    <value>Título da tarefa</value>
+  </data>
+  <data name="TextCode.Content" xml:space="preserve">
+    <value>Envie-me um código</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThisPCRemembersYourTrustedSessionTextBlock.Text" xml:space="preserve">
+    <value>Este PC lembra sua sessão confiável. A Apple pode ocasionalmente exigir verificação novamente.</value>
+  </data>
+  <data name="ThisSamplePreviewCannotDiscardReminders" xml:space="preserve">
+    <value>Este exemplo de visualização não pode descartar lembretes.</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="TitleRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="TodayNavigationViewItem.Content" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Viagens</value>
+  </data>
+  <data name="TryAgainShortly" xml:space="preserve">
+    <value>Tente novamente em alguns instantes.</value>
+  </data>
+  <data name="UnsyncedChanges" xml:space="preserve">
+    <value>Alterações não sincronizadas</value>
+  </data>
+  <data name="UnsyncedRemindersToDiscard" xml:space="preserve">
+    <value>Lembretes não sincronizados para descartar</value>
+  </data>
+  <data name="UnsyncedSummarySeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="UntitledReminder" xml:space="preserve">
+    <value>Lembrete sem título</value>
+  </data>
+  <data name="UpcomingNavigationViewItem.Content" xml:space="preserve">
+    <value>Próximos</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Reminders for Windows {0} está disponível</value>
+  </data>
+  <data name="UpdateButton.Content" xml:space="preserve">
+    <value>Instale e reinicie</value>
+  </data>
+  <data name="UpdateCheckInProgress" xml:space="preserve">
+    <value>Uma verificação de atualização já está em execução</value>
+  </data>
+  <data name="UpdateCheckTimedOut" xml:space="preserve">
+    <value>A verificação de atualização demorou muito. Por favor, tente novamente.</value>
+  </data>
+  <data name="UpdatedICloudTerms" xml:space="preserve">
+    <value>Termos iCloud atualizados</value>
+  </data>
+  <data name="UpdateDownloadProgress" xml:space="preserve">
+    <value>{0:F0}% baixado</value>
+  </data>
+  <data name="UpdateInstallConfirmation" xml:space="preserve">
+    <value>Reminders for Windows fechará enquanto a atualização é instalada e reabrirá. Salve primeiro todas as edições de lembretes inacabadas.</value>
+  </data>
+  <data name="UpdateInstallDescription" xml:space="preserve">
+    <value>Instale a atualização e reinicie quando estiver pronto. Seus lembretes e login serão mantidos.</value>
+  </data>
+  <data name="UpdateReleaseLinkDescription" xml:space="preserve">
+    <value>Baixe a nova versão do GitHub para esta versão portátil ou em pacote.</value>
+  </data>
+  <data name="UploadFailed" xml:space="preserve">
+    <value>Falha no upload</value>
+  </data>
+  <data name="UploadRetryDescription" xml:space="preserve">
+    <value>Sua edição será salva localmente e será repetida.</value>
+  </data>
+  <data name="UseAppleDeviceVerificationHyperlinkButton.Content" xml:space="preserve">
+    <value>Use a verificação do dispositivo Apple</value>
+  </data>
+  <data name="UseICloudListColor" xml:space="preserve">
+    <value>Use a cor da lista iCloud</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>Código de verificação</value>
+  </data>
+  <data name="VerifyCode.Content" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versão {0}</value>
+  </data>
+  <data name="ViewSourceOnGitHub" xml:space="preserve">
+    <value>Ver fonte no GitHub</value>
+  </data>
+  <data name="ViewTitle.Text" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="WaitingToSync" xml:space="preserve">
+    <value>Aguardando sincronização</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>Semanalmente</value>
+  </data>
+  <data name="WeeklyComboBoxItem.Content" xml:space="preserve">
+    <value>Semanalmente</value>
+  </data>
+  <data name="WindowsInterfaceStyle" xml:space="preserve">
+    <value>Windows (original)</value>
+  </data>
+  <data name="Work" xml:space="preserve">
+    <value>Trabalho</value>
+  </data>
+  <data name="Yearly" xml:space="preserve">
+    <value>Anualmente</value>
+  </data>
+  <data name="YearlyComboBoxItem.Content" xml:space="preserve">
+    <value>Anualmente</value>
+  </data>
+  <data name="YoureSignedOut" xml:space="preserve">
+    <value>Você está desconectado</value>
+  </data>
+  <data name="YoureUpToDate" xml:space="preserve">
+    <value>Você está atualizado</value>
+  </data>
+  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
+    <value>Seus lembretes iCloud, em casa no Windows.</value>
+  </data>
+  <data name="WelcomeHeading.Text" xml:space="preserve"><value>Boas-vindas aos Lembretes</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Seus lembretes iCloud no Windows. Primeiro, verificaremos suas configurações de iCloud e então você poderá fazer login.</value></data>
+  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Suas listas iCloud</value></data>
+  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Veja e atualize os lembretes dos seus dispositivos Apple.</value></data>
+  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Hoje e Próximo</value></data>
+  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>Veja o que vence hoje ou no próximo.</value></data>
+  <data name="WelcomeOfflineTitle.Text" xml:space="preserve"><value>Acesso off-line</value></data>
+  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>Use lembretes baixados off-line. As alterações são sincronizadas quando você se reconecta.</value></data>
+  <data name="WelcomeContinue.Content" xml:space="preserve"><value>Começar</value></data>
+  <data name="WelcomeDemo.Content" xml:space="preserve"><value>Experimente com exemplos de lembretes</value></data>
+  <data name="WelcomePrivacy.Content" xml:space="preserve"><value>Política de privacidade</value></data>
+  <data name="ReplayAppTour" xml:space="preserve"><value>Faça o tour pelo aplicativo</value></data>
+  <data name="ReplayAppTourDescription" xml:space="preserve"><value>Um guia rápido para os controles principais. Você pode ignorá-lo ou reproduzi-lo a qualquer momento.</value></data>
+  <data name="GettingStarted" xml:space="preserve"><value>Começando</value></data>
+  <data name="TourStepCount" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="TourBack.Content" xml:space="preserve"><value>Voltar</value></data>
+  <data name="TourFinish" xml:space="preserve"><value>Concluir</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Pular tour</value></data>
+  <data name="TourNavigationTitle" xml:space="preserve"><value>Suas listas</value></data>
+  <data name="TourNavigationDescription" xml:space="preserve"><value>Use a barra lateral para alternar entre suas listas iCloud, Hoje, Próximos e Todos.</value></data>
+  <data name="TourNavigationHint" xml:space="preserve"><value>O botão da barra lateral mostra ou oculta suas listas.</value></data>
+  <data name="TourSearchTitle" xml:space="preserve"><value>Buscar lembretes</value></data>
+  <data name="TourSearchDescription" xml:space="preserve"><value>Pesquise títulos e notas na visualização atual. Escolha Tudo para pesquisar em suas listas.</value></data>
+  <data name="TourSearchHint" xml:space="preserve"><value>Atalho: Ctrl+F</value></data>
+  <data name="TourAddTitle" xml:space="preserve"><value>Adicionar um lembrete</value></data>
+  <data name="TourAddDescription" xml:space="preserve"><value>Use o botão de adição para adicionar um lembrete. Escolha uma lista e insira um título. Datas e outros detalhes são opcionais.</value></data>
+  <data name="TourAddHint" xml:space="preserve"><value>Atalho: Ctrl+N</value></data>
+  <data name="TourDetailsTitle" xml:space="preserve"><value>Editar um lembrete</value></data>
+  <data name="TourDetailsDescription" xml:space="preserve"><value>Selecione um lembrete para editar suas notas, data de vencimento, agendamento de repetição ou subtarefas. Salve quando terminar.</value></data>
+  <data name="TourDetailsHint" xml:space="preserve"><value>Em uma janela estreita, use Voltar para retornar à lista.</value></data>
+  <data name="TourCompleteTitle" xml:space="preserve"><value>Preencha um lembrete</value></data>
+  <data name="TourCompleteDescription" xml:space="preserve"><value>Verifique o círculo ao lado de um lembrete para marcá-lo como concluído. Use Mostrar concluído ou a visualização Concluído para encontrá-lo novamente.</value></data>
+  <data name="TourCompleteHint" xml:space="preserve"><value>Desmarque o círculo para marcá-lo como incompleto.</value></data>
+  <data name="TourSyncTitle" xml:space="preserve"><value>Sincronização e configurações</value></data>
+  <data name="TourSyncDescription" xml:space="preserve"><value>As alterações são sincronizadas automaticamente enquanto você está online. Abra Configurações para ajustar a aparência, as notificações e sincronizar ou reproduzir este tour.</value></data>
+  <data name="TourSyncHint" xml:space="preserve"><value>Atalho: Ctrl+,</value></data>
+  <data name="TourSyncDemoDescription" xml:space="preserve"><value>Os lembretes de amostra permanecem neste PC e não são sincronizados com iCloud. Abra Configurações para deixar dados de amostra ou reproduzir este tour.</value></data>
+</root>

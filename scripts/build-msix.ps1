@@ -105,11 +105,16 @@ try {
                 throw "The package resource index is missing $resource."
             }
         }
-        foreach ($key in @('AddLabel/Text', 'AddButton/[using:Microsoft.UI.Xaml.Automation]AutomationProperties/Name', 'SignInToICloud')) {
-            $uri = "ms-resource://$IdentityName/Resources/$key"
-            $value = $primaryMap.SelectSingleNode(".//NamedResource[@uri='$uri']/Candidate[@type='String' and QualifierSet/Qualifier[@name='Language' and @value='EN-US' and @scoreAsDefault='1.0']]/Value")
-            if (-not $value -or [string]::IsNullOrWhiteSpace($value.InnerText)) {
-                throw "The package resource index is missing the default English string for $key."
+        foreach ($languageResource in $manifestXml.Package.Resources.Resource) {
+            $language = $languageResource.Language.ToUpperInvariant()
+            $qualifier = "@name='Language' and @value='$language'"
+            if ($language -eq 'EN-US') { $qualifier += " and @scoreAsDefault='1.0'" }
+            foreach ($key in @('AddLabel/Text', 'AddButton/[using:Microsoft.UI.Xaml.Automation]AutomationProperties/Name', 'SignInToICloud')) {
+                $uri = "ms-resource://$IdentityName/Resources/$key"
+                $value = $primaryMap.SelectSingleNode(".//NamedResource[@uri='$uri']/Candidate[@type='String' and QualifierSet/Qualifier[$qualifier]]/Value")
+                if (-not $value -or [string]::IsNullOrWhiteSpace($value.InnerText)) {
+                    throw "The package resource index is missing the $language string for $key."
+                }
             }
         }
         $shellLogo = $primaryMap.SelectSingleNode("ResourceMapSubtree[@name='Files']/ResourceMapSubtree[@name='Assets']/NamedResource[@name='Square44x44Logo.png']")

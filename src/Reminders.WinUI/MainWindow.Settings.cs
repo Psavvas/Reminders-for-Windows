@@ -83,6 +83,12 @@ public sealed partial class MainWindow
             var local = _demo || _sync.IsLocalDemo;
             if (IsSyncRecoveryPreview) syncStatus = JsonSerializer.SerializeToElement(new { pending_pushes = 3, conflicts = 1 });
             var choiceStyle = (Style)Application.Current.Resources["SettingsChoiceStyle"];
+            var savedLanguage = UiPreferences.LoadLanguage();
+            var language = new ComboBox { Style = choiceStyle, SelectedValuePath = nameof(ComboBoxItem.Tag) };
+            language.Items.Add(new ComboBoxItem { Content = L10n.Get("AppLanguageMatchWindows"), Tag = "" });
+            foreach (var (tag, name) in UiLanguages.Options)
+                language.Items.Add(new ComboBoxItem { Content = name, Tag = tag, Language = tag });
+            language.SelectedValue = savedLanguage;
             var theme = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("MatchWindows"), L10n.Get("Light"), L10n.Get("Dark") }, SelectedIndex = _settings.Text("theme", "system") switch { "light" => 1, "dark" => 2, _ => 0 } };
             var interfaceStyle = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("WindowsInterfaceStyle"), L10n.Get("AppleInterfaceStyle") }, SelectedIndex = IsAppleStyle ? 1 : 0 };
             var paneSizing = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("Automatic"), L10n.Get("Custom") }, SelectedIndex = _uiPreferences.DetailPaneFraction is null ? 0 : 1 };
@@ -99,7 +105,10 @@ public sealed partial class MainWindow
             defaultList.SelectedValue = _settings.Text("default_list_id", ""); if (defaultList.SelectedIndex < 0) defaultList.SelectedIndex = 0;
 
             var general = SettingsPage(L10n.Get("General"), L10n.Get("GeneralSettingsDescription"));
-            general.Children.Add(SettingsCard(L10n.Get("Appearance"), SettingsRow(L10n.Get("InterfaceStyle"), null, interfaceStyle), SettingsRow(L10n.Get("Theme"), null, theme), SettingsRow(L10n.Get("CompletionAnimation"), L10n.Get("AnimateRemindersWhenCompleted"), animation, 60)));
+            general.Children.Add(SettingsCard(L10n.Get("Appearance"),
+                SettingsRow(L10n.Get("AppLanguage"), L10n.Get("AppLanguageRestartDescription"), language),
+                SettingsRow(L10n.Get("InterfaceStyle"), null, interfaceStyle), SettingsRow(L10n.Get("Theme"), null, theme),
+                SettingsRow(L10n.Get("CompletionAnimation"), L10n.Get("AnimateRemindersWhenCompleted"), animation, 60)));
             general.Children.Add(SettingsCard(L10n.Get("Layout"), SettingsRow(L10n.Get("DetailsPane"), null, paneSizing), customLayout));
             general.Children.Add(SettingsCard(L10n.Get("Reminders"), SettingsRow(L10n.Get("DefaultList"), null, defaultList), SettingsRow(L10n.Get("DueDateNotifications"), null, notifications, 60)));
 
@@ -240,7 +249,7 @@ public sealed partial class MainWindow
                 if (recoveryReview is not null) { recoveryReview.View.Width = layout.Width; recoveryReview.View.Height = layout.Height; }
             }
             resize = (_, _) => Resize(); Root.SizeChanged += resize; Resize(); SelectCategory(Math.Clamp(initialCategory, 0, pages.Length - 1));
-            var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = Root.RequestedTheme, Title = L10n.Get("Settings"), Content = layout,
+            var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = Root.RequestedTheme, FlowDirection = Root.FlowDirection, Title = L10n.Get("Settings"), Content = layout,
                 PrimaryButtonText = L10n.Get("SaveChanges"), CloseButtonText = L10n.Get("Cancel"), DefaultButton = ContentDialogButton.Primary };
             dialog.Resources["ContentDialogMaxWidth"] = 1020d;
             dialog.Resources["ContentDialogMinWidth"] = 0d;
@@ -387,6 +396,8 @@ public sealed partial class MainWindow
             _settings = _demo ? JsonSerializer.SerializeToElement(values) : await _sync.CallAsync("set_settings", values);
             _uiPreferences.CompletionAnimation = animation.IsOn; _uiPreferences.DetailPaneFraction = paneSizing.SelectedIndex == 0 ? null : detailWidth.Value / 100;
             _uiPreferences.InterfaceStyle = interfaceStyle.SelectedIndex == 1 ? "apple" : "windows";
+            if (language.SelectedValue is string selectedLanguage && selectedLanguage != savedLanguage)
+                UiPreferences.SaveLanguage(selectedLanguage);
             SaveUiPreferences(); ApplyTheme(themeValue); ApplyInterfaceStyle();
         }
         catch (Exception error)

@@ -1,0 +1,9 @@
+{
+  "defaultLocale": "en-US",
+  "locales": ["zh-CN", "hi-IN", "es-ES", "ar", "fr-FR", "bn-BD", "pt-BR", "id-ID", "ur-PK"],
+  "files": {
+    "resx": {
+      "include": ["src/Reminders.WinUI/Strings/[locale]/Resources.resw"]
+    }
+  }
+}

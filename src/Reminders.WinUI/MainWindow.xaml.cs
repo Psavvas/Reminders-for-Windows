@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Input;
 using Reminders.Windows.Services;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Numerics;
 using System.Text.Json;
 using Windows.Graphics;
@@ -67,6 +68,12 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        if (Microsoft.Windows.Globalization.ApplicationLanguages.Languages.FirstOrDefault() is { } language)
+        {
+            Root.Language = language;
+            Root.FlowDirection = CultureInfo.GetCultureInfo(language).TextInfo.IsRightToLeft
+                ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        }
         Title = L10n.Get("AppTitle");
         DetailDateTime.SizeChanged += EditorPair_SizeChanged;
         DetailRecurrence.SizeChanged += EditorPair_SizeChanged;

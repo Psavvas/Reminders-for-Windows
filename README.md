@@ -135,6 +135,10 @@ the updater. Committing code alone does not distribute an update.
 
 ## What works
 
+Choose the display language under **Settings → General → Appearance → App language**, save changes, and reopen the app. You can also follow your preferred Windows languages, with English as the fallback.
+
+The app includes English, Simplified Chinese, Hindi, Spanish, Arabic, French, Bengali, Brazilian Portuguese, Indonesian, and Urdu. This selection follows [Ethnologue’s 2026 worldwide ranking by total speakers](https://www.ethnologue.com/insights/ethnologue200/).
+
 | Feature | Support |
 |---|---|
 | Lists and reminders | Read lists; read and write reminders |
@@ -197,6 +201,26 @@ Unpackaged data is under `%LOCALAPPDATA%\RemindersSync`; Windows may virtualize
 LocalAppData for packaged installations. Passwords and session tokens remain in
 Windows Credential Manager, never SQLite. Review logs before sharing. See
 [the frontend notes](docs/native-windows-frontend.md).
+
+## Updating translations
+
+Edit the [English WinUI resource catalog](src/Reminders.WinUI/Strings/en-US/Resources.resw) and its translations when changing UI text. All ten catalogs are stored in the app and can be edited and built without a translation service.
+
+To use [General Translation](https://generaltranslation.com/en-US/docs/cli/reference/formats/resx-files) for a future refresh, confirm the project has sufficient translation quota. In GitHub, set `GT_API_KEY` as an Actions repository secret and `GT_PROJECT_ID` as an Actions repository variable. Once the workflow is on `main`, open **Actions → Update translations → Run workflow** and select `main`. Download the `translated-resources` artifact from the successful run and extract it into the repository root to review the catalogs and any updated lockfile.
+
+From the repository root, run the CLI with Node.js 20 or later:
+
+```sh
+npx --yes gt@2.28.5 translate --config gt.config.json --dry-run
+```
+
+To refresh translations, set `GT_PROJECT_ID` and `GT_API_KEY` for your General Translation project in your shell, then run:
+
+```sh
+npx --yes gt@2.28.5 translate --config gt.config.json --save-local
+```
+
+On the first run, review the generated strings against the existing catalogs. After the first download, `--save-local` syncs edits tracked by `gt-lock.json`. Run the backend tests below and commit the reviewed catalogs and the generated lockfile together. The Windows build packages the checked-in resources and works without General Translation credentials.
 
 ## Tests
 

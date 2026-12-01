@@ -1,0 +1,2078 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Tentang</value>
+  </data>
+  <data name="AboutAppDisclaimer" xml:space="preserve">
+    <value>Reminders for Windows adalah aplikasi independen yang tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Apple Inc. maupun Microsoft Corporation. iCloud adalah merek dagang Apple Inc dan Windows adalah merek dagang Microsoft Corporation. Sinkronisasi menggunakan antarmuka iCloud tidak resmi yang dapat berubah atau berhenti berfungsi tanpa pemberitahuan.</value>
+  </data>
+  <data name="AboutSettingsDescription" xml:space="preserve">
+    <value>Informasi dan dukungan aplikasi.</value>
+  </data>
+  <data name="AboutThisApp" xml:space="preserve">
+    <value>Tentang aplikasi ini</value>
+  </data>
+  <data name="AcceptAndContinue" xml:space="preserve">
+    <value>Terima dan lanjutkan</value>
+  </data>
+  <data name="AcceptingTerms" xml:space="preserve">
+    <value>Menerima persyaratan…</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Akun</value>
+  </data>
+  <data name="AccountFreePopupTest" xml:space="preserve">
+    <value>Tes popup bebas akun</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tambah pengingat</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tambah pengingat (Ctrl+N)</value>
+  </data>
+  <data name="AddLabel.Text" xml:space="preserve">
+    <value>Tambah pengingat</value>
+  </data>
+  <data name="AddReminder" xml:space="preserve">
+    <value>Tambah pengingat</value>
+  </data>
+  <data name="AddSubtask" xml:space="preserve">
+    <value>Tambah subtugas</value>
+  </data>
+  <data name="AddSubtaskButton.Content" xml:space="preserve">
+    <value>Tambah subtugas</value>
+  </data>
+  <data name="AddSubtaskParentChanged" xml:space="preserve">
+    <value>Tugas orang tua berubah. Buka kembali sebelum menambahkan subtugas.</value>
+  </data>
+  <data name="AddSubtaskUnsavedChangesWarning" xml:space="preserve">
+    <value>Simpan tugas yang terbuka sebelum menambahkan subtugas.</value>
+  </data>
+  <data name="AllDay" xml:space="preserve">
+    <value>Sepanjang hari</value>
+  </data>
+  <data name="AllDayTextBlock.Text" xml:space="preserve">
+    <value>Sepanjang hari</value>
+  </data>
+  <data name="AllNavigationViewItem.Content" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="AnimateRemindersWhenCompleted" xml:space="preserve">
+    <value>Animasikan pengingat setelah selesai.</value>
+  </data>
+  <data name="AppCache" xml:space="preserve">
+    <value>Tembolok aplikasi</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Tampilan</value>
+  </data>
+  <data name="AppleAccountServiceUnavailable" xml:space="preserve">
+    <value>Layanan akun iCloud Apple mengembalikan HTTP {0}. Muat ulang proses masuk Apple untuk mencoba lagi, atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppleAccountSettingsDescription" xml:space="preserve">
+    <value>Kelola Akun Apple yang digunakan untuk pengingat Anda.</value>
+  </data>
+  <data name="AppleClearDue.Content" xml:space="preserve">
+    <value>Hapus tanggal jatuh tempo</value>
+  </data>
+  <data name="AppleCompletionButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tandai pengingat sebagai selesai</value>
+  </data>
+  <data name="AppleConflicts.Content" xml:space="preserve">
+    <value>Sinkronisasi konflik</value>
+  </data>
+  <data name="AppleDeleteButton.Content" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="AppleDeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hapus pengingat</value>
+  </data>
+  <data name="AppleDeviceSignIn.Content" xml:space="preserve">
+    <value>Masuk dengan perangkat Apple</value>
+  </data>
+  <data name="AppleIdBox.Header" xml:space="preserve">
+    <value>ID Apple</value>
+  </data>
+  <data name="AppleIdBox.PlaceholderText" xml:space="preserve">
+    <value>you@icloud.com</value>
+  </data>
+  <data name="AppleInterfaceStyle" xml:space="preserve">
+    <value>Gaya Apple</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Alihkan bilah sisi</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Alihkan bilah sisi</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cari pengingat</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Cari pengingat (Ctrl+F)</value>
+  </data>
+  <data name="AppleShowCompleted.Content" xml:space="preserve">
+    <value>Tampilkan yang selesai</value>
+  </data>
+  <data name="AppleSidebarLists.Text" xml:space="preserve">
+    <value>DAFTAR</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pengaturan (Ctrl+,)</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sinkronkan sekarang</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sinkronkan sekarang</value>
+  </data>
+  <data name="AppleSidebarTags.Text" xml:space="preserve">
+    <value>TAG</value>
+  </data>
+  <data name="AppleSidebarTitle.Text" xml:space="preserve">
+    <value>Pengingat</value>
+  </data>
+  <data name="AppleSignInConnecting" xml:space="preserve">
+    <value>Menghubungkan sesi Apple Anda ke aplikasi…</value>
+  </data>
+  <data name="AppleSignInCouldNotOpen" xml:space="preserve">
+    <value>Proses masuk Apple tidak dapat dibuka. Centang Microsoft Edge WebView2 Runtime, atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppleSignInDialogTitle" xml:space="preserve">
+    <value>Masuk dengan Apple · icloud.com</value>
+  </data>
+  <data name="AppleSignInImportFailed" xml:space="preserve">
+    <value>Aplikasi tidak dapat membaca atau menyimpan sesi masuk Apple. Muat ulang proses masuk Apple untuk mencoba lagi, atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppleSignInImportNetwork" xml:space="preserve">
+    <value>Halaman Apple menyelesaikan verifikasi, tetapi aplikasi tidak dapat terhubung ke iCloud untuk menyimpan sesi. Muat ulang proses masuk Apple dan coba lagi, atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppleSignInImportPending" xml:space="preserve">
+    <value>Apple belum selesai memverifikasi sesi ini. Selesaikan masuk di halaman Apple, lalu pilih Lanjutkan di aplikasi.</value>
+  </data>
+  <data name="AppleSignInImportRejected" xml:space="preserve">
+    <value>iCloud tidak menerima sesi yang dikembalikan oleh halaman Apple. Muat ulang proses masuk Apple dan coba lagi.</value>
+  </data>
+  <data name="AppleSignInImportTerms" xml:space="preserve">
+    <value>Apple memerlukan persyaratan iCloud yang diperbarui. Selesaikan yang ada di halaman Apple, lalu coba lagi.</value>
+  </data>
+  <data name="AppleSignInInstructions" xml:space="preserve">
+    <value>Masuk ke halaman Apple di bawah. Pilih Trust ketika ditawarkan untuk mengingat PC ini. Jendela akan tertutup saat terhubung; jika pengingat Anda muncul di sini, pilih Lanjutkan di aplikasi.</value>
+  </data>
+  <data name="AppleSignInNavigationBlocked" xml:space="preserve">
+    <value>Halaman ini tidak dapat dibuka saat masuk dengan Apple. Kembali ke halaman masuk atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppleSignInNavigationFailed" xml:space="preserve">
+    <value>Halaman masuk Apple tidak dapat dimuat. Muat ulang untuk mencoba lagi, atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppleSignInPopupFailed" xml:space="preserve">
+    <value>Jendela masuk Apple tidak dapat terbuka. Muat ulang dan coba lagi, atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppleSignInRateLimited" xml:space="preserve">
+    <value>Apple membatasi permintaan masuk (HTTP 429). Tunggu sebentar, lalu muat ulang proses masuk Apple.</value>
+  </data>
+  <data name="AppleSignInServiceUnavailable" xml:space="preserve">
+    <value>Layanan masuk Apple mengembalikan HTTP {0}. Muat ulang proses masuk Apple untuk mencoba lagi, atau batalkan dan gunakan verifikasi teks.</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>Bahasa aplikasi</value>
+    <comment>Label for the setting that selects the application's display language.</comment>
+  </data>
+  <data name="AppLanguageMatchWindows" xml:space="preserve">
+    <value>Ikuti bahasa Windows</value>
+  </data>
+  <data name="AppLanguageRestartDescription" xml:space="preserve">
+    <value>Bahasa pilihan akan digunakan saat Anda membuka aplikasi lagi.</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Urutkan pengingat</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Urutkan pengingat</value>
+  </data>
+  <data name="AppleSyncStatus.Text" xml:space="preserve">
+    <value>Siap disinkronkan</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Otomatis</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Kembali ke pengingat</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kembali ke pengingat</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Biru</value>
+  </data>
+  <data name="CacheCleared" xml:space="preserve">
+    <value>Tembolok dibersihkan</value>
+  </data>
+  <data name="CacheClearedSignInPrompt" xml:space="preserve">
+    <value>Tembolok dibersihkan. Masuk untuk mengunduh pengingat Anda.</value>
+  </data>
+  <data name="CacheClearPendingChangesWarning" xml:space="preserve">
+    <value>{0} perubahan atau konflik yang tidak disinkronkan. Menghapus cache akan menanyakan sebelum membuangnya.</value>
+  </data>
+  <data name="CachedRemindersAvailable" xml:space="preserve">
+    <value>Pengingat dalam cache dan antrean pengeditan tetap tersedia.</value>
+  </data>
+  <data name="CacheRefreshInProgress" xml:space="preserve">
+    <value>Mengunduh salinan baru pengingat iCloud Anda…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batalkan</value>
+  </data>
+  <data name="ChangeIconAndColor" xml:space="preserve">
+    <value>Ubah ikon dan warna</value>
+  </data>
+  <data name="ChangesDiscarded" xml:space="preserve">
+    <value>Perubahan dibuang</value>
+  </data>
+  <data name="ChangesDiscardedRefreshFailed" xml:space="preserve">
+    <value>Perubahan dibuang; penyegaran gagal</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Periksa pembaruan</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Memeriksa…</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Memeriksa pembaruan</value>
+  </data>
+  <data name="CheckingICloudForChanges" xml:space="preserve">
+    <value>Memeriksa iCloud untuk perubahan…</value>
+  </data>
+  <data name="CheckingYourAccount" xml:space="preserve">
+    <value>Memeriksa akun Anda…</value>
+  </data>
+  <data name="ClearAppCache" xml:space="preserve">
+    <value>Hapus cache aplikasi?</value>
+  </data>
+  <data name="ClearAppCacheAction" xml:space="preserve">
+    <value>Hapus cache aplikasi</value>
+  </data>
+  <data name="ClearCache" xml:space="preserve">
+    <value>Hapus cache</value>
+  </data>
+  <data name="ClearCacheDescription" xml:space="preserve">
+    <value>Hapus pengingat yang diunduh dan riwayat sinkronisasi dari PC ini, lalu unduh salinan baru dari iCloud. Preferensi masuk dan aplikasi Anda disimpan.</value>
+  </data>
+  <data name="ClearCacheLocalChangesWarning" xml:space="preserve">
+    <value>Pengingat yang sudah disimpan di iCloud akan tetap ada. Perubahan yang hanya disimpan di PC ini akan hilang.</value>
+  </data>
+  <data name="ClearCachePendingChangesDescription" xml:space="preserve">
+    <value>Ini akan dibuang. Hapus cache hanya jika Anda tidak lagi membutuhkannya atau iCloud terus menolaknya.</value>
+  </data>
+  <data name="ClearCacheSettingsDescription" xml:space="preserve">
+    <value>Hapus pengingat yang diunduh dan riwayat sinkronisasi, lalu unduh salinan baru. Preferensi masuk dan aplikasi disimpan.</value>
+  </data>
+  <data name="ClearCacheUnsavedEditorWarning" xml:space="preserve">
+    <value>Pengeditan yang belum disimpan di pengingat terbuka juga akan dibuang.</value>
+  </data>
+  <data name="ClearingTheAppCache" xml:space="preserve">
+    <value>Menghapus cache aplikasi…</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>Hapus pilihan</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="CodeBox.Header" xml:space="preserve">
+    <value>Kode verifikasi</value>
+  </data>
+  <data name="CollapseSubtasksOf" xml:space="preserve">
+    <value>Ciutkan subtugas dari {0}</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Warna</value>
+  </data>
+  <data name="CompletedNavigationViewItem.Content" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="CompleteParentWithRepeatingSubtasks" xml:space="preserve">
+    <value>Selesaikan subtugas berulang satu per satu sebelum menyelesaikan tugas induknya.</value>
+  </data>
+  <data name="CompletionAnimation" xml:space="preserve">
+    <value>Animasi penyelesaian</value>
+  </data>
+  <data name="ConflictCountMany" xml:space="preserve">
+    <value>{0} konflik</value>
+  </data>
+  <data name="ConflictCountOne" xml:space="preserve">
+    <value>{0} konflik</value>
+  </data>
+  <data name="ConflictItem.Content" xml:space="preserve">
+    <value>Sinkronisasi konflik</value>
+  </data>
+  <data name="ContactPaulSavvas" xml:space="preserve">
+    <value>Hubungi Paul Savvas</value>
+  </data>
+  <data name="ContinueInApp" xml:space="preserve">
+    <value>Lanjutkan di aplikasi</value>
+  </data>
+  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
+    <value>Lanjutkan di halaman masuk Apple.</value>
+  </data>
+  <data name="CopiedSignInError" xml:space="preserve">
+    <value>Reminders for Windows {0}
+{1}
+{2}
+{3}</value>
+    <comment>{0} app version, {1} error title, {2} error reason, {3} next step.</comment>
+  </data>
+  <data name="CopyErrorDetailsButton.Content" xml:space="preserve">
+    <value>Salin detail kesalahan</value>
+  </data>
+  <data name="CouldNotCheckForUpdates" xml:space="preserve">
+    <value>Tidak dapat memeriksa pembaruan</value>
+  </data>
+  <data name="CouldNotInstallUpdate" xml:space="preserve">
+    <value>Tidak dapat menginstal pembaruan</value>
+  </data>
+  <data name="CouldntAddReminder" xml:space="preserve">
+    <value>Tidak dapat menambahkan pengingat</value>
+  </data>
+  <data name="CouldntClearCache" xml:space="preserve">
+    <value>Tidak dapat menghapus cache</value>
+  </data>
+  <data name="CouldntCompleteAction" xml:space="preserve">
+    <value>Tidak dapat menyelesaikan tindakan</value>
+  </data>
+  <data name="CouldntCopyTheError" xml:space="preserve">
+    <value>Tidak dapat menyalin kesalahan</value>
+  </data>
+  <data name="CouldntCustomizeList" xml:space="preserve">
+    <value>Tidak dapat menyesuaikan daftar</value>
+  </data>
+  <data name="CouldntDeleteReminder" xml:space="preserve">
+    <value>Tidak dapat menghapus pengingat</value>
+  </data>
+  <data name="CouldntDiscardChanges" xml:space="preserve">
+    <value>Tidak dapat membuang perubahan</value>
+  </data>
+  <data name="CouldntLeaveTask" xml:space="preserve">
+    <value>Tidak dapat meninggalkan tugas</value>
+  </data>
+  <data name="CouldntLoadChanges" xml:space="preserve">
+    <value>Tidak dapat memuat perubahan</value>
+  </data>
+  <data name="CouldntLoadReminders" xml:space="preserve">
+    <value>Tidak dapat memuat pengingat</value>
+  </data>
+  <data name="CouldntOpenPrivacyPolicy" xml:space="preserve">
+    <value>Tidak dapat membuka kebijakan privasi</value>
+  </data>
+  <data name="CouldntOpenReleases" xml:space="preserve">
+    <value>Tidak dapat membuka rilis</value>
+  </data>
+  <data name="CouldntOpenSettings" xml:space="preserve">
+    <value>Tidak dapat membuka pengaturan</value>
+  </data>
+  <data name="CouldntOpenTheBrowser" xml:space="preserve">
+    <value>Tidak dapat membuka browser</value>
+  </data>
+  <data name="CouldntSaveListOrder" xml:space="preserve">
+    <value>Tidak dapat menyimpan urutan daftar</value>
+  </data>
+  <data name="CouldntSaveReminder" xml:space="preserve">
+    <value>Tidak dapat menyimpan pengingat</value>
+  </data>
+  <data name="CouldntSignIn" xml:space="preserve">
+    <value>Tidak dapat masuk</value>
+  </data>
+  <data name="CouldntSignOut" xml:space="preserve">
+    <value>Tidak dapat keluar</value>
+  </data>
+  <data name="CouldntUpdateReminder" xml:space="preserve">
+    <value>Tidak dapat memperbarui pengingat</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Kustom</value>
+  </data>
+  <data name="CustomRepeat" xml:space="preserve">
+    <value>Pengulangan kustom</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>Setiap hari</value>
+  </data>
+  <data name="DailyComboBoxItem.Content" xml:space="preserve">
+    <value>Setiap hari</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="DefaultList" xml:space="preserve">
+    <value>Daftar bawaan</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="DeletedNavigationViewItem.Content" xml:space="preserve">
+    <value>Dihapus</value>
+  </data>
+  <data name="DeleteReminder" xml:space="preserve">
+    <value>Hapus pengingat?</value>
+  </data>
+  <data name="DeleteReminderDetails" xml:space="preserve">
+    <value>{0}
+
+Subtugas apa pun juga akan dihapus.</value>
+    <comment>{0} is the user-entered reminder title.</comment>
+  </data>
+  <data name="DeleteTaskMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Hapus tugas</value>
+  </data>
+  <data name="DemoMode" xml:space="preserve">
+    <value>Modus demo</value>
+  </data>
+  <data name="DemoModeDescription" xml:space="preserve">
+    <value>Data sampel tetap tersimpan di memori. Tidak ada yang terhubung ke iCloud.</value>
+  </data>
+  <data name="DemoSyncUnavailable" xml:space="preserve">
+    <value>Contoh pengingat tidak disinkronkan dengan iCloud.</value>
+  </data>
+  <data name="DetailAllDay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sepanjang hari</value>
+  </data>
+  <data name="DetailDate.Header" xml:space="preserve">
+    <value>Tenggat</value>
+  </data>
+  <data name="DetailDate.PlaceholderText" xml:space="preserve">
+    <value>Tanpa tanggal</value>
+  </data>
+  <data name="DetailFlagged.Header" xml:space="preserve">
+    <value>Ditandai</value>
+  </data>
+  <data name="DetailList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Daftar tugas</value>
+  </data>
+  <data name="DetailList.Header" xml:space="preserve">
+    <value>Daftar</value>
+  </data>
+  <data name="DetailList.PlaceholderText" xml:space="preserve">
+    <value>Pilih daftar</value>
+  </data>
+  <data name="DetailMore.Header" xml:space="preserve">
+    <value>Opsi lainnya</value>
+  </data>
+  <data name="DetailNotes.Header" xml:space="preserve">
+    <value>Catatan</value>
+  </data>
+  <data name="DetailNotes.PlaceholderText" xml:space="preserve">
+    <value>Tambah catatan…</value>
+  </data>
+  <data name="DetailPriority.Header" xml:space="preserve">
+    <value>Prioritas</value>
+  </data>
+  <data name="DetailRepeatChoice.Header" xml:space="preserve">
+    <value>Pengulangan</value>
+  </data>
+  <data name="DetailRepeatChoice.PlaceholderText" xml:space="preserve">
+    <value>Pengulangan kustom</value>
+  </data>
+  <data name="DetailRepeatInterval.Header" xml:space="preserve">
+    <value>Setiap</value>
+  </data>
+  <data name="DetailsPane" xml:space="preserve">
+    <value>Panel detail</value>
+  </data>
+  <data name="DetailsPaneSizingDescription" xml:space="preserve">
+    <value>Perpecahan tetap dapat dibaca. Di kedua ujung penggeser, membuka tugas akan memenuhi area konten. Gunakan Kembali untuk kembali ke daftar.</value>
+  </data>
+  <data name="DetailTime.Header" xml:space="preserve">
+    <value>Waktu</value>
+  </data>
+  <data name="DetailTitle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Judul tugas</value>
+  </data>
+  <data name="DetailTitle.PlaceholderText" xml:space="preserve">
+    <value>Judul tugas</value>
+  </data>
+  <data name="DiscardCancelled" xml:space="preserve">
+    <value>Pembuangan dibatalkan</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>Buang perubahan</value>
+  </data>
+  <data name="DiscardChangesCheckingICloud" xml:space="preserve">
+    <value>Memeriksa salinan iCloud terbaru…</value>
+  </data>
+  <data name="DiscardChangesOpenEditorWarning" xml:space="preserve">
+    <value>Jika Anda memilih pengingat terbuka, perubahan editor yang belum disimpan juga akan dibuang.</value>
+  </data>
+  <data name="DiscardChangesRefreshPrompt" xml:space="preserve">
+    <value>Segarkan daftar untuk melihat pengingat yang dipulihkan.</value>
+  </data>
+  <data name="DiscardChangesResult" xml:space="preserve">
+    <value>Menghapus {0} tugas khusus lokal dan memulihkan {1} iCloud tugas. Pengingat dan cache Anda yang lain disimpan.</value>
+    <comment>{0} is the number of removed local-only tasks. {1} is the number restored from iCloud.</comment>
+  </data>
+  <data name="DiscardChangesReviewInstructions" xml:space="preserve">
+    <value>Pilih perubahan lokal untuk dibuang. Tugas baru yang hanya ada di PC ini akan dihapus. Tugas yang sudah ada di iCloud akan kembali ke versi iCloud terbarunya. Ini tidak menghapus tugas dari iCloud.</value>
+  </data>
+  <data name="DiscardSelected" xml:space="preserve">
+    <value>Buang yang dipilih</value>
+  </data>
+  <data name="DiscardSelectedChangesDescription" xml:space="preserve">
+    <value>Hapus tugas khusus lokal yang dipilih atau pulihkan tugas yang dipilih dari iCloud tanpa mengosongkan cache aplikasi.</value>
+  </data>
+  <data name="DiscardSelectedWithCount" xml:space="preserve">
+    <value>Buang yang dipilih ({0})</value>
+  </data>
+  <data name="DiscardUnsyncedChanges" xml:space="preserve">
+    <value>Buang perubahan yang tidak disinkronkan</value>
+  </data>
+  <data name="DiscardUnsyncedChangesAndConflicts" xml:space="preserve">
+    <value>Buang perubahan dan konflik yang tidak disinkronkan</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>Mengunduh pembaruan</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>Tenggat</value>
+  </data>
+  <data name="DueDateAllDay" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="DueDateAndTime" xml:space="preserve">
+    <value>{0:ddd d MMM} · {0:t}</value>
+  </data>
+  <data name="DueDateNotifications" xml:space="preserve">
+    <value>Pemberitahuan batas waktu</value>
+  </data>
+  <data name="DueDateRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Tenggat</value>
+  </data>
+  <data name="DueTodayAt" xml:space="preserve">
+    <value>Hari ini, {0:t}</value>
+  </data>
+  <data name="DueTomorrowAt" xml:space="preserve">
+    <value>Besok, {0:t}</value>
+  </data>
+  <data name="EditCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>Edit pengulangan khusus ini di perangkat Apple untuk mempertahankan jadwalnya.</value>
+  </data>
+  <data name="EditorPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Pratinjau editor</value>
+  </data>
+  <data name="EditorUnsavedChangesWarning" xml:space="preserve">
+    <value>Perubahan pada tugas ini belum disimpan.</value>
+  </data>
+  <data name="EmptyServiceResponse" xml:space="preserve">
+    <value>Respons {0} kosong.</value>
+  </data>
+  <data name="EmptyStateMessage.Text" xml:space="preserve">
+    <value>Tambahkan pengingat untuk memulai.</value>
+  </data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve">
+    <value>Belum ada pengingat</value>
+  </data>
+  <data name="EnterAppleDeviceCode" xml:space="preserve">
+    <value>Masukkan kode verifikasi yang ditampilkan di perangkat Apple Anda</value>
+  </data>
+  <data name="EnterCodeForPhoneNumber" xml:space="preserve">
+    <value>Masukkan kode yang kami kirimi SMS ke {0}</value>
+    <comment>{0} is the masked phone number supplied by Apple.</comment>
+  </data>
+  <data name="EnterGenericVerificationCode" xml:space="preserve">
+    <value>Masukkan kode enam digit yang dikirimkan Apple kepada Anda</value>
+  </data>
+  <data name="EnterTextedCode" xml:space="preserve">
+    <value>Masukkan kode yang kami kirimi SMS kepada Anda</value>
+  </data>
+  <data name="ErrorAppleAccountMismatch" xml:space="preserve">
+    <value>Apple mengembalikan akun yang berbeda. Silakan masuk lagi.</value>
+  </data>
+  <data name="ErrorCacheClearNeedsConfirmation" xml:space="preserve">
+    <value>Konfirmasikan penghapusan perubahan dan konflik yang tidak disinkronkan sebelum mengosongkan cache.</value>
+  </data>
+  <data name="ErrorCouldNotReachICloud" xml:space="preserve">
+    <value>Tidak dapat mencapai iCloud</value>
+  </data>
+  <data name="ErrorCredentialTooLarge" xml:space="preserve">
+    <value>Kredensialnya terlalu besar untuk Windows Credential Manager</value>
+  </data>
+  <data name="ErrorCustomRepeatCompletion" xml:space="preserve">
+    <value>Pengingat ini memiliki aturan pengulangan khusus. Selesaikan di perangkat Apple untuk mempertahankan jadwalnya.</value>
+  </data>
+  <data name="ErrorCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>Selesaikan pengulangan khusus ini di perangkat Apple untuk mempertahankan jadwalnya.</value>
+  </data>
+  <data name="ErrorDeviceCodeUnsupported" xml:space="preserve">
+    <value>Apple tidak akan memverifikasi kode perangkat dari aplikasi ini. Pilih Kirimi saya kode sebagai gantinya.</value>
+  </data>
+  <data name="ErrorDiscardDuplicateSelection" xml:space="preserve">
+    <value>Pilih setiap pengingat hanya sekali.</value>
+  </data>
+  <data name="ErrorDiscardNeedsConfirmation" xml:space="preserve">
+    <value>Konfirmasikan perubahan mana yang tidak disinkronkan yang akan dibuang.</value>
+  </data>
+  <data name="ErrorDiscardNoSelection" xml:space="preserve">
+    <value>Pilih pengingat untuk dibuang.</value>
+  </data>
+  <data name="ErrorDiscardRefreshRequired" xml:space="preserve">
+    <value>Segarkan iCloud sebelum membuang perubahan ini.</value>
+  </data>
+  <data name="ErrorDiscardReminderIncomplete" xml:space="preserve">
+    <value>iCloud mengembalikan pengingat yang tidak lengkap. Tidak ada perubahan lokal yang dibuang.</value>
+  </data>
+  <data name="ErrorDiscardRemindersMissing" xml:space="preserve">
+    <value>iCloud tidak mengembalikan setiap pengingat yang diminta. Tidak ada perubahan lokal yang dibuang.</value>
+  </data>
+  <data name="ErrorDiscardSelectionChanged" xml:space="preserve">
+    <value>Pengingat ini berubah saat Anda meninjaunya. Segarkan daftar dan pilih lagi.</value>
+  </data>
+  <data name="ErrorDiscardSelectionSize" xml:space="preserve">
+    <value>Pilih antara 1 dan 1.000 pengingat untuk dibuang.</value>
+  </data>
+  <data name="ErrorDiscardSubtasksRequired" xml:space="preserve">
+    <value>Pilih juga subtugas sebelum membuang tugas induk baru.</value>
+  </data>
+  <data name="ErrorDueDateOutsideRange" xml:space="preserve">
+    <value>tanggal jatuh tempo berada di luar kisaran yang didukung</value>
+  </data>
+  <data name="ErrorFieldMustBeText" xml:space="preserve">
+    <value>{0} harus berupa teks</value>
+  </data>
+  <data name="ErrorFieldTooLong" xml:space="preserve">
+    <value>{0} lebih panjang dari {1} byte yang didukung</value>
+  </data>
+  <data name="ErrorFinishVerificationInAppleWindow" xml:space="preserve">
+    <value>Selesaikan verifikasi di jendela masuk Apple.</value>
+  </data>
+  <data name="ErrorICloudAcknowledgmentIncomplete" xml:space="preserve">
+    <value>iCloud tidak mengakui setiap catatan yang diubah. Operasi akan dicoba lagi.</value>
+  </data>
+  <data name="ErrorICloudPaginationLimit" xml:space="preserve">
+    <value>iCloud penomoran halaman berhenti maju atau melampaui 1.000 halaman</value>
+  </data>
+  <data name="ErrorICloudResponseTooLarge" xml:space="preserve">
+    <value>iCloud mengembalikan respons besar yang tidak terduga</value>
+  </data>
+  <data name="ErrorICloudSessionExpired" xml:space="preserve">
+    <value>Sesi iCloud Anda telah berakhir.</value>
+  </data>
+  <data name="ErrorICloudSessionExpiredSignIn" xml:space="preserve">
+    <value>Sesi iCloud Anda telah berakhir. Silakan masuk lagi.</value>
+  </data>
+  <data name="ErrorICloudSessionTooLarge" xml:space="preserve">
+    <value>Sesi iCloud ternyata sangat besar</value>
+  </data>
+  <data name="ErrorICloudSignInFailed" xml:space="preserve">
+    <value>iCloud proses masuk gagal</value>
+  </data>
+  <data name="ErrorICloudSignInRejected" xml:space="preserve">
+    <value>iCloud menolak masuk</value>
+  </data>
+  <data name="ErrorICloudTermsNotAccepted" xml:space="preserve">
+    <value>Apple tidak menerima persyaratan iCloud yang diperbarui.</value>
+  </data>
+  <data name="ErrorICloudUnavailableWillRetry" xml:space="preserve">
+    <value>Tidak dapat mencapai iCloud. Sinkronisasi akan segera dicoba lagi.</value>
+  </data>
+  <data name="ErrorInsecureICloudUrl" xml:space="preserve">
+    <value>URL iCloud yang tidak aman ditolak</value>
+  </data>
+  <data name="ErrorInvalidCloudKitResponse" xml:space="preserve">
+    <value>Respons CloudKit tidak valid</value>
+  </data>
+  <data name="ErrorInvalidDueDate" xml:space="preserve">
+    <value>tanggal jatuh tempo tidak valid</value>
+  </data>
+  <data name="ErrorInvalidDueDateFormat" xml:space="preserve">
+    <value>tanggal jatuh tempo harus ISO-8601 atau epoch millis</value>
+  </data>
+  <data name="ErrorInvalidICloudReminder" xml:space="preserve">
+    <value>iCloud mengembalikan pengingat yang tidak valid.</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInChallenge" xml:space="preserve">
+    <value>iCloud mengembalikan tantangan masuk yang tidak valid</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInParameters" xml:space="preserve">
+    <value>iCloud mengembalikan parameter masuk yang tidak valid</value>
+  </data>
+  <data name="ErrorInvalidListOrder" xml:space="preserve">
+    <value>Urutan daftar harus berisi pengidentifikasi daftar.</value>
+  </data>
+  <data name="ErrorInvalidLocalCredentials" xml:space="preserve">
+    <value>Nama pengguna atau kata sandi salah.</value>
+  </data>
+  <data name="ErrorInvalidRepeatInterval" xml:space="preserve">
+    <value>Pilih pengulangan harian, mingguan, bulanan, atau tahunan dengan interval dari 1 hingga 999.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotClearCache" xml:space="preserve">
+    <value>Pengingat akun lokal hanya disimpan di PC ini dan bukan merupakan cache yang dapat diunduh.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotRestore" xml:space="preserve">
+    <value>Pengingat akun lokal tidak memiliki salinan iCloud untuk dipulihkan.</value>
+  </data>
+  <data name="ErrorLocalAccountNoICloud" xml:space="preserve">
+    <value>Akun ini hanya menyimpan pengingat di PC ini.</value>
+  </data>
+  <data name="ErrorLocalAccountStillActive" xml:space="preserve">
+    <value>Tinggalkan akun lokal sebelum masuk lagi.</value>
+  </data>
+  <data name="ErrorLocalSignInRequired" xml:space="preserve">
+    <value>Gunakan alur masuk lokal untuk akun ini.</value>
+  </data>
+  <data name="ErrorMissingAppleSession" xml:space="preserve">
+    <value>Sesi Apple tidak ada.</value>
+  </data>
+  <data name="ErrorMissingConflictId" xml:space="preserve">
+    <value>id konflik hilang</value>
+  </data>
+  <data name="ErrorMissingField" xml:space="preserve">
+    <value>hilang {0}</value>
+  </data>
+  <data name="ErrorMissingSavedICloudCredential" xml:space="preserve">
+    <value>Tidak ada kredensial iCloud tersimpan yang tersedia</value>
+  </data>
+  <data name="ErrorMissingWebAuthToken" xml:space="preserve">
+    <value>Apple tidak mengeluarkan token otentikasi web</value>
+  </data>
+  <data name="ErrorNoAppleIDProvided" xml:space="preserve">
+    <value>Tidak ada ID Apple yang diberikan</value>
+  </data>
+  <data name="ErrorNoSuchReminder" xml:space="preserve">
+    <value>Tidak ada pengingat seperti itu: {0}</value>
+  </data>
+  <data name="ErrorNotSignedInToICloud" xml:space="preserve">
+    <value>Tidak masuk ke iCloud</value>
+  </data>
+  <data name="ErrorReminderDocumentEditUnsafe" xml:space="preserve">
+    <value>Dokumen teks pengingat ini tidak dapat diedit dengan aman. Segarkan atau edit teks di perangkat Apple.</value>
+  </data>
+  <data name="ErrorReminderDocumentTooLarge" xml:space="preserve">
+    <value>Edit dokumen teks besar pengingat ini di perangkat Apple.</value>
+  </data>
+  <data name="ErrorReminderEditConflict" xml:space="preserve">
+    <value>Pengingat ini berubah di perangkat lain saat Anda mengeditnya.</value>
+  </data>
+  <data name="ErrorReminderListUnavailable" xml:space="preserve">
+    <value>Pilih daftar pengingat yang ada.</value>
+  </data>
+  <data name="ErrorReminderOperationRefused" xml:space="preserve">
+    <value>iCloud menolak operasi pengingat. Tinjau perubahan yang tidak disinkronkan pada Sinkronisasi &amp; penyimpanan di Pengaturan.</value>
+  </data>
+  <data name="ErrorReminderOperationRejected" xml:space="preserve">
+    <value>iCloud menolak operasi pengingat</value>
+  </data>
+  <data name="ErrorRemindersServiceUnavailable" xml:space="preserve">
+    <value>Sesi iCloud ini tidak mengekspos layanan Pengingat</value>
+  </data>
+  <data name="ErrorReminderUnavailable" xml:space="preserve">
+    <value>Tugas ini tidak lagi tersedia.</value>
+  </data>
+  <data name="ErrorRepeatCompletionConflict" xml:space="preserve">
+    <value>Pengingat berulang ini diubah di perangkat lain.</value>
+  </data>
+  <data name="ErrorRepeatCompletionLargeDocument" xml:space="preserve">
+    <value>Lengkapi pengingat ini dengan dokumen teks besar di perangkat Apple.</value>
+  </data>
+  <data name="ErrorRepeatCompletionMultipleRules" xml:space="preserve">
+    <value>Lengkapi pengingat dengan beberapa aturan berulang di perangkat Apple untuk menjaga jadwalnya.</value>
+  </data>
+  <data name="ErrorRepeatCompletionNeedsDueDate" xml:space="preserve">
+    <value>Tetapkan tanggal jatuh tempo sebelum menyelesaikan pengingat berulang ini.</value>
+  </data>
+  <data name="ErrorRepeatCompletionRefreshRequired" xml:space="preserve">
+    <value>Segarkan pengingat ini sebelum menyelesaikan pengulangannya.</value>
+  </data>
+  <data name="ErrorRepeatEditConflict" xml:space="preserve">
+    <value>Pengingat ini atau pengulangannya diubah di perangkat lain. Tinjau konflik sebelum mencoba lagi.</value>
+  </data>
+  <data name="ErrorRepeatEditRefreshRequired" xml:space="preserve">
+    <value>Segarkan pengingat ini sebelum mengubah pengulangannya.</value>
+  </data>
+  <data name="ErrorRepeatEditReminderConflict" xml:space="preserve">
+    <value>Pengingat ini berubah di perangkat lain saat Anda mengedit pengulangannya.</value>
+  </data>
+  <data name="ErrorRepeatNeedsDueDate" xml:space="preserve">
+    <value>Pengingat yang berulang memerlukan tanggal jatuh tempo.</value>
+  </data>
+  <data name="ErrorRepeatOutsideDateRange" xml:space="preserve">
+    <value>Pengulangan berikutnya berada di luar rentang tanggal yang didukung.</value>
+  </data>
+  <data name="ErrorRepeatRuleMissing" xml:space="preserve">
+    <value>iCloud tidak mengembalikan aturan pengulangan pengingat ini.</value>
+  </data>
+  <data name="ErrorRepeatWithSubtasksCompletion" xml:space="preserve">
+    <value>Selesaikan tugas berulang dengan subtugas di perangkat Apple untuk mempertahankan jadwalnya.</value>
+  </data>
+  <data name="ErrorSavedICloudSessionUnreadable" xml:space="preserve">
+    <value>Tidak dapat membaca sesi iCloud yang disimpan</value>
+  </data>
+  <data name="ErrorSaveRepeatChangeBeforeCompletion" xml:space="preserve">
+    <value>Simpan perubahan berulang sebelum menyelesaikan pengingat ini.</value>
+  </data>
+  <data name="ErrorSignInAttemptExpired" xml:space="preserve">
+    <value>Upaya masuk tersebut telah berakhir. Masukkan kata sandi Anda lagi.</value>
+  </data>
+  <data name="ErrorSubtaskListMismatch" xml:space="preserve">
+    <value>Subtugas harus menggunakan daftar induknya.</value>
+  </data>
+  <data name="ErrorSubtaskParentMustBeUnfinished" xml:space="preserve">
+    <value>Pilih tugas orang tua yang belum selesai.</value>
+  </data>
+  <data name="ErrorSubtaskParentUnavailable" xml:space="preserve">
+    <value>Tugas induk tidak lagi tersedia dalam daftar ini. Segarkan sebelum menambahkan subtugas.</value>
+  </data>
+  <data name="ErrorSubtaskReparentingUnsupported" xml:space="preserve">
+    <value>Buat subtugas dari tugas induknya. Mengubah induk tugas tidak didukung.</value>
+  </data>
+  <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
+    <value>Beberapa subtugas menunggu tugas induknya disinkronkan. Tinjau perubahan yang tidak disinkronkan di Pengaturan.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
+    <value>Sinkronkan perubahan dalam antrean dengan akun ini sebelum berpindah akun.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSyncOrCacheClear" xml:space="preserve">
+    <value>Sinkronkan perubahan dalam antrean atau keluar dan hapus cache sebelum berpindah akun.</value>
+  </data>
+  <data name="ErrorSyncConflictNeedsReview" xml:space="preserve">
+    <value>Tinjau perubahan yang bertentangan di Pengaturan.</value>
+  </data>
+  <data name="ErrorSyncOperationFailed" xml:space="preserve">
+    <value>Operasi sinkronisasi gagal</value>
+  </data>
+  <data name="ErrorSyncRequestRejected" xml:space="preserve">
+    <value>iCloud menolak permintaan sinkronisasi (HTTP {0}).</value>
+  </data>
+  <data name="ErrorSyncTimedOut" xml:space="preserve">
+    <value>Waktu sinkronisasi habis setelah 10 menit. Pengingat dalam cache tersedia; coba sinkronkan lagi.</value>
+  </data>
+  <data name="ErrorTagEditingUnavailable" xml:space="preserve">
+    <value>Pengeditan tag tidak tersedia. Kelola tag di Apple Reminders.</value>
+  </data>
+  <data name="ErrorTrustedPhoneMissing" xml:space="preserve">
+    <value>Apple tidak memiliki nomor telepon tepercaya untuk akun ini. Tambahkan satu di appleid.apple.com.</value>
+  </data>
+  <data name="ErrorTwoFactorAuthenticationRequired" xml:space="preserve">
+    <value>Diperlukan otentikasi dua faktor</value>
+  </data>
+  <data name="ErrorUnknownMethod" xml:space="preserve">
+    <value>metode yang tidak diketahui '{0}'</value>
+  </data>
+  <data name="ErrorUnsafeICloudServiceUrl" xml:space="preserve">
+    <value>iCloud mengembalikan URL layanan yang tidak aman</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatFrequency" xml:space="preserve">
+    <value>Pilih pengulangan harian, mingguan, bulanan, atau tahunan.</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatInterval" xml:space="preserve">
+    <value>Interval pengulangan pengingat ini tidak didukung.</value>
+  </data>
+  <data name="ErrorUnsupportedUpdateArchitecture" xml:space="preserve">
+    <value>Arsitektur pembaruan tidak didukung.</value>
+  </data>
+  <data name="ErrorUpdateAssetSource" xml:space="preserve">
+    <value>Unduhan pembaruan bukan merupakan aset rilis dari repositori ini.</value>
+  </data>
+  <data name="ErrorUpdateChecksumMissing" xml:space="preserve">
+    <value>Rilis ini tidak memiliki checksum SHA-256 yang valid. Unduh secara manual dari GitHub.</value>
+  </data>
+  <data name="ErrorUpdatedICloudTermsRequired" xml:space="preserve">
+    <value>Apple mengharuskan Anda untuk menerima persyaratan iCloud yang diperbarui.</value>
+  </data>
+  <data name="ErrorUpdatedReminderMissing" xml:space="preserve">
+    <value>iCloud tidak mengembalikan pengingat yang diubah.</value>
+  </data>
+  <data name="ErrorUpdateInstallationUnavailable" xml:space="preserve">
+    <value>Instalasi otomatis hanya tersedia untuk build installer.</value>
+  </data>
+  <data name="ErrorUpdateInstallerLaunch" xml:space="preserve">
+    <value>Windows tidak dapat memulai penginstal pembaruan.</value>
+  </data>
+  <data name="ErrorUpdateInstallerMissing" xml:space="preserve">
+    <value>Rilis ini belum menyertakan penginstal {0}.</value>
+  </data>
+  <data name="ErrorUpdateInstallerSize" xml:space="preserve">
+    <value>Ukuran penginstal pembaruan tidak valid.</value>
+  </data>
+  <data name="ErrorUpdateSizeExceeded" xml:space="preserve">
+    <value>Pembaruan yang diunduh melebihi ukuran yang diharapkan.</value>
+  </data>
+  <data name="ErrorUpdateVerificationFailed" xml:space="preserve">
+    <value>Verifikasi pembaruan gagal. Penginstal tidak dijalankan.</value>
+  </data>
+  <data name="ErrorVerificationAccepted" xml:space="preserve">
+    <value>Apple menerima kode verifikasi, tetapi proses masuk akun iCloud gagal{0}. Coba lagi, atau masuk di iCloud.com untuk memeriksa akun Anda.</value>
+    <comment>{0} is an optional HTTP status suffix, including the leading space and parentheses.</comment>
+  </data>
+  <data name="ErrorVerificationAppleReason" xml:space="preserve">
+    <value>{0} Gunakan kode dari pesan terbaru.</value>
+  </data>
+  <data name="ErrorVerificationCodeLength" xml:space="preserve">
+    <value>Kode verifikasi harus berisi enam digit</value>
+  </data>
+  <data name="ErrorVerificationCodeRequired" xml:space="preserve">
+    <value>Masukkan kode verifikasi untuk menyelesaikan proses masuk.</value>
+  </data>
+  <data name="ErrorVerificationIncomplete" xml:space="preserve">
+    <value>Apple belum selesai memverifikasi sesi ini. Silakan coba masuk lagi.</value>
+  </data>
+  <data name="ErrorVerificationNoAppleReason" xml:space="preserve">
+    <value>Apple menolak kode itu tanpa menyebutkan alasannya (HTTP {0}). Gunakan kode dari pesan terbaru.</value>
+  </data>
+  <data name="ErrorVerificationTrustFailed" xml:space="preserve">
+    <value>Apple menerima kode tersebut tetapi tidak membangun kepercayaan sesi. Silakan masuk lagi.</value>
+  </data>
+  <data name="ErrorVerificationWrongCode" xml:space="preserve">
+    <value>Kode verifikasi salah. Periksa enam digit, atau minta kode baru.</value>
+  </data>
+  <data name="Every" xml:space="preserve">
+    <value>Setiap</value>
+  </data>
+  <data name="EveryDays" xml:space="preserve">
+    <value>Setiap (hari)</value>
+  </data>
+  <data name="EveryMonths" xml:space="preserve">
+    <value>Setiap (bulan)</value>
+  </data>
+  <data name="EveryWeeks" xml:space="preserve">
+    <value>Setiap (minggu)</value>
+  </data>
+  <data name="EveryYears" xml:space="preserve">
+    <value>Setiap (tahun)</value>
+  </data>
+  <data name="ExpandSubtasksOf" xml:space="preserve">
+    <value>Perluas subtugas dari {0}</value>
+  </data>
+  <data name="FilteredByTag" xml:space="preserve">
+    <value>Difilter berdasarkan tag</value>
+  </data>
+  <data name="FirstListInSidebar" xml:space="preserve">
+    <value>Daftar pertama di sidebar</value>
+  </data>
+  <data name="Flagged" xml:space="preserve">
+    <value>Ditandai</value>
+  </data>
+  <data name="GateStatus.Text" xml:space="preserve">
+    <value>Memulai layanan sinkronisasi…</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Umum</value>
+  </data>
+  <data name="GeneralSettingsDescription" xml:space="preserve">
+    <value>Tampilan dan pengingat default.</value>
+  </data>
+  <data name="Gray" xml:space="preserve">
+    <value>Abu-abu</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Hijau</value>
+  </data>
+  <data name="Heart" xml:space="preserve">
+    <value>Jantung</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Tinggi</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>Prioritas tinggi</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Rumah</value>
+  </data>
+  <data name="ICloudAccount" xml:space="preserve">
+    <value>iCloud akun</value>
+  </data>
+  <data name="ICloudSetup" xml:space="preserve">
+    <value>pengaturan iCloud</value>
+  </data>
+  <data name="ICloudSetupAndTroubleshooting" xml:space="preserve">
+    <value>iCloud pengaturan dan pemecahan masalah</value>
+  </data>
+  <data name="ICloudSync" xml:space="preserve">
+    <value>sinkronisasi iCloud</value>
+  </data>
+  <data name="ICloudTermsDescription" xml:space="preserve">
+    <value>Apple mengharuskan Anda menerima persyaratan terbarunya sebelum melakukan sinkronisasi.</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Ikon</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>Kotak masuk</value>
+  </data>
+  <data name="InstallAndRestart" xml:space="preserve">
+    <value>Instal dan mulai ulang</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>Instal pembaruan?</value>
+  </data>
+  <data name="InterfaceStyle" xml:space="preserve">
+    <value>Gaya antarmuka</value>
+  </data>
+  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
+    <value>Detailnya akan muncul di sini.</value>
+  </data>
+  <data name="KeepICloud" xml:space="preserve">
+    <value>Simpan iCloud</value>
+  </data>
+  <data name="KeepThisPC" xml:space="preserve">
+    <value>Simpan PC ini</value>
+  </data>
+  <data name="LastSyncedAt" xml:space="preserve">
+    <value>Terakhir disinkronkan {0:g}</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Nanti</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Tata letak</value>
+  </data>
+  <data name="LeaveLocalAccount" xml:space="preserve">
+    <value>Keluar dari akun lokal</value>
+  </data>
+  <data name="LeaveSampleData" xml:space="preserve">
+    <value>Tinggalkan data sampel</value>
+  </data>
+  <data name="LeaveSessionDescription" xml:space="preserve">
+    <value>Tinggalkan sesi ini untuk kembali masuk.</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Tautan</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Daftar</value>
+  </data>
+  <data name="ListAppearanceStorageDescription" xml:space="preserve">
+    <value>Ikon, warna, dan urutan daftar disimpan di PC ini.</value>
+  </data>
+  <data name="LocalAccount" xml:space="preserve">
+    <value>Akun lokal</value>
+  </data>
+  <data name="LocalAccountClearCacheUnavailable" xml:space="preserve">
+    <value>Pengingat ini hanya ada di PC ini, jadi membersihkan cache yang diunduh tidak tersedia.</value>
+  </data>
+  <data name="LocalAccountRecoveryDescription" xml:space="preserve">
+    <value>Pengingat ini hanya ada di PC ini. Tidak ada salinan iCloud yang perlu dipulihkan.</value>
+  </data>
+  <data name="LocalAccountSettingsDescription" xml:space="preserve">
+    <value>Kelola sesi lokal Anda.</value>
+  </data>
+  <data name="LocalAccountStartedDescription" xml:space="preserve">
+    <value>Pengingat disimpan di PC ini. Sinkronisasi iCloud tidak aktif.</value>
+  </data>
+  <data name="LocalAccountSyncDisabled" xml:space="preserve">
+    <value>Akun ini menyimpan pengingat di PC ini. Sinkronisasi iCloud tidak aktif.</value>
+  </data>
+  <data name="LocalStorage" xml:space="preserve">
+    <value>Penyimpanan lokal</value>
+  </data>
+  <data name="LogFolder" xml:space="preserve">
+    <value>Folder catatan</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Rendah</value>
+  </data>
+  <data name="LowPriority" xml:space="preserve">
+    <value>Prioritas rendah</value>
+  </data>
+  <data name="ManageTagsInAppleRemindersTextBlock.Text" xml:space="preserve">
+    <value>Kelola tag di Apple Reminders.</value>
+  </data>
+  <data name="ManualRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>petunjuk</value>
+  </data>
+  <data name="MarkReminderCompleteCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tandai pengingat sebagai selesai</value>
+  </data>
+  <data name="MatchingReminderCountMany" xml:space="preserve">
+    <value>{0:N0} pengingat yang cocok</value>
+  </data>
+  <data name="MatchingReminderCountOne" xml:space="preserve">
+    <value>{0} pengingat yang cocok</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>Ikuti pengaturan Windows</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="MediumPriority" xml:space="preserve">
+    <value>Prioritas sedang</value>
+  </data>
+  <data name="MinutesBetweenAutomaticSyncs" xml:space="preserve">
+    <value>Menit antara sinkronisasi otomatis.</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Setiap bulan</value>
+  </data>
+  <data name="MonthlyComboBoxItem.Content" xml:space="preserve">
+    <value>Setiap bulan</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Opsi lainnya</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Pindah ke bawah</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Naik</value>
+  </data>
+  <data name="MyListsNavigationViewItemHeader.Content" xml:space="preserve">
+    <value>Daftar saya</value>
+  </data>
+  <data name="Navigation.PaneTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Tidak pernah</value>
+  </data>
+  <data name="NeverComboBoxItem.Content" xml:space="preserve">
+    <value>Tidak pernah</value>
+  </data>
+  <data name="NeverSynced" xml:space="preserve">
+    <value>Belum ada sinkronisasi yang selesai</value>
+  </data>
+  <data name="NewReminder" xml:space="preserve">
+    <value>Pengingat baru</value>
+  </data>
+  <data name="NewReminderTitlePlaceholder" xml:space="preserve">
+    <value>Apa yang perlu dilakukan?</value>
+  </data>
+  <data name="NewSubtask" xml:space="preserve">
+    <value>Subtugas baru</value>
+  </data>
+  <data name="NewTask" xml:space="preserve">
+    <value>Tugas baru</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="NoChangesToDiscard" xml:space="preserve">
+    <value>Tidak ada perubahan yang belum disinkronkan untuk dibuang.</value>
+  </data>
+  <data name="NoChangesWereDiscarded" xml:space="preserve">
+    <value>Tidak ada perubahan yang dibuang.</value>
+  </data>
+  <data name="NoMatchingReminders" xml:space="preserve">
+    <value>Tidak ada pengingat yang cocok</value>
+  </data>
+  <data name="NoPriority" xml:space="preserve">
+    <value>Tidak ada prioritas</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="NoRemindersHere" xml:space="preserve">
+    <value>Tidak ada pengingat di sini</value>
+  </data>
+  <data name="NotifyAllDayDate" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="NotifyDueMany" xml:space="preserve">
+    <value>Telah tiba waktunya untuk {0} pengingat</value>
+  </data>
+  <data name="NotifyMissedMany" xml:space="preserve">
+    <value>{0} pengingat jatuh tempo saat Anda tidak berada di sini</value>
+  </data>
+  <data name="NotifyMissedOne" xml:space="preserve">
+    <value>{0} pengingat jatuh tempo saat Anda tidak berada di sini</value>
+  </data>
+  <data name="NotifyNamesAndMore" xml:space="preserve">
+    <value>{0}, dan {1} lainnya</value>
+    <comment>{0} is a list of reminder titles. {1} is the number of additional reminders.</comment>
+  </data>
+  <data name="NotifyNameSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="NotifyTimedDate" xml:space="preserve">
+    <value>{0:ddd d MMM}, {0:t}</value>
+  </data>
+  <data name="NoUnsyncedChangesOrConflicts" xml:space="preserve">
+    <value>Tidak ada perubahan atau konflik yang tidak disinkronkan.</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Tidak ada rilis stabil terbaru yang tersedia.</value>
+  </data>
+  <data name="OpenAddressInBrowser" xml:space="preserve">
+    <value>Buka alamat ini di browser Anda: {0}</value>
+  </data>
+  <data name="OpenDiagnosticLogFolderButton.Content" xml:space="preserve">
+    <value>Buka folder log diagnostik</value>
+  </data>
+  <data name="OpenFolderInExplorer" xml:space="preserve">
+    <value>Buka folder ini di File Explorer: {0}</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>Lihat rilis</value>
+  </data>
+  <data name="OpenYourBrowser" xml:space="preserve">
+    <value>Buka peramban Anda</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Oranye</value>
+  </data>
+  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
+    <value>Atau masukkan akun Anda untuk verifikasi teks</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Terlambat</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ubah ukuran detail pengingat</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Seret untuk mengubah ukuran. Di kedua sisi, memilih tugas akan membuka detail lebar penuh. Klik dua kali atau tekan Beranda untuk pengukuran otomatis. Tombol panah mengubah ukuran.</value>
+  </data>
+  <data name="PasswordBox.Header" xml:space="preserve">
+    <value>Kata sandi</value>
+  </data>
+  <data name="PendingChangesOrConflictMany" xml:space="preserve">
+    <value>{0} perubahan atau konflik yang tidak disinkronkan</value>
+  </data>
+  <data name="PendingChangesOrConflictOne" xml:space="preserve">
+    <value>{0} perubahan atau konflik yang tidak disinkronkan</value>
+  </data>
+  <data name="PendingICloudSync" xml:space="preserve">
+    <value>Menunggu sinkronisasi ke iCloud.</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Berwarna merah muda</value>
+  </data>
+  <data name="PreferredDetailsWidth" xml:space="preserve">
+    <value>Lebar detail pilihan (%)</value>
+  </data>
+  <data name="PreparingDownload" xml:space="preserve">
+    <value>Mempersiapkan pengunduhan…</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>Prioritas</value>
+  </data>
+  <data name="PriorityRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Prioritas</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Kebijakan privasi</value>
+  </data>
+  <data name="PrivacyPolicyHyperlinkButton.Content" xml:space="preserve">
+    <value>Kebijakan privasi</value>
+  </data>
+  <data name="PrivacyPolicyMissing" xml:space="preserve">
+    <value>Kebijakan privasi yang disertakan tidak ada.</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Ungu</value>
+  </data>
+  <data name="QueuedChangeCountMany" xml:space="preserve">
+    <value>{0} perubahan antri</value>
+  </data>
+  <data name="QueuedChangeCountOne" xml:space="preserve">
+    <value>{0} perubahan antrian</value>
+  </data>
+  <data name="QueuedChangesReviewDescription" xml:space="preserve">
+    <value>{0} antri perubahan atau konflik. Tinjau tugas yang terpengaruh sebelum membuang apa pun.</value>
+  </data>
+  <data name="RecoveryPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Pratinjau pemulihan</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Merah</value>
+  </data>
+  <data name="RefreshList" xml:space="preserve">
+    <value>Segarkan daftar</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Muat ulang</value>
+  </data>
+  <data name="Reminder" xml:space="preserve">
+    <value>Pengingat</value>
+  </data>
+  <data name="ReminderCountMany" xml:space="preserve">
+    <value>{0:N0} pengingat</value>
+  </data>
+  <data name="ReminderCountOne" xml:space="preserve">
+    <value>{0} pengingat</value>
+  </data>
+  <data name="ReminderListEmptyDescription" xml:space="preserve">
+    <value>Tambahkan pengingat kapan pun Anda membutuhkannya.</value>
+  </data>
+  <data name="ReminderMetadataSeparator" xml:space="preserve">
+    <value>  ·  </value>
+  </data>
+  <data name="ReminderTitle" xml:space="preserve">
+    <value>Judul</value>
+  </data>
+  <data name="Reminders" xml:space="preserve">
+    <value>Pengingat</value>
+  </data>
+  <data name="RemindersAppearWhenCompleted" xml:space="preserve">
+    <value>Pengingat akan muncul di sini setelah Anda menyelesaikannya.</value>
+  </data>
+  <data name="RemindersAppearWhenDeleted" xml:space="preserve">
+    <value>Pengingat akan muncul di sini saat Anda menghapusnya.</value>
+  </data>
+  <data name="ReminderSavedRefreshFailed" xml:space="preserve">
+    <value>Pengingat disimpan; penyegaran gagal</value>
+  </data>
+  <data name="ReminderSectionAfternoon" xml:space="preserve">
+    <value>Sore</value>
+  </data>
+  <data name="ReminderSectionAllDay" xml:space="preserve">
+    <value>Sepanjang hari</value>
+  </data>
+  <data name="ReminderSectionEvening" xml:space="preserve">
+    <value>Malam</value>
+  </data>
+  <data name="ReminderSectionLater" xml:space="preserve">
+    <value>Nanti</value>
+  </data>
+  <data name="ReminderSectionMorning" xml:space="preserve">
+    <value>Pagi</value>
+  </data>
+  <data name="ReminderSectionNextMonth" xml:space="preserve">
+    <value>Bulan depan</value>
+  </data>
+  <data name="ReminderSectionNextWeek" xml:space="preserve">
+    <value>Minggu depan</value>
+  </data>
+  <data name="ReminderSectionNextYear" xml:space="preserve">
+    <value>Tahun depan</value>
+  </data>
+  <data name="ReminderSectionNoDate" xml:space="preserve">
+    <value>Tanpa tanggal</value>
+  </data>
+  <data name="ReminderSectionOverdue" xml:space="preserve">
+    <value>Terlambat</value>
+  </data>
+  <data name="ReminderSectionThisMonth" xml:space="preserve">
+    <value>Bulan ini</value>
+  </data>
+  <data name="ReminderSectionThisWeek" xml:space="preserve">
+    <value>Minggu ini</value>
+  </data>
+  <data name="ReminderSectionThisYear" xml:space="preserve">
+    <value>tahun ini</value>
+  </data>
+  <data name="ReminderSectionToday" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="ReminderSectionTomorrow" xml:space="preserve">
+    <value>Besok</value>
+  </data>
+  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ikon Reminders for Windows</value>
+  </data>
+  <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="RemindersStayOnThisPC" xml:space="preserve">
+    <value>Pengingat tetap ada di PC ini.</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Pengulangan</value>
+  </data>
+  <data name="RepeatEveryDays" xml:space="preserve">
+    <value>Setiap {0} hari</value>
+  </data>
+  <data name="RepeatEveryIntervals" xml:space="preserve">
+    <value>Setiap interval {0}</value>
+  </data>
+  <data name="RepeatEveryMonths" xml:space="preserve">
+    <value>Setiap {0} bulan</value>
+  </data>
+  <data name="RepeatEveryWeeks" xml:space="preserve">
+    <value>Setiap {0} minggu</value>
+  </data>
+  <data name="RepeatEveryYears" xml:space="preserve">
+    <value>Setiap {0} tahun</value>
+  </data>
+  <data name="RepeatNeedsDueDate" xml:space="preserve">
+    <value>Tetapkan tanggal jatuh tempo untuk pengulangan ini.</value>
+  </data>
+  <data name="Repeats" xml:space="preserve">
+    <value>Berulang</value>
+  </data>
+  <data name="ResendCode.Content" xml:space="preserve">
+    <value>Kirim kode baru</value>
+  </data>
+  <data name="ResolveConflictDescription" xml:space="preserve">
+    <value>Tetap edit versi di PC ini, atau versi iCloud saat ini?</value>
+  </data>
+  <data name="ResolveSyncConflict" xml:space="preserve">
+    <value>Selesaikan konflik sinkronisasi</value>
+  </data>
+  <data name="RestartSignIn.Content" xml:space="preserve">
+    <value>Mulai proses masuk baru</value>
+  </data>
+  <data name="RestoringSelectedReminders" xml:space="preserve">
+    <value>Memulihkan pengingat yang dipilih</value>
+  </data>
+  <data name="ReturnToReminders" xml:space="preserve">
+    <value>Kembali ke pengingat</value>
+  </data>
+  <data name="ReturnToSignIn" xml:space="preserve">
+    <value>Kembali untuk masuk</value>
+  </data>
+  <data name="ReviewICloudSetupButton.Content" xml:space="preserve">
+    <value>Tinjau pengaturan iCloud</value>
+  </data>
+  <data name="ReviewSyncSettings" xml:space="preserve">
+    <value>Tinjau pengaturan sinkronisasi</value>
+  </data>
+  <data name="SampleData" xml:space="preserve">
+    <value>Contoh data</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>Simpan perubahan</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>Simpan perubahan</value>
+  </data>
+  <data name="SaveTaskChanges" xml:space="preserve">
+    <value>Simpan perubahan tugas?</value>
+  </data>
+  <data name="SaveYourChangesFirst" xml:space="preserve">
+    <value>Simpan perubahan Anda terlebih dahulu</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Jadwal</value>
+  </data>
+  <data name="ScheduleTextBlock.Text" xml:space="preserve">
+    <value>Jadwal</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>Sekolah</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cari pengingat</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Cari pengingat</value>
+  </data>
+  <data name="SearchEmptyDescription" xml:space="preserve">
+    <value>Coba pencarian lain atau kosongkan kolom pencarian.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Pilih semua</value>
+  </data>
+  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
+    <value>Pilih pengingat</value>
+  </data>
+  <data name="SelectedChangesDiscarded" xml:space="preserve">
+    <value>Perubahan yang dipilih dibuang</value>
+  </data>
+  <data name="SetADueDate" xml:space="preserve">
+    <value>Tetapkan tanggal jatuh tempo</value>
+  </data>
+  <data name="SetDueDate" xml:space="preserve">
+    <value>Tetapkan tanggal jatuh tempo</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
+    <value>Pengaturan dan penyimpanan</value>
+  </data>
+  <data name="SettingsCategories" xml:space="preserve">
+    <value>Kategori pengaturan</value>
+  </data>
+  <data name="SettingsCategory" xml:space="preserve">
+    <value>Kategori pengaturan</value>
+  </data>
+  <data name="SetupAndHelp" xml:space="preserve">
+    <value>Pengaturan dan bantuan</value>
+  </data>
+  <data name="SetupBack.Content" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="SetupDataProtectionDetails" xml:space="preserve">
+    <value>Di Mac, buka Pengaturan Sistem → nama Anda → iCloud → Perlindungan Data Tingkat Lanjut. Jika aktif, tinjau panduan Apple sebelum memilih apakah akan mematikannya.</value>
+  </data>
+  <data name="SetupDataProtectionDetailsHeading" xml:space="preserve">
+    <value>instruksi Mac</value>
+  </data>
+  <data name="SetupDataProtectionInstructions" xml:space="preserve">
+    <value>Di iPhone atau iPad
+Pengaturan → nama Anda → iCloud → Perlindungan Data Tingkat Lanjut</value>
+  </data>
+  <data name="SetupDataProtectionLink" xml:space="preserve">
+    <value>Baca panduan perlindungan Apple</value>
+  </data>
+  <data name="SetupDataProtectionNote" xml:space="preserve">
+    <value>Menonaktifkan ini akan mengubah perlindungan enkripsi untuk seluruh akun iCloud Anda. Anda dapat tetap mengaktifkannya dan menggunakan Pengingat Apple sebagai gantinya.</value>
+  </data>
+  <data name="SetupDataProtectionSummary" xml:space="preserve">
+    <value>Aplikasi ini saat ini memerlukan Perlindungan Data Tingkat Lanjut untuk dinonaktifkan.</value>
+  </data>
+  <data name="SetupDataProtectionTitle" xml:space="preserve">
+    <value>Periksa Perlindungan Data Tingkat Lanjut</value>
+  </data>
+  <data name="SetupDemo.Content" xml:space="preserve">
+    <value>Coba data sampel</value>
+  </data>
+  <data name="SetupGuideHeading.Text" xml:space="preserve">
+    <value>pengaturan iCloud</value>
+  </data>
+  <data name="SetupHelpLink.Content" xml:space="preserve">
+    <value>iCloud pengaturan dan pemecahan masalah</value>
+  </data>
+  <data name="SetupImportantNote.Title" xml:space="preserve">
+    <value>Sebelum Anda mengubahnya</value>
+  </data>
+  <data name="SetupNext.Content" xml:space="preserve">
+    <value>Berikutnya</value>
+  </data>
+  <data name="SetupRemindersDetails" xml:space="preserve">
+    <value>Di Mac, buka Pengaturan Sistem → nama Anda → iCloud, lalu aktifkan Pengingat. Jika Anda belum pernah menggunakan iCloud Pengingat sebelumnya, buat daftar di bagian iCloud pada aplikasi Pengingat Apple.</value>
+  </data>
+  <data name="SetupRemindersDetailsHeading" xml:space="preserve">
+    <value>Detail Mac dan akun</value>
+  </data>
+  <data name="SetupRemindersInstructions" xml:space="preserve">
+    <value>Di iPhone atau iPad
+Pengaturan → nama Anda → iCloud → Lihat Semua (atau Tampilkan Semua)
+Aktifkan Pengingat.</value>
+  </data>
+  <data name="SetupRemindersLink" xml:space="preserve">
+    <value>Buka iCloud Pengingat</value>
+  </data>
+  <data name="SetupRemindersNote" xml:space="preserve">
+    <value>Masuk dengan kata sandi Akun Apple biasa Anda. Kata sandi khusus aplikasi tidak berfungsi dengan aplikasi ini.</value>
+  </data>
+  <data name="SetupRemindersSummary" xml:space="preserve">
+    <value>Gunakan Akun Apple yang menyimpan daftar pengingat Anda.</value>
+  </data>
+  <data name="SetupRemindersTitle" xml:space="preserve">
+    <value>Aktifkan iCloud Pengingat</value>
+  </data>
+  <data name="SetupReturn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tutup pengaturan</value>
+  </data>
+  <data name="SetupStepCount" xml:space="preserve">
+    <value>Langkah {0} dari {1}</value>
+    <comment>{0} current step, {1} total steps.</comment>
+  </data>
+  <data name="SetupSupportActions.Header" xml:space="preserve">
+    <value>Dapatkan bantuan untuk kesalahan ini</value>
+  </data>
+  <data name="SetupVerificationDetails" xml:space="preserve">
+    <value>Buka Pengaturan → nama Anda → Masuk &amp; Keamanan → Otentikasi Dua Faktor di perangkat Apple Anda. Aktifkan autentikasi dua faktor dan periksa apakah nomor telepon tepercaya dapat menerima pesan teks. Anda juga dapat mengelola nomor tepercaya di account.apple.com.</value>
+  </data>
+  <data name="SetupVerificationDetailsHeading" xml:space="preserve">
+    <value>Opsi verifikasi</value>
+  </data>
+  <data name="SetupVerificationInstructions" xml:space="preserve">
+    <value>Simpan perangkat atau ponsel Apple tepercaya di dekat Anda.
+Anda akan memilih metode verifikasi saat masuk.</value>
+  </data>
+  <data name="SetupVerificationLink" xml:space="preserve">
+    <value>Kelola Akun Apple Anda</value>
+  </data>
+  <data name="SetupVerificationNote" xml:space="preserve">
+    <value>Pilih Masuk dengan perangkat Apple untuk menggunakan perintah perangkat Apple, lalu pilih Percayai saat ditawarkan. Untuk verifikasi teks asli, gunakan enam digit pada SMS terbaru. Sesi tepercaya Anda diingat di PC ini hingga Apple kedaluwarsa atau mencabutnya.</value>
+  </data>
+  <data name="SetupVerificationSummary" xml:space="preserve">
+    <value>Verifikasi dengan perangkat Apple atau pesan teks.</value>
+  </data>
+  <data name="SetupVerificationTitle" xml:space="preserve">
+    <value>Pilih verifikasi</value>
+  </data>
+  <data name="SetupVerifyListsDetails" xml:space="preserve">
+    <value>Buka iCloud Pengingat menggunakan tautan di bawah. Selesaikan pengaturan akun apa pun dan terima persyaratan iCloud terbaru yang ditampilkan Apple. Konfirmasikan daftar iCloud Anda muncul, lalu kembali ke sini untuk masuk. Simpan perangkat Apple atau ponsel tepercaya di dekat Anda untuk verifikasi.</value>
+  </data>
+  <data name="SetupVerifyListsDetailsHeading" xml:space="preserve">
+    <value>Pemecahan masalah</value>
+  </data>
+  <data name="SetupVerifyListsInstructions" xml:space="preserve">
+    <value>Buka iCloud Pengingat di bawah dan masuk.
+Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</value>
+  </data>
+  <data name="SetupVerifyListsLink" xml:space="preserve">
+    <value>Buka iCloud Pengingat</value>
+  </data>
+  <data name="SetupVerifyListsNote" xml:space="preserve">
+    <value>Jika browser berfungsi tetapi aplikasi ini gagal, tinjau kesalahan sebenarnya dan panduan pengaturan. Aplikasi tidak dapat memeriksa pengaturan akun ini, jadi kegagalan masuk saja tidak membuktikan bahwa akun tersebut salah. Pemecahan masalah juga memungkinkan Anda membuka folder log diagnostik.</value>
+  </data>
+  <data name="SetupVerifyListsSummary" xml:space="preserve">
+    <value>Pastikan pengingat Anda tersedia di iCloud.com.</value>
+  </data>
+  <data name="SetupVerifyListsTitle" xml:space="preserve">
+    <value>Periksa daftar Anda</value>
+  </data>
+  <data name="SetupWebAccessDetails" xml:space="preserve">
+    <value>Di pengaturan iCloud perangkat Apple Anda, aktifkan Akses iCloud Data di Web. Pada versi yang lebih baru, buka iCloud.com (atau Akses Data di iCloud.com) di pengaturan tersebut dan aktifkan Izinkan Akses Data.</value>
+  </data>
+  <data name="SetupWebAccessDetailsHeading" xml:space="preserve">
+    <value>Label pengaturan lainnya</value>
+  </data>
+  <data name="SetupWebAccessInstructions" xml:space="preserve">
+    <value>Di pengaturan iCloud perangkat Apple Anda, aktifkan Akses iCloud Data di Web.</value>
+  </data>
+  <data name="SetupWebAccessLink" xml:space="preserve">
+    <value>Baca panduan akses web Apple</value>
+  </data>
+  <data name="SetupWebAccessNote" xml:space="preserve">
+    <value>Perlindungan Data Tingkat Lanjut biasanya mematikan akses web. Periksa akses web secara terpisah, bahkan setelah mengubah Perlindungan Data Lanjutan. Jika akses browser meminta persetujuan perangkat tambahan, aplikasi ini tidak menangani alur persetujuan tersebut.</value>
+  </data>
+  <data name="SetupWebAccessSummary" xml:space="preserve">
+    <value>Biarkan aplikasi ini menjangkau pengingat Anda melalui layanan web iCloud.</value>
+  </data>
+  <data name="SetupWebAccessTitle" xml:space="preserve">
+    <value>Izinkan akses web</value>
+  </data>
+  <data name="ShareTheErrorAndAppTextBlock.Text" xml:space="preserve">
+    <value>Bagikan kesalahan dan app.log dengan dukungan. Jangan mengirimkan kata sandi atau kode verifikasi.</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>Belanja</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tampilkan pengingat yang selesai</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tampilkan pengingat yang selesai</value>
+  </data>
+  <data name="ShowCompleted.OffContent" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="ShowCompleted.OnContent" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="SidebarLastSynced" xml:space="preserve">
+    <value>Disinkronkan {0:t}</value>
+  </data>
+  <data name="SidebarListAccessibleName" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="SidebarLocalAccount" xml:space="preserve">
+    <value>Akun lokal · sinkronisasi iCloud tidak aktif</value>
+  </data>
+  <data name="SidebarNeverSynced" xml:space="preserve">
+    <value>Belum disinkronkan</value>
+  </data>
+  <data name="SidebarPendingSync" xml:space="preserve">
+    <value>{0} · {1} tertunda</value>
+  </data>
+  <data name="SidebarReadyToSync" xml:space="preserve">
+    <value>Siap disinkronkan</value>
+  </data>
+  <data name="SidebarSampleData" xml:space="preserve">
+    <value>Data sampel · tidak ada koneksi iCloud</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="SignInCodeAcceptedNext" xml:space="preserve">
+    <value>Kode diterima. Periksa apakah akun ini dapat membuka Pengingat di iCloud.com dan menyelesaikan penyiapan akun atau persyaratan yang diperbarui di sana. Tinjau akses web, lalu coba masuk lagi.</value>
+  </data>
+  <data name="SignInCodeAcceptedTitle" xml:space="preserve">
+    <value>Kode diterima; login akun gagal</value>
+  </data>
+  <data name="SignInDeliveryNext" xml:space="preserve">
+    <value>Periksa apakah nomor telepon tepercaya Anda dapat menerima SMS, lalu coba lagi. Tinjau panduan pengaturan jika ada pesan masuk tetapi verifikasi masih gagal.</value>
+  </data>
+  <data name="SignInDeliveryTitle" xml:space="preserve">
+    <value>Tidak dapat meminta kode verifikasi</value>
+  </data>
+  <data name="SignInErrorCopied" xml:space="preserve">
+    <value>Kesalahan disalin</value>
+  </data>
+  <data name="SignInErrorCopiedDescription" xml:space="preserve">
+    <value>Tempelkan ke dalam pesan dukungan Anda. Anda juga dapat melampirkan app.log dari folder log diagnostik.</value>
+  </data>
+  <data name="SignInErrorCopyFailedDescription" xml:space="preserve">
+    <value>Pilih dan salin pesan kesalahan, atau gunakan app.log dari folder log diagnostik.</value>
+  </data>
+  <data name="SignInFailureDetails" xml:space="preserve">
+    <value>{0}
+
+{1}</value>
+    <comment>{0} error reason. {1} troubleshooting instructions.</comment>
+  </data>
+  <data name="SigningIn" xml:space="preserve">
+    <value>Masuk…</value>
+  </data>
+  <data name="SigningOut" xml:space="preserve">
+    <value>Keluar…</value>
+  </data>
+  <data name="SigningYouBackIn" xml:space="preserve">
+    <value>Memasukkan Anda kembali…</value>
+  </data>
+  <data name="SignInMissingPhoneNext" xml:space="preserve">
+    <value>Pilih Gunakan verifikasi perangkat Apple untuk menyelesaikan halaman masuk Apple, atau tambahkan nomor telepon tepercaya yang dapat menerima SMS di pengaturan Akun Apple Anda.</value>
+  </data>
+  <data name="SignInMissingPhoneTitle" xml:space="preserve">
+    <value>Diperlukan nomor telepon tepercaya</value>
+  </data>
+  <data name="SignInNeeded" xml:space="preserve">
+    <value>Perlu masuk</value>
+  </data>
+  <data name="SignInNetworkNext" xml:space="preserve">
+    <value>Periksa koneksi internet Anda dan coba lagi. Jika iCloud.com berfungsi tetapi aplikasi ini masih gagal, tinjau panduan pengaturan dan buka folder log diagnostik. Kesalahan ini tidak mengonfirmasi bahwa kata sandi atau pengaturan akun Anda salah.</value>
+  </data>
+  <data name="SignInNetworkTitle" xml:space="preserve">
+    <value>Tidak dapat menyelesaikan koneksi ke iCloud</value>
+  </data>
+  <data name="SignInReasonUnknown" xml:space="preserve">
+    <value>Proses masuk belum selesai.</value>
+  </data>
+  <data name="SignInReasonWithHttpStatus" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} error reason. {1} HTTP status, such as HTTP 503.</comment>
+  </data>
+  <data name="SignInRejectedNext" xml:space="preserve">
+    <value>Periksa Akun Apple dan kata sandi reguler di iCloud.com. Sesi verifikasi mungkin juga telah kedaluwarsa; memulai proses masuk baru jika diperlukan. Tinjau pengaturan akun sebelum mencoba lagi.</value>
+  </data>
+  <data name="SignInRejectedTitle" xml:space="preserve">
+    <value>Apple menolak upaya masuk ini</value>
+  </data>
+  <data name="SignInRequestTimedOut" xml:space="preserve">
+    <value>Waktu permintaan iCloud telah habis. Silakan coba lagi.</value>
+  </data>
+  <data name="SignInTermsNext" xml:space="preserve">
+    <value>Buka iCloud.com dengan akun yang sama, tinjau dan terima persyaratan terbaru Apple, lalu masuk lagi di sini.</value>
+  </data>
+  <data name="SignInTermsTitle" xml:space="preserve">
+    <value>Ketentuan iCloud yang diperbarui perlu diperhatikan</value>
+  </data>
+  <data name="SignInTestWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Tes masuk</value>
+  </data>
+  <data name="SignInToICloud" xml:space="preserve">
+    <value>Masuk ke iCloud</value>
+  </data>
+  <data name="SignInToResumeSyncing" xml:space="preserve">
+    <value>Masuk untuk melanjutkan sinkronisasi</value>
+  </data>
+  <data name="SignInUnknownNext" xml:space="preserve">
+    <value>Aplikasi tidak dapat menentukan penyebab pastinya. Periksa akun yang sama di iCloud.com, tinjau panduan pengaturan, dan gunakan log diagnostik jika masalah berlanjut.</value>
+  </data>
+  <data name="SignInUnknownTitle" xml:space="preserve">
+    <value>Proses masuk belum selesai</value>
+  </data>
+  <data name="SignInVerificationNext" xml:space="preserve">
+    <value>Untuk verifikasi teks, masukkan enam digit dari SMS terbaru. Untuk menggunakan kode dari perangkat Apple lain, pilih Gunakan verifikasi perangkat Apple dan selesaikan di halaman Apple. Tinjau panduan pengaturan jika verifikasi masih gagal.</value>
+  </data>
+  <data name="SignInVerificationTitle" xml:space="preserve">
+    <value>Verifikasi tidak selesai</value>
+  </data>
+  <data name="SignInWithTextVerificationButton.Content" xml:space="preserve">
+    <value>Masuk dengan verifikasi teks</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="SignOutDescription" xml:space="preserve">
+    <value>Keluar di PC ini. Pengingat yang diunduh dan antrean edit akan disimpan hingga Anda masuk kembali atau mengosongkan cache.</value>
+  </data>
+  <data name="SignOutUnsavedChangesWarning" xml:space="preserve">
+    <value>Perubahan pada pengingat terbuka belum disimpan.</value>
+  </data>
+  <data name="SignOutWithoutSaving" xml:space="preserve">
+    <value>Keluar tanpa menyimpan?</value>
+  </data>
+  <data name="SizePanesAutomaticallyMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Ubah ukuran panel secara otomatis</value>
+  </data>
+  <data name="SomeChangesHaventSynced" xml:space="preserve">
+    <value>Beberapa perubahan belum disinkronkan</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Urutkan</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Urutkan pengingat</value>
+  </data>
+  <data name="Star" xml:space="preserve">
+    <value>Bintang</value>
+  </data>
+  <data name="SubtaskOf" xml:space="preserve">
+    <value>Subtugas {0}</value>
+  </data>
+  <data name="SyncConflict" xml:space="preserve">
+    <value>Konflik sinkronisasi</value>
+  </data>
+  <data name="SyncConflictCountMany" xml:space="preserve">
+    <value>{0} konflik sinkronisasi</value>
+  </data>
+  <data name="SyncConflictCountOne" xml:space="preserve">
+    <value>1 konflik sinkronisasi</value>
+  </data>
+  <data name="SyncConflictDescription" xml:space="preserve">
+    <value>Pengingat ini juga berubah di iCloud. Buka konflik sinkronisasi untuk memilih versi mana yang akan dipertahankan.</value>
+  </data>
+  <data name="SyncDownloadPreview" xml:space="preserve">
+    <value>Mengunduh pengingat, daftar, tag, dan jadwal berulang…</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>Sinkronisasi gagal</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Menyinkronkan</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>Interval sinkronisasi</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Sinkronkan sekarang</value>
+  </data>
+  <data name="SyncNowNavigationViewItem.Content" xml:space="preserve">
+    <value>Sinkronkan sekarang</value>
+  </data>
+  <data name="SyncProgressDownloadingAll" xml:space="preserve">
+    <value>Mengunduh pengingat, daftar, tag, dan jadwal berulang...</value>
+  </data>
+  <data name="SyncProgressDownloadingChanges" xml:space="preserve">
+    <value>Mengunduh pengingat yang diubah...</value>
+  </data>
+  <data name="SyncProgressFallback" xml:space="preserve">
+    <value>Memproses {0}...</value>
+  </data>
+  <data name="SyncProgressFallbackReminders" xml:space="preserve">
+    <value>Memproses pengingat...</value>
+  </data>
+  <data name="SyncProgressUploading" xml:space="preserve">
+    <value>Mengunggah perubahan dalam antrean...</value>
+  </data>
+  <data name="SyncRequestedNotice" xml:space="preserve">
+    <value>Sinkronisasi diminta. Perubahan akan diperiksa di latar belakang.</value>
+  </data>
+  <data name="SyncServiceNotRunning" xml:space="preserve">
+    <value>Layanan sinkronisasi tidak berjalan.</value>
+  </data>
+  <data name="SyncServiceStarting" xml:space="preserve">
+    <value>Memulai layanan sinkronisasi…</value>
+  </data>
+  <data name="SyncServiceUnavailable" xml:space="preserve">
+    <value>Layanan sinkronisasi tidak tersedia.</value>
+  </data>
+  <data name="SyncSettingsDescription" xml:space="preserve">
+    <value>Selalu perbarui pengingat Anda dan pulihkan masalah sinkronisasi.</value>
+  </data>
+  <data name="SyncStorage" xml:space="preserve">
+    <value>Sinkronisasi dan penyimpanan</value>
+  </data>
+  <data name="SyncWarningConflictDescription" xml:space="preserve">
+    <value>Tinjau konflik sinkronisasi untuk memilih versi mana yang akan dipertahankan.</value>
+  </data>
+  <data name="SyncWarningRejectedChangeDescription" xml:space="preserve">
+    <value>iCloud menolak perubahan yang diantri. Hasil edit Anda disimpan di PC ini. Tinjau Sinkronisasi &amp; penyimpanan untuk detailnya.</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="TagsTextBlock.Text" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tindakan tugas</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tindakan tugas</value>
+  </data>
+  <data name="TaskDetailsTextBlock.Text" xml:space="preserve">
+    <value>Detail tugas</value>
+  </data>
+  <data name="TaskSavedRefreshFailed" xml:space="preserve">
+    <value>Tugas disimpan; penyegaran gagal</value>
+  </data>
+  <data name="TaskTitle" xml:space="preserve">
+    <value>Judul tugas</value>
+  </data>
+  <data name="TextCode.Content" xml:space="preserve">
+    <value>Kirimi saya kode</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThisPCRemembersYourTrustedSessionTextBlock.Text" xml:space="preserve">
+    <value>PC ini mengingat sesi tepercaya Anda. Apple terkadang memerlukan verifikasi lagi.</value>
+  </data>
+  <data name="ThisSamplePreviewCannotDiscardReminders" xml:space="preserve">
+    <value>Contoh pratinjau ini tidak dapat membuang pengingat.</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Waktu</value>
+  </data>
+  <data name="TitleRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Judul</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="TodayNavigationViewItem.Content" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Perjalanan</value>
+  </data>
+  <data name="TryAgainShortly" xml:space="preserve">
+    <value>Coba lagi sebentar lagi.</value>
+  </data>
+  <data name="UnsyncedChanges" xml:space="preserve">
+    <value>Perubahan yang tidak disinkronkan</value>
+  </data>
+  <data name="UnsyncedRemindersToDiscard" xml:space="preserve">
+    <value>Pengingat yang tidak disinkronkan untuk dibuang</value>
+  </data>
+  <data name="UnsyncedSummarySeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="UntitledReminder" xml:space="preserve">
+    <value>Pengingat tanpa judul</value>
+  </data>
+  <data name="UpcomingNavigationViewItem.Content" xml:space="preserve">
+    <value>Mendatang</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Reminders for Windows {0} tersedia</value>
+  </data>
+  <data name="UpdateButton.Content" xml:space="preserve">
+    <value>Instal dan mulai ulang</value>
+  </data>
+  <data name="UpdateCheckInProgress" xml:space="preserve">
+    <value>Pemeriksaan pembaruan sudah berjalan</value>
+  </data>
+  <data name="UpdateCheckTimedOut" xml:space="preserve">
+    <value>Pemeriksaan pembaruan memakan waktu terlalu lama. Silakan coba lagi.</value>
+  </data>
+  <data name="UpdatedICloudTerms" xml:space="preserve">
+    <value>Ketentuan iCloud yang diperbarui</value>
+  </data>
+  <data name="UpdateDownloadProgress" xml:space="preserve">
+    <value>{0:F0}% diunduh</value>
+  </data>
+  <data name="UpdateInstallConfirmation" xml:space="preserve">
+    <value>Reminders for Windows akan ditutup saat pembaruan diinstal, lalu dibuka kembali. Simpan terlebih dahulu semua pengeditan pengingat yang belum selesai.</value>
+  </data>
+  <data name="UpdateInstallDescription" xml:space="preserve">
+    <value>Instal pembaruan dan mulai ulang ketika Anda siap. Pengingat dan login Anda akan disimpan.</value>
+  </data>
+  <data name="UpdateReleaseLinkDescription" xml:space="preserve">
+    <value>Unduh rilis baru dari GitHub untuk versi portabel atau paket ini.</value>
+  </data>
+  <data name="UploadFailed" xml:space="preserve">
+    <value>Gagal mengunggah</value>
+  </data>
+  <data name="UploadRetryDescription" xml:space="preserve">
+    <value>Hasil edit Anda disimpan secara lokal dan akan dicoba lagi.</value>
+  </data>
+  <data name="UseAppleDeviceVerificationHyperlinkButton.Content" xml:space="preserve">
+    <value>Gunakan verifikasi perangkat Apple</value>
+  </data>
+  <data name="UseICloudListColor" xml:space="preserve">
+    <value>Gunakan warna daftar iCloud</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>Kode verifikasi</value>
+  </data>
+  <data name="VerifyCode.Content" xml:space="preserve">
+    <value>Verifikasi</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versi {0}</value>
+  </data>
+  <data name="ViewSourceOnGitHub" xml:space="preserve">
+    <value>Lihat sumber di GitHub</value>
+  </data>
+  <data name="ViewTitle.Text" xml:space="preserve">
+    <value>Hari ini</value>
+  </data>
+  <data name="WaitingToSync" xml:space="preserve">
+    <value>Menunggu untuk disinkronkan</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>Setiap minggu</value>
+  </data>
+  <data name="WeeklyComboBoxItem.Content" xml:space="preserve">
+    <value>Setiap minggu</value>
+  </data>
+  <data name="WindowsInterfaceStyle" xml:space="preserve">
+    <value>Windows (asli)</value>
+  </data>
+  <data name="Work" xml:space="preserve">
+    <value>Pekerjaan</value>
+  </data>
+  <data name="Yearly" xml:space="preserve">
+    <value>Setiap tahun</value>
+  </data>
+  <data name="YearlyComboBoxItem.Content" xml:space="preserve">
+    <value>Setiap tahun</value>
+  </data>
+  <data name="YoureSignedOut" xml:space="preserve">
+    <value>Anda sudah logout</value>
+  </data>
+  <data name="YoureUpToDate" xml:space="preserve">
+    <value>Anda terkini</value>
+  </data>
+  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
+    <value>Pengingat iCloud Anda, di rumah di Windows.</value>
+  </data>
+  <data name="WelcomeHeading.Text" xml:space="preserve"><value>Selamat datang di Pengingat</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Pengingat iCloud Anda di Windows. Pertama, kami akan memeriksa pengaturan iCloud Anda, lalu Anda dapat masuk.</value></data>
+  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Daftar iCloud Anda</value></data>
+  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Lihat dan perbarui pengingat dari perangkat Apple Anda.</value></data>
+  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Hari Ini dan Mendatang</value></data>
+  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>Lihat apa yang jatuh tempo hari ini atau berikutnya.</value></data>
+  <data name="WelcomeOfflineTitle.Text" xml:space="preserve"><value>Akses luring</value></data>
+  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>Gunakan pengingat yang diunduh secara offline. Mengubah sinkronisasi saat Anda menyambung kembali.</value></data>
+  <data name="WelcomeContinue.Content" xml:space="preserve"><value>Mulai</value></data>
+  <data name="WelcomeDemo.Content" xml:space="preserve"><value>Coba dengan contoh pengingat</value></data>
+  <data name="WelcomePrivacy.Content" xml:space="preserve"><value>Kebijakan privasi</value></data>
+  <data name="ReplayAppTour" xml:space="preserve"><value>Ikuti tur aplikasi</value></data>
+  <data name="ReplayAppTourDescription" xml:space="preserve"><value>Panduan singkat untuk kontrol utama. Anda dapat melewatinya atau memutar ulang kapan saja.</value></data>
+  <data name="GettingStarted" xml:space="preserve"><value>Memulai</value></data>
+  <data name="TourStepCount" xml:space="preserve"><value>{0} dari {1}</value></data>
+  <data name="TourBack.Content" xml:space="preserve"><value>Kembali</value></data>
+  <data name="TourFinish" xml:space="preserve"><value>Selesai</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Lewati tur</value></data>
+  <data name="TourNavigationTitle" xml:space="preserve"><value>Daftar Anda</value></data>
+  <data name="TourNavigationDescription" xml:space="preserve"><value>Gunakan sidebar untuk beralih antara daftar iCloud, Hari Ini, Mendatang, dan Semua.</value></data>
+  <data name="TourNavigationHint" xml:space="preserve"><value>Tombol sidebar menampilkan atau menyembunyikan daftar Anda.</value></data>
+  <data name="TourSearchTitle" xml:space="preserve"><value>Cari pengingat</value></data>
+  <data name="TourSearchDescription" xml:space="preserve"><value>Cari judul dan catatan dalam tampilan saat ini. Pilih Semua untuk mencari di seluruh daftar Anda.</value></data>
+  <data name="TourSearchHint" xml:space="preserve"><value>Pintasan: Ctrl+F</value></data>
+  <data name="TourAddTitle" xml:space="preserve"><value>Tambahkan pengingat</value></data>
+  <data name="TourAddDescription" xml:space="preserve"><value>Gunakan tombol plus untuk menambahkan pengingat. Pilih daftar dan masukkan judul. Tanggal dan detail lainnya bersifat opsional.</value></data>
+  <data name="TourAddHint" xml:space="preserve"><value>Pintasan: Ctrl+N</value></data>
+  <data name="TourDetailsTitle" xml:space="preserve"><value>Edit pengingat</value></data>
+  <data name="TourDetailsDescription" xml:space="preserve"><value>Pilih pengingat untuk mengedit catatannya, tanggal jatuh tempo, jadwal pengulangan, atau subtugas. Simpan setelah selesai.</value></data>
+  <data name="TourDetailsHint" xml:space="preserve"><value>Di jendela sempit, gunakan Kembali untuk kembali ke daftar.</value></data>
+  <data name="TourCompleteTitle" xml:space="preserve"><value>Selesaikan pengingat</value></data>
+  <data name="TourCompleteDescription" xml:space="preserve"><value>Centang lingkaran di samping pengingat untuk menandainya sebagai selesai. Gunakan tampilan Tampilkan selesai atau tampilan Selesai untuk menemukannya lagi.</value></data>
+  <data name="TourCompleteHint" xml:space="preserve"><value>Hapus centang pada lingkaran untuk menandainya tidak lengkap.</value></data>
+  <data name="TourSyncTitle" xml:space="preserve"><value>Sinkronisasi dan pengaturan</value></data>
+  <data name="TourSyncDescription" xml:space="preserve"><value>Perubahan disinkronkan secara otomatis saat online. Buka Pengaturan untuk menyesuaikan tampilan, notifikasi, dan sinkronisasi, atau memutar ulang tur ini.</value></data>
+  <data name="TourSyncHint" xml:space="preserve"><value>Pintasan: Ctrl+,</value></data>
+  <data name="TourSyncDemoDescription" xml:space="preserve"><value>Contoh pengingat tetap ada di PC ini dan tidak disinkronkan ke iCloud. Buka Pengaturan untuk meninggalkan data sampel atau memutar ulang tur ini.</value></data>
+</root>

@@ -1,0 +1,2078 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="AboutAppDisclaimer" xml:space="preserve">
+    <value>Reminders for Windows 是一款独立应用，与 Apple Inc. 或 Microsoft Corporation 无关联，亦未获二者认可或赞助。iCloud 是 Apple Inc 的商标，Windows 是 Microsoft Corporation 的商标。同步功能使用非官方的 iCloud 接口，这些接口可能随时变更或停止工作。</value>
+  </data>
+  <data name="AboutSettingsDescription" xml:space="preserve">
+    <value>应用程序信息和支持。</value>
+  </data>
+  <data name="AboutThisApp" xml:space="preserve">
+    <value>关于这个应用程序</value>
+  </data>
+  <data name="AcceptAndContinue" xml:space="preserve">
+    <value>接受并继续</value>
+  </data>
+  <data name="AcceptingTerms" xml:space="preserve">
+    <value>接受条款...</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="AccountFreePopupTest" xml:space="preserve">
+    <value>无账号弹窗测试</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加提醒事项</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>添加提醒事项（Ctrl+N）</value>
+  </data>
+  <data name="AddLabel.Text" xml:space="preserve">
+    <value>添加提醒事项</value>
+  </data>
+  <data name="AddReminder" xml:space="preserve">
+    <value>添加提醒事项</value>
+  </data>
+  <data name="AddSubtask" xml:space="preserve">
+    <value>添加子任务</value>
+  </data>
+  <data name="AddSubtaskButton.Content" xml:space="preserve">
+    <value>添加子任务</value>
+  </data>
+  <data name="AddSubtaskParentChanged" xml:space="preserve">
+    <value>父任务发生变化。在添加子任务之前重新打开它。</value>
+  </data>
+  <data name="AddSubtaskUnsavedChangesWarning" xml:space="preserve">
+    <value>添加子任务之前保存打开的任务。</value>
+  </data>
+  <data name="AllDay" xml:space="preserve">
+    <value>全天</value>
+  </data>
+  <data name="AllDayTextBlock.Text" xml:space="preserve">
+    <value>全天</value>
+  </data>
+  <data name="AllNavigationViewItem.Content" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="AnimateRemindersWhenCompleted" xml:space="preserve">
+    <value>完成后以动画形式提醒。</value>
+  </data>
+  <data name="AppCache" xml:space="preserve">
+    <value>应用程序缓存</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="AppleAccountServiceUnavailable" xml:space="preserve">
+    <value>Apple 的 iCloud 帐户服务返回 HTTP {0}。重新加载 Apple 登录并重试，或取消并使用文本验证。</value>
+  </data>
+  <data name="AppleAccountSettingsDescription" xml:space="preserve">
+    <value>管理用于提醒的 Apple 帐户。</value>
+  </data>
+  <data name="AppleClearDue.Content" xml:space="preserve">
+    <value>明确的截止日期</value>
+  </data>
+  <data name="AppleCompletionButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>将提醒事项标为已完成</value>
+  </data>
+  <data name="AppleConflicts.Content" xml:space="preserve">
+    <value>同步冲突</value>
+  </data>
+  <data name="AppleDeleteButton.Content" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="AppleDeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>删除提醒事项</value>
+  </data>
+  <data name="AppleDeviceSignIn.Content" xml:space="preserve">
+    <value>使用 Apple 设备登录</value>
+  </data>
+  <data name="AppleIdBox.Header" xml:space="preserve">
+    <value>苹果ID</value>
+  </data>
+  <data name="AppleIdBox.PlaceholderText" xml:space="preserve">
+    <value>you@icloud.com</value>
+  </data>
+  <data name="AppleInterfaceStyle" xml:space="preserve">
+    <value>Apple 风格</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>切换侧边栏</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>切换侧边栏</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索提醒事项</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>搜索提醒事项（Ctrl+F）</value>
+  </data>
+  <data name="AppleShowCompleted.Content" xml:space="preserve">
+    <value>显示已完成事项</value>
+  </data>
+  <data name="AppleSidebarLists.Text" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>设置（Ctrl+,）</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>立即同步</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>立即同步</value>
+  </data>
+  <data name="AppleSidebarTags.Text" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="AppleSidebarTitle.Text" xml:space="preserve">
+    <value>提醒事项</value>
+  </data>
+  <data name="AppleSignInConnecting" xml:space="preserve">
+    <value>将您的 Apple 会话连接到应用程序...</value>
+  </data>
+  <data name="AppleSignInCouldNotOpen" xml:space="preserve">
+    <value>Apple 登录无法打开。检查Microsoft Edge WebView2 Runtime，或取消并使用文本验证。</value>
+  </data>
+  <data name="AppleSignInDialogTitle" xml:space="preserve">
+    <value>Apple 登录 · icloud.com</value>
+  </data>
+  <data name="AppleSignInImportFailed" xml:space="preserve">
+    <value>该应用程序无法读取或保存 Apple 的登录会话。重新加载 Apple 登录并重试，或取消并使用文本验证。</value>
+  </data>
+  <data name="AppleSignInImportNetwork" xml:space="preserve">
+    <value>Apple 页面已完成验证，但应用程序无法连接到 iCloud 来保存会话。重新加载 Apple 登录并重试，或取消并使用文本验证。</value>
+  </data>
+  <data name="AppleSignInImportPending" xml:space="preserve">
+    <value>Apple 尚未完成此会话的验证。在 Apple 页面上完成登录，然后选择“在应用中继续”。</value>
+  </data>
+  <data name="AppleSignInImportRejected" xml:space="preserve">
+    <value>iCloud 没有接受苹果页面返回的会话。重新加载 Apple 登录并重试。</value>
+  </data>
+  <data name="AppleSignInImportTerms" xml:space="preserve">
+    <value>Apple 需要更新 iCloud 条款。完成 Apple 页面上的这些操作，然后重试。</value>
+  </data>
+  <data name="AppleSignInInstructions" xml:space="preserve">
+    <value>在下面的 Apple 页面上登录。当要求记住这台电脑时，选择“信任”。连接后窗口将关闭；如果此处出现您的提醒，请选择在应用程序中继续。</value>
+  </data>
+  <data name="AppleSignInNavigationBlocked" xml:space="preserve">
+    <value>此页面无法在 Apple 登录中打开。返回登录页面或取消并使用文本验证。</value>
+  </data>
+  <data name="AppleSignInNavigationFailed" xml:space="preserve">
+    <value>Apple 的登录页面无法加载。重新加载以重试，或取消并使用文本验证。</value>
+  </data>
+  <data name="AppleSignInPopupFailed" xml:space="preserve">
+    <value>Apple 的登录窗口无法打开。重新加载并重试，或取消并使用文本验证。</value>
+  </data>
+  <data name="AppleSignInRateLimited" xml:space="preserve">
+    <value>Apple 正在限制登录请求 (HTTP 429)。稍等片刻，然后重新加载 Apple 登录。</value>
+  </data>
+  <data name="AppleSignInServiceUnavailable" xml:space="preserve">
+    <value>Apple 的登录服务返回 HTTP {0}。重新加载 Apple 登录并重试，或取消并使用文本验证。</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>应用语言</value>
+    <comment>Label for the setting that selects the application's display language.</comment>
+  </data>
+  <data name="AppLanguageMatchWindows" xml:space="preserve">
+    <value>使用 Windows 的语言</value>
+  </data>
+  <data name="AppLanguageRestartDescription" xml:space="preserve">
+    <value>下次打开应用时将使用所选语言。</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>排序提醒事项</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>排序提醒事项</value>
+  </data>
+  <data name="AppleSyncStatus.Text" xml:space="preserve">
+    <value>已准备好同步</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自动的</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返回提醒</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>返回提醒</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>蓝色的</value>
+  </data>
+  <data name="CacheCleared" xml:space="preserve">
+    <value>缓存已清除</value>
+  </data>
+  <data name="CacheClearedSignInPrompt" xml:space="preserve">
+    <value>缓存已清除。登录以下载您的提醒。</value>
+  </data>
+  <data name="CacheClearPendingChangesWarning" xml:space="preserve">
+    <value>{0} 未同步的更改或冲突。清除缓存会在丢弃它们之前询问。</value>
+  </data>
+  <data name="CachedRemindersAvailable" xml:space="preserve">
+    <value>缓存的提醒和排队的编辑仍然可用。</value>
+  </data>
+  <data name="CacheRefreshInProgress" xml:space="preserve">
+    <value>正在下载 iCloud 提醒的新副本...</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ChangeIconAndColor" xml:space="preserve">
+    <value>更改图标和颜色</value>
+  </data>
+  <data name="ChangesDiscarded" xml:space="preserve">
+    <value>更改被放弃</value>
+  </data>
+  <data name="ChangesDiscardedRefreshFailed" xml:space="preserve">
+    <value>放弃更改；刷新失败</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>检查…</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="CheckingICloudForChanges" xml:space="preserve">
+    <value>检查 iCloud 的更改...</value>
+  </data>
+  <data name="CheckingYourAccount" xml:space="preserve">
+    <value>正在检查您的帐户...</value>
+  </data>
+  <data name="ClearAppCache" xml:space="preserve">
+    <value>清除应用程序缓存？</value>
+  </data>
+  <data name="ClearAppCacheAction" xml:space="preserve">
+    <value>清除应用程序缓存</value>
+  </data>
+  <data name="ClearCache" xml:space="preserve">
+    <value>清除缓存</value>
+  </data>
+  <data name="ClearCacheDescription" xml:space="preserve">
+    <value>从此电脑中删除下载的提醒和同步历史记录，然后从 iCloud 下载新副本。您的登录和应用程序偏好设置将被保留。</value>
+  </data>
+  <data name="ClearCacheLocalChangesWarning" xml:space="preserve">
+    <value>已保存在 iCloud 中的提醒将保留在那里。仅在此电脑上保存的更改将会丢失。</value>
+  </data>
+  <data name="ClearCachePendingChangesDescription" xml:space="preserve">
+    <value>这些将被丢弃。仅当您不再需要它们或 iCloud 不断拒绝它们时才清除缓存。</value>
+  </data>
+  <data name="ClearCacheSettingsDescription" xml:space="preserve">
+    <value>删除下载的提醒和同步历史记录，然后下载新副本。保留登录和应用程序首选项。</value>
+  </data>
+  <data name="ClearCacheUnsavedEditorWarning" xml:space="preserve">
+    <value>打开提醒中未保存的编辑也将被丢弃。</value>
+  </data>
+  <data name="ClearingTheAppCache" xml:space="preserve">
+    <value>清除应用程序缓存...</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>清除选择</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="CodeBox.Header" xml:space="preserve">
+    <value>验证码</value>
+  </data>
+  <data name="CollapseSubtasksOf" xml:space="preserve">
+    <value>折叠 {0} 的子任务</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="CompletedNavigationViewItem.Content" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="CompleteParentWithRepeatingSubtasks" xml:space="preserve">
+    <value>在完成父任务之前单独完成重复的子任务。</value>
+  </data>
+  <data name="CompletionAnimation" xml:space="preserve">
+    <value>完成动画</value>
+  </data>
+  <data name="ConflictCountMany" xml:space="preserve">
+    <value>{0} 冲突</value>
+  </data>
+  <data name="ConflictCountOne" xml:space="preserve">
+    <value>{0} 冲突</value>
+  </data>
+  <data name="ConflictItem.Content" xml:space="preserve">
+    <value>同步冲突</value>
+  </data>
+  <data name="ContactPaulSavvas" xml:space="preserve">
+    <value>联系保罗·萨瓦斯</value>
+  </data>
+  <data name="ContinueInApp" xml:space="preserve">
+    <value>在应用中继续</value>
+  </data>
+  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
+    <value>继续访问 Apple 的登录页面。</value>
+  </data>
+  <data name="CopiedSignInError" xml:space="preserve">
+    <value>Reminders for Windows {0}
+{1}
+{2}
+{3}</value>
+    <comment>{0} app version, {1} error title, {2} error reason, {3} next step.</comment>
+  </data>
+  <data name="CopyErrorDetailsButton.Content" xml:space="preserve">
+    <value>复制错误详细信息</value>
+  </data>
+  <data name="CouldNotCheckForUpdates" xml:space="preserve">
+    <value>无法检查更新</value>
+  </data>
+  <data name="CouldNotInstallUpdate" xml:space="preserve">
+    <value>无法安装更新</value>
+  </data>
+  <data name="CouldntAddReminder" xml:space="preserve">
+    <value>无法添加提醒</value>
+  </data>
+  <data name="CouldntClearCache" xml:space="preserve">
+    <value>无法清除缓存</value>
+  </data>
+  <data name="CouldntCompleteAction" xml:space="preserve">
+    <value>无法完成操作</value>
+  </data>
+  <data name="CouldntCopyTheError" xml:space="preserve">
+    <value>无法复制错误</value>
+  </data>
+  <data name="CouldntCustomizeList" xml:space="preserve">
+    <value>无法自定义列表</value>
+  </data>
+  <data name="CouldntDeleteReminder" xml:space="preserve">
+    <value>无法删除提醒</value>
+  </data>
+  <data name="CouldntDiscardChanges" xml:space="preserve">
+    <value>无法放弃更改</value>
+  </data>
+  <data name="CouldntLeaveTask" xml:space="preserve">
+    <value>无法离开任务</value>
+  </data>
+  <data name="CouldntLoadChanges" xml:space="preserve">
+    <value>无法加载更改</value>
+  </data>
+  <data name="CouldntLoadReminders" xml:space="preserve">
+    <value>无法加载提醒</value>
+  </data>
+  <data name="CouldntOpenPrivacyPolicy" xml:space="preserve">
+    <value>无法打开隐私政策</value>
+  </data>
+  <data name="CouldntOpenReleases" xml:space="preserve">
+    <value>无法打开版本</value>
+  </data>
+  <data name="CouldntOpenSettings" xml:space="preserve">
+    <value>无法打开设置</value>
+  </data>
+  <data name="CouldntOpenTheBrowser" xml:space="preserve">
+    <value>无法打开浏览器</value>
+  </data>
+  <data name="CouldntSaveListOrder" xml:space="preserve">
+    <value>无法保存列表顺序</value>
+  </data>
+  <data name="CouldntSaveReminder" xml:space="preserve">
+    <value>无法保存提醒</value>
+  </data>
+  <data name="CouldntSignIn" xml:space="preserve">
+    <value>无法登录</value>
+  </data>
+  <data name="CouldntSignOut" xml:space="preserve">
+    <value>无法退出</value>
+  </data>
+  <data name="CouldntUpdateReminder" xml:space="preserve">
+    <value>无法更新提醒</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="CustomRepeat" xml:space="preserve">
+    <value>自定义重复</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="DailyComboBoxItem.Content" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="DefaultList" xml:space="preserve">
+    <value>默认列表</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="DeletedNavigationViewItem.Content" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="DeleteReminder" xml:space="preserve">
+    <value>删除提醒？</value>
+  </data>
+  <data name="DeleteReminderDetails" xml:space="preserve">
+    <value>{0}
+
+所有子任务也将被删除。</value>
+    <comment>{0} is the user-entered reminder title.</comment>
+  </data>
+  <data name="DeleteTaskMenuFlyoutItem.Text" xml:space="preserve">
+    <value>删除任务</value>
+  </data>
+  <data name="DemoMode" xml:space="preserve">
+    <value>演示模式</value>
+  </data>
+  <data name="DemoModeDescription" xml:space="preserve">
+    <value>样本数据保留在内存中。没有任何内容与 iCloud 连接。</value>
+  </data>
+  <data name="DemoSyncUnavailable" xml:space="preserve">
+    <value>示例提醒不与 iCloud 同步。</value>
+  </data>
+  <data name="DetailAllDay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>全天</value>
+  </data>
+  <data name="DetailDate.Header" xml:space="preserve">
+    <value>截止日期</value>
+  </data>
+  <data name="DetailDate.PlaceholderText" xml:space="preserve">
+    <value>无日期</value>
+  </data>
+  <data name="DetailFlagged.Header" xml:space="preserve">
+    <value>已加旗标</value>
+  </data>
+  <data name="DetailList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务列表</value>
+  </data>
+  <data name="DetailList.Header" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="DetailList.PlaceholderText" xml:space="preserve">
+    <value>选择一个列表</value>
+  </data>
+  <data name="DetailMore.Header" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="DetailNotes.Header" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="DetailNotes.PlaceholderText" xml:space="preserve">
+    <value>添加备注…</value>
+  </data>
+  <data name="DetailPriority.Header" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="DetailRepeatChoice.Header" xml:space="preserve">
+    <value>重复</value>
+  </data>
+  <data name="DetailRepeatChoice.PlaceholderText" xml:space="preserve">
+    <value>自定义重复</value>
+  </data>
+  <data name="DetailRepeatInterval.Header" xml:space="preserve">
+    <value>每隔</value>
+  </data>
+  <data name="DetailsPane" xml:space="preserve">
+    <value>详细信息窗格</value>
+  </data>
+  <data name="DetailsPaneSizingDescription" xml:space="preserve">
+    <value>拆分保持可读性。在滑块的任一端，打开的任务都会填充内容区域。使用“返回”返回到列表。</value>
+  </data>
+  <data name="DetailTime.Header" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="DetailTitle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务标题</value>
+  </data>
+  <data name="DetailTitle.PlaceholderText" xml:space="preserve">
+    <value>任务标题</value>
+  </data>
+  <data name="DiscardCancelled" xml:space="preserve">
+    <value>放弃取消</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>放弃更改</value>
+  </data>
+  <data name="DiscardChangesCheckingICloud" xml:space="preserve">
+    <value>检查最新的 iCloud 副本...</value>
+  </data>
+  <data name="DiscardChangesOpenEditorWarning" xml:space="preserve">
+    <value>如果您选择打开提醒，其未保存的编辑器更改也将被丢弃。</value>
+  </data>
+  <data name="DiscardChangesRefreshPrompt" xml:space="preserve">
+    <value>刷新列表即可查看恢复的提醒。</value>
+  </data>
+  <data name="DiscardChangesResult" xml:space="preserve">
+    <value>删除了 {0} 仅限本地任务并恢复了 {1} iCloud 任务。您的其他提醒和缓存均已保留。</value>
+    <comment>{0} is the number of removed local-only tasks. {1} is the number restored from iCloud.</comment>
+  </data>
+  <data name="DiscardChangesReviewInstructions" xml:space="preserve">
+    <value>选择要放弃的本地更改。仅存在于该电脑上的新任务将被删除。 iCloud 中已有的任务将返回到最新的 iCloud 版本。这不会从 iCloud 中删除任务。</value>
+  </data>
+  <data name="DiscardSelected" xml:space="preserve">
+    <value>放弃选择的</value>
+  </data>
+  <data name="DiscardSelectedChangesDescription" xml:space="preserve">
+    <value>删除选定的仅限本地任务或从 iCloud 恢复选定的任务，而不清除应用程序缓存。</value>
+  </data>
+  <data name="DiscardSelectedWithCount" xml:space="preserve">
+    <value>放弃选定的 ({0})</value>
+  </data>
+  <data name="DiscardUnsyncedChanges" xml:space="preserve">
+    <value>放弃未同步的更改</value>
+  </data>
+  <data name="DiscardUnsyncedChangesAndConflicts" xml:space="preserve">
+    <value>放弃未同步的更改和冲突</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>正在下载更新</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>截止日期</value>
+  </data>
+  <data name="DueDateAllDay" xml:space="preserve">
+    <value>{0:M月d日 ddd}</value>
+  </data>
+  <data name="DueDateAndTime" xml:space="preserve">
+    <value>{0:M月d日 ddd} · {0:t}</value>
+  </data>
+  <data name="DueDateNotifications" xml:space="preserve">
+    <value>截止日期通知</value>
+  </data>
+  <data name="DueDateRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>截止日期</value>
+  </data>
+  <data name="DueTodayAt" xml:space="preserve">
+    <value>今天，{0:t}</value>
+  </data>
+  <data name="DueTomorrowAt" xml:space="preserve">
+    <value>明天，{0:t}</value>
+  </data>
+  <data name="EditCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>在 Apple 设备上编辑此自定义重复以保留其时间表。</value>
+  </data>
+  <data name="EditorPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · 编辑器预览</value>
+  </data>
+  <data name="EditorUnsavedChangesWarning" xml:space="preserve">
+    <value>对此任务的更改尚未保存。</value>
+  </data>
+  <data name="EmptyServiceResponse" xml:space="preserve">
+    <value>{0} 响应为空。</value>
+  </data>
+  <data name="EmptyStateMessage.Text" xml:space="preserve">
+    <value>添加提醒以开始使用。</value>
+  </data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve">
+    <value>还没有提醒事项</value>
+  </data>
+  <data name="EnterAppleDeviceCode" xml:space="preserve">
+    <value>输入您的 Apple 设备上显示的验证码</value>
+  </data>
+  <data name="EnterCodeForPhoneNumber" xml:space="preserve">
+    <value>输入我们发送短信至 {0} 的代码</value>
+    <comment>{0} is the masked phone number supplied by Apple.</comment>
+  </data>
+  <data name="EnterGenericVerificationCode" xml:space="preserve">
+    <value>输入 Apple 发送给您的六位数代码</value>
+  </data>
+  <data name="EnterTextedCode" xml:space="preserve">
+    <value>输入我们发短信给您的代码</value>
+  </data>
+  <data name="ErrorAppleAccountMismatch" xml:space="preserve">
+    <value>苹果返回了一个不同的帐户。请重新登录。</value>
+  </data>
+  <data name="ErrorCacheClearNeedsConfirmation" xml:space="preserve">
+    <value>在清除缓存之前确认丢弃未同步的更改和冲突。</value>
+  </data>
+  <data name="ErrorCouldNotReachICloud" xml:space="preserve">
+    <value>无法到达 iCloud</value>
+  </data>
+  <data name="ErrorCredentialTooLarge" xml:space="preserve">
+    <value>凭证对于 Windows Credential Manager 来说太大</value>
+  </data>
+  <data name="ErrorCustomRepeatCompletion" xml:space="preserve">
+    <value>此提醒有自定义重复规则。在 Apple 设备上完成它以保留其日程安排。</value>
+  </data>
+  <data name="ErrorCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>在 Apple 设备上完成此自定义重复以保留其时间表。</value>
+  </data>
+  <data name="ErrorDeviceCodeUnsupported" xml:space="preserve">
+    <value>Apple 不会验证此应用程序的设备代码。选择通过短信向我发送代码。</value>
+  </data>
+  <data name="ErrorDiscardDuplicateSelection" xml:space="preserve">
+    <value>每个提醒仅选择一次。</value>
+  </data>
+  <data name="ErrorDiscardNeedsConfirmation" xml:space="preserve">
+    <value>确认要放弃哪些未同步的更改。</value>
+  </data>
+  <data name="ErrorDiscardNoSelection" xml:space="preserve">
+    <value>选择要丢弃的提醒。</value>
+  </data>
+  <data name="ErrorDiscardRefreshRequired" xml:space="preserve">
+    <value>在放弃这些更改之前刷新 iCloud。</value>
+  </data>
+  <data name="ErrorDiscardReminderIncomplete" xml:space="preserve">
+    <value>iCloud 返回了不完整的提醒。没有丢弃任何本地更改。</value>
+  </data>
+  <data name="ErrorDiscardRemindersMissing" xml:space="preserve">
+    <value>iCloud 没有返回每个请求的提醒。没有丢弃任何本地更改。</value>
+  </data>
+  <data name="ErrorDiscardSelectionChanged" xml:space="preserve">
+    <value>当您查看这些提醒时，它们会发生变化。刷新列表并再次选择。</value>
+  </data>
+  <data name="ErrorDiscardSelectionSize" xml:space="preserve">
+    <value>选择 1 到 1,000 个要丢弃的提醒。</value>
+  </data>
+  <data name="ErrorDiscardSubtasksRequired" xml:space="preserve">
+    <value>在放弃新的父任务之前还要选择子任务。</value>
+  </data>
+  <data name="ErrorDueDateOutsideRange" xml:space="preserve">
+    <value>截止日期超出支持的范围</value>
+  </data>
+  <data name="ErrorFieldMustBeText" xml:space="preserve">
+    <value>{0} 必须是文本</value>
+  </data>
+  <data name="ErrorFieldTooLong" xml:space="preserve">
+    <value>{0} 比支持的 {1} 字节长</value>
+  </data>
+  <data name="ErrorFinishVerificationInAppleWindow" xml:space="preserve">
+    <value>在 Apple 的登录窗口中完成验证。</value>
+  </data>
+  <data name="ErrorICloudAcknowledgmentIncomplete" xml:space="preserve">
+    <value>iCloud 不确认每条更改的记录。将重试该操作。</value>
+  </data>
+  <data name="ErrorICloudPaginationLimit" xml:space="preserve">
+    <value>iCloud 分页停止前进或超过 1,000 页</value>
+  </data>
+  <data name="ErrorICloudResponseTooLarge" xml:space="preserve">
+    <value>iCloud 返回了意外的大响应</value>
+  </data>
+  <data name="ErrorICloudSessionExpired" xml:space="preserve">
+    <value>您的 iCloud 会话已过期。</value>
+  </data>
+  <data name="ErrorICloudSessionExpiredSignIn" xml:space="preserve">
+    <value>您的 iCloud 会话已过期。请重新登录。</value>
+  </data>
+  <data name="ErrorICloudSessionTooLarge" xml:space="preserve">
+    <value>iCloud 会话出乎意料地大</value>
+  </data>
+  <data name="ErrorICloudSignInFailed" xml:space="preserve">
+    <value>iCloud 登录失败</value>
+  </data>
+  <data name="ErrorICloudSignInRejected" xml:space="preserve">
+    <value>iCloud 拒绝登录</value>
+  </data>
+  <data name="ErrorICloudTermsNotAccepted" xml:space="preserve">
+    <value>Apple 不接受更新后的 iCloud 条款。</value>
+  </data>
+  <data name="ErrorICloudUnavailableWillRetry" xml:space="preserve">
+    <value>无法到达 iCloud。同步将很快重试。</value>
+  </data>
+  <data name="ErrorInsecureICloudUrl" xml:space="preserve">
+    <value>不安全的 iCloud URL 被拒绝</value>
+  </data>
+  <data name="ErrorInvalidCloudKitResponse" xml:space="preserve">
+    <value>CloudKit 响应无效</value>
+  </data>
+  <data name="ErrorInvalidDueDate" xml:space="preserve">
+    <value>无效的到期日</value>
+  </data>
+  <data name="ErrorInvalidDueDateFormat" xml:space="preserve">
+    <value>截止日期必须是 ISO-8601 或纪元毫秒</value>
+  </data>
+  <data name="ErrorInvalidICloudReminder" xml:space="preserve">
+    <value>iCloud 返回无效提醒。</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInChallenge" xml:space="preserve">
+    <value>iCloud 返回无效的登录质询</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInParameters" xml:space="preserve">
+    <value>iCloud 返回无效的登录参数</value>
+  </data>
+  <data name="ErrorInvalidListOrder" xml:space="preserve">
+    <value>列表顺序必须包含列表标识符。</value>
+  </data>
+  <data name="ErrorInvalidLocalCredentials" xml:space="preserve">
+    <value>用户名或密码不正确。</value>
+  </data>
+  <data name="ErrorInvalidRepeatInterval" xml:space="preserve">
+    <value>选择每日、每周、每月或每年重复，间隔为 1 到 999。</value>
+  </data>
+  <data name="ErrorLocalAccountCannotClearCache" xml:space="preserve">
+    <value>本地帐户提醒仅存储在此电脑上，并且不是可下载的缓存。</value>
+  </data>
+  <data name="ErrorLocalAccountCannotRestore" xml:space="preserve">
+    <value>本地帐户提醒没有要恢复的 iCloud 副本。</value>
+  </data>
+  <data name="ErrorLocalAccountNoICloud" xml:space="preserve">
+    <value>此帐户仅在此电脑上存储提醒。</value>
+  </data>
+  <data name="ErrorLocalAccountStillActive" xml:space="preserve">
+    <value>再次登录之前请保留本地帐户。</value>
+  </data>
+  <data name="ErrorLocalSignInRequired" xml:space="preserve">
+    <value>使用此帐户的本地登录流程。</value>
+  </data>
+  <data name="ErrorMissingAppleSession" xml:space="preserve">
+    <value>缺少 Apple 会话。</value>
+  </data>
+  <data name="ErrorMissingConflictId" xml:space="preserve">
+    <value>缺少冲突 ID</value>
+  </data>
+  <data name="ErrorMissingField" xml:space="preserve">
+    <value>缺少 {0}</value>
+  </data>
+  <data name="ErrorMissingSavedICloudCredential" xml:space="preserve">
+    <value>没有可用的已保存 iCloud 凭据</value>
+  </data>
+  <data name="ErrorMissingWebAuthToken" xml:space="preserve">
+    <value>Apple 没有颁发 Web 身份验证令牌</value>
+  </data>
+  <data name="ErrorNoAppleIDProvided" xml:space="preserve">
+    <value>未提供 Apple ID</value>
+  </data>
+  <data name="ErrorNoSuchReminder" xml:space="preserve">
+    <value>没有这样的提醒：{0}</value>
+  </data>
+  <data name="ErrorNotSignedInToICloud" xml:space="preserve">
+    <value>未登录 iCloud</value>
+  </data>
+  <data name="ErrorReminderDocumentEditUnsafe" xml:space="preserve">
+    <value>无法安全地编辑此提醒的文本文档。在 Apple 设备上刷新或编辑文本。</value>
+  </data>
+  <data name="ErrorReminderDocumentTooLarge" xml:space="preserve">
+    <value>在 Apple 设备上编辑此提醒的大文本文档。</value>
+  </data>
+  <data name="ErrorReminderEditConflict" xml:space="preserve">
+    <value>当您编辑该提醒时，该提醒在另一台设备上发生了更改。</value>
+  </data>
+  <data name="ErrorReminderListUnavailable" xml:space="preserve">
+    <value>选择现有的提醒列表。</value>
+  </data>
+  <data name="ErrorReminderOperationRefused" xml:space="preserve">
+    <value>iCloud 拒绝提醒操作。在“设置”中的“同步和存储”下查看未同步的更改。</value>
+  </data>
+  <data name="ErrorReminderOperationRejected" xml:space="preserve">
+    <value>iCloud 拒绝了提醒操作</value>
+  </data>
+  <data name="ErrorRemindersServiceUnavailable" xml:space="preserve">
+    <value>此 iCloud 会话未公开提醒服务</value>
+  </data>
+  <data name="ErrorReminderUnavailable" xml:space="preserve">
+    <value>该任务不再可用。</value>
+  </data>
+  <data name="ErrorRepeatCompletionConflict" xml:space="preserve">
+    <value>此重复提醒在另一台设备上发生了变化。</value>
+  </data>
+  <data name="ErrorRepeatCompletionLargeDocument" xml:space="preserve">
+    <value>使用 Apple 设备上的大型文本文档完成此提醒。</value>
+  </data>
+  <data name="ErrorRepeatCompletionMultipleRules" xml:space="preserve">
+    <value>在 Apple 设备上使用多个重复规则完成提醒，以保留其日程安排。</value>
+  </data>
+  <data name="ErrorRepeatCompletionNeedsDueDate" xml:space="preserve">
+    <value>在完成此重复提醒之前设置截止日期。</value>
+  </data>
+  <data name="ErrorRepeatCompletionRefreshRequired" xml:space="preserve">
+    <value>在完成重复之前刷新此提醒。</value>
+  </data>
+  <data name="ErrorRepeatEditConflict" xml:space="preserve">
+    <value>此提醒或其重复在另一台设备上发生了更改。重试之前检查冲突。</value>
+  </data>
+  <data name="ErrorRepeatEditRefreshRequired" xml:space="preserve">
+    <value>在更改重复之前刷新此提醒。</value>
+  </data>
+  <data name="ErrorRepeatEditReminderConflict" xml:space="preserve">
+    <value>当您编辑其重复时，此提醒在另一台设备上发生了更改。</value>
+  </data>
+  <data name="ErrorRepeatNeedsDueDate" xml:space="preserve">
+    <value>重复提醒需要一个截止日期。</value>
+  </data>
+  <data name="ErrorRepeatOutsideDateRange" xml:space="preserve">
+    <value>下一次重复超出了支持的日期范围。</value>
+  </data>
+  <data name="ErrorRepeatRuleMissing" xml:space="preserve">
+    <value>iCloud 未返回此提醒的重复规则。</value>
+  </data>
+  <data name="ErrorRepeatWithSubtasksCompletion" xml:space="preserve">
+    <value>在 Apple 设备上完成带有子任务的重复任务以保留其日程安排。</value>
+  </data>
+  <data name="ErrorSavedICloudSessionUnreadable" xml:space="preserve">
+    <value>无法读取保存的 iCloud 会话</value>
+  </data>
+  <data name="ErrorSaveRepeatChangeBeforeCompletion" xml:space="preserve">
+    <value>在完成此提醒之前保存重复更改。</value>
+  </data>
+  <data name="ErrorSignInAttemptExpired" xml:space="preserve">
+    <value>该登录尝试已过期。再次输入您的密码。</value>
+  </data>
+  <data name="ErrorSubtaskListMismatch" xml:space="preserve">
+    <value>子任务必须使用其父任务的列表。</value>
+  </data>
+  <data name="ErrorSubtaskParentMustBeUnfinished" xml:space="preserve">
+    <value>选择一个未完成的父任务。</value>
+  </data>
+  <data name="ErrorSubtaskParentUnavailable" xml:space="preserve">
+    <value>父任务在此列表中不再可用。添加子任务之前刷新。</value>
+  </data>
+  <data name="ErrorSubtaskReparentingUnsupported" xml:space="preserve">
+    <value>从其父任务创建子任务。不支持更改任务的父级。</value>
+  </data>
+  <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
+    <value>一些子任务正在等待其父任务同步。在“设置”中查看未同步的更改。</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
+    <value>在切换帐户之前，将排队的更改与此帐户同步。</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSyncOrCacheClear" xml:space="preserve">
+    <value>在切换帐户之前同步排队的更改或注销并清除缓存。</value>
+  </data>
+  <data name="ErrorSyncConflictNeedsReview" xml:space="preserve">
+    <value>查看“设置”中冲突的更改。</value>
+  </data>
+  <data name="ErrorSyncOperationFailed" xml:space="preserve">
+    <value>同步操作失败</value>
+  </data>
+  <data name="ErrorSyncRequestRejected" xml:space="preserve">
+    <value>iCloud 拒绝了同步请求 (HTTP {0})。</value>
+  </data>
+  <data name="ErrorSyncTimedOut" xml:space="preserve">
+    <value>10 分钟后同步超时。缓存提醒可用；再次尝试同步。</value>
+  </data>
+  <data name="ErrorTagEditingUnavailable" xml:space="preserve">
+    <value>标签编辑不可用。管理 Apple 提醒事项中的标签。</value>
+  </data>
+  <data name="ErrorTrustedPhoneMissing" xml:space="preserve">
+    <value>Apple 没有此帐户的可信电话号码。在 appleid.apple.com 添加一个。</value>
+  </data>
+  <data name="ErrorTwoFactorAuthenticationRequired" xml:space="preserve">
+    <value>需要双因素身份验证</value>
+  </data>
+  <data name="ErrorUnknownMethod" xml:space="preserve">
+    <value>未知方法“{0}”</value>
+  </data>
+  <data name="ErrorUnsafeICloudServiceUrl" xml:space="preserve">
+    <value>iCloud 返回了不安全的服务 URL</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatFrequency" xml:space="preserve">
+    <value>选择每日、每周、每月或每年重复。</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatInterval" xml:space="preserve">
+    <value>不支持此提醒的重复间隔。</value>
+  </data>
+  <data name="ErrorUnsupportedUpdateArchitecture" xml:space="preserve">
+    <value>不支持的更新架构。</value>
+  </data>
+  <data name="ErrorUpdateAssetSource" xml:space="preserve">
+    <value>下载的更新不是此存储库的发布资产。</value>
+  </data>
+  <data name="ErrorUpdateChecksumMissing" xml:space="preserve">
+    <value>此版本没有有效的 SHA-256 校验和。从 GitHub 手动下载。</value>
+  </data>
+  <data name="ErrorUpdatedICloudTermsRequired" xml:space="preserve">
+    <value>Apple 要求您接受更新的 iCloud 条款。</value>
+  </data>
+  <data name="ErrorUpdatedReminderMissing" xml:space="preserve">
+    <value>iCloud 没有返回更改的提醒。</value>
+  </data>
+  <data name="ErrorUpdateInstallationUnavailable" xml:space="preserve">
+    <value>自动安装仅适用于安装程序版本。</value>
+  </data>
+  <data name="ErrorUpdateInstallerLaunch" xml:space="preserve">
+    <value>Windows 无法启动更新安装程序。</value>
+  </data>
+  <data name="ErrorUpdateInstallerMissing" xml:space="preserve">
+    <value>此版本尚不包含 {0} 安装程序。</value>
+  </data>
+  <data name="ErrorUpdateInstallerSize" xml:space="preserve">
+    <value>更新安装程序大小无效。</value>
+  </data>
+  <data name="ErrorUpdateSizeExceeded" xml:space="preserve">
+    <value>下载的更新超出了预期大小。</value>
+  </data>
+  <data name="ErrorUpdateVerificationFailed" xml:space="preserve">
+    <value>更新验证失败。安装程序未运行。</value>
+  </data>
+  <data name="ErrorVerificationAccepted" xml:space="preserve">
+    <value>Apple 接受了验证码，但iCloud 帐户登录失败{0}。请重试，或登录 iCloud.com 以检查您的帐户。</value>
+    <comment>{0} is an optional HTTP status suffix, including the leading space and parentheses.</comment>
+  </data>
+  <data name="ErrorVerificationAppleReason" xml:space="preserve">
+    <value>{0} 使用最新消息中的代码。</value>
+  </data>
+  <data name="ErrorVerificationCodeLength" xml:space="preserve">
+    <value>验证码必须包含六位数字</value>
+  </data>
+  <data name="ErrorVerificationCodeRequired" xml:space="preserve">
+    <value>输入验证码完成登录。</value>
+  </data>
+  <data name="ErrorVerificationIncomplete" xml:space="preserve">
+    <value>Apple 尚未完成此会话的验证。请尝试重新登录。</value>
+  </data>
+  <data name="ErrorVerificationNoAppleReason" xml:space="preserve">
+    <value>苹果拒绝了该代码，但没有说明原因（HTTP {0}）。使用最新消息中的代码。</value>
+  </data>
+  <data name="ErrorVerificationTrustFailed" xml:space="preserve">
+    <value>Apple 接受了该代码，但没有建立会话信任。请重新登录。</value>
+  </data>
+  <data name="ErrorVerificationWrongCode" xml:space="preserve">
+    <value>验证码不正确。检查六位数字，或要求新的代码。</value>
+  </data>
+  <data name="Every" xml:space="preserve">
+    <value>每隔</value>
+  </data>
+  <data name="EveryDays" xml:space="preserve">
+    <value>每（天）</value>
+  </data>
+  <data name="EveryMonths" xml:space="preserve">
+    <value>每（月）</value>
+  </data>
+  <data name="EveryWeeks" xml:space="preserve">
+    <value>每（周）</value>
+  </data>
+  <data name="EveryYears" xml:space="preserve">
+    <value>每（年）</value>
+  </data>
+  <data name="ExpandSubtasksOf" xml:space="preserve">
+    <value>展开 {0} 的子任务</value>
+  </data>
+  <data name="FilteredByTag" xml:space="preserve">
+    <value>按标签过滤</value>
+  </data>
+  <data name="FirstListInSidebar" xml:space="preserve">
+    <value>侧边栏中的第一个列表</value>
+  </data>
+  <data name="Flagged" xml:space="preserve">
+    <value>已加旗标</value>
+  </data>
+  <data name="GateStatus.Text" xml:space="preserve">
+    <value>启动同步服务...</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="GeneralSettingsDescription" xml:space="preserve">
+    <value>外观和提醒默认。</value>
+  </data>
+  <data name="Gray" xml:space="preserve">
+    <value>灰色的</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>绿色的</value>
+  </data>
+  <data name="Heart" xml:space="preserve">
+    <value>心</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>高优先级</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>家</value>
+  </data>
+  <data name="ICloudAccount" xml:space="preserve">
+    <value>iCloud 帐户</value>
+  </data>
+  <data name="ICloudSetup" xml:space="preserve">
+    <value>iCloud 设置</value>
+  </data>
+  <data name="ICloudSetupAndTroubleshooting" xml:space="preserve">
+    <value>iCloud 设置和故障排除</value>
+  </data>
+  <data name="ICloudSync" xml:space="preserve">
+    <value>iCloud 同步</value>
+  </data>
+  <data name="ICloudTermsDescription" xml:space="preserve">
+    <value>Apple 需要您在同步之前接受其更新的条款。</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>图标</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>收件箱</value>
+  </data>
+  <data name="InstallAndRestart" xml:space="preserve">
+    <value>安装并重启</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>安装更新？</value>
+  </data>
+  <data name="InterfaceStyle" xml:space="preserve">
+    <value>界面风格</value>
+  </data>
+  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
+    <value>其详细信息将出现在这里。</value>
+  </data>
+  <data name="KeepICloud" xml:space="preserve">
+    <value>保留 iCloud</value>
+  </data>
+  <data name="KeepThisPC" xml:space="preserve">
+    <value>保留这台电脑</value>
+  </data>
+  <data name="LastSyncedAt" xml:space="preserve">
+    <value>上次同步 {0:g}</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>之后</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>布局</value>
+  </data>
+  <data name="LeaveLocalAccount" xml:space="preserve">
+    <value>留下本地账户</value>
+  </data>
+  <data name="LeaveSampleData" xml:space="preserve">
+    <value>留下样本数据</value>
+  </data>
+  <data name="LeaveSessionDescription" xml:space="preserve">
+    <value>离开此会话以返回登录。</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="ListAppearanceStorageDescription" xml:space="preserve">
+    <value>图标、颜色和列表顺序保存在此电脑上。</value>
+  </data>
+  <data name="LocalAccount" xml:space="preserve">
+    <value>本地账户</value>
+  </data>
+  <data name="LocalAccountClearCacheUnavailable" xml:space="preserve">
+    <value>这些提醒仅存在于这台电脑上，因此无法清除下载的缓存。</value>
+  </data>
+  <data name="LocalAccountRecoveryDescription" xml:space="preserve">
+    <value>这些提醒仅存在于这台电脑上。没有要恢复的 iCloud 副本。</value>
+  </data>
+  <data name="LocalAccountSettingsDescription" xml:space="preserve">
+    <value>管理您的本地会话。</value>
+  </data>
+  <data name="LocalAccountStartedDescription" xml:space="preserve">
+    <value>提醒事项保存在此电脑上。 iCloud 同步已关闭。</value>
+  </data>
+  <data name="LocalAccountSyncDisabled" xml:space="preserve">
+    <value>此帐户在此电脑上存储提醒。 iCloud 同步已关闭。</value>
+  </data>
+  <data name="LocalStorage" xml:space="preserve">
+    <value>本地存储</value>
+  </data>
+  <data name="LogFolder" xml:space="preserve">
+    <value>日志文件夹</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="LowPriority" xml:space="preserve">
+    <value>低优先级</value>
+  </data>
+  <data name="ManageTagsInAppleRemindersTextBlock.Text" xml:space="preserve">
+    <value>管理 Apple 提醒事项中的标签。</value>
+  </data>
+  <data name="ManualRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>手动的</value>
+  </data>
+  <data name="MarkReminderCompleteCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>将提醒事项标为已完成</value>
+  </data>
+  <data name="MatchingReminderCountMany" xml:space="preserve">
+    <value>{0:N0} 匹配提醒</value>
+  </data>
+  <data name="MatchingReminderCountOne" xml:space="preserve">
+    <value>{0} 匹配提醒</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>跟随 Windows</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="MediumPriority" xml:space="preserve">
+    <value>中优先级</value>
+  </data>
+  <data name="MinutesBetweenAutomaticSyncs" xml:space="preserve">
+    <value>自动同步之间的分钟数。</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="MonthlyComboBoxItem.Content" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>向上移动</value>
+  </data>
+  <data name="MyListsNavigationViewItemHeader.Content" xml:space="preserve">
+    <value>我的列表</value>
+  </data>
+  <data name="Navigation.PaneTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>从不</value>
+  </data>
+  <data name="NeverComboBoxItem.Content" xml:space="preserve">
+    <value>从不</value>
+  </data>
+  <data name="NeverSynced" xml:space="preserve">
+    <value>尚未完成同步</value>
+  </data>
+  <data name="NewReminder" xml:space="preserve">
+    <value>新建提醒事项</value>
+  </data>
+  <data name="NewReminderTitlePlaceholder" xml:space="preserve">
+    <value>需要做什么？</value>
+  </data>
+  <data name="NewSubtask" xml:space="preserve">
+    <value>新建子任务</value>
+  </data>
+  <data name="NewTask" xml:space="preserve">
+    <value>新建任务</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="NoChangesToDiscard" xml:space="preserve">
+    <value>没有要丢弃的未同步更改。</value>
+  </data>
+  <data name="NoChangesWereDiscarded" xml:space="preserve">
+    <value>没有丢弃任何更改。</value>
+  </data>
+  <data name="NoMatchingReminders" xml:space="preserve">
+    <value>没有匹配的提醒</value>
+  </data>
+  <data name="NoPriority" xml:space="preserve">
+    <value>无优先权</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>没有任何</value>
+  </data>
+  <data name="NoRemindersHere" xml:space="preserve">
+    <value>此处没有提醒事项</value>
+  </data>
+  <data name="NotifyAllDayDate" xml:space="preserve">
+    <value>{0:M月d日 ddd}</value>
+  </data>
+  <data name="NotifyDueMany" xml:space="preserve">
+    <value>有 {0} 项提醒已到期</value>
+  </data>
+  <data name="NotifyMissedMany" xml:space="preserve">
+    <value>你离开期间有 {0} 项提醒到期</value>
+  </data>
+  <data name="NotifyMissedOne" xml:space="preserve">
+    <value>你离开期间有 {0} 项提醒到期</value>
+  </data>
+  <data name="NotifyNamesAndMore" xml:space="preserve">
+    <value>{0} 和 {1} 更多</value>
+    <comment>{0} is a list of reminder titles. {1} is the number of additional reminders.</comment>
+  </data>
+  <data name="NotifyNameSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="NotifyTimedDate" xml:space="preserve">
+    <value>{0:M月d日 ddd}, {0:t}</value>
+  </data>
+  <data name="NoUnsyncedChangesOrConflicts" xml:space="preserve">
+    <value>没有未同步的更改或冲突。</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>没有更新的稳定版本可用。</value>
+  </data>
+  <data name="OpenAddressInBrowser" xml:space="preserve">
+    <value>在浏览器中打开此地址：{0}</value>
+  </data>
+  <data name="OpenDiagnosticLogFolderButton.Content" xml:space="preserve">
+    <value>打开诊断日志文件夹</value>
+  </data>
+  <data name="OpenFolderInExplorer" xml:space="preserve">
+    <value>在 File Explorer 中打开此文件夹：{0}</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>查看发布版本</value>
+  </data>
+  <data name="OpenYourBrowser" xml:space="preserve">
+    <value>打开浏览器</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>橙子</value>
+  </data>
+  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
+    <value>或输入您的账号进行短信验证</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>调整提醒详细信息的大小</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>拖动以调整大小。在任一边缘，选择任务都会打开全角详细信息。双击或按 Home 键自动调整大小。箭头键调整大小。</value>
+  </data>
+  <data name="PasswordBox.Header" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="PendingChangesOrConflictMany" xml:space="preserve">
+    <value>{0} 未同步的更改或冲突</value>
+  </data>
+  <data name="PendingChangesOrConflictOne" xml:space="preserve">
+    <value>{0} 未同步的更改或冲突</value>
+  </data>
+  <data name="PendingICloudSync" xml:space="preserve">
+    <value>等待同步到 iCloud。</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>粉色的</value>
+  </data>
+  <data name="PreferredDetailsWidth" xml:space="preserve">
+    <value>首选细节宽度 (%)</value>
+  </data>
+  <data name="PreparingDownload" xml:space="preserve">
+    <value>正在准备下载...</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="PriorityRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="PrivacyPolicyHyperlinkButton.Content" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="PrivacyPolicyMissing" xml:space="preserve">
+    <value>缺少捆绑的隐私政策。</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>紫色的</value>
+  </data>
+  <data name="QueuedChangeCountMany" xml:space="preserve">
+    <value>{0} 排队更改</value>
+  </data>
+  <data name="QueuedChangeCountOne" xml:space="preserve">
+    <value>{0} 排队更改</value>
+  </data>
+  <data name="QueuedChangesReviewDescription" xml:space="preserve">
+    <value>{0} 排队的更改或冲突。在丢弃任何内容之前检查受影响的任务。</value>
+  </data>
+  <data name="RecoveryPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · 恢复预览</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>红色的</value>
+  </data>
+  <data name="RefreshList" xml:space="preserve">
+    <value>刷新列表</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>重新加载</value>
+  </data>
+  <data name="Reminder" xml:space="preserve">
+    <value>提醒事项</value>
+  </data>
+  <data name="ReminderCountMany" xml:space="preserve">
+    <value>{0:N0} 提醒</value>
+  </data>
+  <data name="ReminderCountOne" xml:space="preserve">
+    <value>{0} 提醒</value>
+  </data>
+  <data name="ReminderListEmptyDescription" xml:space="preserve">
+    <value>每当您需要时添加提醒。</value>
+  </data>
+  <data name="ReminderMetadataSeparator" xml:space="preserve">
+    <value>  ·  </value>
+  </data>
+  <data name="ReminderTitle" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Reminders" xml:space="preserve">
+    <value>提醒事项</value>
+  </data>
+  <data name="RemindersAppearWhenCompleted" xml:space="preserve">
+    <value>完成后，提醒将出现在此处。</value>
+  </data>
+  <data name="RemindersAppearWhenDeleted" xml:space="preserve">
+    <value>当您删除它们时，提醒将出现在此处。</value>
+  </data>
+  <data name="ReminderSavedRefreshFailed" xml:space="preserve">
+    <value>已保存提醒；刷新失败</value>
+  </data>
+  <data name="ReminderSectionAfternoon" xml:space="preserve">
+    <value>下午</value>
+  </data>
+  <data name="ReminderSectionAllDay" xml:space="preserve">
+    <value>全天</value>
+  </data>
+  <data name="ReminderSectionEvening" xml:space="preserve">
+    <value>晚上</value>
+  </data>
+  <data name="ReminderSectionLater" xml:space="preserve">
+    <value>之后</value>
+  </data>
+  <data name="ReminderSectionMorning" xml:space="preserve">
+    <value>早晨</value>
+  </data>
+  <data name="ReminderSectionNextMonth" xml:space="preserve">
+    <value>下个月</value>
+  </data>
+  <data name="ReminderSectionNextWeek" xml:space="preserve">
+    <value>下周</value>
+  </data>
+  <data name="ReminderSectionNextYear" xml:space="preserve">
+    <value>明年</value>
+  </data>
+  <data name="ReminderSectionNoDate" xml:space="preserve">
+    <value>无日期</value>
+  </data>
+  <data name="ReminderSectionOverdue" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="ReminderSectionThisMonth" xml:space="preserve">
+    <value>本月</value>
+  </data>
+  <data name="ReminderSectionThisWeek" xml:space="preserve">
+    <value>本星期</value>
+  </data>
+  <data name="ReminderSectionThisYear" xml:space="preserve">
+    <value>今年</value>
+  </data>
+  <data name="ReminderSectionToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="ReminderSectionTomorrow" xml:space="preserve">
+    <value>明天</value>
+  </data>
+  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reminders for Windows 图标</value>
+  </data>
+  <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="RemindersStayOnThisPC" xml:space="preserve">
+    <value>提醒事项保留在此电脑上。</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>重复</value>
+  </data>
+  <data name="RepeatEveryDays" xml:space="preserve">
+    <value>每 {0} 天</value>
+  </data>
+  <data name="RepeatEveryIntervals" xml:space="preserve">
+    <value>每 {0} 间隔</value>
+  </data>
+  <data name="RepeatEveryMonths" xml:space="preserve">
+    <value>每 {0} 个月</value>
+  </data>
+  <data name="RepeatEveryWeeks" xml:space="preserve">
+    <value>每 {0} 周</value>
+  </data>
+  <data name="RepeatEveryYears" xml:space="preserve">
+    <value>每 {0} 年</value>
+  </data>
+  <data name="RepeatNeedsDueDate" xml:space="preserve">
+    <value>设置重复的截止日期。</value>
+  </data>
+  <data name="Repeats" xml:space="preserve">
+    <value>重复</value>
+  </data>
+  <data name="ResendCode.Content" xml:space="preserve">
+    <value>发送新代码</value>
+  </data>
+  <data name="ResolveConflictDescription" xml:space="preserve">
+    <value>保留在此电脑上编辑的版本，还是当前的 iCloud 版本？</value>
+  </data>
+  <data name="ResolveSyncConflict" xml:space="preserve">
+    <value>解决同步冲突</value>
+  </data>
+  <data name="RestartSignIn.Content" xml:space="preserve">
+    <value>开始新的登录</value>
+  </data>
+  <data name="RestoringSelectedReminders" xml:space="preserve">
+    <value>恢复选定的提醒</value>
+  </data>
+  <data name="ReturnToReminders" xml:space="preserve">
+    <value>返回提醒</value>
+  </data>
+  <data name="ReturnToSignIn" xml:space="preserve">
+    <value>返回登录</value>
+  </data>
+  <data name="ReviewICloudSetupButton.Content" xml:space="preserve">
+    <value>检查 iCloud 设置</value>
+  </data>
+  <data name="ReviewSyncSettings" xml:space="preserve">
+    <value>查看同步设置</value>
+  </data>
+  <data name="SampleData" xml:space="preserve">
+    <value>样本数据</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>保存更改</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>保存更改</value>
+  </data>
+  <data name="SaveTaskChanges" xml:space="preserve">
+    <value>保存任务更改吗？</value>
+  </data>
+  <data name="SaveYourChangesFirst" xml:space="preserve">
+    <value>首先保存您的更改</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>日程</value>
+  </data>
+  <data name="ScheduleTextBlock.Text" xml:space="preserve">
+    <value>日程</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>学校</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索提醒事项</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>搜索提醒事项</value>
+  </data>
+  <data name="SearchEmptyDescription" xml:space="preserve">
+    <value>尝试其他搜索或清除搜索字段。</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
+    <value>选择提醒事项</value>
+  </data>
+  <data name="SelectedChangesDiscarded" xml:space="preserve">
+    <value>放弃选定的更改</value>
+  </data>
+  <data name="SetADueDate" xml:space="preserve">
+    <value>设定截止日期</value>
+  </data>
+  <data name="SetDueDate" xml:space="preserve">
+    <value>设定截止日期</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
+    <value>设置和存储</value>
+  </data>
+  <data name="SettingsCategories" xml:space="preserve">
+    <value>设置类别</value>
+  </data>
+  <data name="SettingsCategory" xml:space="preserve">
+    <value>设置类别</value>
+  </data>
+  <data name="SetupAndHelp" xml:space="preserve">
+    <value>设置和帮助</value>
+  </data>
+  <data name="SetupBack.Content" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="SetupDataProtectionDetails" xml:space="preserve">
+    <value>在 Mac 上，打开系统设置 → 您的姓名 → iCloud → 高级数据保护。如果它已打开，请先查看 Apple 的指南，然后再选择是否将其关闭。</value>
+  </data>
+  <data name="SetupDataProtectionDetailsHeading" xml:space="preserve">
+    <value>苹果电脑使用说明</value>
+  </data>
+  <data name="SetupDataProtectionInstructions" xml:space="preserve">
+    <value>在 iPhone 或 iPad 上
+设置 → 您的姓名 → iCloud → 高级数据保护</value>
+  </data>
+  <data name="SetupDataProtectionLink" xml:space="preserve">
+    <value>阅读 Apple 的保护指南</value>
+  </data>
+  <data name="SetupDataProtectionNote" xml:space="preserve">
+    <value>关闭此功能会更改整个 iCloud 帐户的加密保护。您可以保持打开状态并使用 Apple 的提醒功能。</value>
+  </data>
+  <data name="SetupDataProtectionSummary" xml:space="preserve">
+    <value>此应用程序当前需要关闭高级数据保护。</value>
+  </data>
+  <data name="SetupDataProtectionTitle" xml:space="preserve">
+    <value>检查高级数据保护</value>
+  </data>
+  <data name="SetupDemo.Content" xml:space="preserve">
+    <value>尝试样本数据</value>
+  </data>
+  <data name="SetupGuideHeading.Text" xml:space="preserve">
+    <value>iCloud 设置</value>
+  </data>
+  <data name="SetupHelpLink.Content" xml:space="preserve">
+    <value>iCloud 设置和故障排除</value>
+  </data>
+  <data name="SetupImportantNote.Title" xml:space="preserve">
+    <value>在你改变这个之前</value>
+  </data>
+  <data name="SetupNext.Content" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="SetupRemindersDetails" xml:space="preserve">
+    <value>在 Mac 上，打开系统设置 → 您的姓名 → iCloud，然后启用“提醒”。如果您之前没有使用过 iCloud 提醒，请在 Apple 提醒应用程序的 iCloud 部分创建一个列表。</value>
+  </data>
+  <data name="SetupRemindersDetailsHeading" xml:space="preserve">
+    <value>Mac 和帐户详细信息</value>
+  </data>
+  <data name="SetupRemindersInstructions" xml:space="preserve">
+    <value>在 iPhone 或 iPad 上
+设置 → 您的姓名 → iCloud → 查看全部（或显示全部）
+打开提醒。</value>
+  </data>
+  <data name="SetupRemindersLink" xml:space="preserve">
+    <value>打开 iCloud 提醒</value>
+  </data>
+  <data name="SetupRemindersNote" xml:space="preserve">
+    <value>使用您的常规 Apple 帐户密码登录。应用程序专用密码不适用于此应用程序。</value>
+  </data>
+  <data name="SetupRemindersSummary" xml:space="preserve">
+    <value>使用保存提醒列表的 Apple 帐户。</value>
+  </data>
+  <data name="SetupRemindersTitle" xml:space="preserve">
+    <value>打开 iCloud 提醒</value>
+  </data>
+  <data name="SetupReturn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>关闭设置</value>
+  </data>
+  <data name="SetupStepCount" xml:space="preserve">
+    <value>{1} 的步骤 {0}</value>
+    <comment>{0} current step, {1} total steps.</comment>
+  </data>
+  <data name="SetupSupportActions.Header" xml:space="preserve">
+    <value>获取有关此错误的帮助</value>
+  </data>
+  <data name="SetupVerificationDetails" xml:space="preserve">
+    <value>在 Apple 设备上打开“设置”→“您的姓名”→“登录和安全”→“双因素身份验证”。启用双因素身份验证并检查受信任的电话号码是否可以接收短信。您还可以通过 account.apple.com 管理可信号码。</value>
+  </data>
+  <data name="SetupVerificationDetailsHeading" xml:space="preserve">
+    <value>验证选项</value>
+  </data>
+  <data name="SetupVerificationInstructions" xml:space="preserve">
+    <value>将值得信赖的 Apple 设备或手机放在附近。
+您在登录时将选择一种验证方法。</value>
+  </data>
+  <data name="SetupVerificationLink" xml:space="preserve">
+    <value>管理您的苹果帐户</value>
+  </data>
+  <data name="SetupVerificationNote" xml:space="preserve">
+    <value>选择“使用 Apple 设备登录”以使用 Apple 的设备提示，然后在出现提示时选择“信任”。对于本机文本验证，请使用最近短信中的六位数字。您的可信会话会在此 PC 上记住，直到 Apple 过期或撤销为止。</value>
+  </data>
+  <data name="SetupVerificationSummary" xml:space="preserve">
+    <value>使用 Apple 设备或短信进行验证。</value>
+  </data>
+  <data name="SetupVerificationTitle" xml:space="preserve">
+    <value>选择验证</value>
+  </data>
+  <data name="SetupVerifyListsDetails" xml:space="preserve">
+    <value>使用下面的链接打开 iCloud 提醒。完成所有帐户设置并接受 Apple 显示的任何更新的 iCloud 条款。确认您的 iCloud 列表出现，然后返回此处登录。在附近保留受信任的 Apple 设备或手机以进行验证。</value>
+  </data>
+  <data name="SetupVerifyListsDetailsHeading" xml:space="preserve">
+    <value>故障排除</value>
+  </data>
+  <data name="SetupVerifyListsInstructions" xml:space="preserve">
+    <value>打开下面的 iCloud 提醒并登录。
+接受任何更新的条款，然后检查您的列表是否显示。</value>
+  </data>
+  <data name="SetupVerifyListsLink" xml:space="preserve">
+    <value>打开 iCloud 提醒</value>
+  </data>
+  <data name="SetupVerifyListsNote" xml:space="preserve">
+    <value>如果浏览器可以工作但此应用程序失败，请查看确切的错误和设置指南。该应用程序无法检查这些帐户设置，因此仅登录失败并不能证明是错误的。故障排除还允许您打开诊断日志文件夹。</value>
+  </data>
+  <data name="SetupVerifyListsSummary" xml:space="preserve">
+    <value>确保您的提醒在 iCloud.com 上可用。</value>
+  </data>
+  <data name="SetupVerifyListsTitle" xml:space="preserve">
+    <value>检查你的清单</value>
+  </data>
+  <data name="SetupWebAccessDetails" xml:space="preserve">
+    <value>在 Apple 设备的 iCloud 设置中，打开“访问网络上的 iCloud 数据”。在较新版本上，在这些设置中打开 iCloud.com（或 iCloud.com 上的数据访问），然后启用“允许数据访问”。</value>
+  </data>
+  <data name="SetupWebAccessDetailsHeading" xml:space="preserve">
+    <value>其他设置标签</value>
+  </data>
+  <data name="SetupWebAccessInstructions" xml:space="preserve">
+    <value>在 Apple 设备的 iCloud 设置中，打开“访问网络上的 iCloud 数据”。</value>
+  </data>
+  <data name="SetupWebAccessLink" xml:space="preserve">
+    <value>阅读 Apple 的网络访问指南</value>
+  </data>
+  <data name="SetupWebAccessNote" xml:space="preserve">
+    <value>高级数据保护通常会关闭 Web 访问。即使在更改高级数据保护之后，也要单独检查 Web 访问。如果浏览器访问要求额外的设备批准，则此应用程序不会处理该批准流程。</value>
+  </data>
+  <data name="SetupWebAccessSummary" xml:space="preserve">
+    <value>让此应用程序通过 iCloud 的网络服务向您发出提醒。</value>
+  </data>
+  <data name="SetupWebAccessTitle" xml:space="preserve">
+    <value>允许网络访问</value>
+  </data>
+  <data name="ShareTheErrorAndAppTextBlock.Text" xml:space="preserve">
+    <value>与支持人员分享错误和 app.log。不要发送密码或验证码。</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>购物</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>显示已完成的提醒事项</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>显示已完成的提醒事项</value>
+  </data>
+  <data name="ShowCompleted.OffContent" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="ShowCompleted.OnContent" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="SidebarLastSynced" xml:space="preserve">
+    <value>已同步 {0:t}</value>
+  </data>
+  <data name="SidebarListAccessibleName" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="SidebarLocalAccount" xml:space="preserve">
+    <value>本地帐户 · iCloud 同步已关闭</value>
+  </data>
+  <data name="SidebarNeverSynced" xml:space="preserve">
+    <value>尚未同步</value>
+  </data>
+  <data name="SidebarPendingSync" xml:space="preserve">
+    <value>{0} · {1} 待处理</value>
+  </data>
+  <data name="SidebarReadyToSync" xml:space="preserve">
+    <value>已准备好同步</value>
+  </data>
+  <data name="SidebarSampleData" xml:space="preserve">
+    <value>示例数据 · 无 iCloud 连接</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>已登录</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="SignInCodeAcceptedNext" xml:space="preserve">
+    <value>该代码已被接受。检查此帐户是否可以在 iCloud.com 上打开提醒并在那里完成所有帐户设置或更新条款。检查网络访问，然后尝试重新登录。</value>
+  </data>
+  <data name="SignInCodeAcceptedTitle" xml:space="preserve">
+    <value>代码已接受；账户登录失败</value>
+  </data>
+  <data name="SignInDeliveryNext" xml:space="preserve">
+    <value>检查您信任的电话号码是否可以接收短信，然后重试。如果收到短信但验证仍然失败，请查看设置指南。</value>
+  </data>
+  <data name="SignInDeliveryTitle" xml:space="preserve">
+    <value>无法请求验证码</value>
+  </data>
+  <data name="SignInErrorCopied" xml:space="preserve">
+    <value>复制错误</value>
+  </data>
+  <data name="SignInErrorCopiedDescription" xml:space="preserve">
+    <value>将其粘贴到您的支持消息中。您还可以附加诊断日志文件夹中的 app.log。</value>
+  </data>
+  <data name="SignInErrorCopyFailedDescription" xml:space="preserve">
+    <value>选择并复制错误消息，或使用诊断日志文件夹中的 app.log。</value>
+  </data>
+  <data name="SignInFailureDetails" xml:space="preserve">
+    <value>{0}
+
+{1}</value>
+    <comment>{0} error reason. {1} troubleshooting instructions.</comment>
+  </data>
+  <data name="SigningIn" xml:space="preserve">
+    <value>正在登录...</value>
+  </data>
+  <data name="SigningOut" xml:space="preserve">
+    <value>正在退出…</value>
+  </data>
+  <data name="SigningYouBackIn" xml:space="preserve">
+    <value>正在为您重新登录...</value>
+  </data>
+  <data name="SignInMissingPhoneNext" xml:space="preserve">
+    <value>在 Apple 的登录页面上选择使用 Apple 设备验证来完成，或在 Apple 帐户设置中添加可以接收短信的受信任电话号码。</value>
+  </data>
+  <data name="SignInMissingPhoneTitle" xml:space="preserve">
+    <value>需要一个可信的电话号码</value>
+  </data>
+  <data name="SignInNeeded" xml:space="preserve">
+    <value>需要登录</value>
+  </data>
+  <data name="SignInNetworkNext" xml:space="preserve">
+    <value>检查您的互联网连接，然后重试。如果 iCloud.com 可以工作，但此应用程序仍然失败，请查看设置指南并打开诊断日志文件夹。此错误并不能确认您的密码或帐户设置有误。</value>
+  </data>
+  <data name="SignInNetworkTitle" xml:space="preserve">
+    <value>无法完成与 iCloud 的连接</value>
+  </data>
+  <data name="SignInReasonUnknown" xml:space="preserve">
+    <value>登录未完成。</value>
+  </data>
+  <data name="SignInReasonWithHttpStatus" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} error reason. {1} HTTP status, such as HTTP 503.</comment>
+  </data>
+  <data name="SignInRejectedNext" xml:space="preserve">
+    <value>检查 iCloud.com 上的 Apple 帐户和常规密码。验证会话也可能已过期；如果需要，开始新的登录。重试之前请检查帐户设置。</value>
+  </data>
+  <data name="SignInRejectedTitle" xml:space="preserve">
+    <value>Apple 拒绝了这次登录尝试</value>
+  </data>
+  <data name="SignInRequestTimedOut" xml:space="preserve">
+    <value>iCloud 请求超时。请再试一次。</value>
+  </data>
+  <data name="SignInTermsNext" xml:space="preserve">
+    <value>使用同一帐户打开 iCloud.com，查看并接受 Apple 的更新条款，然后再次登录。</value>
+  </data>
+  <data name="SignInTermsTitle" xml:space="preserve">
+    <value>更新的iCloud术语需要注意</value>
+  </data>
+  <data name="SignInTestWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · 登录测试</value>
+  </data>
+  <data name="SignInToICloud" xml:space="preserve">
+    <value>登录 iCloud</value>
+  </data>
+  <data name="SignInToResumeSyncing" xml:space="preserve">
+    <value>登录以恢复同步</value>
+  </data>
+  <data name="SignInUnknownNext" xml:space="preserve">
+    <value>该应用程序无法确定确切原因。检查 iCloud.com 中的同一帐户，查看设置指南，如果问题仍然存在，请使用诊断日志。</value>
+  </data>
+  <data name="SignInUnknownTitle" xml:space="preserve">
+    <value>登录未完成</value>
+  </data>
+  <data name="SignInVerificationNext" xml:space="preserve">
+    <value>对于文本验证，请输入最近短信中的六位数字。要使用其他 Apple 设备的代码，请选择使用 Apple 设备验证并在 Apple 页面上完成。如果验证仍然失败，请查看设置指南。</value>
+  </data>
+  <data name="SignInVerificationTitle" xml:space="preserve">
+    <value>验证未完成</value>
+  </data>
+  <data name="SignInWithTextVerificationButton.Content" xml:space="preserve">
+    <value>使用短信验证登录</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="SignOutDescription" xml:space="preserve">
+    <value>在此电脑上注销。下载的提醒和排队的编辑将一直保留，直到您重新登录或清除缓存。</value>
+  </data>
+  <data name="SignOutUnsavedChangesWarning" xml:space="preserve">
+    <value>打开提醒中的更改尚未保存。</value>
+  </data>
+  <data name="SignOutWithoutSaving" xml:space="preserve">
+    <value>退出而不保存？</value>
+  </data>
+  <data name="SizePanesAutomaticallyMenuFlyoutItem.Text" xml:space="preserve">
+    <value>自动调整窗格大小</value>
+  </data>
+  <data name="SomeChangesHaventSynced" xml:space="preserve">
+    <value>部分更改尚未同步</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>排序提醒事项</value>
+  </data>
+  <data name="Star" xml:space="preserve">
+    <value>星星</value>
+  </data>
+  <data name="SubtaskOf" xml:space="preserve">
+    <value>{0} 的子任务</value>
+  </data>
+  <data name="SyncConflict" xml:space="preserve">
+    <value>同步冲突</value>
+  </data>
+  <data name="SyncConflictCountMany" xml:space="preserve">
+    <value>{0} 同步冲突</value>
+  </data>
+  <data name="SyncConflictCountOne" xml:space="preserve">
+    <value>1 同步冲突</value>
+  </data>
+  <data name="SyncConflictDescription" xml:space="preserve">
+    <value>此提醒在 iCloud 中也发生了变化。打开同步冲突以选择要保留的版本。</value>
+  </data>
+  <data name="SyncDownloadPreview" xml:space="preserve">
+    <value>下载提醒、列表、标签和重复时间表...</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>同步失败</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>正在同步</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>同步间隔</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>立即同步</value>
+  </data>
+  <data name="SyncNowNavigationViewItem.Content" xml:space="preserve">
+    <value>立即同步</value>
+  </data>
+  <data name="SyncProgressDownloadingAll" xml:space="preserve">
+    <value>正在下载提醒、列表、标签和重复时间表...</value>
+  </data>
+  <data name="SyncProgressDownloadingChanges" xml:space="preserve">
+    <value>正在下载更改的提醒...</value>
+  </data>
+  <data name="SyncProgressFallback" xml:space="preserve">
+    <value>正在处理 {0}...</value>
+  </data>
+  <data name="SyncProgressFallbackReminders" xml:space="preserve">
+    <value>处理提醒...</value>
+  </data>
+  <data name="SyncProgressUploading" xml:space="preserve">
+    <value>正在上传排队的更改...</value>
+  </data>
+  <data name="SyncRequestedNotice" xml:space="preserve">
+    <value>已请求同步。更改将在后台检查。</value>
+  </data>
+  <data name="SyncServiceNotRunning" xml:space="preserve">
+    <value>同步服务未运行。</value>
+  </data>
+  <data name="SyncServiceStarting" xml:space="preserve">
+    <value>启动同步服务...</value>
+  </data>
+  <data name="SyncServiceUnavailable" xml:space="preserve">
+    <value>同步服务不可用。</value>
+  </data>
+  <data name="SyncSettingsDescription" xml:space="preserve">
+    <value>让您的提醒保持最新并从同步问题中恢复。</value>
+  </data>
+  <data name="SyncStorage" xml:space="preserve">
+    <value>同步和存储</value>
+  </data>
+  <data name="SyncWarningConflictDescription" xml:space="preserve">
+    <value>查看同步冲突以选择要保留的版本。</value>
+  </data>
+  <data name="SyncWarningRejectedChangeDescription" xml:space="preserve">
+    <value>iCloud 拒绝了排队的更改。您的编辑将保存在此电脑上。查看同步和存储了解详细信息。</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="TagsTextBlock.Text" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务动作</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>任务动作</value>
+  </data>
+  <data name="TaskDetailsTextBlock.Text" xml:space="preserve">
+    <value>任务详情</value>
+  </data>
+  <data name="TaskSavedRefreshFailed" xml:space="preserve">
+    <value>任务已保存；刷新失败</value>
+  </data>
+  <data name="TaskTitle" xml:space="preserve">
+    <value>任务标题</value>
+  </data>
+  <data name="TextCode.Content" xml:space="preserve">
+    <value>发短信给我一个代码</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="ThisPCRemembersYourTrustedSessionTextBlock.Text" xml:space="preserve">
+    <value>这台电脑会记住您的信任会话。 Apple 有时可能会要求再次验证。</value>
+  </data>
+  <data name="ThisSamplePreviewCannotDiscardReminders" xml:space="preserve">
+    <value>此示例预览无法丢弃提醒。</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="TitleRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="TodayNavigationViewItem.Content" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>旅行</value>
+  </data>
+  <data name="TryAgainShortly" xml:space="preserve">
+    <value>稍后再试一次。</value>
+  </data>
+  <data name="UnsyncedChanges" xml:space="preserve">
+    <value>未同步的更改</value>
+  </data>
+  <data name="UnsyncedRemindersToDiscard" xml:space="preserve">
+    <value>要丢弃的未同步提醒</value>
+  </data>
+  <data name="UnsyncedSummarySeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="UntitledReminder" xml:space="preserve">
+    <value>无标题提醒</value>
+  </data>
+  <data name="UpcomingNavigationViewItem.Content" xml:space="preserve">
+    <value>即将到期</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Reminders for Windows {0} 可用</value>
+  </data>
+  <data name="UpdateButton.Content" xml:space="preserve">
+    <value>安装并重启</value>
+  </data>
+  <data name="UpdateCheckInProgress" xml:space="preserve">
+    <value>更新检查已在运行</value>
+  </data>
+  <data name="UpdateCheckTimedOut" xml:space="preserve">
+    <value>更新检查花费的时间太长。请再试一次。</value>
+  </data>
+  <data name="UpdatedICloudTerms" xml:space="preserve">
+    <value>更新了 iCloud 条款</value>
+  </data>
+  <data name="UpdateDownloadProgress" xml:space="preserve">
+    <value>{0:F0}% 下载</value>
+  </data>
+  <data name="UpdateInstallConfirmation" xml:space="preserve">
+    <value>Reminders for Windows 将在安装更新时关闭，然后重新打开。首先保存所有未完成的提醒编辑。</value>
+  </data>
+  <data name="UpdateInstallDescription" xml:space="preserve">
+    <value>安装更新并在准备好后重新启动。您的提醒和登录信息将被保留。</value>
+  </data>
+  <data name="UpdateReleaseLinkDescription" xml:space="preserve">
+    <value>从 GitHub 下载此便携式或打包版本的新版本。</value>
+  </data>
+  <data name="UploadFailed" xml:space="preserve">
+    <value>上传失败</value>
+  </data>
+  <data name="UploadRetryDescription" xml:space="preserve">
+    <value>您的编辑将保存在本地并将重试。</value>
+  </data>
+  <data name="UseAppleDeviceVerificationHyperlinkButton.Content" xml:space="preserve">
+    <value>使用 Apple 设备验证</value>
+  </data>
+  <data name="UseICloudListColor" xml:space="preserve">
+    <value>使用 iCloud 列表颜色</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>验证码</value>
+  </data>
+  <data name="VerifyCode.Content" xml:space="preserve">
+    <value>验证</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="ViewSourceOnGitHub" xml:space="preserve">
+    <value>在 GitHub 上查看源代码</value>
+  </data>
+  <data name="ViewTitle.Text" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="WaitingToSync" xml:space="preserve">
+    <value>等待同步</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>每周</value>
+  </data>
+  <data name="WeeklyComboBoxItem.Content" xml:space="preserve">
+    <value>每周</value>
+  </data>
+  <data name="WindowsInterfaceStyle" xml:space="preserve">
+    <value>Windows（原版）</value>
+  </data>
+  <data name="Work" xml:space="preserve">
+    <value>工作</value>
+  </data>
+  <data name="Yearly" xml:space="preserve">
+    <value>每年</value>
+  </data>
+  <data name="YearlyComboBoxItem.Content" xml:space="preserve">
+    <value>每年</value>
+  </data>
+  <data name="YoureSignedOut" xml:space="preserve">
+    <value>您已退出</value>
+  </data>
+  <data name="YoureUpToDate" xml:space="preserve">
+    <value>你是最新的</value>
+  </data>
+  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
+    <value>您在家中通过 Windows 进行 iCloud 提醒。</value>
+  </data>
+  <data name="WelcomeHeading.Text" xml:space="preserve"><value>欢迎使用提醒事项</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>您在 Windows 上的 iCloud 提醒。首先，我们将检查您的 iCloud 设置，然后您就可以登录。</value></data>
+  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>您的 iCloud 列表</value></data>
+  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>查看并更新 Apple 设备上的提醒。</value></data>
+  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>今天和即将到来的</value></data>
+  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>查看今天到期或接下来到期的内容。</value></data>
+  <data name="WelcomeOfflineTitle.Text" xml:space="preserve"><value>离线访问</value></data>
+  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>离线使用下载的提醒。重新连接时更改同步。</value></data>
+  <data name="WelcomeContinue.Content" xml:space="preserve"><value>开始使用</value></data>
+  <data name="WelcomeDemo.Content" xml:space="preserve"><value>尝试使用示例提醒</value></data>
+  <data name="WelcomePrivacy.Content" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="ReplayAppTour" xml:space="preserve"><value>浏览应用程序</value></data>
+  <data name="ReplayAppTourDescription" xml:space="preserve"><value>主要控件的快速指南。您可以跳过它或随时重播。</value></data>
+  <data name="GettingStarted" xml:space="preserve"><value>入门</value></data>
+  <data name="TourStepCount" xml:space="preserve"><value>{1} 的 {0}</value></data>
+  <data name="TourBack.Content" xml:space="preserve"><value>返回</value></data>
+  <data name="TourFinish" xml:space="preserve"><value>完成</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>跳过导览</value></data>
+  <data name="TourNavigationTitle" xml:space="preserve"><value>您的清单</value></data>
+  <data name="TourNavigationDescription" xml:space="preserve"><value>使用侧边栏在 iCloud 列表、今天、即将到来和全部之间切换。</value></data>
+  <data name="TourNavigationHint" xml:space="preserve"><value>侧边栏按钮显示或隐藏您的列表。</value></data>
+  <data name="TourSearchTitle" xml:space="preserve"><value>搜索提醒事项</value></data>
+  <data name="TourSearchDescription" xml:space="preserve"><value>在当前视图中搜索标题和注释。选择全部以在列表中搜索。</value></data>
+  <data name="TourSearchHint" xml:space="preserve"><value>快捷方式：Ctrl+F</value></data>
+  <data name="TourAddTitle" xml:space="preserve"><value>添加提醒</value></data>
+  <data name="TourAddDescription" xml:space="preserve"><value>使用加号按钮添加提醒。选择一个列表并输入标题。日期和其他详细信息是可选的。</value></data>
+  <data name="TourAddHint" xml:space="preserve"><value>快捷方式：Ctrl+N</value></data>
+  <data name="TourDetailsTitle" xml:space="preserve"><value>编辑提醒</value></data>
+  <data name="TourDetailsDescription" xml:space="preserve"><value>选择一个提醒来编辑其注释、截止日期、重复计划或子任务。完成后保存。</value></data>
+  <data name="TourDetailsHint" xml:space="preserve"><value>在狭窄的窗口中，使用“返回”返回到列表。</value></data>
+  <data name="TourCompleteTitle" xml:space="preserve"><value>完成提醒</value></data>
+  <data name="TourCompleteDescription" xml:space="preserve"><value>检查提醒旁边的圆圈以将其标记为已完成。使用“显示已完成”或“已完成”视图再次查找它。</value></data>
+  <data name="TourCompleteHint" xml:space="preserve"><value>取消选中圆圈以将其标记为不完整。</value></data>
+  <data name="TourSyncTitle" xml:space="preserve"><value>同步和设置</value></data>
+  <data name="TourSyncDescription" xml:space="preserve"><value>在线时自动更改同步。打开“设置”以调整外观、通知和同步，或重播此游览。</value></data>
+  <data name="TourSyncHint" xml:space="preserve"><value>快捷方式：Ctrl+,</value></data>
+  <data name="TourSyncDemoDescription" xml:space="preserve"><value>示例提醒保留在此电脑上，不会同步到 iCloud。打开“设置”以留下示例数据或重播此游览。</value></data>
+</root>

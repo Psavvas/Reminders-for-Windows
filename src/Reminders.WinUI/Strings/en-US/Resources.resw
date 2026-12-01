@@ -192,6 +192,16 @@
   <data name="AppTitle" xml:space="preserve">
     <value>Reminders for Windows</value>
   </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>App language</value>
+    <comment>Label for the setting that selects the application's display language.</comment>
+  </data>
+  <data name="AppLanguageMatchWindows" xml:space="preserve">
+    <value>Use Windows language</value>
+  </data>
+  <data name="AppLanguageRestartDescription" xml:space="preserve">
+    <value>The language changes the next time you open the app.</value>
+  </data>
   <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Sort reminders</value>
   </data>

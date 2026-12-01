@@ -108,7 +108,8 @@ public sealed partial class MainWindow
     {
         if (args.Key is VirtualKey.Left or VirtualKey.Right)
         {
-            ResizeDetails(args.Key == VirtualKey.Left ? -24 : 24);
+            var towardLeadingEdge = args.Key == (Root.FlowDirection == FlowDirection.RightToLeft ? VirtualKey.Right : VirtualKey.Left);
+            ResizeDetails(towardLeadingEdge ? -24 : 24);
             SaveUiPreferences(); args.Handled = true;
         }
         else if (args.Key == VirtualKey.Home) { UseAutomaticPaneSizing(); args.Handled = true; }
