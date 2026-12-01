@@ -70,6 +70,11 @@ internal static class EnglishUiResourceChecks
             .SetEquals(UiLanguages.Options.Select(option => option.Tag)), "language selector matches General Translation locales");
         check(UiLanguages.Normalize("zh-cn") == "zh-CN" && UiLanguages.Normalize("invalid-language") == "",
             "language preference normalizes saved locale and falls back to Windows when unavailable");
+        check(UiLanguages.ResolvePreference(null, "de-DE") == "de-DE", "first run uses the installer language");
+        check(UiLanguages.ResolvePreference("it-IT", "de-DE") == "de-DE", "installer language replaces an unavailable preference");
+        check(UiLanguages.ResolvePreference("en-US", "de-DE") == "en-US", "English remains available after slim installation");
+        check(UiLanguages.ResolvePreference("", "de-DE") == "", "explicit Windows language preference survives an upgrade");
+        check(UiLanguages.ResolvePreference("it-it", "") == "it-IT", "full installation accepts every bundled language");
         check(targetLocales.SetEquals(catalogLocales), "General Translation targets match the localized catalogs");
 
         var manifest = Load("Package.appxmanifest").Root!;

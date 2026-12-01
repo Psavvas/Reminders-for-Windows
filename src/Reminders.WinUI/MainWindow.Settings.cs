@@ -87,7 +87,8 @@ public sealed partial class MainWindow
             var language = new ComboBox { Style = choiceStyle, SelectedValuePath = nameof(ComboBoxItem.Tag) };
             language.Items.Add(new ComboBoxItem { Content = L10n.Get("AppLanguageMatchWindows"), Tag = "" });
             foreach (var (tag, name) in UiLanguages.Options)
-                language.Items.Add(new ComboBoxItem { Content = name, Tag = tag, Language = tag });
+                if (UiPreferences.IsLanguageInstalled(tag))
+                    language.Items.Add(new ComboBoxItem { Content = name, Tag = tag, Language = tag });
             language.SelectedValue = savedLanguage;
             var theme = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("MatchWindows"), L10n.Get("Light"), L10n.Get("Dark") }, SelectedIndex = _settings.Text("theme", "system") switch { "light" => 1, "dark" => 2, _ => 0 } };
             var interfaceStyle = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("WindowsInterfaceStyle"), L10n.Get("AppleInterfaceStyle") }, SelectedIndex = IsAppleStyle ? 1 : 0 };

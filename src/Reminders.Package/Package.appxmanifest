@@ -21,6 +21,9 @@
     <Resource Language="pt-br" />
     <Resource Language="id-id" />
     <Resource Language="ur-pk" />
+    <Resource Language="el-gr" />
+    <Resource Language="de-de" />
+    <Resource Language="it-it" />
   </Resources>
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />

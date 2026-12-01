@@ -160,6 +160,10 @@ jobs:
       - name: Build installer
         run: .\scripts\build-installer.ps1 -Architecture ${{ matrix.architecture }} -SkipBuild
 
+      - name: Test installed language selection
+        if: matrix.architecture == 'x64'
+        run: .\scripts\test-installer-language.ps1 -InstallerPath dist-installer/Reminders-for-Windows-x64-Setup.exe -FullIndexPath dist-windows/Reminders.pri
+
       - name: Verify published artifacts
         run: |
           $arch = "${{ matrix.architecture }}"

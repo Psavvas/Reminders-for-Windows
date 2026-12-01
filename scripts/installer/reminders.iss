@@ -6,7 +6,7 @@
 ; chain in and no Windows App SDK dependency to install first.
 ;
 ; Driven by scripts/build-installer.ps1, which supplies AppVersion, Arch,
-; SourceDir, OutputDir and IconFile. Do not run ISCC against this file directly.
+; SourceDir, OutputDir, IconFile and LanguageDir. Do not run ISCC against this file directly.
 
 #ifndef AppVersion
   #error AppVersion must be supplied by build-installer.ps1
@@ -22,6 +22,9 @@
 #endif
 #ifndef IconFile
   #error IconFile must be supplied by build-installer.ps1
+#endif
+#ifndef LanguageDir
+  #error LanguageDir must be supplied by build-installer.ps1
 #endif
 
 [Setup]
@@ -85,8 +88,10 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "startup"; Description: "Start Reminders for Windows when I sign in"; GroupDescription: "Startup"; Flags: unchecked
 
 [Files]
-; Install the complete self-contained app, including the C# backend library.
-Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; The selected resource index is installed with the same name as the portable index.
+Source: "{#SourceDir}\*"; Excludes: "\Reminders.pri,\installed-language.txt"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#SourceDir}\Reminders.pri"; DestDir: "{app}"; Flags: ignoreversion; Check: InstallLanguage('all')
+#include AddBackslash(LanguageDir) + "language-files.iss"
 
 [InstallDelete]
 ; Remove only this app's old shortcuts when upgrading to the new display name.
@@ -113,6 +118,11 @@ Filename: "{app}\Reminders.exe"; Flags: nowait; Check: IsAppUpdate
 Filename: "{app}\installer-installation.txt"; Section: "Installation"; Key: "Type"; String: "InnoSetup"; Flags: uninsdeleteentry uninsdeletesectionifempty
 
 [Code]
+var
+  AppLanguagePage: TInputOptionWizardPage;
+  AppLanguageTags: TStringList;
+  RequestedAppLanguage: String;
+
 function IsAppUpdate: Boolean;
 var
   I: Integer;
@@ -121,6 +131,54 @@ begin
   for I := 1 to ParamCount do
     if CompareText(ParamStr(I), '/UPDATE') = 0 then
       Result := True;
+end;
+
+procedure AddAppLanguage(const Tag, DisplayName: String);
+begin
+  AppLanguageTags.Add(Tag);
+  AppLanguagePage.Add(DisplayName);
+end;
+
+function InstallLanguage(const Tag: String): Boolean;
+begin
+  Result := CompareText(AppLanguageTags[AppLanguagePage.SelectedValueIndex], Tag) = 0;
+end;
+
+procedure InitializeWizard;
+var
+  DefaultLanguage: String;
+  SelectedIndex: Integer;
+begin
+  AppLanguagePage := CreateInputOptionPage(wpSelectDir, 'App language',
+    'Choose which language files to install.',
+    'English is always included. Choose All languages to switch freely in the app.',
+    True, True);
+  AppLanguageTags := TStringList.Create;
+#include AddBackslash(LanguageDir) + "language-options.iss"
+  AddAppLanguage('all', 'All languages');
+
+  RequestedAppLanguage := Lowercase(ExpandConstant('{param:APPLANGUAGE|}'));
+  DefaultLanguage := GetPreviousData('AppLanguage', '');
+  if (DefaultLanguage = '') and IsAppUpdate then
+    DefaultLanguage := 'all';
+  if RequestedAppLanguage <> '' then
+    DefaultLanguage := RequestedAppLanguage;
+  SelectedIndex := AppLanguageTags.IndexOf(DefaultLanguage);
+  if SelectedIndex < 0 then
+    SelectedIndex := AppLanguageTags.IndexOf('en-us');
+  AppLanguagePage.SelectedValueIndex := SelectedIndex;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := '';
+  if (RequestedAppLanguage <> '') and (AppLanguageTags.IndexOf(RequestedAppLanguage) < 0) then
+    Result := 'Invalid /APPLANGUAGE value. Specify a supported language tag or all.';
+end;
+
+procedure RegisterPreviousData(PreviousDataKey: Integer);
+begin
+  SetPreviousData(PreviousDataKey, 'AppLanguage', AppLanguageTags[AppLanguagePage.SelectedValueIndex]);
 end;
 
 [UninstallDelete]

@@ -1,0 +1,75 @@
+param(
+    [Parameter(Mandatory)][string]$InstallerPath,
+    [Parameter(Mandatory)][string]$FullIndexPath
+)
+
+$ErrorActionPreference = 'Stop'
+$installer = (Resolve-Path -LiteralPath $InstallerPath).Path
+$fullIndex = Get-Item -LiteralPath $FullIndexPath
+$sdkRoot = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+$makePri = Get-ChildItem $sdkRoot -Recurse -Filter makepri.exe -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -match '\\x64\\makepri\.exe$' } |
+    Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
+if (-not $makePri) { throw 'MakePri.exe was not found in the installed Windows SDK.' }
+
+$uninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C4E1E2A-9F3B-4D5C-8A61-2B0E7F9C4A13}_is1'
+if (Test-Path "HKCU:\$uninstallKey" -PathType Container) {
+    throw 'Reminders is already installed. Run this check in a clean Windows user or VM.'
+}
+
+$temp = Join-Path ([IO.Path]::GetTempPath()) "reminders-installer-test-$([guid]::NewGuid().ToString('N'))"
+$install = Join-Path $temp 'app'
+$marker = Join-Path $install 'installed-language.txt'
+$index = Join-Path $install 'Reminders.pri'
+$dump = Join-Path $temp 'installed.pri.xml'
+$log = Join-Path $temp 'installer.log'
+$commonArgs = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/NOICONS', "/DIR=`"$install`"", "/LOG=`"$log`"")
+function Install([string[]]$extra) {
+    $setup = Start-Process -FilePath $installer -ArgumentList ($commonArgs + $extra) -PassThru -Wait
+    if ($setup.ExitCode -ne 0) {
+        if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 60 | Write-Host }
+        throw "Setup exited with code $($setup.ExitCode)."
+    }
+}
+
+try {
+    New-Item -ItemType Directory -Path $temp | Out-Null
+    Install @('/APPLANGUAGE=de-DE')
+    if ((Get-Content -LiteralPath $marker -Raw) -ne 'de-de') { throw 'Setup did not select German.' }
+    $slimSize = (Get-Item -LiteralPath $index).Length
+    if ($slimSize -ge $fullIndex.Length) { throw 'The German install did not reduce the index size.' }
+    $result = @(& $makePri.FullName dump /if $index /of $dump /dt detailed /o 2>&1)
+    if ($LASTEXITCODE -ne 0) { $result | Write-Host; throw 'Could not inspect the installed index.' }
+    [xml]$resources = Get-Content -LiteralPath $dump -Raw
+    $map = $resources.SelectSingleNode('//ResourceMap[@primary="true"]')
+    $appStrings = $map.SelectSingleNode("ResourceMapSubtree[@name='Resources']")
+    $languages = @($appStrings.SelectNodes(".//Candidate/QualifierSet/Qualifier[@name='Language']") |
+        ForEach-Object { $_.GetAttribute('value') } | Sort-Object -Unique)
+    if (($languages -join ',') -ne 'DE-DE,EN-US') {
+        throw "Expected German and English app strings. Found: $($languages -join ', ')."
+    }
+    foreach ($file in @('App.xbf', 'MainWindow.xbf')) {
+        if (-not $map.SelectSingleNode("ResourceMapSubtree[@name='Files']/NamedResource[@name='$file']/Candidate")) {
+            throw "The selected installer index is missing $file."
+        }
+    }
+
+    Install @()
+    if ((Get-Content -LiteralPath $marker -Raw) -ne 'de-de' -or (Get-Item -LiteralPath $index).Length -ne $slimSize) {
+        throw 'Silent upgrade did not retain the German installation.'
+    }
+
+    Install @('/APPLANGUAGE=all')
+    if ((Get-Content -LiteralPath $marker -Raw) -ne 'all' -or
+        (Get-FileHash -LiteralPath $index).Hash -ne (Get-FileHash -LiteralPath $fullIndex.FullName).Hash) {
+        throw 'All languages did not restore the full index.'
+    }
+    Write-Host "German-only app resources save $($fullIndex.Length - $slimSize) bytes. Upgrade and full install checks passed."
+}
+finally {
+    $uninstaller = Join-Path $install 'unins000.exe'
+    if (Test-Path -LiteralPath $uninstaller) {
+        Start-Process -FilePath $uninstaller -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+    }
+    if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
+}

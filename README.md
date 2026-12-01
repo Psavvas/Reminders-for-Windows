@@ -137,7 +137,9 @@ the updater. Committing code alone does not distribute an update.
 
 Choose the display language under **Settings → General → Appearance → App language**, save changes, and reopen the app. You can also follow your preferred Windows languages, with English as the fallback.
 
-The app includes English, Simplified Chinese, Hindi, Spanish, Arabic, French, Bengali, Brazilian Portuguese, Indonesian, and Urdu. This selection follows [Ethnologue’s 2026 worldwide ranking by total speakers](https://www.ethnologue.com/insights/ethnologue200/).
+The app supports English, Simplified Chinese, Hindi, Spanish, Arabic, French, Bengali, Brazilian Portuguese, Indonesian, Urdu, Greek, German, and Italian. The first ten follow [Ethnologue’s 2026 worldwide ranking by total speakers](https://www.ethnologue.com/insights/ethnologue200/).
+
+The Windows `.exe` setup asks which app language to install. A single-language install keeps that language and English. Choose **All languages** to switch among all 13 from Settings. To add languages later, run setup again. Silent upgrades retain the setup choice. For a silent install, pass `/APPLANGUAGE=de-DE` or `/APPLANGUAGE=all` with the usual Inno Setup silent flags. Portable and Store builds include all languages.
 
 | Feature | Support |
 |---|---|
@@ -204,7 +206,7 @@ Windows Credential Manager, never SQLite. Review logs before sharing. See
 
 ## Updating translations
 
-Edit the [English WinUI resource catalog](src/Reminders.WinUI/Strings/en-US/Resources.resw) and its translations when changing UI text. All ten catalogs are stored in the app and can be edited and built without a translation service.
+Edit the [English WinUI resource catalog](src/Reminders.WinUI/Strings/en-US/Resources.resw) and its translations when changing UI text. All 13 catalogs can be edited and built without a translation service.
 
 To use [General Translation](https://generaltranslation.com/en-US/docs/cli/reference/formats/resx-files) for a future refresh, confirm the project has sufficient translation quota. In GitHub, set `GT_API_KEY` as an Actions repository secret and `GT_PROJECT_ID` as an Actions repository variable. Once the workflow is on `main`, open **Actions → Update translations → Run workflow** and select `main`. Download the `translated-resources` artifact from the successful run and extract it into the repository root to review the catalogs and any updated lockfile.
 
