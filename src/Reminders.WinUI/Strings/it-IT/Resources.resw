@@ -2103,7 +2103,7 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
     <value>Se il tuo account Apple usa iCloud in Cina continentale, scegli Cina continentale quando accedi.</value>
   </data>
   <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>Per cambiare area geografica, esci dalle impostazioni dell’account e scegli l’area geografica al prossimo accesso.</value>
+    <value>Per cambiare area geografica, disconnettiti dall’account nelle impostazioni e scegli l’area geografica al prossimo accesso.</value>
   </data>
   <data name="WhatsNewAccountSettings" xml:space="preserve">
     <value>Impostazioni account</value>
