@@ -1,0 +1,2090 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>পরিচিতি</value>
+  </data>
+  <data name="AboutAppDisclaimer" xml:space="preserve">
+    <value>Reminders for Windows একটি স্বাধীন অ্যাপ। এটি Apple Inc. বা Microsoft Corporation-এর সঙ্গে যুক্ত নয় এবং তাদের অনুমোদন বা পৃষ্ঠপোষকতা পায়নি। iCloud হলো Apple Inc-এর ট্রেডমার্ক, আর Windows হলো Microsoft Corporation-এর ট্রেডমার্ক। সিঙ্কের জন্য অনানুষ্ঠানিক iCloud ইন্টারফেস ব্যবহার করা হয়, যা কোনো নোটিশ ছাড়াই বদলে যেতে বা কাজ করা বন্ধ করতে পারে।</value>
+  </data>
+  <data name="AboutSettingsDescription" xml:space="preserve">
+    <value>অ্যাপ তথ্য এবং সমর্থন।</value>
+  </data>
+  <data name="AboutThisApp" xml:space="preserve">
+    <value>এই অ্যাপ সম্পর্কে</value>
+  </data>
+  <data name="AcceptAndContinue" xml:space="preserve">
+    <value>গ্রহণ করুন এবং চালিয়ে যান</value>
+  </data>
+  <data name="AcceptingTerms" xml:space="preserve">
+    <value>শর্তাদি গ্রহণ করা হচ্ছে...</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>অ্যাকাউন্ট</value>
+  </data>
+  <data name="AccountFreePopupTest" xml:space="preserve">
+    <value>অ্যাকাউন্ট-মুক্ত পপআপ পরীক্ষা</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক যোগ করুন</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>অনুস্মারক যোগ করুন (Ctrl+N)</value>
+  </data>
+  <data name="AddLabel.Text" xml:space="preserve">
+    <value>অনুস্মারক যোগ করুন</value>
+  </data>
+  <data name="AddReminder" xml:space="preserve">
+    <value>অনুস্মারক যোগ করুন</value>
+  </data>
+  <data name="AddSubtask" xml:space="preserve">
+    <value>উপকাজ যোগ করুন</value>
+  </data>
+  <data name="AddSubtaskButton.Content" xml:space="preserve">
+    <value>উপকাজ যোগ করুন</value>
+  </data>
+  <data name="AddSubtaskParentChanged" xml:space="preserve">
+    <value>অভিভাবক কাজ পরিবর্তিত হয়েছে. একটি সাবটাস্ক যোগ করার আগে এটি আবার খুলুন।</value>
+  </data>
+  <data name="AddSubtaskUnsavedChangesWarning" xml:space="preserve">
+    <value>একটি সাবটাস্ক যোগ করার আগে খোলা টাস্ক সংরক্ষণ করুন।</value>
+  </data>
+  <data name="AllDay" xml:space="preserve">
+    <value>সারাদিন</value>
+  </data>
+  <data name="AllDayTextBlock.Text" xml:space="preserve">
+    <value>সারাদিন</value>
+  </data>
+  <data name="AllNavigationViewItem.Content" xml:space="preserve">
+    <value>সব</value>
+  </data>
+  <data name="AnimateRemindersWhenCompleted" xml:space="preserve">
+    <value>সম্পন্ন হলে অনুস্মারক অ্যানিমেট করুন।</value>
+  </data>
+  <data name="AppCache" xml:space="preserve">
+    <value>অ্যাপ ক্যাশে</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>চেহারা</value>
+  </data>
+  <data name="AppleAccountServiceUnavailable" xml:space="preserve">
+    <value>অ্যাপলের iCloud অ্যাকাউন্ট পরিষেবা HTTP {0} ফিরিয়ে দিয়েছে। আবার চেষ্টা করতে Apple সাইন-ইন পুনরায় লোড করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>
+  </data>
+  <data name="AppleAccountSettingsDescription" xml:space="preserve">
+    <value>আপনার অনুস্মারকগুলির জন্য ব্যবহৃত অ্যাপল অ্যাকাউন্ট পরিচালনা করুন।</value>
+  </data>
+  <data name="AppleClearDue.Content" xml:space="preserve">
+    <value>নির্ধারিত তারিখ পরিষ্কার করুন</value>
+  </data>
+  <data name="AppleCompletionButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক সম্পন্ন হিসেবে চিহ্নিত করুন</value>
+  </data>
+  <data name="AppleConflicts.Content" xml:space="preserve">
+    <value>সিঙ্ক দ্বন্দ্ব</value>
+  </data>
+  <data name="AppleDeleteButton.Content" xml:space="preserve">
+    <value>মুছুন</value>
+  </data>
+  <data name="AppleDeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক মুছুন</value>
+  </data>
+  <data name="AppleDeviceSignIn.Content" xml:space="preserve">
+    <value>অ্যাপল ডিভাইস দিয়ে সাইন ইন করুন</value>
+  </data>
+  <data name="AppleIdBox.Header" xml:space="preserve">
+    <value>অ্যাপল আইডি</value>
+  </data>
+  <data name="AppleIdBox.PlaceholderText" xml:space="preserve">
+    <value>you@icloud.com</value>
+  </data>
+  <data name="AppleInterfaceStyle" xml:space="preserve">
+    <value>Apple শৈলী</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>সাইডবার টগল করুন</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>সাইডবার টগল করুন</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক খুঁজুন</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>অনুস্মারক খুঁজুন (Ctrl+F)</value>
+  </data>
+  <data name="AppleShowCompleted.Content" xml:space="preserve">
+    <value>সম্পন্ন অনুস্মারক দেখান</value>
+  </data>
+  <data name="AppleSidebarLists.Text" xml:space="preserve">
+    <value>তালিকা</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>সেটিংস</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>সেটিংস (Ctrl+,)</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>এখনই সিঙ্ক করুন</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>এখনই সিঙ্ক করুন</value>
+  </data>
+  <data name="AppleSidebarTags.Text" xml:space="preserve">
+    <value>ট্যাগ</value>
+  </data>
+  <data name="AppleSidebarTitle.Text" xml:space="preserve">
+    <value>অনুস্মারক</value>
+  </data>
+  <data name="AppleSignInConnecting" xml:space="preserve">
+    <value>অ্যাপে আপনার Apple সেশন সংযুক্ত করা হচ্ছে...</value>
+  </data>
+  <data name="AppleSignInCouldNotOpen" xml:space="preserve">
+    <value>Apple সাইন-ইন খুলতে পারেনি৷ Microsoft Edge WebView2 Runtime চেক করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন।</value>
+  </data>
+  <data name="AppleSignInDialogTitle" xml:space="preserve">
+    <value>অ্যাপল সাইন-ইন · icloud.com</value>
+  </data>
+  <data name="AppleSignInImportFailed" xml:space="preserve">
+    <value>অ্যাপটি Apple-এর সাইন-ইন সেশন পড়তে বা সংরক্ষণ করতে পারেনি৷ আবার চেষ্টা করতে Apple সাইন-ইন পুনরায় লোড করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>
+  </data>
+  <data name="AppleSignInImportNetwork" xml:space="preserve">
+    <value>অ্যাপলের পৃষ্ঠা যাচাইকরণ শেষ করেছে, কিন্তু সেশনটি সংরক্ষণ করতে অ্যাপটি iCloud-এর সাথে সংযোগ করতে পারেনি। Apple সাইন-ইন পুনরায় লোড করুন এবং আবার চেষ্টা করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>
+  </data>
+  <data name="AppleSignInImportPending" xml:space="preserve">
+    <value>অ্যাপল এই সেশন যাচাই করা শেষ করেনি। অ্যাপলের পৃষ্ঠায় সাইন ইন করা শেষ করুন, তারপর অ্যাপে চালিয়ে যান বেছে নিন।</value>
+  </data>
+  <data name="AppleSignInImportRejected" xml:space="preserve">
+    <value>iCloud অ্যাপলের পৃষ্ঠা দ্বারা ফিরে আসা সেশন গ্রহণ করেনি। Apple সাইন-ইন রিলোড করুন এবং আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="AppleSignInImportTerms" xml:space="preserve">
+    <value>Apple-এর আপডেট করা iCloud শর্তাবলী প্রয়োজন৷ Apple এর পৃষ্ঠায় সেগুলি শেষ করুন, তারপর আবার চেষ্টা করুন৷</value>
+  </data>
+  <data name="AppleSignInInstructions" xml:space="preserve">
+    <value>নিচে Apple এর পৃষ্ঠায় সাইন ইন করুন। এই পিসি মনে রাখার প্রস্তাব দেওয়া হলে বিশ্বাস চয়ন করুন। সংযুক্ত হলে উইন্ডোটি বন্ধ হয়ে যাবে; আপনার অনুস্মারক এখানে উপস্থিত হলে, অ্যাপে চালিয়ে যান নির্বাচন করুন।</value>
+  </data>
+  <data name="AppleSignInNavigationBlocked" xml:space="preserve">
+    <value>এই পৃষ্ঠাটি Apple সাইন-ইন-এ খোলা যাবে না। সাইন-ইন পৃষ্ঠায় ফিরে যান বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন।</value>
+  </data>
+  <data name="AppleSignInNavigationFailed" xml:space="preserve">
+    <value>Apple-এর সাইন-ইন পৃষ্ঠা লোড করা যায়নি৷ আবার চেষ্টা করতে পুনরায় লোড করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন।</value>
+  </data>
+  <data name="AppleSignInPopupFailed" xml:space="preserve">
+    <value>অ্যাপলের সাইন-ইন উইন্ডো খুলতে পারেনি। পুনরায় লোড করুন এবং আবার চেষ্টা করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>
+  </data>
+  <data name="AppleSignInRateLimited" xml:space="preserve">
+    <value>অ্যাপল সাইন-ইন অনুরোধ সীমিত করছে (HTTP 429)। একটু অপেক্ষা করুন, তারপর অ্যাপল সাইন-ইন রিলোড করুন।</value>
+  </data>
+  <data name="AppleSignInServiceUnavailable" xml:space="preserve">
+    <value>Apple-এর সাইন-ইন পরিষেবা HTTP {0} ফিরিয়ে দিয়েছে৷ আবার চেষ্টা করতে Apple সাইন-ইন পুনরায় লোড করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>অ্যাপের ভাষা</value>
+    <comment>Label for the setting that selects the application's display language.</comment>
+  </data>
+  <data name="AppLanguageMatchWindows" xml:space="preserve">
+    <value>Windows-এর ভাষা ব্যবহার করুন</value>
+  </data>
+  <data name="AppLanguageRestartDescription" xml:space="preserve">
+    <value>পরের বার অ্যাপ খুললে নির্বাচিত ভাষা চালু হবে।</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক সাজান</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>অনুস্মারক সাজান</value>
+  </data>
+  <data name="AppleSyncStatus.Text" xml:space="preserve">
+    <value>সিঙ্কের জন্য প্রস্তুত</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>স্বয়ংক্রিয়</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>ফিরে যান</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারকগুলিতে ফিরে যান</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>অনুস্মারকগুলিতে ফিরে যান</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>নীল</value>
+  </data>
+  <data name="CacheCleared" xml:space="preserve">
+    <value>ক্যাশে সাফ করা হয়েছে</value>
+  </data>
+  <data name="CacheClearedSignInPrompt" xml:space="preserve">
+    <value>ক্যাশে সাফ করা হয়েছে। আপনার অনুস্মারক ডাউনলোড করতে সাইন ইন করুন.</value>
+  </data>
+  <data name="CacheClearPendingChangesWarning" xml:space="preserve">
+    <value>{0} সিঙ্ক না করা পরিবর্তন বা দ্বন্দ্ব। ক্যাশে সাফ করা তাদের বাতিল করার আগে জিজ্ঞাসা করবে।</value>
+  </data>
+  <data name="CachedRemindersAvailable" xml:space="preserve">
+    <value>ক্যাশ করা অনুস্মারক এবং সারিবদ্ধ সম্পাদনাগুলি উপলব্ধ থাকে৷</value>
+  </data>
+  <data name="CacheRefreshInProgress" xml:space="preserve">
+    <value>আপনার iCloud অনুস্মারকগুলির একটি নতুন অনুলিপি ডাউনলোড করা হচ্ছে...</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>বাতিল করুন</value>
+  </data>
+  <data name="ChangeIconAndColor" xml:space="preserve">
+    <value>আইকন এবং রঙ পরিবর্তন করুন</value>
+  </data>
+  <data name="ChangesDiscarded" xml:space="preserve">
+    <value>পরিবর্তন বাতিল করা হয়েছে</value>
+  </data>
+  <data name="ChangesDiscardedRefreshFailed" xml:space="preserve">
+    <value>পরিবর্তন বাতিল; রিফ্রেশ ব্যর্থ হয়েছে</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>আপডেট খুঁজুন</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>পরীক্ষা করা হচ্ছে...</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>আপডেটের জন্য পরীক্ষা করা হচ্ছে</value>
+  </data>
+  <data name="CheckingICloudForChanges" xml:space="preserve">
+    <value>পরিবর্তনের জন্য iCloud চেক করা হচ্ছে...</value>
+  </data>
+  <data name="CheckingYourAccount" xml:space="preserve">
+    <value>আপনার অ্যাকাউন্ট চেক করা হচ্ছে...</value>
+  </data>
+  <data name="ClearAppCache" xml:space="preserve">
+    <value>অ্যাপ ক্যাশে সাফ করবেন?</value>
+  </data>
+  <data name="ClearAppCacheAction" xml:space="preserve">
+    <value>অ্যাপ ক্যাশে সাফ করুন</value>
+  </data>
+  <data name="ClearCache" xml:space="preserve">
+    <value>ক্যাশে সাফ করুন</value>
+  </data>
+  <data name="ClearCacheDescription" xml:space="preserve">
+    <value>এই PC থেকে ডাউনলোড করা অনুস্মারক এবং সিঙ্ক ইতিহাস সরান, তারপর iCloud থেকে একটি নতুন কপি ডাউনলোড করুন৷ আপনার সাইন ইন এবং অ্যাপ পছন্দ রাখা হয়.</value>
+  </data>
+  <data name="ClearCacheLocalChangesWarning" xml:space="preserve">
+    <value>ইতিমধ্যেই iCloud এ সংরক্ষিত অনুস্মারক সেখানে থাকবে৷ শুধুমাত্র এই পিসিতে সংরক্ষিত পরিবর্তনগুলি হারিয়ে যাবে।</value>
+  </data>
+  <data name="ClearCachePendingChangesDescription" xml:space="preserve">
+    <value>এগুলো বাতিল করা হবে। আপনার আর প্রয়োজন না হলেই ক্যাশে সাফ করুন অথবা iCloud সেগুলিকে প্রত্যাখ্যান করে।</value>
+  </data>
+  <data name="ClearCacheSettingsDescription" xml:space="preserve">
+    <value>ডাউনলোড করা অনুস্মারক এবং সিঙ্ক ইতিহাস সরান, তারপর একটি নতুন কপি ডাউনলোড করুন। সাইন-ইন এবং অ্যাপ পছন্দ রাখা হয়।</value>
+  </data>
+  <data name="ClearCacheUnsavedEditorWarning" xml:space="preserve">
+    <value>ওপেন রিমাইন্ডারে অসংরক্ষিত সম্পাদনাগুলিও বাতিল করা হবে৷</value>
+  </data>
+  <data name="ClearingTheAppCache" xml:space="preserve">
+    <value>অ্যাপ ক্যাশে সাফ করা হচ্ছে...</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>নির্বাচন পরিষ্কার করুন</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>বন্ধ করুন</value>
+  </data>
+  <data name="CodeBox.Header" xml:space="preserve">
+    <value>যাচাইকরণ কোড</value>
+  </data>
+  <data name="CollapseSubtasksOf" xml:space="preserve">
+    <value>{0} এর সাবটাস্কগুলি আড়াল করুন</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>রঙ</value>
+  </data>
+  <data name="CompletedNavigationViewItem.Content" xml:space="preserve">
+    <value>সম্পন্ন</value>
+  </data>
+  <data name="CompleteParentWithRepeatingSubtasks" xml:space="preserve">
+    <value>তাদের অভিভাবক সম্পূর্ণ করার আগে পৃথকভাবে পুনরাবৃত্তি করা সাবটাস্কগুলি সম্পূর্ণ করুন।</value>
+  </data>
+  <data name="CompletionAnimation" xml:space="preserve">
+    <value>সমাপ্তি অ্যানিমেশন</value>
+  </data>
+  <data name="ConflictCountMany" xml:space="preserve">
+    <value>{0} দ্বন্দ্ব</value>
+  </data>
+  <data name="ConflictCountOne" xml:space="preserve">
+    <value>{0} দ্বন্দ্ব</value>
+  </data>
+  <data name="ConflictItem.Content" xml:space="preserve">
+    <value>সিঙ্ক দ্বন্দ্ব</value>
+  </data>
+  <data name="ContactPaulSavvas" xml:space="preserve">
+    <value>পল সাভাসের সাথে যোগাযোগ করুন</value>
+  </data>
+  <data name="ContinueInApp" xml:space="preserve">
+    <value>অ্যাপে চালিয়ে যান</value>
+  </data>
+  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
+    <value>Apple এর সাইন-ইন পৃষ্ঠায় চালিয়ে যান।</value>
+  </data>
+  <data name="CopiedSignInError" xml:space="preserve">
+    <value>Reminders for Windows {0}
+{1}
+{2}
+{3}</value>
+    <comment>{0} app version, {1} error title, {2} error reason, {3} next step.</comment>
+  </data>
+  <data name="CopyErrorDetailsButton.Content" xml:space="preserve">
+    <value>ত্রুটি বিবরণ অনুলিপি</value>
+  </data>
+  <data name="CouldNotCheckForUpdates" xml:space="preserve">
+    <value>আপডেটের জন্য চেক করা যায়নি</value>
+  </data>
+  <data name="CouldNotInstallUpdate" xml:space="preserve">
+    <value>আপডেট ইনস্টল করা যায়নি</value>
+  </data>
+  <data name="CouldntAddReminder" xml:space="preserve">
+    <value>রিমাইন্ডার যোগ করা যায়নি</value>
+  </data>
+  <data name="CouldntClearCache" xml:space="preserve">
+    <value>ক্যাশে সাফ করা যায়নি</value>
+  </data>
+  <data name="CouldntCompleteAction" xml:space="preserve">
+    <value>কাজ সম্পূর্ণ করা যায়নি</value>
+  </data>
+  <data name="CouldntCopyTheError" xml:space="preserve">
+    <value>ত্রুটি অনুলিপি করা যায়নি</value>
+  </data>
+  <data name="CouldntCustomizeList" xml:space="preserve">
+    <value>তালিকা কাস্টমাইজ করা যায়নি</value>
+  </data>
+  <data name="CouldntDeleteReminder" xml:space="preserve">
+    <value>অনুস্মারক মুছে ফেলা যায়নি</value>
+  </data>
+  <data name="CouldntDiscardChanges" xml:space="preserve">
+    <value>পরিবর্তনগুলি বাতিল করা যায়নি৷</value>
+  </data>
+  <data name="CouldntLeaveTask" xml:space="preserve">
+    <value>টাস্ক ছাড়তে পারিনি</value>
+  </data>
+  <data name="CouldntLoadChanges" xml:space="preserve">
+    <value>পরিবর্তনগুলি লোড করা যায়নি৷</value>
+  </data>
+  <data name="CouldntLoadReminders" xml:space="preserve">
+    <value>অনুস্মারকগুলি লোড করা যায়নি৷</value>
+  </data>
+  <data name="CouldntOpenPrivacyPolicy" xml:space="preserve">
+    <value>গোপনীয়তা নীতি খুলতে পারেনি৷</value>
+  </data>
+  <data name="CouldntOpenReleases" xml:space="preserve">
+    <value>রিলিজ খুলতে পারেনি</value>
+  </data>
+  <data name="CouldntOpenSettings" xml:space="preserve">
+    <value>সেটিংস খুলতে পারেনি৷</value>
+  </data>
+  <data name="CouldntOpenTheBrowser" xml:space="preserve">
+    <value>ব্রাউজার খুলতে পারেনি</value>
+  </data>
+  <data name="CouldntSaveListOrder" xml:space="preserve">
+    <value>তালিকার ক্রম সংরক্ষণ করা যায়নি</value>
+  </data>
+  <data name="CouldntSaveReminder" xml:space="preserve">
+    <value>রিমাইন্ডার সেভ করা যায়নি</value>
+  </data>
+  <data name="CouldntSignIn" xml:space="preserve">
+    <value>সাইন ইন করা যায়নি</value>
+  </data>
+  <data name="CouldntSignOut" xml:space="preserve">
+    <value>সাইন আউট করা যায়নি</value>
+  </data>
+  <data name="CouldntUpdateReminder" xml:space="preserve">
+    <value>রিমাইন্ডার আপডেট করা যায়নি</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>কাস্টম</value>
+  </data>
+  <data name="CustomRepeat" xml:space="preserve">
+    <value>কাস্টম পুনরাবৃত্তি</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>প্রতিদিন</value>
+  </data>
+  <data name="DailyComboBoxItem.Content" xml:space="preserve">
+    <value>প্রতিদিন</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>গাঢ়</value>
+  </data>
+  <data name="DefaultList" xml:space="preserve">
+    <value>ডিফল্ট তালিকা</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>মুছুন</value>
+  </data>
+  <data name="DeletedNavigationViewItem.Content" xml:space="preserve">
+    <value>মুছে ফেলা</value>
+  </data>
+  <data name="DeleteReminder" xml:space="preserve">
+    <value>রিমাইন্ডার মুছবেন?</value>
+  </data>
+  <data name="DeleteReminderDetails" xml:space="preserve">
+    <value>{0}
+
+যেকোনো সাবটাস্কও মুছে ফেলা হবে।</value>
+    <comment>{0} is the user-entered reminder title.</comment>
+  </data>
+  <data name="DeleteTaskMenuFlyoutItem.Text" xml:space="preserve">
+    <value>টাস্ক মুছুন</value>
+  </data>
+  <data name="DemoMode" xml:space="preserve">
+    <value>ডেমো মোড</value>
+  </data>
+  <data name="DemoModeDescription" xml:space="preserve">
+    <value>নমুনা ডেটা মেমরিতে থাকে। কিছুই iCloud এর সাথে সংযুক্ত নেই৷</value>
+  </data>
+  <data name="DemoSyncUnavailable" xml:space="preserve">
+    <value>নমুনা অনুস্মারক iCloud এর সাথে সিঙ্ক হয় না।</value>
+  </data>
+  <data name="DetailAllDay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>সারাদিন</value>
+  </data>
+  <data name="DetailDate.Header" xml:space="preserve">
+    <value>শেষ তারিখ</value>
+  </data>
+  <data name="DetailDate.PlaceholderText" xml:space="preserve">
+    <value>তারিখ নেই</value>
+  </data>
+  <data name="DetailFlagged.Header" xml:space="preserve">
+    <value>ফ্ল্যাগ করা</value>
+  </data>
+  <data name="DetailList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>কাজের তালিকা</value>
+  </data>
+  <data name="DetailList.Header" xml:space="preserve">
+    <value>তালিকা</value>
+  </data>
+  <data name="DetailList.PlaceholderText" xml:space="preserve">
+    <value>একটি তালিকা চয়ন করুন</value>
+  </data>
+  <data name="DetailMore.Header" xml:space="preserve">
+    <value>আরও বিকল্প</value>
+  </data>
+  <data name="DetailNotes.Header" xml:space="preserve">
+    <value>নোট</value>
+  </data>
+  <data name="DetailNotes.PlaceholderText" xml:space="preserve">
+    <value>নোট যোগ করুন…</value>
+  </data>
+  <data name="DetailPriority.Header" xml:space="preserve">
+    <value>অগ্রাধিকার</value>
+  </data>
+  <data name="DetailRepeatChoice.Header" xml:space="preserve">
+    <value>পুনরাবৃত্তি</value>
+  </data>
+  <data name="DetailRepeatChoice.PlaceholderText" xml:space="preserve">
+    <value>কাস্টম পুনরাবৃত্তি</value>
+  </data>
+  <data name="DetailRepeatInterval.Header" xml:space="preserve">
+    <value>প্রতি</value>
+  </data>
+  <data name="DetailsPane" xml:space="preserve">
+    <value>বিস্তারিত ফলক</value>
+  </data>
+  <data name="DetailsPaneSizingDescription" xml:space="preserve">
+    <value>বিভাজন পঠনযোগ্য থাকে। স্লাইডারের উভয় প্রান্তে, একটি টাস্ক খোলার ফলে বিষয়বস্তু এলাকা পূর্ণ হয়। তালিকায় ফিরে যেতে ব্যাক ব্যবহার করুন।</value>
+  </data>
+  <data name="DetailTime.Header" xml:space="preserve">
+    <value>সময়</value>
+  </data>
+  <data name="DetailTitle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>কাজের শিরোনাম</value>
+  </data>
+  <data name="DetailTitle.PlaceholderText" xml:space="preserve">
+    <value>কাজের শিরোনাম</value>
+  </data>
+  <data name="DiscardCancelled" xml:space="preserve">
+    <value>বাতিল করা হয়েছে</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>পরিবর্তন বাতিল করুন</value>
+  </data>
+  <data name="DiscardChangesCheckingICloud" xml:space="preserve">
+    <value>সর্বশেষ iCloud কপি পরীক্ষা করা হচ্ছে...</value>
+  </data>
+  <data name="DiscardChangesOpenEditorWarning" xml:space="preserve">
+    <value>আপনি ওপেন রিমাইন্ডার নির্বাচন করলে, এর অসংরক্ষিত সম্পাদক পরিবর্তনগুলিও বাতিল করা হবে।</value>
+  </data>
+  <data name="DiscardChangesRefreshPrompt" xml:space="preserve">
+    <value>পুনরুদ্ধার করা অনুস্মারকগুলি দেখতে তালিকাটি রিফ্রেশ করুন৷</value>
+  </data>
+  <data name="DiscardChangesResult" xml:space="preserve">
+    <value>{0} শুধুমাত্র-স্থানীয় কার্যগুলি সরানো হয়েছে এবং {1} iCloud কার্যগুলি পুনরুদ্ধার করা হয়েছে৷ আপনার অন্যান্য অনুস্মারক এবং ক্যাশে রাখা হয়েছে.</value>
+    <comment>{0} is the number of removed local-only tasks. {1} is the number restored from iCloud.</comment>
+  </data>
+  <data name="DiscardChangesReviewInstructions" xml:space="preserve">
+    <value>বাতিল করতে স্থানীয় পরিবর্তনগুলি বেছে নিন। শুধুমাত্র এই পিসিতে বিদ্যমান নতুন কাজগুলি সরানো হবে৷ ইতিমধ্যেই iCloud এ থাকা কার্যগুলি তাদের সর্বশেষ iCloud সংস্করণে ফিরে আসবে৷ এটি iCloud থেকে কার্যগুলি মুছে দেয় না৷</value>
+  </data>
+  <data name="DiscardSelected" xml:space="preserve">
+    <value>নির্বাচিত বাতিল করুন</value>
+  </data>
+  <data name="DiscardSelectedChangesDescription" xml:space="preserve">
+    <value>নির্বাচিত শুধুমাত্র-স্থানীয় কার্যগুলি সরান বা অ্যাপ ক্যাশে সাফ না করে iCloud থেকে নির্বাচিত কাজগুলি পুনরুদ্ধার করুন৷</value>
+  </data>
+  <data name="DiscardSelectedWithCount" xml:space="preserve">
+    <value>নির্বাচিত ({0}) বাতিল করুন</value>
+  </data>
+  <data name="DiscardUnsyncedChanges" xml:space="preserve">
+    <value>সিঙ্ক না করা পরিবর্তনগুলি বাতিল করুন</value>
+  </data>
+  <data name="DiscardUnsyncedChangesAndConflicts" xml:space="preserve">
+    <value>সিঙ্ক না করা পরিবর্তন এবং দ্বন্দ্ব বর্জন করুন</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>সম্পন্ন</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>আপডেট ডাউনলোড হচ্ছে</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>শেষ তারিখ</value>
+  </data>
+  <data name="DueDateAllDay" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="DueDateAndTime" xml:space="preserve">
+    <value>{0:ddd d MMM} · {0:t}</value>
+  </data>
+  <data name="DueDateNotifications" xml:space="preserve">
+    <value>নির্ধারিত তারিখের বিজ্ঞপ্তি</value>
+  </data>
+  <data name="DueDateRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>শেষ তারিখ</value>
+  </data>
+  <data name="DueTodayAt" xml:space="preserve">
+    <value>আজ, {0:t}</value>
+  </data>
+  <data name="DueTomorrowAt" xml:space="preserve">
+    <value>আগামীকাল, {0:t}</value>
+  </data>
+  <data name="EditCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>এটির সময়সূচী সংরক্ষণ করতে একটি Apple ডিভাইসে এই কাস্টম পুনরাবৃত্তি সম্পাদনা করুন।</value>
+  </data>
+  <data name="EditorPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · সম্পাদক পূর্বরূপ</value>
+  </data>
+  <data name="EditorUnsavedChangesWarning" xml:space="preserve">
+    <value>এই টাস্কের পরিবর্তনগুলি সংরক্ষণ করা হয়নি৷</value>
+  </data>
+  <data name="EmptyServiceResponse" xml:space="preserve">
+    <value>{0} প্রতিক্রিয়া খালি ছিল।</value>
+  </data>
+  <data name="EmptyStateMessage.Text" xml:space="preserve">
+    <value>শুরু করতে একটি অনুস্মারক যোগ করুন।</value>
+  </data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve">
+    <value>এখনও কোনো অনুস্মারক নেই</value>
+  </data>
+  <data name="EnterAppleDeviceCode" xml:space="preserve">
+    <value>আপনার অ্যাপল ডিভাইসে প্রদর্শিত যাচাইকরণ কোড লিখুন</value>
+  </data>
+  <data name="EnterCodeForPhoneNumber" xml:space="preserve">
+    <value>আমরা যে কোডটি {0} এ টেক্সট করেছি সেটি লিখুন</value>
+    <comment>{0} is the masked phone number supplied by Apple.</comment>
+  </data>
+  <data name="EnterGenericVerificationCode" xml:space="preserve">
+    <value>অ্যাপল আপনাকে পাঠানো ছয় সংখ্যার কোড লিখুন</value>
+  </data>
+  <data name="EnterTextedCode" xml:space="preserve">
+    <value>আমরা আপনাকে টেক্সট কোড লিখুন</value>
+  </data>
+  <data name="ErrorAppleAccountMismatch" xml:space="preserve">
+    <value>অ্যাপল একটি ভিন্ন অ্যাকাউন্ট ফিরিয়ে দিয়েছে। আবার সাইন ইন করুন.</value>
+  </data>
+  <data name="ErrorCacheClearNeedsConfirmation" xml:space="preserve">
+    <value>ক্যাশে সাফ করার আগে সিঙ্ক না হওয়া পরিবর্তন এবং দ্বন্দ্ব বাতিল করা নিশ্চিত করুন।</value>
+  </data>
+  <data name="ErrorCouldNotReachICloud" xml:space="preserve">
+    <value>iCloud এ পৌঁছানো যায়নি</value>
+  </data>
+  <data name="ErrorCredentialTooLarge" xml:space="preserve">
+    <value>শংসাপত্রটি Windows Credential Manager এর জন্য খুব বড়</value>
+  </data>
+  <data name="ErrorCustomRepeatCompletion" xml:space="preserve">
+    <value>এই অনুস্মারক একটি কাস্টম পুনরাবৃত্তি নিয়ম আছে. এটির সময়সূচী সংরক্ষণ করতে একটি Apple ডিভাইসে এটি সম্পূর্ণ করুন৷</value>
+  </data>
+  <data name="ErrorCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>এটির সময়সূচী সংরক্ষণ করতে একটি Apple ডিভাইসে এই কাস্টম পুনরাবৃত্তি সম্পূর্ণ করুন।</value>
+  </data>
+  <data name="ErrorDeviceCodeUnsupported" xml:space="preserve">
+    <value>অ্যাপল এই অ্যাপ থেকে একটি ডিভাইস কোড যাচাই করবে না। পরিবর্তে আমাকে একটি কোড পাঠ্য চয়ন করুন৷</value>
+  </data>
+  <data name="ErrorDiscardDuplicateSelection" xml:space="preserve">
+    <value>প্রতিটি অনুস্মারক শুধুমাত্র একবার নির্বাচন করুন।</value>
+  </data>
+  <data name="ErrorDiscardNeedsConfirmation" xml:space="preserve">
+    <value>কোন সিঙ্ক না হওয়া পরিবর্তন বাতিল করতে হবে তা নিশ্চিত করুন।</value>
+  </data>
+  <data name="ErrorDiscardNoSelection" xml:space="preserve">
+    <value>বাতিল করার জন্য অনুস্মারক নির্বাচন করুন।</value>
+  </data>
+  <data name="ErrorDiscardRefreshRequired" xml:space="preserve">
+    <value>এই পরিবর্তনগুলি বাতিল করার আগে iCloud রিফ্রেশ করুন৷</value>
+  </data>
+  <data name="ErrorDiscardReminderIncomplete" xml:space="preserve">
+    <value>iCloud একটি অসম্পূর্ণ অনুস্মারক ফেরত দিয়েছে৷ কোনো স্থানীয় পরিবর্তন বাতিল করা হয়নি।</value>
+  </data>
+  <data name="ErrorDiscardRemindersMissing" xml:space="preserve">
+    <value>iCloud অনুরোধ করা প্রতিটি অনুস্মারক ফেরত দেয়নি৷ কোনো স্থানীয় পরিবর্তন বাতিল করা হয়নি।</value>
+  </data>
+  <data name="ErrorDiscardSelectionChanged" xml:space="preserve">
+    <value>আপনি সেগুলি পর্যালোচনা করার সময় এই অনুস্মারকগুলি পরিবর্তিত হয়েছে৷ তালিকাটি রিফ্রেশ করুন এবং আবার নির্বাচন করুন।</value>
+  </data>
+  <data name="ErrorDiscardSelectionSize" xml:space="preserve">
+    <value>বাতিল করতে 1 থেকে 1,000 অনুস্মারক নির্বাচন করুন৷</value>
+  </data>
+  <data name="ErrorDiscardSubtasksRequired" xml:space="preserve">
+    <value>এছাড়াও একটি নতুন অভিভাবক টাস্ক বাতিল করার আগে সাবটাস্কগুলি নির্বাচন করুন৷</value>
+  </data>
+  <data name="ErrorDueDateOutsideRange" xml:space="preserve">
+    <value>নির্ধারিত তারিখ সমর্থিত সীমার বাইরে</value>
+  </data>
+  <data name="ErrorFieldMustBeText" xml:space="preserve">
+    <value>{0} টেক্সট হতে হবে</value>
+  </data>
+  <data name="ErrorFieldTooLong" xml:space="preserve">
+    <value>{0} সমর্থিত {1} বাইটের চেয়ে দীর্ঘ</value>
+  </data>
+  <data name="ErrorFinishVerificationInAppleWindow" xml:space="preserve">
+    <value>অ্যাপলের সাইন-ইন উইন্ডোতে যাচাইকরণ শেষ করুন।</value>
+  </data>
+  <data name="ErrorICloudAcknowledgmentIncomplete" xml:space="preserve">
+    <value>iCloud প্রতিটি পরিবর্তিত রেকর্ড স্বীকার করেনি। অপারেশন পুনরায় চেষ্টা করা হবে.</value>
+  </data>
+  <data name="ErrorICloudPaginationLimit" xml:space="preserve">
+    <value>iCloud পৃষ্ঠা সংখ্যা অগ্রসর হওয়া বন্ধ করে দিয়েছে বা 1,000 পৃষ্ঠা অতিক্রম করেছে৷</value>
+  </data>
+  <data name="ErrorICloudResponseTooLarge" xml:space="preserve">
+    <value>iCloud একটি অপ্রত্যাশিতভাবে বড় প্রতিক্রিয়া ফিরিয়ে দিয়েছে৷</value>
+  </data>
+  <data name="ErrorICloudSessionExpired" xml:space="preserve">
+    <value>আপনার iCloud সেশনের মেয়াদ শেষ হয়েছে।</value>
+  </data>
+  <data name="ErrorICloudSessionExpiredSignIn" xml:space="preserve">
+    <value>আপনার iCloud সেশনের মেয়াদ শেষ হয়েছে। আবার সাইন ইন করুন.</value>
+  </data>
+  <data name="ErrorICloudSessionTooLarge" xml:space="preserve">
+    <value>iCloud অধিবেশনটি অপ্রত্যাশিতভাবে বড়৷</value>
+  </data>
+  <data name="ErrorICloudSignInFailed" xml:space="preserve">
+    <value>iCloud সাইন-ইন ব্যর্থ হয়েছে৷</value>
+  </data>
+  <data name="ErrorICloudSignInRejected" xml:space="preserve">
+    <value>iCloud সাইন-ইন প্রত্যাখ্যান করেছে৷</value>
+  </data>
+  <data name="ErrorICloudTermsNotAccepted" xml:space="preserve">
+    <value>অ্যাপল আপডেট করা iCloud শর্তাবলী গ্রহণ করেনি।</value>
+  </data>
+  <data name="ErrorICloudUnavailableWillRetry" xml:space="preserve">
+    <value>iCloud এ পৌঁছানো যায়নি। সিঙ্ক শীঘ্রই আবার চেষ্টা করা হবে.</value>
+  </data>
+  <data name="ErrorInsecureICloudUrl" xml:space="preserve">
+    <value>একটি অনিরাপদ iCloud URL প্রত্যাখ্যান করা হয়েছে৷</value>
+  </data>
+  <data name="ErrorInvalidCloudKitResponse" xml:space="preserve">
+    <value>অবৈধ CloudKit প্রতিক্রিয়া</value>
+  </data>
+  <data name="ErrorInvalidDueDate" xml:space="preserve">
+    <value>অবৈধ নির্ধারিত তারিখ</value>
+  </data>
+  <data name="ErrorInvalidDueDateFormat" xml:space="preserve">
+    <value>নির্ধারিত তারিখ অবশ্যই ISO-8601 বা epoch Millis হতে হবে</value>
+  </data>
+  <data name="ErrorInvalidICloudReminder" xml:space="preserve">
+    <value>iCloud একটি অবৈধ অনুস্মারক ফেরত দিয়েছে৷</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInChallenge" xml:space="preserve">
+    <value>iCloud একটি অবৈধ সাইন-ইন চ্যালেঞ্জ ফিরিয়ে দিয়েছে৷</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInParameters" xml:space="preserve">
+    <value>iCloud অবৈধ সাইন-ইন প্যারামিটার ফিরিয়ে দিয়েছে</value>
+  </data>
+  <data name="ErrorInvalidListOrder" xml:space="preserve">
+    <value>তালিকা ক্রম তালিকা শনাক্তকারী থাকা আবশ্যক.</value>
+  </data>
+  <data name="ErrorInvalidLocalCredentials" xml:space="preserve">
+    <value>ব্যবহারকারীর নাম বা পাসওয়ার্ড ভুল।</value>
+  </data>
+  <data name="ErrorInvalidRepeatInterval" xml:space="preserve">
+    <value>1 থেকে 999 পর্যন্ত ব্যবধান সহ একটি দৈনিক, সাপ্তাহিক, মাসিক বা বার্ষিক পুনরাবৃত্তি চয়ন করুন।</value>
+  </data>
+  <data name="ErrorLocalAccountCannotClearCache" xml:space="preserve">
+    <value>স্থানীয়-অ্যাকাউন্ট অনুস্মারকগুলি শুধুমাত্র এই পিসিতে সংরক্ষণ করা হয় এবং এটি ডাউনলোডযোগ্য ক্যাশে নয়।</value>
+  </data>
+  <data name="ErrorLocalAccountCannotRestore" xml:space="preserve">
+    <value>পুনরুদ্ধার করার জন্য স্থানীয়-অ্যাকাউন্ট অনুস্মারকগুলির কোন iCloud কপি নেই৷</value>
+  </data>
+  <data name="ErrorLocalAccountNoICloud" xml:space="preserve">
+    <value>এই অ্যাকাউন্টটি শুধুমাত্র এই পিসিতে অনুস্মারক সঞ্চয় করে।</value>
+  </data>
+  <data name="ErrorLocalAccountStillActive" xml:space="preserve">
+    <value>আবার সাইন ইন করার আগে স্থানীয় অ্যাকাউন্ট ছেড়ে দিন।</value>
+  </data>
+  <data name="ErrorLocalSignInRequired" xml:space="preserve">
+    <value>এই অ্যাকাউন্টের জন্য স্থানীয় সাইন-ইন প্রবাহ ব্যবহার করুন।</value>
+  </data>
+  <data name="ErrorMissingAppleSession" xml:space="preserve">
+    <value>অ্যাপল সেশন অনুপস্থিত.</value>
+  </data>
+  <data name="ErrorMissingConflictId" xml:space="preserve">
+    <value>বিরোধ আইডি অনুপস্থিত</value>
+  </data>
+  <data name="ErrorMissingField" xml:space="preserve">
+    <value>অনুপস্থিত {0}</value>
+  </data>
+  <data name="ErrorMissingSavedICloudCredential" xml:space="preserve">
+    <value>কোনো সংরক্ষিত iCloud শংসাপত্র উপলব্ধ নেই৷</value>
+  </data>
+  <data name="ErrorMissingWebAuthToken" xml:space="preserve">
+    <value>অ্যাপল একটি ওয়েব প্রমাণীকরণ টোকেন জারি করেনি</value>
+  </data>
+  <data name="ErrorNoAppleIDProvided" xml:space="preserve">
+    <value>কোনো অ্যাপল আইডি দেওয়া হয়নি</value>
+  </data>
+  <data name="ErrorNoSuchReminder" xml:space="preserve">
+    <value>এরকম কোন অনুস্মারক নেই: {0}</value>
+  </data>
+  <data name="ErrorNotSignedInToICloud" xml:space="preserve">
+    <value>iCloud এ সাইন ইন করা হয়নি</value>
+  </data>
+  <data name="ErrorReminderDocumentEditUnsafe" xml:space="preserve">
+    <value>এই অনুস্মারকের পাঠ্য নথিটি নিরাপদে সম্পাদনা করা যায়নি৷ এটি রিফ্রেশ করুন বা একটি Apple ডিভাইসে পাঠ্য সম্পাদনা করুন৷</value>
+  </data>
+  <data name="ErrorReminderDocumentTooLarge" xml:space="preserve">
+    <value>একটি Apple ডিভাইসে এই অনুস্মারকের বড় পাঠ্য নথি সম্পাদনা করুন৷</value>
+  </data>
+  <data name="ErrorReminderEditConflict" xml:space="preserve">
+    <value>আপনি এটি সম্পাদনা করার সময় এই অনুস্মারকটি অন্য ডিভাইসে পরিবর্তিত হয়েছে৷</value>
+  </data>
+  <data name="ErrorReminderListUnavailable" xml:space="preserve">
+    <value>একটি বিদ্যমান অনুস্মারক তালিকা চয়ন করুন.</value>
+  </data>
+  <data name="ErrorReminderOperationRefused" xml:space="preserve">
+    <value>iCloud একটি অনুস্মারক অপারেশন প্রত্যাখ্যান করেছে৷ সেটিংসে সিঙ্ক এবং স্টোরেজের অধীনে সিঙ্ক না হওয়া পরিবর্তনগুলি পর্যালোচনা করুন।</value>
+  </data>
+  <data name="ErrorReminderOperationRejected" xml:space="preserve">
+    <value>iCloud একটি অনুস্মারক অপারেশন প্রত্যাখ্যান করেছে৷</value>
+  </data>
+  <data name="ErrorRemindersServiceUnavailable" xml:space="preserve">
+    <value>এই iCloud সেশনটি অনুস্মারক পরিষেবাটি প্রকাশ করেনি৷</value>
+  </data>
+  <data name="ErrorReminderUnavailable" xml:space="preserve">
+    <value>এই টাস্ক আর উপলব্ধ নেই.</value>
+  </data>
+  <data name="ErrorRepeatCompletionConflict" xml:space="preserve">
+    <value>এই পুনরাবৃত্তি অনুস্মারক অন্য ডিভাইসে পরিবর্তিত হয়েছে.</value>
+  </data>
+  <data name="ErrorRepeatCompletionLargeDocument" xml:space="preserve">
+    <value>একটি Apple ডিভাইসে একটি বড় টেক্সট ডকুমেন্ট সহ এই অনুস্মারকটি সম্পূর্ণ করুন৷</value>
+  </data>
+  <data name="ErrorRepeatCompletionMultipleRules" xml:space="preserve">
+    <value>তাদের সময়সূচী সংরক্ষণ করতে একটি Apple ডিভাইসে একাধিক পুনরাবৃত্তি নিয়ম সহ সম্পূর্ণ অনুস্মারক।</value>
+  </data>
+  <data name="ErrorRepeatCompletionNeedsDueDate" xml:space="preserve">
+    <value>এই পুনরাবৃত্তি অনুস্মারক সম্পূর্ণ করার আগে একটি নির্দিষ্ট তারিখ সেট করুন.</value>
+  </data>
+  <data name="ErrorRepeatCompletionRefreshRequired" xml:space="preserve">
+    <value>এটির পুনরাবৃত্তি সম্পূর্ণ করার আগে এই অনুস্মারকটি রিফ্রেশ করুন।</value>
+  </data>
+  <data name="ErrorRepeatEditConflict" xml:space="preserve">
+    <value>এই অনুস্মারক বা এর পুনরাবৃত্তি অন্য ডিভাইসে পরিবর্তিত হয়েছে। পুনরায় চেষ্টা করার আগে দ্বন্দ্ব পর্যালোচনা করুন.</value>
+  </data>
+  <data name="ErrorRepeatEditRefreshRequired" xml:space="preserve">
+    <value>এটির পুনরাবৃত্তি পরিবর্তন করার আগে এই অনুস্মারকটি রিফ্রেশ করুন।</value>
+  </data>
+  <data name="ErrorRepeatEditReminderConflict" xml:space="preserve">
+    <value>আপনি যখন এটির পুনরাবৃত্তি সম্পাদনা করছেন তখন এই অনুস্মারকটি অন্য ডিভাইসে পরিবর্তিত হয়েছে৷</value>
+  </data>
+  <data name="ErrorRepeatNeedsDueDate" xml:space="preserve">
+    <value>একটি পুনরাবৃত্তি অনুস্মারক একটি নির্দিষ্ট তারিখ প্রয়োজন.</value>
+  </data>
+  <data name="ErrorRepeatOutsideDateRange" xml:space="preserve">
+    <value>পরবর্তী পুনরাবৃত্তি সমর্থিত তারিখ সীমার বাইরে।</value>
+  </data>
+  <data name="ErrorRepeatRuleMissing" xml:space="preserve">
+    <value>iCloud এই অনুস্মারকের পুনরাবৃত্তি নিয়ম ফেরত দেয়নি৷</value>
+  </data>
+  <data name="ErrorRepeatWithSubtasksCompletion" xml:space="preserve">
+    <value>একটি অ্যাপল ডিভাইসের সময়সূচী সংরক্ষণ করতে সাবটাস্ক সহ একটি পুনরাবৃত্তিমূলক কাজ সম্পূর্ণ করুন।</value>
+  </data>
+  <data name="ErrorSavedICloudSessionUnreadable" xml:space="preserve">
+    <value>সংরক্ষিত iCloud সেশন পড়া যায়নি</value>
+  </data>
+  <data name="ErrorSaveRepeatChangeBeforeCompletion" xml:space="preserve">
+    <value>এই অনুস্মারকটি সম্পূর্ণ করার আগে পুনরাবৃত্তি পরিবর্তন সংরক্ষণ করুন।</value>
+  </data>
+  <data name="ErrorSignInAttemptExpired" xml:space="preserve">
+    <value>সেই সাইন-ইন প্রচেষ্টার মেয়াদ শেষ হয়ে গেছে। আবার আপনার পাসওয়ার্ড লিখুন.</value>
+  </data>
+  <data name="ErrorSubtaskListMismatch" xml:space="preserve">
+    <value>একটি সাবটাস্ককে অবশ্যই তার অভিভাবকের তালিকা ব্যবহার করতে হবে।</value>
+  </data>
+  <data name="ErrorSubtaskParentMustBeUnfinished" xml:space="preserve">
+    <value>একটি অসমাপ্ত অভিভাবক কাজ চয়ন করুন.</value>
+  </data>
+  <data name="ErrorSubtaskParentUnavailable" xml:space="preserve">
+    <value>এই তালিকায় মূল কাজটি আর উপলব্ধ নেই৷ একটি সাবটাস্ক যোগ করার আগে রিফ্রেশ করুন।</value>
+  </data>
+  <data name="ErrorSubtaskReparentingUnsupported" xml:space="preserve">
+    <value>এর মূল কাজ থেকে একটি সাবটাস্ক তৈরি করুন। একটি কাজের অভিভাবক পরিবর্তন সমর্থিত নয়.</value>
+  </data>
+  <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
+    <value>কিছু সাবটাস্ক তাদের মূল কাজগুলি সিঙ্ক করার জন্য অপেক্ষা করছে। সেটিংসে সিঙ্ক না হওয়া পরিবর্তনগুলি পর্যালোচনা করুন৷</value>
+  </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>iCloud অঞ্চল বদলানোর আগে বাকি পরিবর্তন সিঙ্ক করুন এবং বিরোধ মেটান।</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
+    <value>অ্যাকাউন্ট স্যুইচ করার আগে এই অ্যাকাউন্টের সাথে সারিবদ্ধ পরিবর্তনগুলি সিঙ্ক করুন।</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSyncOrCacheClear" xml:space="preserve">
+    <value>সারিবদ্ধ পরিবর্তনগুলি সিঙ্ক করুন বা সাইন আউট করুন এবং অ্যাকাউন্ট স্যুইচ করার আগে ক্যাশে সাফ করুন৷</value>
+  </data>
+  <data name="ErrorSyncConflictNeedsReview" xml:space="preserve">
+    <value>সেটিংসে বিরোধপূর্ণ পরিবর্তনগুলি পর্যালোচনা করুন৷</value>
+  </data>
+  <data name="ErrorSyncOperationFailed" xml:space="preserve">
+    <value>সিঙ্ক অপারেশন ব্যর্থ হয়েছে৷</value>
+  </data>
+  <data name="ErrorSyncRequestRejected" xml:space="preserve">
+    <value>iCloud সিঙ্ক অনুরোধ প্রত্যাখ্যান করেছে (HTTP {0})।</value>
+  </data>
+  <data name="ErrorSyncTimedOut" xml:space="preserve">
+    <value>10 মিনিটের পরে সিঙ্কের সময় শেষ হয়েছে৷ ক্যাশে অনুস্মারক উপলব্ধ; আবার সিঙ্ক করার চেষ্টা করুন।</value>
+  </data>
+  <data name="ErrorTagEditingUnavailable" xml:space="preserve">
+    <value>ট্যাগ সম্পাদনা অনুপলব্ধ. অ্যাপল রিমাইন্ডারে ট্যাগ পরিচালনা করুন।</value>
+  </data>
+  <data name="ErrorTrustedPhoneMissing" xml:space="preserve">
+    <value>অ্যাপলের এই অ্যাকাউন্টের জন্য কোনো বিশ্বস্ত ফোন নম্বর নেই। appleid.apple.com এ একটি যোগ করুন।</value>
+  </data>
+  <data name="ErrorTwoFactorAuthenticationRequired" xml:space="preserve">
+    <value>দ্বি-ফ্যাক্টর প্রমাণীকরণ প্রয়োজন</value>
+  </data>
+  <data name="ErrorUnknownMethod" xml:space="preserve">
+    <value>অজানা পদ্ধতি '{0}'</value>
+  </data>
+  <data name="ErrorUnsafeICloudServiceUrl" xml:space="preserve">
+    <value>iCloud একটি অনিরাপদ পরিষেবা URL ফিরিয়ে দিয়েছে৷</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatFrequency" xml:space="preserve">
+    <value>একটি দৈনিক, সাপ্তাহিক, মাসিক বা বার্ষিক পুনরাবৃত্তি চয়ন করুন।</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatInterval" xml:space="preserve">
+    <value>এই অনুস্মারকের পুনরাবৃত্তি ব্যবধান সমর্থিত নয়।</value>
+  </data>
+  <data name="ErrorUnsupportedUpdateArchitecture" xml:space="preserve">
+    <value>অসমর্থিত আপডেট আর্কিটেকচার।</value>
+  </data>
+  <data name="ErrorUpdateAssetSource" xml:space="preserve">
+    <value>আপডেট ডাউনলোড এই সংগ্রহস্থল থেকে একটি রিলিজ সম্পদ নয়.</value>
+  </data>
+  <data name="ErrorUpdateChecksumMissing" xml:space="preserve">
+    <value>এই রিলিজের কোন বৈধ SHA-256 চেকসাম নেই। GitHub থেকে ম্যানুয়ালি ডাউনলোড করুন।</value>
+  </data>
+  <data name="ErrorUpdatedICloudTermsRequired" xml:space="preserve">
+    <value>Apple আপনাকে আপডেট করা iCloud শর্তাবলী মেনে নিতে হবে।</value>
+  </data>
+  <data name="ErrorUpdatedReminderMissing" xml:space="preserve">
+    <value>iCloud পরিবর্তিত অনুস্মারক ফেরত দেয়নি৷</value>
+  </data>
+  <data name="ErrorUpdateInstallationUnavailable" xml:space="preserve">
+    <value>স্বয়ংক্রিয় ইনস্টলেশন শুধুমাত্র ইনস্টলার বিল্ডের জন্য উপলব্ধ।</value>
+  </data>
+  <data name="ErrorUpdateInstallerLaunch" xml:space="preserve">
+    <value>উইন্ডোজ আপডেট ইনস্টলার শুরু করতে পারেনি।</value>
+  </data>
+  <data name="ErrorUpdateInstallerMissing" xml:space="preserve">
+    <value>এই রিলিজে এখনও {0} ইনস্টলার অন্তর্ভুক্ত নয়।</value>
+  </data>
+  <data name="ErrorUpdateInstallerSize" xml:space="preserve">
+    <value>আপডেট ইনস্টলার আকার অবৈধ.</value>
+  </data>
+  <data name="ErrorUpdateSizeExceeded" xml:space="preserve">
+    <value>ডাউনলোড করা আপডেটটি তার প্রত্যাশিত আকারকে ছাড়িয়ে গেছে৷</value>
+  </data>
+  <data name="ErrorUpdateVerificationFailed" xml:space="preserve">
+    <value>আপডেট যাচাইকরণ ব্যর্থ হয়েছে৷ ইনস্টলার চালানো হয়নি.</value>
+  </data>
+  <data name="ErrorVerificationAccepted" xml:space="preserve">
+    <value>Apple যাচাইকরণ কোড গ্রহণ করেছে, কিন্তু iCloud অ্যাকাউন্ট সাইন-ইন ব্যর্থ হয়েছে{0}৷ আবার চেষ্টা করুন, অথবা আপনার অ্যাকাউন্ট চেক করতে iCloud.com এ সাইন ইন করুন।</value>
+    <comment>{0} is an optional HTTP status suffix, including the leading space and parentheses.</comment>
+  </data>
+  <data name="ErrorVerificationAppleReason" xml:space="preserve">
+    <value>{0} সবচেয়ে সাম্প্রতিক বার্তা থেকে কোডটি ব্যবহার করুন।</value>
+  </data>
+  <data name="ErrorVerificationCodeLength" xml:space="preserve">
+    <value>যাচাইকরণ কোডে অবশ্যই ছয় সংখ্যা থাকতে হবে</value>
+  </data>
+  <data name="ErrorVerificationCodeRequired" xml:space="preserve">
+    <value>সাইন ইন করা শেষ করতে যাচাইকরণ কোড লিখুন।</value>
+  </data>
+  <data name="ErrorVerificationIncomplete" xml:space="preserve">
+    <value>অ্যাপল এই সেশন যাচাই করা শেষ করেনি। অনুগ্রহ করে আবার সাইন ইন করার চেষ্টা করুন।</value>
+  </data>
+  <data name="ErrorVerificationNoAppleReason" xml:space="preserve">
+    <value>অ্যাপল কেন (HTTP {0}) না বলে সেই কোডটি প্রত্যাখ্যান করেছে। সবচেয়ে সাম্প্রতিক বার্তা থেকে কোড ব্যবহার করুন.</value>
+  </data>
+  <data name="ErrorVerificationTrustFailed" xml:space="preserve">
+    <value>অ্যাপল কোড গ্রহণ করেছে কিন্তু সেশন ট্রাস্ট প্রতিষ্ঠা করেনি। আবার সাইন ইন করুন.</value>
+  </data>
+  <data name="ErrorVerificationWrongCode" xml:space="preserve">
+    <value>ভুল যাচাইকরণ কোড। ছয় সংখ্যা পরীক্ষা করুন, অথবা একটি নতুন কোড জিজ্ঞাসা করুন.</value>
+  </data>
+  <data name="Every" xml:space="preserve">
+    <value>প্রতি</value>
+  </data>
+  <data name="EveryDays" xml:space="preserve">
+    <value>প্রতি (দিন)</value>
+  </data>
+  <data name="EveryMonths" xml:space="preserve">
+    <value>প্রতি (মাস)</value>
+  </data>
+  <data name="EveryWeeks" xml:space="preserve">
+    <value>প্রতি (সপ্তাহ)</value>
+  </data>
+  <data name="EveryYears" xml:space="preserve">
+    <value>প্রতি (বছর)</value>
+  </data>
+  <data name="ExpandSubtasksOf" xml:space="preserve">
+    <value>{0} এর সাবটাস্ক প্রসারিত করুন</value>
+  </data>
+  <data name="FilteredByTag" xml:space="preserve">
+    <value>ট্যাগ দ্বারা ফিল্টার করা</value>
+  </data>
+  <data name="FirstListInSidebar" xml:space="preserve">
+    <value>সাইডবারে প্রথম তালিকা</value>
+  </data>
+  <data name="Flagged" xml:space="preserve">
+    <value>ফ্ল্যাগ করা</value>
+  </data>
+  <data name="GateStatus.Text" xml:space="preserve">
+    <value>সিঙ্ক পরিষেবা শুরু করা হচ্ছে...</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>সাধারণ</value>
+  </data>
+  <data name="GeneralSettingsDescription" xml:space="preserve">
+    <value>চেহারা এবং অনুস্মারক ডিফল্ট.</value>
+  </data>
+  <data name="Gray" xml:space="preserve">
+    <value>ধূসর</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>সবুজ</value>
+  </data>
+  <data name="Heart" xml:space="preserve">
+    <value>হৃদয়</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>উচ্চ</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>উচ্চ অগ্রাধিকার</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>বাড়ি</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>iCloud অ্যাকাউন্টের অঞ্চল</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>অন্য সব দেশ ও অঞ্চল</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>চীনের মূল ভূখণ্ড</value>
+  </data>
+  <data name="ICloudAccount" xml:space="preserve">
+    <value>iCloud অ্যাকাউন্ট</value>
+  </data>
+  <data name="ICloudSetup" xml:space="preserve">
+    <value>iCloud সেটআপ</value>
+  </data>
+  <data name="ICloudSetupAndTroubleshooting" xml:space="preserve">
+    <value>iCloud সেটআপ এবং সমস্যা সমাধান</value>
+  </data>
+  <data name="ICloudSync" xml:space="preserve">
+    <value>iCloud সিঙ্ক</value>
+  </data>
+  <data name="ICloudTermsDescription" xml:space="preserve">
+    <value>অ্যাপল আপনাকে সিঙ্ক করার আগে এর আপডেট করা শর্তাবলী মেনে নিতে হবে।</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>আইকন</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>ইনবক্স</value>
+  </data>
+  <data name="InstallAndRestart" xml:space="preserve">
+    <value>ইনস্টল করুন এবং পুনরায় চালু করুন</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>আপডেট ইনস্টল করবেন?</value>
+  </data>
+  <data name="InterfaceStyle" xml:space="preserve">
+    <value>ইন্টারফেস শৈলী</value>
+  </data>
+  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
+    <value>তার বিস্তারিত এখানে প্রদর্শিত হবে.</value>
+  </data>
+  <data name="KeepICloud" xml:space="preserve">
+    <value>রাখুন iCloud</value>
+  </data>
+  <data name="KeepThisPC" xml:space="preserve">
+    <value>এই পিসি রাখুন</value>
+  </data>
+  <data name="LastSyncedAt" xml:space="preserve">
+    <value>সর্বশেষ সিঙ্ক হয়েছে {0:g}</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>পরে</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>বিন্যাস</value>
+  </data>
+  <data name="LeaveLocalAccount" xml:space="preserve">
+    <value>স্থানীয় অ্যাকাউন্ট ছেড়ে দিন</value>
+  </data>
+  <data name="LeaveSampleData" xml:space="preserve">
+    <value>নমুনা তথ্য ছেড়ে</value>
+  </data>
+  <data name="LeaveSessionDescription" xml:space="preserve">
+    <value>সাইন-ইন করতে ফিরে যেতে এই সেশনটি ছেড়ে দিন।</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>হালকা</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>লিংক</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>তালিকা</value>
+  </data>
+  <data name="ListAppearanceStorageDescription" xml:space="preserve">
+    <value>আইকন, রঙ এবং তালিকার ক্রম এই পিসিতে সংরক্ষিত হয়।</value>
+  </data>
+  <data name="LocalAccount" xml:space="preserve">
+    <value>স্থানীয় অ্যাকাউন্ট</value>
+  </data>
+  <data name="LocalAccountClearCacheUnavailable" xml:space="preserve">
+    <value>এই অনুস্মারকগুলি শুধুমাত্র এই পিসিতে বিদ্যমান, তাই ডাউনলোড করা ক্যাশে সাফ করা অনুপলব্ধ৷</value>
+  </data>
+  <data name="LocalAccountRecoveryDescription" xml:space="preserve">
+    <value>এই অনুস্মারকগুলি শুধুমাত্র এই পিসিতে বিদ্যমান। পুনরুদ্ধার করার জন্য কোন iCloud কপি নেই৷</value>
+  </data>
+  <data name="LocalAccountSettingsDescription" xml:space="preserve">
+    <value>আপনার স্থানীয় অধিবেশন পরিচালনা করুন.</value>
+  </data>
+  <data name="LocalAccountStartedDescription" xml:space="preserve">
+    <value>অনুস্মারক এই পিসিতে সংরক্ষিত হয়। iCloud সিঙ্ক বন্ধ আছে।</value>
+  </data>
+  <data name="LocalAccountSyncDisabled" xml:space="preserve">
+    <value>এই অ্যাকাউন্টটি এই পিসিতে অনুস্মারক সঞ্চয় করে। iCloud সিঙ্ক বন্ধ আছে।</value>
+  </data>
+  <data name="LocalStorage" xml:space="preserve">
+    <value>স্থানীয় স্টোরেজ</value>
+  </data>
+  <data name="LogFolder" xml:space="preserve">
+    <value>লগ ফোল্ডার</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>কম</value>
+  </data>
+  <data name="LowPriority" xml:space="preserve">
+    <value>কম অগ্রাধিকার</value>
+  </data>
+  <data name="ManageTagsInAppleRemindersTextBlock.Text" xml:space="preserve">
+    <value>অ্যাপল রিমাইন্ডারে ট্যাগ পরিচালনা করুন।</value>
+  </data>
+  <data name="ManualRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ম্যানুয়াল</value>
+  </data>
+  <data name="MarkReminderCompleteCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক সম্পন্ন হিসেবে চিহ্নিত করুন</value>
+  </data>
+  <data name="MatchingReminderCountMany" xml:space="preserve">
+    <value>{0:N0} মিলে যাওয়া অনুস্মারক</value>
+  </data>
+  <data name="MatchingReminderCountOne" xml:space="preserve">
+    <value>{0} মিলে যাওয়া অনুস্মারক</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>Windows-এর সেটিংস অনুসরণ করুন</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>মাঝারি</value>
+  </data>
+  <data name="MediumPriority" xml:space="preserve">
+    <value>মাঝারি অগ্রাধিকার</value>
+  </data>
+  <data name="MinutesBetweenAutomaticSyncs" xml:space="preserve">
+    <value>স্বয়ংক্রিয় সিঙ্কের মধ্যে মিনিট।</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>মাসিক</value>
+  </data>
+  <data name="MonthlyComboBoxItem.Content" xml:space="preserve">
+    <value>মাসিক</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>আরও বিকল্প</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>নিচে সরান</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>উপরে সরান</value>
+  </data>
+  <data name="MyListsNavigationViewItemHeader.Content" xml:space="preserve">
+    <value>আমার তালিকা</value>
+  </data>
+  <data name="Navigation.PaneTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>কখনই নয়</value>
+  </data>
+  <data name="NeverComboBoxItem.Content" xml:space="preserve">
+    <value>কখনই নয়</value>
+  </data>
+  <data name="NeverSynced" xml:space="preserve">
+    <value>এখনও কোন সম্পূর্ণ সিঙ্ক</value>
+  </data>
+  <data name="NewReminder" xml:space="preserve">
+    <value>নতুন অনুস্মারক</value>
+  </data>
+  <data name="NewReminderTitlePlaceholder" xml:space="preserve">
+    <value>কি করার দরকার?</value>
+  </data>
+  <data name="NewSubtask" xml:space="preserve">
+    <value>নতুন উপকাজ</value>
+  </data>
+  <data name="NewTask" xml:space="preserve">
+    <value>নতুন কাজ</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>পরবর্তী</value>
+  </data>
+  <data name="NoChangesToDiscard" xml:space="preserve">
+    <value>বাতিল করার জন্য কোন অসিঙ্ক করা পরিবর্তন নেই।</value>
+  </data>
+  <data name="NoChangesWereDiscarded" xml:space="preserve">
+    <value>কোনো পরিবর্তন বাতিল করা হয়নি.</value>
+  </data>
+  <data name="NoMatchingReminders" xml:space="preserve">
+    <value>কোন মিল অনুস্মারক</value>
+  </data>
+  <data name="NoPriority" xml:space="preserve">
+    <value>কোন অগ্রাধিকার নেই</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>কোনোটিই নয়</value>
+  </data>
+  <data name="NoRemindersHere" xml:space="preserve">
+    <value>এখানে কোনো অনুস্মারক নেই</value>
+  </data>
+  <data name="NotifyAllDayDate" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="NotifyDueMany" xml:space="preserve">
+    <value>{0}টি অনুস্মারকের সময় হয়েছে</value>
+  </data>
+  <data name="NotifyMissedMany" xml:space="preserve">
+    <value>আপনি দূরে থাকার সময় {0}টি অনুস্মারকের সময় হয়ে গিয়েছিল</value>
+  </data>
+  <data name="NotifyMissedOne" xml:space="preserve">
+    <value>আপনি দূরে থাকার সময় {0}টি অনুস্মারকের সময় হয়ে গিয়েছিল</value>
+  </data>
+  <data name="NotifyNamesAndMore" xml:space="preserve">
+    <value>{0}, এবং {1} আরো</value>
+    <comment>{0} is a list of reminder titles. {1} is the number of additional reminders.</comment>
+  </data>
+  <data name="NotifyNameSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="NotifyTimedDate" xml:space="preserve">
+    <value>{0:ddd d MMM}, {0:t}</value>
+  </data>
+  <data name="NoUnsyncedChangesOrConflicts" xml:space="preserve">
+    <value>কোন সিঙ্ক না করা পরিবর্তন বা দ্বন্দ্ব।</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>কোন নতুন স্থিতিশীল রিলিজ উপলব্ধ নেই.</value>
+  </data>
+  <data name="OpenAddressInBrowser" xml:space="preserve">
+    <value>আপনার ব্রাউজারে এই ঠিকানাটি খুলুন: {0}</value>
+  </data>
+  <data name="OpenDiagnosticLogFolderButton.Content" xml:space="preserve">
+    <value>ডায়াগনস্টিক-লগ ফোল্ডার খুলুন</value>
+  </data>
+  <data name="OpenFolderInExplorer" xml:space="preserve">
+    <value>এই ফোল্ডারটি File Explorer এ খুলুন: {0}</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>রিলিজগুলো দেখুন</value>
+  </data>
+  <data name="OpenYourBrowser" xml:space="preserve">
+    <value>আপনার ব্রাউজার খুলুন</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>কমলা</value>
+  </data>
+  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
+    <value>অথবা পাঠ্য যাচাইকরণের জন্য আপনার অ্যাকাউন্ট লিখুন</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>সময় পেরিয়েছে</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক বিবরণ পুনরায় আকার</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>আকার পরিবর্তন করতে টেনে আনুন। উভয় প্রান্তে, একটি টাস্ক নির্বাচন করা পূর্ণ-প্রস্থের বিবরণ খোলে। স্বয়ংক্রিয় আকারের জন্য ডবল-ক্লিক করুন বা হোম টিপুন। তীর চিহ্নের আকার পরিবর্তন করুন।</value>
+  </data>
+  <data name="PasswordBox.Header" xml:space="preserve">
+    <value>পাসওয়ার্ড</value>
+  </data>
+  <data name="PendingChangesOrConflictMany" xml:space="preserve">
+    <value>{0} সিঙ্ক না করা পরিবর্তন বা দ্বন্দ্ব</value>
+  </data>
+  <data name="PendingChangesOrConflictOne" xml:space="preserve">
+    <value>{0} সিঙ্ক না করা পরিবর্তন বা দ্বন্দ্ব</value>
+  </data>
+  <data name="PendingICloudSync" xml:space="preserve">
+    <value>iCloud-এ সিঙ্ক মুলতুবি৷</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>গোলাপী</value>
+  </data>
+  <data name="PreferredDetailsWidth" xml:space="preserve">
+    <value>পছন্দের বিবরণ প্রস্থ (%)</value>
+  </data>
+  <data name="PreparingDownload" xml:space="preserve">
+    <value>ডাউনলোডের প্রস্তুতি চলছে...</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>অগ্রাধিকার</value>
+  </data>
+  <data name="PriorityRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>অগ্রাধিকার</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>গোপনীয়তা নীতি</value>
+  </data>
+  <data name="PrivacyPolicyHyperlinkButton.Content" xml:space="preserve">
+    <value>গোপনীয়তা নীতি</value>
+  </data>
+  <data name="PrivacyPolicyMissing" xml:space="preserve">
+    <value>বান্ডিল গোপনীয়তা নীতি অনুপস্থিত.</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>বেগুনি</value>
+  </data>
+  <data name="QueuedChangeCountMany" xml:space="preserve">
+    <value>{0} সারিবদ্ধ পরিবর্তন</value>
+  </data>
+  <data name="QueuedChangeCountOne" xml:space="preserve">
+    <value>{0} সারিবদ্ধ পরিবর্তন</value>
+  </data>
+  <data name="QueuedChangesReviewDescription" xml:space="preserve">
+    <value>{0} সারিবদ্ধ পরিবর্তন বা দ্বন্দ্ব। কিছু বাতিল করার আগে প্রভাবিত কাজগুলি পর্যালোচনা করুন।</value>
+  </data>
+  <data name="RecoveryPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · পুনরুদ্ধার পূর্বরূপ</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>লাল</value>
+  </data>
+  <data name="RefreshList" xml:space="preserve">
+    <value>তালিকা রিফ্রেশ করুন</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>পুনরায় লোড করুন</value>
+  </data>
+  <data name="Reminder" xml:space="preserve">
+    <value>অনুস্মারক</value>
+  </data>
+  <data name="ReminderCountMany" xml:space="preserve">
+    <value>{0:N0} অনুস্মারক</value>
+  </data>
+  <data name="ReminderCountOne" xml:space="preserve">
+    <value>{0} অনুস্মারক</value>
+  </data>
+  <data name="ReminderListEmptyDescription" xml:space="preserve">
+    <value>যখনই আপনার প্রয়োজন হবে একটি অনুস্মারক যোগ করুন।</value>
+  </data>
+  <data name="ReminderMetadataSeparator" xml:space="preserve">
+    <value>  ·  </value>
+  </data>
+  <data name="ReminderTitle" xml:space="preserve">
+    <value>শিরোনাম</value>
+  </data>
+  <data name="Reminders" xml:space="preserve">
+    <value>অনুস্মারক</value>
+  </data>
+  <data name="RemindersAppearWhenCompleted" xml:space="preserve">
+    <value>আপনি সেগুলি সম্পূর্ণ করলে অনুস্মারকগুলি এখানে উপস্থিত হবে৷</value>
+  </data>
+  <data name="RemindersAppearWhenDeleted" xml:space="preserve">
+    <value>আপনি সেগুলি মুছে ফেললে অনুস্মারকগুলি এখানে উপস্থিত হবে৷</value>
+  </data>
+  <data name="ReminderSavedRefreshFailed" xml:space="preserve">
+    <value>অনুস্মারক সংরক্ষিত; রিফ্রেশ ব্যর্থ হয়েছে</value>
+  </data>
+  <data name="ReminderSectionAfternoon" xml:space="preserve">
+    <value>বিকেল</value>
+  </data>
+  <data name="ReminderSectionAllDay" xml:space="preserve">
+    <value>সারাদিন</value>
+  </data>
+  <data name="ReminderSectionEvening" xml:space="preserve">
+    <value>সন্ধ্যা</value>
+  </data>
+  <data name="ReminderSectionLater" xml:space="preserve">
+    <value>পরে</value>
+  </data>
+  <data name="ReminderSectionMorning" xml:space="preserve">
+    <value>সকাল</value>
+  </data>
+  <data name="ReminderSectionNextMonth" xml:space="preserve">
+    <value>পরের মাসে</value>
+  </data>
+  <data name="ReminderSectionNextWeek" xml:space="preserve">
+    <value>পরের সপ্তাহে</value>
+  </data>
+  <data name="ReminderSectionNextYear" xml:space="preserve">
+    <value>পরের বছর</value>
+  </data>
+  <data name="ReminderSectionNoDate" xml:space="preserve">
+    <value>তারিখ নেই</value>
+  </data>
+  <data name="ReminderSectionOverdue" xml:space="preserve">
+    <value>সময় পেরিয়েছে</value>
+  </data>
+  <data name="ReminderSectionThisMonth" xml:space="preserve">
+    <value>এই মাসে</value>
+  </data>
+  <data name="ReminderSectionThisWeek" xml:space="preserve">
+    <value>এই সপ্তাহে</value>
+  </data>
+  <data name="ReminderSectionThisYear" xml:space="preserve">
+    <value>এই বছর</value>
+  </data>
+  <data name="ReminderSectionToday" xml:space="preserve">
+    <value>আজ</value>
+  </data>
+  <data name="ReminderSectionTomorrow" xml:space="preserve">
+    <value>আগামীকাল</value>
+  </data>
+  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reminders for Windows আইকন</value>
+  </data>
+  <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="RemindersStayOnThisPC" xml:space="preserve">
+    <value>রিমাইন্ডার এই পিসিতে থাকে।</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>পুনরাবৃত্তি</value>
+  </data>
+  <data name="RepeatEveryDays" xml:space="preserve">
+    <value>প্রতি {0} দিনে</value>
+  </data>
+  <data name="RepeatEveryIntervals" xml:space="preserve">
+    <value>প্রতি {0} অন্তর অন্তর</value>
+  </data>
+  <data name="RepeatEveryMonths" xml:space="preserve">
+    <value>প্রতি {0} মাসে</value>
+  </data>
+  <data name="RepeatEveryWeeks" xml:space="preserve">
+    <value>প্রতি {0} সপ্তাহে</value>
+  </data>
+  <data name="RepeatEveryYears" xml:space="preserve">
+    <value>প্রতি {0} বছরে</value>
+  </data>
+  <data name="RepeatNeedsDueDate" xml:space="preserve">
+    <value>এই পুনরাবৃত্তির জন্য একটি নির্দিষ্ট তারিখ সেট করুন।</value>
+  </data>
+  <data name="Repeats" xml:space="preserve">
+    <value>পুনরাবৃত্তি করে</value>
+  </data>
+  <data name="ResendCode.Content" xml:space="preserve">
+    <value>একটি নতুন কোড পাঠান</value>
+  </data>
+  <data name="ResolveConflictDescription" xml:space="preserve">
+    <value>এই পিসিতে সম্পাদিত সংস্করণটি রাখবেন, নাকি বর্তমান iCloud সংস্করণটি রাখবেন?</value>
+  </data>
+  <data name="ResolveSyncConflict" xml:space="preserve">
+    <value>সিঙ্ক দ্বন্দ্ব সমাধান করুন</value>
+  </data>
+  <data name="RestartSignIn.Content" xml:space="preserve">
+    <value>একটি নতুন সাইন-ইন শুরু করুন৷</value>
+  </data>
+  <data name="RestoringSelectedReminders" xml:space="preserve">
+    <value>নির্বাচিত অনুস্মারক পুনরুদ্ধার করা হচ্ছে</value>
+  </data>
+  <data name="ReturnToReminders" xml:space="preserve">
+    <value>অনুস্মারকগুলিতে ফিরে যান</value>
+  </data>
+  <data name="ReturnToSignIn" xml:space="preserve">
+    <value>সাইন ইন এ ফিরে যান</value>
+  </data>
+  <data name="ReviewICloudSetupButton.Content" xml:space="preserve">
+    <value>iCloud সেটআপ পর্যালোচনা করুন</value>
+  </data>
+  <data name="ReviewSyncSettings" xml:space="preserve">
+    <value>সিঙ্ক সেটিংস পর্যালোচনা করুন</value>
+  </data>
+  <data name="SampleData" xml:space="preserve">
+    <value>নমুনা তথ্য</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>সংরক্ষণ করুন</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>পরিবর্তন সংরক্ষণ করুন</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>পরিবর্তন সংরক্ষণ করুন</value>
+  </data>
+  <data name="SaveTaskChanges" xml:space="preserve">
+    <value>টাস্ক পরিবর্তনগুলি সংরক্ষণ করবেন?</value>
+  </data>
+  <data name="SaveYourChangesFirst" xml:space="preserve">
+    <value>প্রথমে আপনার পরিবর্তনগুলি সংরক্ষণ করুন</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>সময়সূচী</value>
+  </data>
+  <data name="ScheduleTextBlock.Text" xml:space="preserve">
+    <value>সময়সূচী</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>স্কুল</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>অনুস্মারক খুঁজুন</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>অনুস্মারক খুঁজুন</value>
+  </data>
+  <data name="SearchEmptyDescription" xml:space="preserve">
+    <value>অন্য অনুসন্ধান চেষ্টা করুন বা অনুসন্ধান ক্ষেত্র সাফ করুন.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>সব নির্বাচন করুন</value>
+  </data>
+  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
+    <value>একটি অনুস্মারক বেছে নিন</value>
+  </data>
+  <data name="SelectedChangesDiscarded" xml:space="preserve">
+    <value>নির্বাচিত পরিবর্তন বাতিল করা হয়েছে</value>
+  </data>
+  <data name="SetADueDate" xml:space="preserve">
+    <value>একটি নির্দিষ্ট তারিখ সেট করুন</value>
+  </data>
+  <data name="SetDueDate" xml:space="preserve">
+    <value>নির্ধারিত তারিখ নির্ধারণ করুন</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>সেটিংস</value>
+  </data>
+  <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
+    <value>সেটিংস এবং স্টোরেজ</value>
+  </data>
+  <data name="SettingsCategories" xml:space="preserve">
+    <value>সেটিংস বিভাগ</value>
+  </data>
+  <data name="SettingsCategory" xml:space="preserve">
+    <value>সেটিংস বিভাগ</value>
+  </data>
+  <data name="SetupAndHelp" xml:space="preserve">
+    <value>সেটআপ এবং সাহায্য</value>
+  </data>
+  <data name="SetupBack.Content" xml:space="preserve">
+    <value>ফিরে যান</value>
+  </data>
+  <data name="SetupDataProtectionDetails" xml:space="preserve">
+    <value>Mac-এ, সিস্টেম সেটিংস খুলুন → আপনার নাম → iCloud → উন্নত ডেটা সুরক্ষা৷ এটি চালু থাকলে, এটি বন্ধ করতে হবে কিনা তা বেছে নেওয়ার আগে Apple এর নির্দেশিকা পর্যালোচনা করুন।</value>
+  </data>
+  <data name="SetupDataProtectionDetailsHeading" xml:space="preserve">
+    <value>ম্যাক নির্দেশাবলী</value>
+  </data>
+  <data name="SetupDataProtectionInstructions" xml:space="preserve">
+    <value>আইফোন বা আইপ্যাডে
+সেটিংস → আপনার নাম → iCloud → উন্নত ডেটা সুরক্ষা</value>
+  </data>
+  <data name="SetupDataProtectionLink" xml:space="preserve">
+    <value>অ্যাপলের সুরক্ষা নির্দেশিকা পড়ুন</value>
+  </data>
+  <data name="SetupDataProtectionNote" xml:space="preserve">
+    <value>এটি বন্ধ করা আপনার পুরো iCloud অ্যাকাউন্টের জন্য এনক্রিপশন সুরক্ষা পরিবর্তন করে। আপনি এটি চালু রাখতে পারেন এবং পরিবর্তে Apple এর অনুস্মারকগুলি ব্যবহার করতে পারেন৷</value>
+  </data>
+  <data name="SetupDataProtectionSummary" xml:space="preserve">
+    <value>এই অ্যাপটির বর্তমানে উন্নত ডেটা সুরক্ষা বন্ধ থাকা প্রয়োজন।</value>
+  </data>
+  <data name="SetupDataProtectionTitle" xml:space="preserve">
+    <value>উন্নত ডেটা সুরক্ষা পরীক্ষা করুন</value>
+  </data>
+  <data name="SetupDemo.Content" xml:space="preserve">
+    <value>নমুনা তথ্য চেষ্টা করুন</value>
+  </data>
+  <data name="SetupGuideHeading.Text" xml:space="preserve">
+    <value>iCloud সেটআপ</value>
+  </data>
+  <data name="SetupHelpLink.Content" xml:space="preserve">
+    <value>iCloud সেটআপ এবং সমস্যা সমাধান</value>
+  </data>
+  <data name="SetupImportantNote.Title" xml:space="preserve">
+    <value>আপনি এটি পরিবর্তন করার আগে</value>
+  </data>
+  <data name="SetupNext.Content" xml:space="preserve">
+    <value>পরবর্তী</value>
+  </data>
+  <data name="SetupRemindersDetails" xml:space="preserve">
+    <value>Mac-এ, সিস্টেম সেটিংস খুলুন → আপনার নাম → iCloud, তারপর অনুস্মারক সক্ষম করুন৷ আপনি যদি আগে iCloud অনুস্মারক ব্যবহার না করে থাকেন, তাহলে Apple এর অনুস্মারক অ্যাপের iCloud বিভাগে একটি তালিকা তৈরি করুন৷</value>
+  </data>
+  <data name="SetupRemindersDetailsHeading" xml:space="preserve">
+    <value>ম্যাক এবং অ্যাকাউন্টের বিবরণ</value>
+  </data>
+  <data name="SetupRemindersInstructions" xml:space="preserve">
+    <value>আইফোন বা আইপ্যাডে
+সেটিংস → আপনার নাম → iCloud → সব দেখুন (বা সব দেখান)
+রিমাইন্ডার চালু করুন।</value>
+  </data>
+  <data name="SetupRemindersLink" xml:space="preserve">
+    <value>iCloud অনুস্মারক খুলুন</value>
+  </data>
+  <data name="SetupRemindersNote" xml:space="preserve">
+    <value>আপনার নিয়মিত অ্যাপল অ্যাকাউন্ট পাসওয়ার্ড দিয়ে সাইন ইন করুন. অ্যাপ-নির্দিষ্ট পাসওয়ার্ড এই অ্যাপের সাথে কাজ করে না।</value>
+  </data>
+  <data name="SetupRemindersSummary" xml:space="preserve">
+    <value>আপনার অনুস্মারক তালিকা ধারণ করে এমন অ্যাপল অ্যাকাউন্ট ব্যবহার করুন।</value>
+  </data>
+  <data name="SetupRemindersTitle" xml:space="preserve">
+    <value>iCloud অনুস্মারক চালু করুন</value>
+  </data>
+  <data name="SetupReturn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>সেটআপ বন্ধ করুন</value>
+  </data>
+  <data name="SetupStepCount" xml:space="preserve">
+    <value>{1} এর {0} ধাপ</value>
+    <comment>{0} current step, {1} total steps.</comment>
+  </data>
+  <data name="SetupSupportActions.Header" xml:space="preserve">
+    <value>এই ত্রুটি সঙ্গে সাহায্য পান</value>
+  </data>
+  <data name="SetupVerificationDetails" xml:space="preserve">
+    <value>আপনার অ্যাপল ডিভাইসে সেটিংস → আপনার নাম → সাইন-ইন এবং নিরাপত্তা → টু-ফ্যাক্টর প্রমাণীকরণ খুলুন। দ্বি-ফ্যাক্টর প্রমাণীকরণ সক্ষম করুন এবং একটি বিশ্বস্ত ফোন নম্বর পাঠ্য বার্তা পেতে পারে তা পরীক্ষা করুন৷ এছাড়াও আপনি account.apple.com এ বিশ্বস্ত নম্বর পরিচালনা করতে পারেন।</value>
+  </data>
+  <data name="SetupVerificationDetailsHeading" xml:space="preserve">
+    <value>যাচাইকরণের বিকল্প</value>
+  </data>
+  <data name="SetupVerificationInstructions" xml:space="preserve">
+    <value>একটি বিশ্বস্ত অ্যাপল ডিভাইস বা ফোন কাছাকাছি রাখুন।
+আপনি সাইন ইন করার সময় একটি যাচাইকরণ পদ্ধতি বেছে নেবেন৷</value>
+  </data>
+  <data name="SetupVerificationLink" xml:space="preserve">
+    <value>আপনার অ্যাপল অ্যাকাউন্ট পরিচালনা করুন</value>
+  </data>
+  <data name="SetupVerificationNote" xml:space="preserve">
+    <value>Apple এর ডিভাইস প্রম্পটগুলি ব্যবহার করতে একটি Apple ডিভাইসের সাথে সাইন ইন চয়ন করুন, তারপর অফার করার সময় বিশ্বাস চয়ন করুন৷ নেটিভ টেক্সট যাচাইয়ের জন্য, অতি সাম্প্রতিক SMS-এ ছয়টি সংখ্যা ব্যবহার করুন। অ্যাপল মেয়াদ শেষ না হওয়া বা প্রত্যাহার না করা পর্যন্ত আপনার বিশ্বস্ত সেশন এই পিসিতে মনে রাখা হবে।</value>
+  </data>
+  <data name="SetupVerificationSummary" xml:space="preserve">
+    <value>একটি Apple ডিভাইস বা একটি টেক্সট মেসেজ দিয়ে যাচাই করুন।</value>
+  </data>
+  <data name="SetupVerificationTitle" xml:space="preserve">
+    <value>যাচাইকরণ চয়ন করুন</value>
+  </data>
+  <data name="SetupVerifyListsDetails" xml:space="preserve">
+    <value>নিচের লিঙ্কটি ব্যবহার করে iCloud অনুস্মারক খুলুন। যেকোনো অ্যাকাউন্ট সেটআপ শেষ করুন এবং অ্যাপলের দেখানো যেকোনো আপডেট করা iCloud শর্তাবলী গ্রহণ করুন। আপনার iCloud তালিকা উপস্থিত হওয়া নিশ্চিত করুন, তারপর সাইন ইন করতে এখানে ফিরে আসুন। যাচাইকরণের জন্য কাছাকাছি একটি বিশ্বস্ত Apple ডিভাইস বা ফোন রাখুন।</value>
+  </data>
+  <data name="SetupVerifyListsDetailsHeading" xml:space="preserve">
+    <value>সমস্যা সমাধান</value>
+  </data>
+  <data name="SetupVerifyListsInstructions" xml:space="preserve">
+    <value>নীচে iCloud অনুস্মারক খুলুন এবং সাইন ইন করুন৷
+যেকোনও আপডেট করা শর্তাদি গ্রহণ করুন, তারপর আপনার তালিকা দেখা যাচ্ছে কিনা তা পরীক্ষা করুন।</value>
+  </data>
+  <data name="SetupVerifyListsLink" xml:space="preserve">
+    <value>iCloud অনুস্মারক খুলুন</value>
+  </data>
+  <data name="SetupVerifyListsNote" xml:space="preserve">
+    <value>যদি ব্রাউজার কাজ করে কিন্তু এই অ্যাপটি ব্যর্থ হয়, সঠিক ত্রুটি এবং সেটআপ গাইড পর্যালোচনা করুন। অ্যাপটি এই অ্যাকাউন্ট সেটিংস পরিদর্শন করতে পারে না, তাই একা সাইন-ইন ব্যর্থতা প্রমাণ করে না যে একটি ভুল। সমস্যা সমাধান আপনাকে ডায়াগনস্টিক-লগ ফোল্ডার খুলতে দেয়।</value>
+  </data>
+  <data name="SetupVerifyListsSummary" xml:space="preserve">
+    <value>নিশ্চিত করুন যে আপনার অনুস্মারকগুলি iCloud.com এ উপলব্ধ রয়েছে৷</value>
+  </data>
+  <data name="SetupVerifyListsTitle" xml:space="preserve">
+    <value>আপনার তালিকা পরীক্ষা করুন</value>
+  </data>
+  <data name="SetupWebAccessDetails" xml:space="preserve">
+    <value>আপনার Apple ডিভাইসের iCloud সেটিংসে, ওয়েবে অ্যাক্সেস iCloud ডেটা চালু করুন। নতুন সংস্করণে, সেই সেটিংসে iCloud.com (অথবা iCloud.com-এ ডেটা অ্যাক্সেস) খুলুন এবং ডেটা অ্যাক্সেসের অনুমতি দিন চালু করুন।</value>
+  </data>
+  <data name="SetupWebAccessDetailsHeading" xml:space="preserve">
+    <value>অন্যান্য সেটিংস লেবেল</value>
+  </data>
+  <data name="SetupWebAccessInstructions" xml:space="preserve">
+    <value>আপনার Apple ডিভাইসের iCloud সেটিংসে, ওয়েবে অ্যাক্সেস iCloud ডেটা চালু করুন।</value>
+  </data>
+  <data name="SetupWebAccessLink" xml:space="preserve">
+    <value>অ্যাপলের ওয়েব-অ্যাক্সেস নির্দেশিকা পড়ুন</value>
+  </data>
+  <data name="SetupWebAccessNote" xml:space="preserve">
+    <value>উন্নত ডেটা সুরক্ষা সাধারণত ওয়েব অ্যাক্সেস বন্ধ করে দেয়। এমনকি উন্নত ডেটা সুরক্ষা পরিবর্তন করার পরেও আলাদাভাবে ওয়েব অ্যাক্সেস পরীক্ষা করুন৷ ব্রাউজার অ্যাক্সেস অতিরিক্ত ডিভাইস অনুমোদনের জন্য জিজ্ঞাসা করলে, এই অ্যাপটি সেই অনুমোদনের প্রবাহ পরিচালনা করে না।</value>
+  </data>
+  <data name="SetupWebAccessSummary" xml:space="preserve">
+    <value>এই অ্যাপটিকে iCloud-এর ওয়েব পরিষেবাগুলির মাধ্যমে আপনার অনুস্মারকগুলিতে পৌঁছাতে দিন৷</value>
+  </data>
+  <data name="SetupWebAccessTitle" xml:space="preserve">
+    <value>ওয়েব অ্যাক্সেসের অনুমতি দিন</value>
+  </data>
+  <data name="ShareTheErrorAndAppTextBlock.Text" xml:space="preserve">
+    <value>ত্রুটি ভাগ করুন এবং সমর্থন সহ app.log. পাসওয়ার্ড বা যাচাইকরণ কোড পাঠাবেন না।</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>কেনাকাটা</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>সম্পন্ন অনুস্মারক দেখান</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>সম্পন্ন অনুস্মারক দেখান</value>
+  </data>
+  <data name="ShowCompleted.OffContent" xml:space="preserve">
+    <value>সম্পন্ন</value>
+  </data>
+  <data name="ShowCompleted.OnContent" xml:space="preserve">
+    <value>সম্পন্ন</value>
+  </data>
+  <data name="SidebarLastSynced" xml:space="preserve">
+    <value>সিঙ্ক হয়েছে {0:t}</value>
+  </data>
+  <data name="SidebarListAccessibleName" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="SidebarLocalAccount" xml:space="preserve">
+    <value>স্থানীয় অ্যাকাউন্ট · iCloud সিঙ্ক বন্ধ আছে</value>
+  </data>
+  <data name="SidebarNeverSynced" xml:space="preserve">
+    <value>এখনো সিঙ্ক করা হয়নি</value>
+  </data>
+  <data name="SidebarPendingSync" xml:space="preserve">
+    <value>{0} · {1} মুলতুবি আছে</value>
+  </data>
+  <data name="SidebarReadyToSync" xml:space="preserve">
+    <value>সিঙ্কের জন্য প্রস্তুত</value>
+  </data>
+  <data name="SidebarSampleData" xml:space="preserve">
+    <value>নমুনা ডেটা · কোন iCloud সংযোগ নেই</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>সাইন ইন করেছেন</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>সাইন ইন করুন</value>
+  </data>
+  <data name="SignInCodeAcceptedNext" xml:space="preserve">
+    <value>কোডটি গৃহীত হয়েছিল। এই অ্যাকাউন্টটি iCloud.com-এ অনুস্মারক খুলতে পারে এবং সেখানে যেকোন অ্যাকাউন্ট সেটআপ বা আপডেট করা শর্তাবলী শেষ করতে পারে তা পরীক্ষা করুন৷ ওয়েব অ্যাক্সেস পর্যালোচনা করুন, তারপর আবার সাইন ইন করার চেষ্টা করুন।</value>
+  </data>
+  <data name="SignInCodeAcceptedTitle" xml:space="preserve">
+    <value>কোড গৃহীত; অ্যাকাউন্ট সাইন ইন ব্যর্থ হয়েছে</value>
+  </data>
+  <data name="SignInDeliveryNext" xml:space="preserve">
+    <value>আপনার বিশ্বস্ত ফোন নম্বরটি SMS পেতে পারে তা পরীক্ষা করুন, তারপর আবার চেষ্টা করুন৷ যদি একটি টেক্সট আসে কিন্তু যাচাইকরণ ব্যর্থ হয় তাহলে সেটআপ গাইড পর্যালোচনা করুন।</value>
+  </data>
+  <data name="SignInDeliveryTitle" xml:space="preserve">
+    <value>একটি যাচাইকরণ কোড অনুরোধ করা যায়নি</value>
+  </data>
+  <data name="SignInErrorCopied" xml:space="preserve">
+    <value>ত্রুটি অনুলিপি করা হয়েছে</value>
+  </data>
+  <data name="SignInErrorCopiedDescription" xml:space="preserve">
+    <value>আপনার সমর্থন বার্তা এটি আটকান. আপনি ডায়াগনস্টিক-লগ ফোল্ডার থেকে app.log সংযুক্ত করতে পারেন।</value>
+  </data>
+  <data name="SignInErrorCopyFailedDescription" xml:space="preserve">
+    <value>ত্রুটি বার্তাটি নির্বাচন করুন এবং অনুলিপি করুন বা ডায়াগনস্টিক-লগ ফোল্ডার থেকে app.log ব্যবহার করুন৷</value>
+  </data>
+  <data name="SignInFailureDetails" xml:space="preserve">
+    <value>{0}
+
+{1}</value>
+    <comment>{0} error reason. {1} troubleshooting instructions.</comment>
+  </data>
+  <data name="SigningIn" xml:space="preserve">
+    <value>সাইন ইন করা হচ্ছে...</value>
+  </data>
+  <data name="SigningOut" xml:space="preserve">
+    <value>সাইন আউট হচ্ছে...</value>
+  </data>
+  <data name="SigningYouBackIn" xml:space="preserve">
+    <value>আপনাকে আবার সাইন ইন করা হচ্ছে...</value>
+  </data>
+  <data name="SignInMissingPhoneNext" xml:space="preserve">
+    <value>Apple-এর সাইন-ইন পৃষ্ঠায় শেষ করতে Apple-ডিভাইস যাচাইকরণ ব্যবহার করুন বেছে নিন, অথবা আপনার Apple অ্যাকাউন্ট সেটিংসে SMS পেতে পারে এমন একটি বিশ্বস্ত ফোন নম্বর যোগ করুন৷</value>
+  </data>
+  <data name="SignInMissingPhoneTitle" xml:space="preserve">
+    <value>একটি বিশ্বস্ত ফোন নম্বর প্রয়োজন৷</value>
+  </data>
+  <data name="SignInNeeded" xml:space="preserve">
+    <value>সাইন ইন প্রয়োজন</value>
+  </data>
+  <data name="SignInNetworkNext" xml:space="preserve">
+    <value>আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন। যদি iCloud.com কাজ করে কিন্তু এই অ্যাপটি এখনও ব্যর্থ হয়, সেটআপ গাইড পর্যালোচনা করুন এবং ডায়াগনস্টিক-লগ ফোল্ডার খুলুন। এই ত্রুটি নিশ্চিত করে না যে আপনার পাসওয়ার্ড বা অ্যাকাউন্ট সেটিংস ভুল।</value>
+  </data>
+  <data name="SignInNetworkTitle" xml:space="preserve">
+    <value>iCloud এর সাথে সংযোগ করা শেষ করা যায়নি</value>
+  </data>
+  <data name="SignInReasonUnknown" xml:space="preserve">
+    <value>সাইন-ইন শেষ হয়নি।</value>
+  </data>
+  <data name="SignInReasonWithHttpStatus" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} error reason. {1} HTTP status, such as HTTP 503.</comment>
+  </data>
+  <data name="SignInRejectedNext" xml:space="preserve">
+    <value>iCloud.com এ Apple অ্যাকাউন্ট এবং নিয়মিত পাসওয়ার্ড পরীক্ষা করুন। একটি যাচাইকরণ সেশনের মেয়াদও শেষ হয়ে যেতে পারে; প্রয়োজনে একটি নতুন সাইন-ইন শুরু করুন। আবার চেষ্টা করার আগে অ্যাকাউন্ট সেটআপ পর্যালোচনা করুন।</value>
+  </data>
+  <data name="SignInRejectedTitle" xml:space="preserve">
+    <value>অ্যাপল এই সাইন-ইন প্রচেষ্টা প্রত্যাখ্যান করেছে</value>
+  </data>
+  <data name="SignInRequestTimedOut" xml:space="preserve">
+    <value>iCloud অনুরোধের সময় শেষ হয়েছে৷ আবার চেষ্টা করুন.</value>
+  </data>
+  <data name="SignInTermsNext" xml:space="preserve">
+    <value>একই অ্যাকাউন্ট দিয়ে iCloud.com খুলুন, Apple-এর আপডেট করা শর্তাবলী পর্যালোচনা করুন এবং স্বীকার করুন, তারপর আবার এখানে সাইন ইন করুন৷</value>
+  </data>
+  <data name="SignInTermsTitle" xml:space="preserve">
+    <value>আপডেট করা iCloud শর্তাবলী মনোযোগ প্রয়োজন</value>
+  </data>
+  <data name="SignInTestWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · সাইন-ইন পরীক্ষা</value>
+  </data>
+  <data name="SignInToICloud" xml:space="preserve">
+    <value>iCloud এ সাইন ইন করুন</value>
+  </data>
+  <data name="SignInToResumeSyncing" xml:space="preserve">
+    <value>সিঙ্কিং পুনরায় শুরু করতে সাইন ইন করুন৷</value>
+  </data>
+  <data name="SignInUnknownNext" xml:space="preserve">
+    <value>অ্যাপটি সঠিক কারণ নির্ধারণ করতে পারেনি। iCloud.com এ একই অ্যাকাউন্ট চেক করুন, সেটআপ গাইড পর্যালোচনা করুন এবং সমস্যাটি চলতে থাকলে ডায়াগনস্টিক লগ ব্যবহার করুন।</value>
+  </data>
+  <data name="SignInUnknownTitle" xml:space="preserve">
+    <value>সাইন-ইন শেষ হয়নি</value>
+  </data>
+  <data name="SignInVerificationNext" xml:space="preserve">
+    <value>পাঠ্য যাচাইয়ের জন্য, সাম্প্রতিকতম SMS থেকে ছয়টি সংখ্যা লিখুন৷ অন্য অ্যাপল ডিভাইস থেকে একটি কোড ব্যবহার করতে, অ্যাপল-ডিভাইস যাচাইকরণ ব্যবহার করুন বেছে নিন এবং অ্যাপলের পৃষ্ঠায় শেষ করুন। যাচাইকরণ ব্যর্থ হলে সেটআপ গাইড পর্যালোচনা করুন।</value>
+  </data>
+  <data name="SignInVerificationTitle" xml:space="preserve">
+    <value>যাচাইকরণ শেষ হয়নি</value>
+  </data>
+  <data name="SignInWithTextVerificationButton.Content" xml:space="preserve">
+    <value>টেক্সট ভেরিফিকেশন দিয়ে সাইন ইন করুন</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>সাইন আউট করুন</value>
+  </data>
+  <data name="SignOutDescription" xml:space="preserve">
+    <value>এই পিসিতে সাইন আউট করুন। ডাউনলোড করা অনুস্মারক এবং সারিবদ্ধ সম্পাদনাগুলি রাখা হবে যতক্ষণ না আপনি আবার সাইন ইন করেন বা ক্যাশে সাফ না করেন৷</value>
+  </data>
+  <data name="SignOutUnsavedChangesWarning" xml:space="preserve">
+    <value>খোলা অনুস্মারকের পরিবর্তনগুলি সংরক্ষণ করা হয়নি৷</value>
+  </data>
+  <data name="SignOutWithoutSaving" xml:space="preserve">
+    <value>সেভ না করে সাইন আউট করবেন?</value>
+  </data>
+  <data name="SizePanesAutomaticallyMenuFlyoutItem.Text" xml:space="preserve">
+    <value>প্যানেলের আকার স্বয়ংক্রিয়ভাবে ঠিক করুন</value>
+  </data>
+  <data name="SomeChangesHaventSynced" xml:space="preserve">
+    <value>কিছু পরিবর্তন সিঙ্ক করা হয়নি</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>সাজান</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>অনুস্মারক সাজান</value>
+  </data>
+  <data name="Star" xml:space="preserve">
+    <value>তারা</value>
+  </data>
+  <data name="SubtaskOf" xml:space="preserve">
+    <value>{0} এর সাবটাস্ক</value>
+  </data>
+  <data name="SyncConflict" xml:space="preserve">
+    <value>সিঙ্ক দ্বন্দ্ব</value>
+  </data>
+  <data name="SyncConflictCountMany" xml:space="preserve">
+    <value>{0} সিঙ্ক দ্বন্দ্ব</value>
+  </data>
+  <data name="SyncConflictCountOne" xml:space="preserve">
+    <value>1 সিঙ্ক বিরোধ</value>
+  </data>
+  <data name="SyncConflictDescription" xml:space="preserve">
+    <value>এই অনুস্মারকটিও iCloud এ পরিবর্তিত হয়েছে৷ কোন সংস্করণ রাখতে হবে তা বেছে নিতে সিঙ্ক বিরোধ খুলুন।</value>
+  </data>
+  <data name="SyncDownloadPreview" xml:space="preserve">
+    <value>অনুস্মারক, তালিকা, ট্যাগ এবং পুনরাবৃত্তির সময়সূচী ডাউনলোড করা হচ্ছে...</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>সিঙ্ক ব্যর্থ হয়েছে৷</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>সিঙ্ক হচ্ছে</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>সিঙ্ক ব্যবধান</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>এখনই সিঙ্ক করুন</value>
+  </data>
+  <data name="SyncNowNavigationViewItem.Content" xml:space="preserve">
+    <value>এখনই সিঙ্ক করুন</value>
+  </data>
+  <data name="SyncProgressDownloadingAll" xml:space="preserve">
+    <value>অনুস্মারক, তালিকা, ট্যাগ এবং পুনরাবৃত্তি সময়সূচী ডাউনলোড করা হচ্ছে...</value>
+  </data>
+  <data name="SyncProgressDownloadingChanges" xml:space="preserve">
+    <value>পরিবর্তিত অনুস্মারকগুলি ডাউনলোড করা হচ্ছে...</value>
+  </data>
+  <data name="SyncProgressFallback" xml:space="preserve">
+    <value>প্রক্রিয়া হচ্ছে {0}...</value>
+  </data>
+  <data name="SyncProgressFallbackReminders" xml:space="preserve">
+    <value>অনুস্মারক প্রক্রিয়া করা হচ্ছে...</value>
+  </data>
+  <data name="SyncProgressUploading" xml:space="preserve">
+    <value>সারিবদ্ধ পরিবর্তনগুলি আপলোড করা হচ্ছে...</value>
+  </data>
+  <data name="SyncRequestedNotice" xml:space="preserve">
+    <value>সিঙ্ক অনুরোধ করা হয়েছে. পরিবর্তনগুলি পটভূমিতে চেক করা হবে।</value>
+  </data>
+  <data name="SyncServiceNotRunning" xml:space="preserve">
+    <value>সিঙ্ক পরিষেবা চলছে না৷</value>
+  </data>
+  <data name="SyncServiceStarting" xml:space="preserve">
+    <value>সিঙ্ক পরিষেবা শুরু করা হচ্ছে...</value>
+  </data>
+  <data name="SyncServiceUnavailable" xml:space="preserve">
+    <value>সিঙ্ক পরিষেবা উপলব্ধ নয়৷</value>
+  </data>
+  <data name="SyncSettingsDescription" xml:space="preserve">
+    <value>আপনার অনুস্মারকগুলি আপ টু ডেট রাখুন এবং সিঙ্ক সমস্যা থেকে পুনরুদ্ধার করুন৷</value>
+  </data>
+  <data name="SyncStorage" xml:space="preserve">
+    <value>সিঙ্ক ও স্টোরেজ</value>
+  </data>
+  <data name="SyncWarningConflictDescription" xml:space="preserve">
+    <value>কোন সংস্করণ রাখতে হবে তা বেছে নিতে সিঙ্ক বিরোধ পর্যালোচনা করুন।</value>
+  </data>
+  <data name="SyncWarningRejectedChangeDescription" xml:space="preserve">
+    <value>iCloud একটি সারিবদ্ধ পরিবর্তন প্রত্যাখ্যান করেছে৷ আপনার সম্পাদনাগুলি এই পিসিতে সংরক্ষিত হয়৷ বিশদ বিবরণের জন্য সিঙ্ক এবং স্টোরেজ পর্যালোচনা করুন।</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>ট্যাগ</value>
+  </data>
+  <data name="TagsTextBlock.Text" xml:space="preserve">
+    <value>ট্যাগ</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>টাস্ক কর্ম</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>টাস্ক কর্ম</value>
+  </data>
+  <data name="TaskDetailsTextBlock.Text" xml:space="preserve">
+    <value>টাস্কের বিবরণ</value>
+  </data>
+  <data name="TaskSavedRefreshFailed" xml:space="preserve">
+    <value>টাস্ক সংরক্ষিত; রিফ্রেশ ব্যর্থ হয়েছে</value>
+  </data>
+  <data name="TaskTitle" xml:space="preserve">
+    <value>কাজের শিরোনাম</value>
+  </data>
+  <data name="TextCode.Content" xml:space="preserve">
+    <value>আমাকে একটি কোড টেক্সট</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>থিম</value>
+  </data>
+  <data name="ThisPCRemembersYourTrustedSessionTextBlock.Text" xml:space="preserve">
+    <value>এই পিসি আপনার বিশ্বস্ত সেশন মনে রাখে। Apple মাঝে মাঝে আবার যাচাইকরণের প্রয়োজন হতে পারে।</value>
+  </data>
+  <data name="ThisSamplePreviewCannotDiscardReminders" xml:space="preserve">
+    <value>এই নমুনা পূর্বরূপ অনুস্মারক বাতিল করতে পারে না.</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>সময়</value>
+  </data>
+  <data name="TitleRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>শিরোনাম</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>আজ</value>
+  </data>
+  <data name="TodayNavigationViewItem.Content" xml:space="preserve">
+    <value>আজ</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>ভ্রমণ</value>
+  </data>
+  <data name="TryAgainShortly" xml:space="preserve">
+    <value>কিছুক্ষণের মধ্যে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="UnsyncedChanges" xml:space="preserve">
+    <value>সিঙ্ক না করা পরিবর্তন</value>
+  </data>
+  <data name="UnsyncedRemindersToDiscard" xml:space="preserve">
+    <value>বাতিল করার জন্য সিঙ্ক না করা অনুস্মারক৷</value>
+  </data>
+  <data name="UnsyncedSummarySeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="UntitledReminder" xml:space="preserve">
+    <value>শিরোনামহীন অনুস্মারক</value>
+  </data>
+  <data name="UpcomingNavigationViewItem.Content" xml:space="preserve">
+    <value>আসন্ন</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Reminders for Windows {0} উপলব্ধ</value>
+  </data>
+  <data name="UpdateButton.Content" xml:space="preserve">
+    <value>ইনস্টল করুন এবং পুনরায় চালু করুন</value>
+  </data>
+  <data name="UpdateCheckInProgress" xml:space="preserve">
+    <value>একটি আপডেট চেক ইতিমধ্যেই চলছে৷</value>
+  </data>
+  <data name="UpdateCheckTimedOut" xml:space="preserve">
+    <value>আপডেট চেক অনেক সময় নিয়েছে. আবার চেষ্টা করুন.</value>
+  </data>
+  <data name="UpdatedICloudTerms" xml:space="preserve">
+    <value>আপডেট করা হয়েছে iCloud শর্তাবলী</value>
+  </data>
+  <data name="UpdateDownloadProgress" xml:space="preserve">
+    <value>{0:F0}% ডাউনলোড হয়েছে</value>
+  </data>
+  <data name="UpdateInstallConfirmation" xml:space="preserve">
+    <value>আপডেট ইনস্টল হওয়ার সময় Reminders for Windows বন্ধ হয়ে যাবে, তারপর আবার খুলবে৷ কোন অসমাপ্ত অনুস্মারক সম্পাদনা আগে সংরক্ষণ করুন.</value>
+  </data>
+  <data name="UpdateInstallDescription" xml:space="preserve">
+    <value>আপডেটটি ইনস্টল করুন এবং আপনি প্রস্তুত হলে পুনরায় চালু করুন। আপনার অনুস্মারক এবং সাইন-ইন রাখা হবে।</value>
+  </data>
+  <data name="UpdateReleaseLinkDescription" xml:space="preserve">
+    <value>এই পোর্টেবল বা প্যাকেজড বিল্ডের জন্য GitHub থেকে নতুন রিলিজ ডাউনলোড করুন।</value>
+  </data>
+  <data name="UploadFailed" xml:space="preserve">
+    <value>আপলোড ব্যর্থ হয়েছে</value>
+  </data>
+  <data name="UploadRetryDescription" xml:space="preserve">
+    <value>আপনার সম্পাদনা স্থানীয়ভাবে সংরক্ষিত হয়েছে এবং পুনরায় চেষ্টা করা হবে।</value>
+  </data>
+  <data name="UseAppleDeviceVerificationHyperlinkButton.Content" xml:space="preserve">
+    <value>অ্যাপল-ডিভাইস যাচাইকরণ ব্যবহার করুন</value>
+  </data>
+  <data name="UseICloudListColor" xml:space="preserve">
+    <value>iCloud তালিকার রঙ ব্যবহার করুন</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>যাচাইকরণ কোড</value>
+  </data>
+  <data name="VerifyCode.Content" xml:space="preserve">
+    <value>যাচাই করুন</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>সংস্করণ {0}</value>
+  </data>
+  <data name="ViewSourceOnGitHub" xml:space="preserve">
+    <value>GitHub-এ উৎস দেখুন</value>
+  </data>
+  <data name="ViewTitle.Text" xml:space="preserve">
+    <value>আজ</value>
+  </data>
+  <data name="WaitingToSync" xml:space="preserve">
+    <value>সিঙ্ক করার জন্য অপেক্ষা করা হচ্ছে</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>সাপ্তাহিক</value>
+  </data>
+  <data name="WeeklyComboBoxItem.Content" xml:space="preserve">
+    <value>সাপ্তাহিক</value>
+  </data>
+  <data name="WindowsInterfaceStyle" xml:space="preserve">
+    <value>Windows (মূল)</value>
+  </data>
+  <data name="Work" xml:space="preserve">
+    <value>কাজ</value>
+  </data>
+  <data name="Yearly" xml:space="preserve">
+    <value>বার্ষিক</value>
+  </data>
+  <data name="YearlyComboBoxItem.Content" xml:space="preserve">
+    <value>বার্ষিক</value>
+  </data>
+  <data name="YoureSignedOut" xml:space="preserve">
+    <value>আপনি সাইন আউট হয়ে গেছেন</value>
+  </data>
+  <data name="YoureUpToDate" xml:space="preserve">
+    <value>আপনি আপ টু ডেট</value>
+  </data>
+  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
+    <value>আপনার iCloud অনুস্মারক, Windows এ বাড়িতে।</value>
+  </data>
+  <data name="WelcomeHeading.Text" xml:space="preserve"><value>অনুস্মারকে স্বাগতম</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Windows এ আপনার iCloud অনুস্মারক। প্রথমে, আমরা আপনার iCloud সেটিংস চেক করব, তারপর আপনি সাইন ইন করতে পারবেন৷</value></data>
+  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>আপনার iCloud তালিকা</value></data>
+  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>আপনার Apple ডিভাইসগুলি থেকে অনুস্মারকগুলি দেখুন এবং আপডেট করুন৷</value></data>
+  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>আজ এবং আসন্ন</value></data>
+  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>দেখুন আজ কি বা পরবর্তীতে আসছে।</value></data>
+  <data name="WelcomeOfflineTitle.Text" xml:space="preserve"><value>অফলাইন অ্যাক্সেস</value></data>
+  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>ডাউনলোড করা অনুস্মারক অফলাইনে ব্যবহার করুন। আপনি পুনরায় সংযোগ করলে সিঙ্ক পরিবর্তন করে।</value></data>
+  <data name="WelcomeContinue.Content" xml:space="preserve"><value>শুরু করুন</value></data>
+  <data name="WelcomeDemo.Content" xml:space="preserve"><value>নমুনা অনুস্মারক দিয়ে চেষ্টা করুন</value></data>
+  <data name="WelcomePrivacy.Content" xml:space="preserve"><value>গোপনীয়তা নীতি</value></data>
+  <data name="ReplayAppTour" xml:space="preserve"><value>অ্যাপ ট্যুর নিন</value></data>
+  <data name="ReplayAppTourDescription" xml:space="preserve"><value>প্রধান নিয়ন্ত্রণের জন্য একটি দ্রুত নির্দেশিকা। আপনি এটি এড়িয়ে যেতে পারেন বা যেকোন সময় রিপ্লে করতে পারেন।</value></data>
+  <data name="GettingStarted" xml:space="preserve"><value>শুরু হচ্ছে</value></data>
+  <data name="TourStepCount" xml:space="preserve"><value>{1} এর {0}</value></data>
+  <data name="TourBack.Content" xml:space="preserve"><value>ফিরে যান</value></data>
+  <data name="TourFinish" xml:space="preserve"><value>সম্পন্ন</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>পরিচিতি বাদ দিন</value></data>
+  <data name="TourNavigationTitle" xml:space="preserve"><value>আপনার তালিকা</value></data>
+  <data name="TourNavigationDescription" xml:space="preserve"><value>আপনার iCloud তালিকা, আজ, আসন্ন এবং সকলের মধ্যে স্যুইচ করতে সাইডবার ব্যবহার করুন৷</value></data>
+  <data name="TourNavigationHint" xml:space="preserve"><value>সাইডবার বোতাম আপনার তালিকা দেখায় বা লুকিয়ে রাখে।</value></data>
+  <data name="TourSearchTitle" xml:space="preserve"><value>অনুস্মারক খুঁজুন</value></data>
+  <data name="TourSearchDescription" xml:space="preserve"><value>বর্তমান দৃশ্যে শিরোনাম এবং নোট খুঁজুন। আপনার তালিকা জুড়ে অনুসন্ধান করতে সমস্ত চয়ন করুন৷</value></data>
+  <data name="TourSearchHint" xml:space="preserve"><value>শর্টকাট: Ctrl+F</value></data>
+  <data name="TourAddTitle" xml:space="preserve"><value>একটি অনুস্মারক যোগ করুন</value></data>
+  <data name="TourAddDescription" xml:space="preserve"><value>একটি অনুস্মারক যোগ করতে প্লাস বোতামটি ব্যবহার করুন৷ একটি তালিকা নির্বাচন করুন এবং একটি শিরোনাম লিখুন। তারিখ এবং অন্যান্য বিবরণ ঐচ্ছিক.</value></data>
+  <data name="TourAddHint" xml:space="preserve"><value>শর্টকাট: Ctrl+N</value></data>
+  <data name="TourDetailsTitle" xml:space="preserve"><value>একটি অনুস্মারক সম্পাদনা করুন</value></data>
+  <data name="TourDetailsDescription" xml:space="preserve"><value>একটি অনুস্মারক এর নোট, নির্ধারিত তারিখ, পুনরাবৃত্তি সময়সূচী, বা সাবটাস্ক সম্পাদনা করতে নির্বাচন করুন। শেষ হলে সংরক্ষণ করুন।</value></data>
+  <data name="TourDetailsHint" xml:space="preserve"><value>একটি সংকীর্ণ উইন্ডোতে, তালিকায় ফিরে যেতে ব্যাক ব্যবহার করুন।</value></data>
+  <data name="TourCompleteTitle" xml:space="preserve"><value>একটি অনুস্মারক সম্পূর্ণ করুন</value></data>
+  <data name="TourCompleteDescription" xml:space="preserve"><value>এটি সম্পন্ন চিহ্নিত করতে একটি অনুস্মারকের পাশে বৃত্তটি পরীক্ষা করুন৷ এটি আবার খুঁজে পেতে Show complete বা Completed view ব্যবহার করুন।</value></data>
+  <data name="TourCompleteHint" xml:space="preserve"><value>এটিকে অসম্পূর্ণ চিহ্নিত করতে চেনাশোনাটি আনচেক করুন।</value></data>
+  <data name="TourSyncTitle" xml:space="preserve"><value>সিঙ্ক এবং সেটিংস</value></data>
+  <data name="TourSyncDescription" xml:space="preserve"><value>অনলাইন থাকাকালীন পরিবর্তনগুলি স্বয়ংক্রিয়ভাবে সিঙ্ক হয়৷ চেহারা, বিজ্ঞপ্তি এবং সিঙ্ক সামঞ্জস্য করতে সেটিংস খুলুন বা এই সফরটি পুনরায় চালান।</value></data>
+  <data name="TourSyncHint" xml:space="preserve"><value>শর্টকাট: Ctrl+,</value></data>
+  <data name="TourSyncDemoDescription" xml:space="preserve"><value>নমুনা অনুস্মারক এই পিসিতে থাকে এবং iCloud এ সিঙ্ক হয় না। নমুনা ডেটা ছেড়ে যেতে বা এই ট্যুর রিপ্লে করতে সেটিংস খুলুন।</value></data>
+</root>

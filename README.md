@@ -74,6 +74,14 @@ changes encryption protection for the whole iCloud account; the guide explains
 that choice and links to Apple's help. The app does not inspect or change these
 settings for you.
 
+For **iCloud account region**, choose **China mainland** for an account using iCloud
+operated by GCBD. That option uses `www.icloud.com.cn` and `setup.icloud.com.cn`.
+Choose **All other countries and regions** for the worldwide iCloud service at
+`www.icloud.com` and `setup.icloud.com`. Both use `idmsa.apple.com` for Apple
+authentication and the CloudKit server returned for the signed-in account.
+The app remembers the region with the signed-in account. Sync pending changes
+and resolve conflicts before switching regions. [Apple’s iCloud guidance for China mainland](https://support.apple.com/en-us/111754) · [China-region fork](https://github.com/0Gemini/Reminders-for-Windows-cn)
+
 Completion is remembered on this PC. Reopen the guide from the sign-in screen,
 an error's **Review iCloud setup** button, or **Settings → Sync & storage → iCloud setup and
 troubleshooting**. Error guidance preserves Apple's message and offers next
@@ -134,6 +142,12 @@ that draft as a stable GitHub release; drafts and prereleases are ignored by
 the updater. Committing code alone does not distribute an update.
 
 ## What works
+
+Choose the display language under **Settings → General → Appearance → App language**, save changes, and reopen the app. You can also follow your preferred Windows languages, with English as the fallback.
+
+The app supports English, Simplified Chinese, Hindi, Spanish, Arabic, French, Bengali, Brazilian Portuguese, Indonesian, Urdu, Greek, German, and Italian. The first ten follow [Ethnologue’s 2026 worldwide ranking by total speakers](https://www.ethnologue.com/insights/ethnologue200/).
+
+The Windows `.exe` setup asks which app language to install. A single-language install keeps that language and English. Choose **All languages** to switch among all 13 from Settings. To add languages later, run setup again. Silent upgrades retain the setup choice. For a silent install, pass `/APPLANGUAGE=de-DE` or `/APPLANGUAGE=all` with the usual Inno Setup silent flags. Portable and Store builds include all languages.
 
 | Feature | Support |
 |---|---|
@@ -197,6 +211,26 @@ Unpackaged data is under `%LOCALAPPDATA%\RemindersSync`; Windows may virtualize
 LocalAppData for packaged installations. Passwords and session tokens remain in
 Windows Credential Manager, never SQLite. Review logs before sharing. See
 [the frontend notes](docs/native-windows-frontend.md).
+
+## Updating translations
+
+Edit the [English WinUI resource catalog](src/Reminders.WinUI/Strings/en-US/Resources.resw) and its translations when changing UI text. All 13 catalogs can be edited and built without a translation service.
+
+To use [General Translation](https://generaltranslation.com/en-US/docs/cli/reference/formats/resx-files) for a future refresh, confirm the project has sufficient translation quota. In GitHub, set `GT_API_KEY` as an Actions repository secret and `GT_PROJECT_ID` as an Actions repository variable. Once the workflow is on `main`, open **Actions → Update translations → Run workflow** and select `main`. Download the `translated-resources` artifact from the successful run and extract it into the repository root to review the catalogs and any updated lockfile.
+
+From the repository root, run the CLI with Node.js 20 or later:
+
+```sh
+npx --yes gt@2.28.5 translate --config gt.config.json --dry-run
+```
+
+To refresh translations, set `GT_PROJECT_ID` and `GT_API_KEY` for your General Translation project in your shell, then run:
+
+```sh
+npx --yes gt@2.28.5 translate --config gt.config.json --save-local
+```
+
+On the first run, review the generated strings against the existing catalogs. After the first download, `--save-local` syncs edits tracked by `gt-lock.json`. Run the backend tests below and commit the reviewed catalogs and the generated lockfile together. The Windows build packages the checked-in resources and works without General Translation credentials.
 
 ## Tests
 

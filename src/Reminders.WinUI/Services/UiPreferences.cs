@@ -15,6 +15,37 @@ internal static class UiPreferences
     }
 #endif
     private static string FilePath(bool localDemo) => Path.Combine(DirectoryPath, localDemo ? "demo-ui-settings.json" : "ui-settings.json");
+    private static string LanguagePath => Path.Combine(DirectoryPath, "ui-language.txt");
+    private static readonly Lazy<string> InstallerLanguage = new(() =>
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "installed-language.txt");
+        try { return File.Exists(path) ? UiLanguages.Normalize(File.ReadAllText(path).Trim()) : ""; }
+        catch (Exception error) { AppLog.Error("Could not read the installer language", error); return ""; }
+    });
+
+    public static bool IsLanguageInstalled(string tag) => UiLanguages.IsInstalled(tag, InstallerLanguage.Value);
+
+    public static string LoadLanguage()
+    {
+        try
+        {
+            lock (Gate)
+                return UiLanguages.ResolvePreference(File.Exists(LanguagePath) ? File.ReadAllText(LanguagePath).Trim() : null,
+                    InstallerLanguage.Value);
+        }
+        catch (Exception error) { AppLog.Error("Could not load the app language", error); return InstallerLanguage.Value; }
+    }
+
+    public static void SaveLanguage(string languageTag)
+    {
+        lock (Gate)
+        {
+            Directory.CreateDirectory(DirectoryPath);
+            var temporary = LanguagePath + ".tmp";
+            File.WriteAllText(temporary, UiLanguages.Normalize(languageTag));
+            File.Move(temporary, LanguagePath, true);
+        }
+    }
 
     public static bool LoadNavigationPaneOpen(bool localDemo = false)
     {

@@ -1,13 +1,14 @@
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Reminders.Core;
 using Reminders.Windows.Services;
 
 internal static class EnglishUiResourceChecks
 {
-    private static readonly Dictionary<string, string> Strings = Load("EnglishUiResources.resw").Root!.Elements("data")
-        .ToDictionary(entry => (string)entry.Attribute("name")!, entry => (string)entry.Element("value")!, StringComparer.Ordinal);
+    private static readonly Dictionary<string, string> Strings = ReadStrings("EnglishUiResources.resw");
 
     internal static string Format(PresentationMessage message) =>
         string.Format(CultureInfo.GetCultureInfo("en-US"), Strings[message.Key], message.Arguments);
@@ -25,6 +26,8 @@ internal static class EnglishUiResourceChecks
             check(Strings.ContainsKey($"ReminderSection{section}"), $"group title for {section}");
         foreach (var value in Strings.Values)
             _ = CompositeFormat.Parse(value);
+
+        CheckTranslations(check);
 
         check(Format(new("ReminderCountMany", 1200)) == "1,200 reminders", "count retains English number formatting");
         check(Format(new("NotifyNamesAndMore", "One, Two, Three", 2)) == "One, Two, Three, and 2 more", "notification names and count placeholders");
@@ -49,10 +52,68 @@ internal static class EnglishUiResourceChecks
             && presentation.Array("Arguments").Count == 2 && !presentation!.ToJsonString().Contains("private detail"), "event carries display metadata alongside unmodified diagnostics");
     }
 
+    private static void CheckTranslations(Action<bool, string> check)
+    {
+        const string resourcePrefix = "UiResources.";
+        const string resourceFilename = "Resources.resw";
+        using var configStream = OpenResource("gt.config.json");
+        using var config = JsonDocument.Parse(configStream);
+        var sourceLocale = config.RootElement.GetProperty("defaultLocale").GetString()!;
+        var targetLocales = config.RootElement.GetProperty("locales").EnumerateArray()
+            .Select(locale => locale.GetString()!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var resources = typeof(EnglishUiResourceChecks).Assembly.GetManifestResourceNames()
+            .Where(name => name.StartsWith(resourcePrefix, StringComparison.Ordinal)).ToArray();
+        var catalogLocales = resources.Select(name => name[resourcePrefix.Length..^resourceFilename.Length].TrimEnd('/', '\\'));
+        check(sourceLocale == "en-US", "General Translation uses the English source catalog");
+        check(targetLocales.Append(sourceLocale).ToHashSet(StringComparer.OrdinalIgnoreCase)
+            .SetEquals(UiLanguages.Options.Select(option => option.Tag)), "language selector matches General Translation locales");
+        check(UiLanguages.Normalize("zh-cn") == "zh-CN" && UiLanguages.Normalize("invalid-language") == "",
+            "language preference normalizes saved locale and falls back to Windows when unavailable");
+        check(UiLanguages.ResolvePreference(null, "de-DE") == "de-DE", "first run uses the installer language");
+        check(UiLanguages.ResolvePreference("it-IT", "de-DE") == "de-DE", "installer language replaces an unavailable preference");
+        check(UiLanguages.ResolvePreference("en-US", "de-DE") == "en-US", "English remains available after slim installation");
+        check(UiLanguages.ResolvePreference("", "de-DE") == "", "explicit Windows language preference survives an upgrade");
+        check(UiLanguages.ResolvePreference("it-it", "") == "it-IT", "full installation accepts every bundled language");
+        check(targetLocales.SetEquals(catalogLocales), "General Translation targets match the localized catalogs");
+
+        var manifest = Load("Package.appxmanifest").Root!;
+        var ns = manifest.Name.Namespace;
+        var packageLocales = manifest.Element(ns + "Resources")!.Elements(ns + "Resource")
+            .Select(resource => (string)resource.Attribute("Language")!)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        check(packageLocales.SetEquals(catalogLocales.Append(sourceLocale)),
+            "MSIX declares the bundled locales");
+
+        foreach (var resource in resources)
+        {
+            var translation = ReadStrings(resource);
+            check(Strings.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(translation.Keys),
+                $"{resource} matches English resource keys");
+            foreach (var (key, value) in translation)
+            {
+                check(!string.IsNullOrWhiteSpace(value), $"{resource} has a value for {key}");
+                _ = CompositeFormat.Parse(value);
+                if (Strings.TryGetValue(key, out var english))
+                    check(ArgumentIndices(english).SequenceEqual(ArgumentIndices(value)),
+                        $"{resource} preserves the format arguments for {key}");
+            }
+        }
+    }
+
+    private static IEnumerable<string> ArgumentIndices(string value) =>
+        Regex.Matches(value, @"(?<!\{)\{(\d+)").Select(match => match.Groups[1].Value).Order();
+
+    private static Dictionary<string, string> ReadStrings(string name) => Load(name).Root!.Elements("data")
+        .ToDictionary(entry => (string)entry.Attribute("name")!, entry => (string)entry.Element("value")!, StringComparer.Ordinal);
+
     private static XDocument Load(string name)
     {
-        using var stream = typeof(EnglishUiResourceChecks).Assembly.GetManifestResourceStream(name)
-            ?? throw new InvalidOperationException($"Missing test resource {name}");
+        using var stream = OpenResource(name);
         return XDocument.Load(stream, LoadOptions.PreserveWhitespace);
     }
+
+    private static Stream OpenResource(string name) =>
+        typeof(EnglishUiResourceChecks).Assembly.GetManifestResourceStream(name)
+        ?? throw new InvalidOperationException($"Missing test resource {name}");
 }

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Microsoft.Windows.ApplicationModel.Resources;
 using Reminders.Core;
 
@@ -13,6 +14,8 @@ internal static class L10n
     private static readonly Lazy<ResourceMap> Strings = new(() => Manager.Value.MainResourceMap.GetSubtree("Resources"));
 
     internal static string Get(string key) => Strings.Value.GetValue(key).ValueAsString;
+    internal static string ForRegion(string text, ICloudRegion region) => region == ICloudRegion.MainlandChina
+        ? Regex.Replace(text, @"icloud\.com(?!\.cn)", region.Domain, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant) : text;
 
     internal static string Format(string key, params object[] arguments) =>
         string.Format(CultureInfo.CurrentCulture, Get(key), arguments);

@@ -1,0 +1,2090 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>حول التطبيق</value>
+  </data>
+  <data name="AboutAppDisclaimer" xml:space="preserve">
+    <value>Reminders for Windows تطبيق مستقل ليس تابعًا لشركتي Apple Inc. أو Microsoft Corporation ولا يحظى بتأييدهما أو رعايتهما. iCloud علامة تجارية لشركة Apple Inc وWindows علامة تجارية لشركة Microsoft Corporation. تستخدم المزامنة واجهات iCloud غير الرسمية التي قد تتغير أو تتوقف عن العمل دون إشعار.</value>
+  </data>
+  <data name="AboutSettingsDescription" xml:space="preserve">
+    <value>معلومات التطبيق والدعم.</value>
+  </data>
+  <data name="AboutThisApp" xml:space="preserve">
+    <value>حول هذا التطبيق</value>
+  </data>
+  <data name="AcceptAndContinue" xml:space="preserve">
+    <value>قبول والمتابعة</value>
+  </data>
+  <data name="AcceptingTerms" xml:space="preserve">
+    <value>قبول الشروط...</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>الحساب</value>
+  </data>
+  <data name="AccountFreePopupTest" xml:space="preserve">
+    <value>اختبار النوافذ المنبثقة بدون حساب</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>إضافة تذكير</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إضافة تذكير (Ctrl+N)</value>
+  </data>
+  <data name="AddLabel.Text" xml:space="preserve">
+    <value>إضافة تذكير</value>
+  </data>
+  <data name="AddReminder" xml:space="preserve">
+    <value>إضافة تذكير</value>
+  </data>
+  <data name="AddSubtask" xml:space="preserve">
+    <value>إضافة مهمة فرعية</value>
+  </data>
+  <data name="AddSubtaskButton.Content" xml:space="preserve">
+    <value>إضافة مهمة فرعية</value>
+  </data>
+  <data name="AddSubtaskParentChanged" xml:space="preserve">
+    <value>تم تغيير المهمة الأصلية. أعد فتحه قبل إضافة مهمة فرعية.</value>
+  </data>
+  <data name="AddSubtaskUnsavedChangesWarning" xml:space="preserve">
+    <value>احفظ المهمة المفتوحة قبل إضافة مهمة فرعية.</value>
+  </data>
+  <data name="AllDay" xml:space="preserve">
+    <value>طوال اليوم</value>
+  </data>
+  <data name="AllDayTextBlock.Text" xml:space="preserve">
+    <value>طوال اليوم</value>
+  </data>
+  <data name="AllNavigationViewItem.Content" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="AnimateRemindersWhenCompleted" xml:space="preserve">
+    <value>تحريك التذكيرات عند الانتهاء.</value>
+  </data>
+  <data name="AppCache" xml:space="preserve">
+    <value>ذاكرة التخزين المؤقت للتطبيق</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="AppleAccountServiceUnavailable" xml:space="preserve">
+    <value>قامت خدمة حساب iCloud من Apple بإرجاع HTTP {0}. أعد تحميل تسجيل الدخول إلى Apple للمحاولة مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
+  </data>
+  <data name="AppleAccountSettingsDescription" xml:space="preserve">
+    <value>إدارة حساب Apple المستخدم للتذكيرات الخاصة بك.</value>
+  </data>
+  <data name="AppleClearDue.Content" xml:space="preserve">
+    <value>مسح تاريخ الاستحقاق</value>
+  </data>
+  <data name="AppleCompletionButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>وضع علامة اكتمال على التذكير</value>
+  </data>
+  <data name="AppleConflicts.Content" xml:space="preserve">
+    <value>تعارضات المزامنة</value>
+  </data>
+  <data name="AppleDeleteButton.Content" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="AppleDeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>حذف التذكير</value>
+  </data>
+  <data name="AppleDeviceSignIn.Content" xml:space="preserve">
+    <value>قم بتسجيل الدخول باستخدام جهاز Apple</value>
+  </data>
+  <data name="AppleIdBox.Header" xml:space="preserve">
+    <value>معرف أبل</value>
+  </data>
+  <data name="AppleIdBox.PlaceholderText" xml:space="preserve">
+    <value>you@icloud.com</value>
+  </data>
+  <data name="AppleInterfaceStyle" xml:space="preserve">
+    <value>نمط Apple</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>تبديل الشريط الجانبي</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>تبديل الشريط الجانبي</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>البحث في التذكيرات</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>البحث في التذكيرات (Ctrl+F)</value>
+  </data>
+  <data name="AppleShowCompleted.Content" xml:space="preserve">
+    <value>إظهار المكتملة</value>
+  </data>
+  <data name="AppleSidebarLists.Text" xml:space="preserve">
+    <value>القوائم</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>الإعدادات (Ctrl+,)</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>المزامنة الآن</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>المزامنة الآن</value>
+  </data>
+  <data name="AppleSidebarTags.Text" xml:space="preserve">
+    <value>الوسوم</value>
+  </data>
+  <data name="AppleSidebarTitle.Text" xml:space="preserve">
+    <value>التذكيرات</value>
+  </data>
+  <data name="AppleSignInConnecting" xml:space="preserve">
+    <value>جارٍ ربط جلسة Apple الخاصة بك بالتطبيق...</value>
+  </data>
+  <data name="AppleSignInCouldNotOpen" xml:space="preserve">
+    <value>تعذر فتح تسجيل الدخول إلى Apple. حدد Microsoft Edge WebView2 Runtime، أو ألغِ واستخدم التحقق النصي.</value>
+  </data>
+  <data name="AppleSignInDialogTitle" xml:space="preserve">
+    <value>تسجيل الدخول إلى Apple · icloud.com</value>
+  </data>
+  <data name="AppleSignInImportFailed" xml:space="preserve">
+    <value>تعذر على التطبيق قراءة جلسة تسجيل الدخول إلى Apple أو حفظها. أعد تحميل تسجيل الدخول إلى Apple للمحاولة مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
+  </data>
+  <data name="AppleSignInImportNetwork" xml:space="preserve">
+    <value>انتهت صفحة Apple من التحقق، ولكن لم يتمكن التطبيق من الاتصال بـ iCloud لحفظ الجلسة. أعد تحميل تسجيل الدخول إلى Apple وحاول مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
+  </data>
+  <data name="AppleSignInImportPending" xml:space="preserve">
+    <value>لم تنته Apple من التحقق من هذه الجلسة. قم بإنهاء تسجيل الدخول في صفحة Apple، ثم اختر متابعة في التطبيق.</value>
+  </data>
+  <data name="AppleSignInImportRejected" xml:space="preserve">
+    <value>iCloud لم يقبل الجلسة التي أعادتها صفحة Apple. أعد تحميل تسجيل الدخول إلى Apple وحاول مرة أخرى.</value>
+  </data>
+  <data name="AppleSignInImportTerms" xml:space="preserve">
+    <value>تتطلب Apple شروط iCloud محدثة. قم بإنهاء تلك الموجودة على صفحة Apple، ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="AppleSignInInstructions" xml:space="preserve">
+    <value>قم بتسجيل الدخول على صفحة Apple أدناه. اختر Trust عندما يُعرض عليك تذكر هذا الكمبيوتر. سيتم إغلاق النافذة عند الاتصال؛ إذا ظهرت تذكيراتك هنا، فاختر متابعة في التطبيق.</value>
+  </data>
+  <data name="AppleSignInNavigationBlocked" xml:space="preserve">
+    <value>لا يمكن فتح هذه الصفحة عند تسجيل الدخول إلى Apple. ارجع إلى صفحة تسجيل الدخول أو قم بالإلغاء واستخدم التحقق النصي.</value>
+  </data>
+  <data name="AppleSignInNavigationFailed" xml:space="preserve">
+    <value>تعذر تحميل صفحة تسجيل الدخول إلى Apple. أعد التحميل للمحاولة مرة أخرى، أو ألغِ واستخدم التحقق النصي.</value>
+  </data>
+  <data name="AppleSignInPopupFailed" xml:space="preserve">
+    <value>تعذر فتح نافذة تسجيل الدخول إلى Apple. أعد التحميل وحاول مرة أخرى، أو قم بالإلغاء واستخدم التحقق النصي.</value>
+  </data>
+  <data name="AppleSignInRateLimited" xml:space="preserve">
+    <value>تقوم Apple بتقييد طلبات تسجيل الدخول (HTTP 429). انتظر قليلاً، ثم أعد تحميل تسجيل الدخول إلى Apple.</value>
+  </data>
+  <data name="AppleSignInServiceUnavailable" xml:space="preserve">
+    <value>أعادت خدمة تسجيل الدخول من Apple HTTP {0}. أعد تحميل تسجيل الدخول إلى Apple للمحاولة مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>لغة التطبيق</value>
+    <comment>Label for the setting that selects the application's display language.</comment>
+  </data>
+  <data name="AppLanguageMatchWindows" xml:space="preserve">
+    <value>استخدام لغة Windows</value>
+  </data>
+  <data name="AppLanguageRestartDescription" xml:space="preserve">
+    <value>ستُطبّق اللغة المحددة في المرة القادمة التي تفتح فيها التطبيق.</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>فرز التذكيرات</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فرز التذكيرات</value>
+  </data>
+  <data name="AppleSyncStatus.Text" xml:space="preserve">
+    <value>جاهز للمزامنة</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>العودة إلى التذكيرات</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>العودة إلى التذكيرات</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>أزرق</value>
+  </data>
+  <data name="CacheCleared" xml:space="preserve">
+    <value>تم مسح ذاكرة التخزين المؤقت</value>
+  </data>
+  <data name="CacheClearedSignInPrompt" xml:space="preserve">
+    <value>تم مسح ذاكرة التخزين المؤقت. قم بتسجيل الدخول لتنزيل التذكيرات الخاصة بك.</value>
+  </data>
+  <data name="CacheClearPendingChangesWarning" xml:space="preserve">
+    <value>{0} التغييرات أو الصراعات غير المتزامنة. سيتم مسح ذاكرة التخزين المؤقت قبل التخلص منها.</value>
+  </data>
+  <data name="CachedRemindersAvailable" xml:space="preserve">
+    <value>تظل التذكيرات المخزنة مؤقتًا والتعديلات الموجودة في قائمة الانتظار متاحة.</value>
+  </data>
+  <data name="CacheRefreshInProgress" xml:space="preserve">
+    <value>جارٍ تنزيل نسخة جديدة من تذكيرات iCloud...</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="ChangeIconAndColor" xml:space="preserve">
+    <value>تغيير الرمز واللون</value>
+  </data>
+  <data name="ChangesDiscarded" xml:space="preserve">
+    <value>تم تجاهل التغييرات</value>
+  </data>
+  <data name="ChangesDiscardedRefreshFailed" xml:space="preserve">
+    <value>تم تجاهل التغييرات؛ فشل التحديث</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>التحقق من التحديثات</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>جارٍ التحقق…</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>التحقق من وجود تحديثات</value>
+  </data>
+  <data name="CheckingICloudForChanges" xml:space="preserve">
+    <value>جارٍ التحقق من iCloud بحثاً عن التغييرات...</value>
+  </data>
+  <data name="CheckingYourAccount" xml:space="preserve">
+    <value>جارٍ التحقق من حسابك…</value>
+  </data>
+  <data name="ClearAppCache" xml:space="preserve">
+    <value>هل تريد مسح ذاكرة التخزين المؤقت للتطبيق؟</value>
+  </data>
+  <data name="ClearAppCacheAction" xml:space="preserve">
+    <value>مسح ذاكرة التخزين المؤقت للتطبيق</value>
+  </data>
+  <data name="ClearCache" xml:space="preserve">
+    <value>مسح ذاكرة التخزين المؤقت</value>
+  </data>
+  <data name="ClearCacheDescription" xml:space="preserve">
+    <value>قم بإزالة التذكيرات التي تم تنزيلها ومحفوظات المزامنة من هذا الكمبيوتر، ثم قم بتنزيل نسخة جديدة من iCloud. يتم الاحتفاظ بتسجيل الدخول وتفضيلات التطبيق الخاصة بك.</value>
+  </data>
+  <data name="ClearCacheLocalChangesWarning" xml:space="preserve">
+    <value>ستبقى التذكيرات المحفوظة بالفعل في iCloud هناك. سيتم فقدان التغييرات المحفوظة على هذا الكمبيوتر فقط.</value>
+  </data>
+  <data name="ClearCachePendingChangesDescription" xml:space="preserve">
+    <value>سيتم التخلص من هذه. امسح ذاكرة التخزين المؤقت فقط إذا لم تعد بحاجة إليها أو إذا استمر iCloud في رفضها.</value>
+  </data>
+  <data name="ClearCacheSettingsDescription" xml:space="preserve">
+    <value>قم بإزالة التذكيرات التي تم تنزيلها وسجل المزامنة، ثم قم بتنزيل نسخة جديدة. يتم الاحتفاظ بتفضيلات تسجيل الدخول والتطبيق.</value>
+  </data>
+  <data name="ClearCacheUnsavedEditorWarning" xml:space="preserve">
+    <value>سيتم أيضًا تجاهل التعديلات غير المحفوظة في التذكير المفتوح.</value>
+  </data>
+  <data name="ClearingTheAppCache" xml:space="preserve">
+    <value>جارٍ مسح ذاكرة التخزين المؤقت للتطبيق…</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>مسح التحديد</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="CodeBox.Header" xml:space="preserve">
+    <value>رمز التحقق</value>
+  </data>
+  <data name="CollapseSubtasksOf" xml:space="preserve">
+    <value>طي المهام الفرعية لـ {0}</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>لون</value>
+  </data>
+  <data name="CompletedNavigationViewItem.Content" xml:space="preserve">
+    <value>مكتملة</value>
+  </data>
+  <data name="CompleteParentWithRepeatingSubtasks" xml:space="preserve">
+    <value>أكمل المهام الفرعية المتكررة بشكل فردي قبل إكمال المهام الرئيسية.</value>
+  </data>
+  <data name="CompletionAnimation" xml:space="preserve">
+    <value>الرسوم المتحركة الانتهاء</value>
+  </data>
+  <data name="ConflictCountMany" xml:space="preserve">
+    <value>{0} الصراعات</value>
+  </data>
+  <data name="ConflictCountOne" xml:space="preserve">
+    <value>{0} الصراع</value>
+  </data>
+  <data name="ConflictItem.Content" xml:space="preserve">
+    <value>تعارضات المزامنة</value>
+  </data>
+  <data name="ContactPaulSavvas" xml:space="preserve">
+    <value>اتصل ببول سافاس</value>
+  </data>
+  <data name="ContinueInApp" xml:space="preserve">
+    <value>المتابعة في التطبيق</value>
+  </data>
+  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
+    <value>تابع في صفحة تسجيل الدخول إلى Apple.</value>
+  </data>
+  <data name="CopiedSignInError" xml:space="preserve">
+    <value>Reminders for Windows {0}
+{1}
+{2}
+{3}</value>
+    <comment>{0} app version, {1} error title, {2} error reason, {3} next step.</comment>
+  </data>
+  <data name="CopyErrorDetailsButton.Content" xml:space="preserve">
+    <value>نسخ تفاصيل الخطأ</value>
+  </data>
+  <data name="CouldNotCheckForUpdates" xml:space="preserve">
+    <value>لا يمكن التحقق من وجود تحديثات</value>
+  </data>
+  <data name="CouldNotInstallUpdate" xml:space="preserve">
+    <value>تعذر تثبيت التحديث</value>
+  </data>
+  <data name="CouldntAddReminder" xml:space="preserve">
+    <value>تعذرت إضافة تذكير</value>
+  </data>
+  <data name="CouldntClearCache" xml:space="preserve">
+    <value>تعذر مسح ذاكرة التخزين المؤقت</value>
+  </data>
+  <data name="CouldntCompleteAction" xml:space="preserve">
+    <value>تعذر إكمال الإجراء</value>
+  </data>
+  <data name="CouldntCopyTheError" xml:space="preserve">
+    <value>تعذر نسخ الخطأ</value>
+  </data>
+  <data name="CouldntCustomizeList" xml:space="preserve">
+    <value>لا يمكن تخصيص القائمة</value>
+  </data>
+  <data name="CouldntDeleteReminder" xml:space="preserve">
+    <value>تعذر حذف التذكير</value>
+  </data>
+  <data name="CouldntDiscardChanges" xml:space="preserve">
+    <value>تعذر تجاهل التغييرات</value>
+  </data>
+  <data name="CouldntLeaveTask" xml:space="preserve">
+    <value>تعذر ترك المهمة</value>
+  </data>
+  <data name="CouldntLoadChanges" xml:space="preserve">
+    <value>تعذر تحميل التغييرات</value>
+  </data>
+  <data name="CouldntLoadReminders" xml:space="preserve">
+    <value>تعذر تحميل التذكيرات</value>
+  </data>
+  <data name="CouldntOpenPrivacyPolicy" xml:space="preserve">
+    <value>لا يمكن فتح سياسة الخصوصية</value>
+  </data>
+  <data name="CouldntOpenReleases" xml:space="preserve">
+    <value>لا يمكن فتح الإصدارات</value>
+  </data>
+  <data name="CouldntOpenSettings" xml:space="preserve">
+    <value>لا يمكن فتح الإعدادات</value>
+  </data>
+  <data name="CouldntOpenTheBrowser" xml:space="preserve">
+    <value>تعذر فتح المتصفح</value>
+  </data>
+  <data name="CouldntSaveListOrder" xml:space="preserve">
+    <value>تعذر حفظ ترتيب القائمة</value>
+  </data>
+  <data name="CouldntSaveReminder" xml:space="preserve">
+    <value>تعذر حفظ التذكير</value>
+  </data>
+  <data name="CouldntSignIn" xml:space="preserve">
+    <value>تعذر تسجيل الدخول</value>
+  </data>
+  <data name="CouldntSignOut" xml:space="preserve">
+    <value>تعذر تسجيل الخروج</value>
+  </data>
+  <data name="CouldntUpdateReminder" xml:space="preserve">
+    <value>تعذر تحديث التذكير</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>مخصص</value>
+  </data>
+  <data name="CustomRepeat" xml:space="preserve">
+    <value>تكرار مخصص</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>يوميًا</value>
+  </data>
+  <data name="DailyComboBoxItem.Content" xml:space="preserve">
+    <value>يوميًا</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>داكنة</value>
+  </data>
+  <data name="DefaultList" xml:space="preserve">
+    <value>القائمة الافتراضية</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="DeletedNavigationViewItem.Content" xml:space="preserve">
+    <value>محذوفة</value>
+  </data>
+  <data name="DeleteReminder" xml:space="preserve">
+    <value>هل تريد حذف التذكير؟</value>
+  </data>
+  <data name="DeleteReminderDetails" xml:space="preserve">
+    <value>{0}
+
+سيتم أيضًا حذف أي مهام فرعية.</value>
+    <comment>{0} is the user-entered reminder title.</comment>
+  </data>
+  <data name="DeleteTaskMenuFlyoutItem.Text" xml:space="preserve">
+    <value>حذف المهمة</value>
+  </data>
+  <data name="DemoMode" xml:space="preserve">
+    <value>الوضع التجريبي</value>
+  </data>
+  <data name="DemoModeDescription" xml:space="preserve">
+    <value>تبقى بيانات العينة في الذاكرة. لا يوجد شيء متصل بـ iCloud.</value>
+  </data>
+  <data name="DemoSyncUnavailable" xml:space="preserve">
+    <value>لا تتم مزامنة نماذج التذكيرات مع iCloud.</value>
+  </data>
+  <data name="DetailAllDay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>طوال اليوم</value>
+  </data>
+  <data name="DetailDate.Header" xml:space="preserve">
+    <value>تاريخ الاستحقاق</value>
+  </data>
+  <data name="DetailDate.PlaceholderText" xml:space="preserve">
+    <value>بلا تاريخ</value>
+  </data>
+  <data name="DetailFlagged.Header" xml:space="preserve">
+    <value>معلّم بعلامة</value>
+  </data>
+  <data name="DetailList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>قائمة المهام</value>
+  </data>
+  <data name="DetailList.Header" xml:space="preserve">
+    <value>قائمة</value>
+  </data>
+  <data name="DetailList.PlaceholderText" xml:space="preserve">
+    <value>اختر قائمة</value>
+  </data>
+  <data name="DetailMore.Header" xml:space="preserve">
+    <value>خيارات إضافية</value>
+  </data>
+  <data name="DetailNotes.Header" xml:space="preserve">
+    <value>الملاحظات</value>
+  </data>
+  <data name="DetailNotes.PlaceholderText" xml:space="preserve">
+    <value>إضافة ملاحظات…</value>
+  </data>
+  <data name="DetailPriority.Header" xml:space="preserve">
+    <value>الأولوية</value>
+  </data>
+  <data name="DetailRepeatChoice.Header" xml:space="preserve">
+    <value>التكرار</value>
+  </data>
+  <data name="DetailRepeatChoice.PlaceholderText" xml:space="preserve">
+    <value>تكرار مخصص</value>
+  </data>
+  <data name="DetailRepeatInterval.Header" xml:space="preserve">
+    <value>كل</value>
+  </data>
+  <data name="DetailsPane" xml:space="preserve">
+    <value>جزء التفاصيل</value>
+  </data>
+  <data name="DetailsPaneSizingDescription" xml:space="preserve">
+    <value>تبقى الانقسامات قابلة للقراءة. في أي من طرفي شريط التمرير، يؤدي فتح مهمة إلى ملء منطقة المحتوى. استخدم "الرجوع" للعودة إلى القائمة.</value>
+  </data>
+  <data name="DetailTime.Header" xml:space="preserve">
+    <value>الوقت</value>
+  </data>
+  <data name="DetailTitle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>عنوان المهمة</value>
+  </data>
+  <data name="DetailTitle.PlaceholderText" xml:space="preserve">
+    <value>عنوان المهمة</value>
+  </data>
+  <data name="DiscardCancelled" xml:space="preserve">
+    <value>تجاهل تم الإلغاء</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>تجاهل التغييرات</value>
+  </data>
+  <data name="DiscardChangesCheckingICloud" xml:space="preserve">
+    <value>جارٍ التحقق من أحدث نسخ iCloud...</value>
+  </data>
+  <data name="DiscardChangesOpenEditorWarning" xml:space="preserve">
+    <value>إذا قمت بتحديد التذكير المفتوح، فسيتم أيضًا تجاهل تغييرات المحرر غير المحفوظة.</value>
+  </data>
+  <data name="DiscardChangesRefreshPrompt" xml:space="preserve">
+    <value>قم بتحديث القائمة لرؤية التذكيرات المستعادة.</value>
+  </data>
+  <data name="DiscardChangesResult" xml:space="preserve">
+    <value>تمت إزالة {0} المهام المحلية فقط واستعادة {1} iCloud المهام. تم الاحتفاظ بالتذكيرات وذاكرة التخزين المؤقت الأخرى.</value>
+    <comment>{0} is the number of removed local-only tasks. {1} is the number restored from iCloud.</comment>
+  </data>
+  <data name="DiscardChangesReviewInstructions" xml:space="preserve">
+    <value>اختر التغييرات المحلية لتجاهلها. ستتم إزالة المهام الجديدة الموجودة على هذا الكمبيوتر فقط. ستعود المهام الموجودة بالفعل في iCloud إلى أحدث إصدار لها في iCloud. هذا لا يحذف المهام من iCloud.</value>
+  </data>
+  <data name="DiscardSelected" xml:space="preserve">
+    <value>تجاهل المحدد</value>
+  </data>
+  <data name="DiscardSelectedChangesDescription" xml:space="preserve">
+    <value>قم بإزالة المهام المحلية فقط المحددة أو استعادة المهام المحددة من iCloud دون مسح ذاكرة التخزين المؤقت للتطبيق.</value>
+  </data>
+  <data name="DiscardSelectedWithCount" xml:space="preserve">
+    <value>تجاهل المحدد ({0})</value>
+  </data>
+  <data name="DiscardUnsyncedChanges" xml:space="preserve">
+    <value>تجاهل التغييرات غير المتزامنة</value>
+  </data>
+  <data name="DiscardUnsyncedChangesAndConflicts" xml:space="preserve">
+    <value>تجاهل التغييرات والتعارضات غير المتزامنة</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>جارٍ تنزيل التحديث</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>تاريخ الاستحقاق</value>
+  </data>
+  <data name="DueDateAllDay" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="DueDateAndTime" xml:space="preserve">
+    <value>{0:ddd d MMM} · {0:t}</value>
+  </data>
+  <data name="DueDateNotifications" xml:space="preserve">
+    <value>إشعارات تاريخ الاستحقاق</value>
+  </data>
+  <data name="DueDateRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>تاريخ الاستحقاق</value>
+  </data>
+  <data name="DueTodayAt" xml:space="preserve">
+    <value>اليوم {0:t}</value>
+  </data>
+  <data name="DueTomorrowAt" xml:space="preserve">
+    <value>غدا، {0:t}</value>
+  </data>
+  <data name="EditCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>قم بتحرير هذا التكرار المخصص على جهاز Apple للحفاظ على جدوله الزمني.</value>
+  </data>
+  <data name="EditorPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · معاينة المحرر</value>
+  </data>
+  <data name="EditorUnsavedChangesWarning" xml:space="preserve">
+    <value>لم يتم حفظ التغييرات التي تم إجراؤها على هذه المهمة.</value>
+  </data>
+  <data name="EmptyServiceResponse" xml:space="preserve">
+    <value>كانت استجابة {0} فارغة.</value>
+  </data>
+  <data name="EmptyStateMessage.Text" xml:space="preserve">
+    <value>أضف تذكيرًا للبدء.</value>
+  </data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve">
+    <value>لا توجد تذكيرات بعد</value>
+  </data>
+  <data name="EnterAppleDeviceCode" xml:space="preserve">
+    <value>أدخل رمز التحقق الظاهر على جهاز Apple الخاص بك</value>
+  </data>
+  <data name="EnterCodeForPhoneNumber" xml:space="preserve">
+    <value>أدخل الرمز الذي أرسلناه إلى {0}</value>
+    <comment>{0} is the masked phone number supplied by Apple.</comment>
+  </data>
+  <data name="EnterGenericVerificationCode" xml:space="preserve">
+    <value>أدخل الرمز المكون من ستة أرقام الذي أرسلته لك Apple</value>
+  </data>
+  <data name="EnterTextedCode" xml:space="preserve">
+    <value>أدخل الرمز الذي أرسلناه لك</value>
+  </data>
+  <data name="ErrorAppleAccountMismatch" xml:space="preserve">
+    <value>أعادت شركة Apple حسابًا مختلفًا. الرجاء تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="ErrorCacheClearNeedsConfirmation" xml:space="preserve">
+    <value>تأكد من تجاهل التغييرات والتعارضات غير المتزامنة قبل مسح ذاكرة التخزين المؤقت.</value>
+  </data>
+  <data name="ErrorCouldNotReachICloud" xml:space="preserve">
+    <value>لا يمكن الوصول إلى iCloud</value>
+  </data>
+  <data name="ErrorCredentialTooLarge" xml:space="preserve">
+    <value>بيانات الاعتماد كبيرة جدًا بالنسبة لـ Windows Credential Manager</value>
+  </data>
+  <data name="ErrorCustomRepeatCompletion" xml:space="preserve">
+    <value>يحتوي هذا التذكير على قاعدة تكرار مخصصة. أكمله على جهاز Apple للحفاظ على جدوله الزمني.</value>
+  </data>
+  <data name="ErrorCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>أكمل هذا التكرار المخصص على جهاز Apple للحفاظ على جدوله الزمني.</value>
+  </data>
+  <data name="ErrorDeviceCodeUnsupported" xml:space="preserve">
+    <value>لن تتحقق Apple من رمز الجهاز من هذا التطبيق. اختر إرسال رمز لي بدلاً من ذلك.</value>
+  </data>
+  <data name="ErrorDiscardDuplicateSelection" xml:space="preserve">
+    <value>حدد كل تذكير مرة واحدة فقط.</value>
+  </data>
+  <data name="ErrorDiscardNeedsConfirmation" xml:space="preserve">
+    <value>قم بتأكيد التغييرات غير المتزامنة المطلوب تجاهلها.</value>
+  </data>
+  <data name="ErrorDiscardNoSelection" xml:space="preserve">
+    <value>حدد التذكيرات التي تريد تجاهلها.</value>
+  </data>
+  <data name="ErrorDiscardRefreshRequired" xml:space="preserve">
+    <value>قم بتحديث iCloud قبل تجاهل هذه التغييرات.</value>
+  </data>
+  <data name="ErrorDiscardReminderIncomplete" xml:space="preserve">
+    <value>قام iCloud بإرجاع تذكير غير كامل. تم تجاهل أية تغييرات محلية.</value>
+  </data>
+  <data name="ErrorDiscardRemindersMissing" xml:space="preserve">
+    <value>iCloud لم يُرجع كل التذكيرات المطلوبة. تم تجاهل أية تغييرات محلية.</value>
+  </data>
+  <data name="ErrorDiscardSelectionChanged" xml:space="preserve">
+    <value>تم تغيير هذه التذكيرات أثناء مراجعتك لها. قم بتحديث القائمة واختر مرة أخرى.</value>
+  </data>
+  <data name="ErrorDiscardSelectionSize" xml:space="preserve">
+    <value>اختر ما بين 1 و1000 تذكير لتجاهلها.</value>
+  </data>
+  <data name="ErrorDiscardSubtasksRequired" xml:space="preserve">
+    <value>حدد أيضًا المهام الفرعية قبل تجاهل مهمة رئيسية جديدة.</value>
+  </data>
+  <data name="ErrorDueDateOutsideRange" xml:space="preserve">
+    <value>تاريخ الاستحقاق يقع خارج النطاق المدعوم</value>
+  </data>
+  <data name="ErrorFieldMustBeText" xml:space="preserve">
+    <value>{0} يجب أن يكون نصًا</value>
+  </data>
+  <data name="ErrorFieldTooLong" xml:space="preserve">
+    <value>{0} أطول من {1} بايت المدعومة</value>
+  </data>
+  <data name="ErrorFinishVerificationInAppleWindow" xml:space="preserve">
+    <value>قم بإنهاء عملية التحقق في نافذة تسجيل الدخول إلى Apple.</value>
+  </data>
+  <data name="ErrorICloudAcknowledgmentIncomplete" xml:space="preserve">
+    <value>iCloud لم يتعرف على كل سجل تم تغييره. ستتم إعادة محاولة العملية.</value>
+  </data>
+  <data name="ErrorICloudPaginationLimit" xml:space="preserve">
+    <value>iCloud توقف ترقيم الصفحات عن التقدم أو تجاوز 1000 صفحة</value>
+  </data>
+  <data name="ErrorICloudResponseTooLarge" xml:space="preserve">
+    <value>قام iCloud بإرجاع استجابة كبيرة بشكل غير متوقع</value>
+  </data>
+  <data name="ErrorICloudSessionExpired" xml:space="preserve">
+    <value>انتهت صلاحية جلسة iCloud الخاصة بك.</value>
+  </data>
+  <data name="ErrorICloudSessionExpiredSignIn" xml:space="preserve">
+    <value>انتهت صلاحية جلسة iCloud الخاصة بك. الرجاء تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="ErrorICloudSessionTooLarge" xml:space="preserve">
+    <value>جلسة iCloud كبيرة بشكل غير متوقع</value>
+  </data>
+  <data name="ErrorICloudSignInFailed" xml:space="preserve">
+    <value>فشل تسجيل الدخول iCloud</value>
+  </data>
+  <data name="ErrorICloudSignInRejected" xml:space="preserve">
+    <value>iCloud رفض تسجيل الدخول</value>
+  </data>
+  <data name="ErrorICloudTermsNotAccepted" xml:space="preserve">
+    <value>لم تقبل Apple شروط iCloud المحدثة.</value>
+  </data>
+  <data name="ErrorICloudUnavailableWillRetry" xml:space="preserve">
+    <value>تعذر الوصول إلى iCloud. ستتم محاولة المزامنة مرة أخرى قريبًا.</value>
+  </data>
+  <data name="ErrorInsecureICloudUrl" xml:space="preserve">
+    <value>تم رفض عنوان URL iCloud غير الآمن</value>
+  </data>
+  <data name="ErrorInvalidCloudKitResponse" xml:space="preserve">
+    <value>استجابة CloudKit غير صالحة</value>
+  </data>
+  <data name="ErrorInvalidDueDate" xml:space="preserve">
+    <value>تاريخ استحقاق غير صالح</value>
+  </data>
+  <data name="ErrorInvalidDueDateFormat" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الاستحقاق ISO-8601 أو العصر بالمللي</value>
+  </data>
+  <data name="ErrorInvalidICloudReminder" xml:space="preserve">
+    <value>قام iCloud بإرجاع تذكير غير صالح.</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInChallenge" xml:space="preserve">
+    <value>أعاد iCloud اختبارًا غير صالح لتسجيل الدخول</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInParameters" xml:space="preserve">
+    <value>قام iCloud بإرجاع معلمات تسجيل دخول غير صالحة</value>
+  </data>
+  <data name="ErrorInvalidListOrder" xml:space="preserve">
+    <value>يجب أن يحتوي ترتيب القائمة على معرفات القائمة.</value>
+  </data>
+  <data name="ErrorInvalidLocalCredentials" xml:space="preserve">
+    <value>اسم المستخدم أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="ErrorInvalidRepeatInterval" xml:space="preserve">
+    <value>اختر تكرارًا يوميًا أو أسبوعيًا أو شهريًا أو سنويًا بفاصل زمني من 1 إلى 999.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotClearCache" xml:space="preserve">
+    <value>يتم تخزين تذكيرات الحساب المحلي فقط على هذا الكمبيوتر الشخصي وليست ذاكرة تخزين مؤقت قابلة للتنزيل.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotRestore" xml:space="preserve">
+    <value>لا تحتوي تذكيرات الحساب المحلي على نسخة iCloud لاستعادتها.</value>
+  </data>
+  <data name="ErrorLocalAccountNoICloud" xml:space="preserve">
+    <value>يقوم هذا الحساب بتخزين التذكيرات على هذا الكمبيوتر فقط.</value>
+  </data>
+  <data name="ErrorLocalAccountStillActive" xml:space="preserve">
+    <value>اترك الحساب المحلي قبل تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="ErrorLocalSignInRequired" xml:space="preserve">
+    <value>استخدم تدفق تسجيل الدخول المحلي لهذا الحساب.</value>
+  </data>
+  <data name="ErrorMissingAppleSession" xml:space="preserve">
+    <value>جلسة أبل مفقودة.</value>
+  </data>
+  <data name="ErrorMissingConflictId" xml:space="preserve">
+    <value>معرف الصراع مفقود</value>
+  </data>
+  <data name="ErrorMissingField" xml:space="preserve">
+    <value>مفقود {0}</value>
+  </data>
+  <data name="ErrorMissingSavedICloudCredential" xml:space="preserve">
+    <value>لا تتوفر أي بيانات اعتماد محفوظة iCloud</value>
+  </data>
+  <data name="ErrorMissingWebAuthToken" xml:space="preserve">
+    <value>لم تقم شركة Apple بإصدار رمز مميز لمصادقة الويب</value>
+  </data>
+  <data name="ErrorNoAppleIDProvided" xml:space="preserve">
+    <value>لم يتم توفير معرف Apple</value>
+  </data>
+  <data name="ErrorNoSuchReminder" xml:space="preserve">
+    <value>لا يوجد مثل هذا التذكير: {0}</value>
+  </data>
+  <data name="ErrorNotSignedInToICloud" xml:space="preserve">
+    <value>لم يتم تسجيل الدخول إلى iCloud</value>
+  </data>
+  <data name="ErrorReminderDocumentEditUnsafe" xml:space="preserve">
+    <value>لا يمكن تحرير المستند النصي لهذا التذكير بشكل آمن. قم بتحديثه أو تحرير النص على جهاز Apple.</value>
+  </data>
+  <data name="ErrorReminderDocumentTooLarge" xml:space="preserve">
+    <value>قم بتحرير المستند النصي الكبير لهذا التذكير على جهاز Apple.</value>
+  </data>
+  <data name="ErrorReminderEditConflict" xml:space="preserve">
+    <value>تم تغيير هذا التذكير على جهاز آخر أثناء قيامك بتحريره.</value>
+  </data>
+  <data name="ErrorReminderListUnavailable" xml:space="preserve">
+    <value>اختر قائمة تذكير موجودة.</value>
+  </data>
+  <data name="ErrorReminderOperationRefused" xml:space="preserve">
+    <value>iCloud رفض عملية التذكير. قم بمراجعة التغييرات التي لم تتم مزامنتها ضمن المزامنة والتخزين في الإعدادات.</value>
+  </data>
+  <data name="ErrorReminderOperationRejected" xml:space="preserve">
+    <value>iCloud رفض عملية تذكير</value>
+  </data>
+  <data name="ErrorRemindersServiceUnavailable" xml:space="preserve">
+    <value>لم تكشف جلسة iCloud هذه عن خدمة التذكيرات</value>
+  </data>
+  <data name="ErrorReminderUnavailable" xml:space="preserve">
+    <value>هذه المهمة لم تعد متوفرة.</value>
+  </data>
+  <data name="ErrorRepeatCompletionConflict" xml:space="preserve">
+    <value>تم تغيير هذا التذكير المتكرر على جهاز آخر.</value>
+  </data>
+  <data name="ErrorRepeatCompletionLargeDocument" xml:space="preserve">
+    <value>أكمل هذا التذكير بمستند نصي كبير على جهاز Apple.</value>
+  </data>
+  <data name="ErrorRepeatCompletionMultipleRules" xml:space="preserve">
+    <value>أكمل التذكيرات بقواعد تكرار متعددة على جهاز Apple للحفاظ على جدولها الزمني.</value>
+  </data>
+  <data name="ErrorRepeatCompletionNeedsDueDate" xml:space="preserve">
+    <value>حدد موعدًا نهائيًا قبل إكمال هذا التذكير المتكرر.</value>
+  </data>
+  <data name="ErrorRepeatCompletionRefreshRequired" xml:space="preserve">
+    <value>قم بتحديث هذا التذكير قبل إكمال تكراره.</value>
+  </data>
+  <data name="ErrorRepeatEditConflict" xml:space="preserve">
+    <value>تم تغيير هذا التذكير أو تكراره على جهاز آخر. قم بمراجعة التعارض قبل إعادة المحاولة.</value>
+  </data>
+  <data name="ErrorRepeatEditRefreshRequired" xml:space="preserve">
+    <value>قم بتحديث هذا التذكير قبل تغيير تكراره.</value>
+  </data>
+  <data name="ErrorRepeatEditReminderConflict" xml:space="preserve">
+    <value>تم تغيير هذا التذكير على جهاز آخر أثناء قيامك بتحرير تكراره.</value>
+  </data>
+  <data name="ErrorRepeatNeedsDueDate" xml:space="preserve">
+    <value>يحتاج التذكير المتكرر إلى تاريخ استحقاق.</value>
+  </data>
+  <data name="ErrorRepeatOutsideDateRange" xml:space="preserve">
+    <value>التكرار التالي يقع خارج النطاق الزمني المدعوم.</value>
+  </data>
+  <data name="ErrorRepeatRuleMissing" xml:space="preserve">
+    <value>iCloud لم يُرجع قاعدة تكرار هذا التذكير.</value>
+  </data>
+  <data name="ErrorRepeatWithSubtasksCompletion" xml:space="preserve">
+    <value>أكمل مهمة متكررة بمهام فرعية على جهاز Apple للحفاظ على جدولها الزمني.</value>
+  </data>
+  <data name="ErrorSavedICloudSessionUnreadable" xml:space="preserve">
+    <value>تعذر قراءة جلسة iCloud المحفوظة</value>
+  </data>
+  <data name="ErrorSaveRepeatChangeBeforeCompletion" xml:space="preserve">
+    <value>احفظ التغيير المتكرر قبل إكمال هذا التذكير.</value>
+  </data>
+  <data name="ErrorSignInAttemptExpired" xml:space="preserve">
+    <value>لقد انتهت صلاحية محاولة تسجيل الدخول هذه. أدخل كلمة المرور الخاصة بك مرة أخرى.</value>
+  </data>
+  <data name="ErrorSubtaskListMismatch" xml:space="preserve">
+    <value>يجب أن تستخدم المهمة الفرعية قائمة أصلها.</value>
+  </data>
+  <data name="ErrorSubtaskParentMustBeUnfinished" xml:space="preserve">
+    <value>اختر مهمة الوالدين غير المكتملة.</value>
+  </data>
+  <data name="ErrorSubtaskParentUnavailable" xml:space="preserve">
+    <value>المهمة الأصلية لم تعد متوفرة في هذه القائمة. قم بالتحديث قبل إضافة مهمة فرعية.</value>
+  </data>
+  <data name="ErrorSubtaskReparentingUnsupported" xml:space="preserve">
+    <value>قم بإنشاء مهمة فرعية من مهمتها الأصلية. لا يتم دعم تغيير أصل المهمة.</value>
+  </data>
+  <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
+    <value>تنتظر بعض المهام الفرعية مزامنة المهام الأصلية الخاصة بها. قم بمراجعة التغييرات غير المتزامنة في الإعدادات.</value>
+  </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>زامن التغييرات المعلّقة وحلّ التعارضات قبل تغيير منطقة iCloud.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
+    <value>مزامنة التغييرات المدرجة في قائمة الانتظار مع هذا الحساب قبل تبديل الحسابات.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSyncOrCacheClear" xml:space="preserve">
+    <value>يمكنك مزامنة التغييرات المدرجة في قائمة الانتظار أو تسجيل الخروج ومسح ذاكرة التخزين المؤقت قبل تبديل الحسابات.</value>
+  </data>
+  <data name="ErrorSyncConflictNeedsReview" xml:space="preserve">
+    <value>قم بمراجعة التغييرات المتعارضة في الإعدادات.</value>
+  </data>
+  <data name="ErrorSyncOperationFailed" xml:space="preserve">
+    <value>فشلت عملية المزامنة</value>
+  </data>
+  <data name="ErrorSyncRequestRejected" xml:space="preserve">
+    <value>iCloud رفض طلب المزامنة (HTTP {0}).</value>
+  </data>
+  <data name="ErrorSyncTimedOut" xml:space="preserve">
+    <value>انتهت مهلة المزامنة بعد 10 دقائق. التذكيرات المخزنة مؤقتًا متاحة؛ حاول المزامنة مرة أخرى.</value>
+  </data>
+  <data name="ErrorTagEditingUnavailable" xml:space="preserve">
+    <value>تعديل العلامات غير متاح. إدارة العلامات في تذكيرات Apple.</value>
+  </data>
+  <data name="ErrorTrustedPhoneMissing" xml:space="preserve">
+    <value>ليس لدى Apple رقم هاتف موثوق به لهذا الحساب. أضف واحدًا على appleid.apple.com.</value>
+  </data>
+  <data name="ErrorTwoFactorAuthenticationRequired" xml:space="preserve">
+    <value>المصادقة الثنائية مطلوبة</value>
+  </data>
+  <data name="ErrorUnknownMethod" xml:space="preserve">
+    <value>طريقة غير معروفة '{0}'</value>
+  </data>
+  <data name="ErrorUnsafeICloudServiceUrl" xml:space="preserve">
+    <value>قام iCloud بإرجاع عنوان URL لخدمة غير آمنة</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatFrequency" xml:space="preserve">
+    <value>اختر تكرارًا يوميًا أو أسبوعيًا أو شهريًا أو سنويًا.</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatInterval" xml:space="preserve">
+    <value>الفاصل الزمني لتكرار هذا التذكير غير مدعوم.</value>
+  </data>
+  <data name="ErrorUnsupportedUpdateArchitecture" xml:space="preserve">
+    <value>بنية التحديث غير مدعومة.</value>
+  </data>
+  <data name="ErrorUpdateAssetSource" xml:space="preserve">
+    <value>تنزيل التحديث ليس أحد أصول الإصدار من هذا المستودع.</value>
+  </data>
+  <data name="ErrorUpdateChecksumMissing" xml:space="preserve">
+    <value>لا يحتوي هذا الإصدار على مجموع اختباري SHA-256 صالح. قم بتنزيله يدويًا من GitHub.</value>
+  </data>
+  <data name="ErrorUpdatedICloudTermsRequired" xml:space="preserve">
+    <value>تطلب Apple منك قبول شروط iCloud المحدثة.</value>
+  </data>
+  <data name="ErrorUpdatedReminderMissing" xml:space="preserve">
+    <value>iCloud لم يُرجع التذكير الذي تم تغييره.</value>
+  </data>
+  <data name="ErrorUpdateInstallationUnavailable" xml:space="preserve">
+    <value>التثبيت التلقائي متاح لإصدارات المثبت فقط.</value>
+  </data>
+  <data name="ErrorUpdateInstallerLaunch" xml:space="preserve">
+    <value>تعذر على Windows بدء تشغيل مثبت التحديث.</value>
+  </data>
+  <data name="ErrorUpdateInstallerMissing" xml:space="preserve">
+    <value>لا يتضمن هذا الإصدار برنامج التثبيت {0} حتى الآن.</value>
+  </data>
+  <data name="ErrorUpdateInstallerSize" xml:space="preserve">
+    <value>حجم مثبت التحديث غير صالح.</value>
+  </data>
+  <data name="ErrorUpdateSizeExceeded" xml:space="preserve">
+    <value>يتجاوز التحديث الذي تم تنزيله حجمه المتوقع.</value>
+  </data>
+  <data name="ErrorUpdateVerificationFailed" xml:space="preserve">
+    <value>فشل التحقق من التحديث. لم يتم تشغيل برنامج التثبيت.</value>
+  </data>
+  <data name="ErrorVerificationAccepted" xml:space="preserve">
+    <value>قبلت Apple رمز التحقق، ولكن فشل تسجيل الدخول إلى حساب iCloud{0}. حاول مرة أخرى، أو قم بتسجيل الدخول على iCloud.com للتحقق من حسابك.</value>
+    <comment>{0} is an optional HTTP status suffix, including the leading space and parentheses.</comment>
+  </data>
+  <data name="ErrorVerificationAppleReason" xml:space="preserve">
+    <value>{0} استخدم الرمز من أحدث رسالة.</value>
+  </data>
+  <data name="ErrorVerificationCodeLength" xml:space="preserve">
+    <value>يجب أن يحتوي رمز التحقق على ستة أرقام</value>
+  </data>
+  <data name="ErrorVerificationCodeRequired" xml:space="preserve">
+    <value>أدخل رمز التحقق لإنهاء تسجيل الدخول.</value>
+  </data>
+  <data name="ErrorVerificationIncomplete" xml:space="preserve">
+    <value>لم تنته Apple من التحقق من هذه الجلسة. الرجاء محاولة تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="ErrorVerificationNoAppleReason" xml:space="preserve">
+    <value>رفضت شركة Apple هذا الرمز دون ذكر السبب (HTTP {0}). استخدم الرمز من أحدث رسالة.</value>
+  </data>
+  <data name="ErrorVerificationTrustFailed" xml:space="preserve">
+    <value>قبلت شركة Apple الرمز ولكنها لم تؤسس ثقة الجلسة. الرجاء تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="ErrorVerificationWrongCode" xml:space="preserve">
+    <value>رمز التحقق غير صحيح. تحقق من الأرقام الستة، أو اطلب رمزًا جديدًا.</value>
+  </data>
+  <data name="Every" xml:space="preserve">
+    <value>كل</value>
+  </data>
+  <data name="EveryDays" xml:space="preserve">
+    <value>كل (أيام)</value>
+  </data>
+  <data name="EveryMonths" xml:space="preserve">
+    <value>كل (أشهر)</value>
+  </data>
+  <data name="EveryWeeks" xml:space="preserve">
+    <value>كل (أسابيع)</value>
+  </data>
+  <data name="EveryYears" xml:space="preserve">
+    <value>كل (سنوات)</value>
+  </data>
+  <data name="ExpandSubtasksOf" xml:space="preserve">
+    <value>قم بتوسيع المهام الفرعية لـ {0}</value>
+  </data>
+  <data name="FilteredByTag" xml:space="preserve">
+    <value>تمت تصفيته حسب العلامة</value>
+  </data>
+  <data name="FirstListInSidebar" xml:space="preserve">
+    <value>القائمة الأولى في الشريط الجانبي</value>
+  </data>
+  <data name="Flagged" xml:space="preserve">
+    <value>معلّم بعلامة</value>
+  </data>
+  <data name="GateStatus.Text" xml:space="preserve">
+    <value>جارٍ بدء خدمة المزامنة...</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="GeneralSettingsDescription" xml:space="preserve">
+    <value>الإعدادات الافتراضية للمظهر والتذكير.</value>
+  </data>
+  <data name="Gray" xml:space="preserve">
+    <value>رمادي</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>أخضر</value>
+  </data>
+  <data name="Heart" xml:space="preserve">
+    <value>قلب</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>مرتفعة</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>أولوية عالية</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>بيت</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>منطقة حساب iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>جميع البلدان والمناطق الأخرى</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>بر الصين الرئيسي</value>
+  </data>
+  <data name="ICloudAccount" xml:space="preserve">
+    <value>حساب iCloud</value>
+  </data>
+  <data name="ICloudSetup" xml:space="preserve">
+    <value>iCloud الإعداد</value>
+  </data>
+  <data name="ICloudSetupAndTroubleshooting" xml:space="preserve">
+    <value>iCloud الإعداد واستكشاف الأخطاء وإصلاحها</value>
+  </data>
+  <data name="ICloudSync" xml:space="preserve">
+    <value>iCloud مزامنة</value>
+  </data>
+  <data name="ICloudTermsDescription" xml:space="preserve">
+    <value>تحتاج Apple منك قبول شروطها المحدثة قبل المزامنة.</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>رمز</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>البريد الوارد</value>
+  </data>
+  <data name="InstallAndRestart" xml:space="preserve">
+    <value>التثبيت وإعادة التشغيل</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>هل تريد تثبيت التحديث؟</value>
+  </data>
+  <data name="InterfaceStyle" xml:space="preserve">
+    <value>نمط الواجهة</value>
+  </data>
+  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
+    <value>وسوف تظهر تفاصيلها هنا.</value>
+  </data>
+  <data name="KeepICloud" xml:space="preserve">
+    <value>احتفظ بـ iCloud</value>
+  </data>
+  <data name="KeepThisPC" xml:space="preserve">
+    <value>احتفظ بهذا الكمبيوتر</value>
+  </data>
+  <data name="LastSyncedAt" xml:space="preserve">
+    <value>آخر مزامنة {0:g}</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>لاحقاً</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>التخطيط</value>
+  </data>
+  <data name="LeaveLocalAccount" xml:space="preserve">
+    <value>ترك الحساب المحلي</value>
+  </data>
+  <data name="LeaveSampleData" xml:space="preserve">
+    <value>ترك بيانات العينة</value>
+  </data>
+  <data name="LeaveSessionDescription" xml:space="preserve">
+    <value>اترك هذه الجلسة للعودة إلى تسجيل الدخول.</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>فاتحة</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>الروابط</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>قائمة</value>
+  </data>
+  <data name="ListAppearanceStorageDescription" xml:space="preserve">
+    <value>يتم حفظ الرمز واللون وترتيب القائمة على هذا الكمبيوتر.</value>
+  </data>
+  <data name="LocalAccount" xml:space="preserve">
+    <value>الحساب المحلي</value>
+  </data>
+  <data name="LocalAccountClearCacheUnavailable" xml:space="preserve">
+    <value>توجد هذه التذكيرات على هذا الكمبيوتر فقط، لذا فإن مسح ذاكرة التخزين المؤقت التي تم تنزيلها غير متاح.</value>
+  </data>
+  <data name="LocalAccountRecoveryDescription" xml:space="preserve">
+    <value>توجد هذه التذكيرات على هذا الكمبيوتر فقط. لا توجد نسخة iCloud لاستعادتها.</value>
+  </data>
+  <data name="LocalAccountSettingsDescription" xml:space="preserve">
+    <value>إدارة الجلسة المحلية الخاصة بك.</value>
+  </data>
+  <data name="LocalAccountStartedDescription" xml:space="preserve">
+    <value>يتم حفظ التذكيرات على هذا الكمبيوتر. مزامنة iCloud معطلة.</value>
+  </data>
+  <data name="LocalAccountSyncDisabled" xml:space="preserve">
+    <value>يقوم هذا الحساب بتخزين التذكيرات على هذا الكمبيوتر. مزامنة iCloud معطلة.</value>
+  </data>
+  <data name="LocalStorage" xml:space="preserve">
+    <value>التخزين المحلي</value>
+  </data>
+  <data name="LogFolder" xml:space="preserve">
+    <value>مجلد السجل</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>منخفضة</value>
+  </data>
+  <data name="LowPriority" xml:space="preserve">
+    <value>أولوية منخفضة</value>
+  </data>
+  <data name="ManageTagsInAppleRemindersTextBlock.Text" xml:space="preserve">
+    <value>إدارة العلامات في تذكيرات Apple.</value>
+  </data>
+  <data name="ManualRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>يدوي</value>
+  </data>
+  <data name="MarkReminderCompleteCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>وضع علامة اكتمال على التذكير</value>
+  </data>
+  <data name="MatchingReminderCountMany" xml:space="preserve">
+    <value>{0:N0} التذكيرات المطابقة</value>
+  </data>
+  <data name="MatchingReminderCountOne" xml:space="preserve">
+    <value>{0} تذكير مطابق</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>مطابقة إعدادات Windows</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>متوسطة</value>
+  </data>
+  <data name="MediumPriority" xml:space="preserve">
+    <value>أولوية متوسطة</value>
+  </data>
+  <data name="MinutesBetweenAutomaticSyncs" xml:space="preserve">
+    <value>دقائق بين المزامنات التلقائية.</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>شهريًا</value>
+  </data>
+  <data name="MonthlyComboBoxItem.Content" xml:space="preserve">
+    <value>شهريًا</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>خيارات إضافية</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>تحرك للأسفل</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>تحرك للأعلى</value>
+  </data>
+  <data name="MyListsNavigationViewItemHeader.Content" xml:space="preserve">
+    <value>قوائمي</value>
+  </data>
+  <data name="Navigation.PaneTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>أبدًا</value>
+  </data>
+  <data name="NeverComboBoxItem.Content" xml:space="preserve">
+    <value>أبدًا</value>
+  </data>
+  <data name="NeverSynced" xml:space="preserve">
+    <value>لم تكتمل المزامنة بعد</value>
+  </data>
+  <data name="NewReminder" xml:space="preserve">
+    <value>تذكير جديد</value>
+  </data>
+  <data name="NewReminderTitlePlaceholder" xml:space="preserve">
+    <value>ما الذي يجب فعله؟</value>
+  </data>
+  <data name="NewSubtask" xml:space="preserve">
+    <value>مهمة فرعية جديدة</value>
+  </data>
+  <data name="NewTask" xml:space="preserve">
+    <value>مهمة جديدة</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="NoChangesToDiscard" xml:space="preserve">
+    <value>لا توجد تغييرات غير متزامنة لتجاهلها.</value>
+  </data>
+  <data name="NoChangesWereDiscarded" xml:space="preserve">
+    <value>لم يتم تجاهل أية تغييرات.</value>
+  </data>
+  <data name="NoMatchingReminders" xml:space="preserve">
+    <value>لا توجد تذكيرات مطابقة</value>
+  </data>
+  <data name="NoPriority" xml:space="preserve">
+    <value>لا أولوية</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>لا أحد</value>
+  </data>
+  <data name="NoRemindersHere" xml:space="preserve">
+    <value>لا توجد تذكيرات هنا</value>
+  </data>
+  <data name="NotifyAllDayDate" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="NotifyDueMany" xml:space="preserve">
+    <value>حان موعد التذكيرات ({0})</value>
+  </data>
+  <data name="NotifyMissedMany" xml:space="preserve">
+    <value>حان موعد التذكيرات ({0}) أثناء غيابك</value>
+  </data>
+  <data name="NotifyMissedOne" xml:space="preserve">
+    <value>حان موعد تذكير ({0}) أثناء غيابك</value>
+  </data>
+  <data name="NotifyNamesAndMore" xml:space="preserve">
+    <value>{0}، و{1} أكثر</value>
+    <comment>{0} is a list of reminder titles. {1} is the number of additional reminders.</comment>
+  </data>
+  <data name="NotifyNameSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="NotifyTimedDate" xml:space="preserve">
+    <value>{0:ddd d MMM}, {0:t}</value>
+  </data>
+  <data name="NoUnsyncedChangesOrConflicts" xml:space="preserve">
+    <value>لا توجد تغييرات أو صراعات غير متزامنة.</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>لا يتوفر إصدار مستقر أحدث.</value>
+  </data>
+  <data name="OpenAddressInBrowser" xml:space="preserve">
+    <value>افتح هذا العنوان في متصفحك: {0}</value>
+  </data>
+  <data name="OpenDiagnosticLogFolderButton.Content" xml:space="preserve">
+    <value>افتح مجلد سجل التشخيص</value>
+  </data>
+  <data name="OpenFolderInExplorer" xml:space="preserve">
+    <value>افتح هذا المجلد في File Explorer: {0}</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>عرض الإصدارات</value>
+  </data>
+  <data name="OpenYourBrowser" xml:space="preserve">
+    <value>افتح المتصفح الخاص بك</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>البرتقالي</value>
+  </data>
+  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
+    <value>أو أدخل حسابك للتحقق من النص</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>متأخرة</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>تغيير حجم تفاصيل التذكير</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>اسحب لتغيير الحجم. على أي من الحافتين، يؤدي تحديد مهمة إلى فتح تفاصيل كاملة العرض. انقر نقرًا مزدوجًا أو اضغط على الصفحة الرئيسية للتحجيم التلقائي. تغيير حجم مفاتيح الأسهم.</value>
+  </data>
+  <data name="PasswordBox.Header" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="PendingChangesOrConflictMany" xml:space="preserve">
+    <value>{0} التغييرات أو الصراعات غير المتزامنة</value>
+  </data>
+  <data name="PendingChangesOrConflictOne" xml:space="preserve">
+    <value>{0} تغيير أو تعارض غير متزامن</value>
+  </data>
+  <data name="PendingICloudSync" xml:space="preserve">
+    <value>في انتظار المزامنة مع iCloud.</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>لون القرنفل</value>
+  </data>
+  <data name="PreferredDetailsWidth" xml:space="preserve">
+    <value>عرض التفاصيل المفضلة (%)</value>
+  </data>
+  <data name="PreparingDownload" xml:space="preserve">
+    <value>جارٍ التحضير للتنزيل…</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>الأولوية</value>
+  </data>
+  <data name="PriorityRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>الأولوية</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="PrivacyPolicyHyperlinkButton.Content" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="PrivacyPolicyMissing" xml:space="preserve">
+    <value>سياسة الخصوصية المجمعة مفقودة.</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>أرجواني</value>
+  </data>
+  <data name="QueuedChangeCountMany" xml:space="preserve">
+    <value>{0} التغييرات في قائمة الانتظار</value>
+  </data>
+  <data name="QueuedChangeCountOne" xml:space="preserve">
+    <value>{0} التغيير في قائمة الانتظار</value>
+  </data>
+  <data name="QueuedChangesReviewDescription" xml:space="preserve">
+    <value>{0} التغييرات أو الصراعات في قائمة الانتظار. قم بمراجعة المهام المتأثرة قبل التخلص من أي شيء.</value>
+  </data>
+  <data name="RecoveryPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · معاينة الاسترداد</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>أحمر</value>
+  </data>
+  <data name="RefreshList" xml:space="preserve">
+    <value>تحديث القائمة</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>إعادة تحميل</value>
+  </data>
+  <data name="Reminder" xml:space="preserve">
+    <value>تذكير</value>
+  </data>
+  <data name="ReminderCountMany" xml:space="preserve">
+    <value>{0:N0} تذكيرات</value>
+  </data>
+  <data name="ReminderCountOne" xml:space="preserve">
+    <value>{0} تذكير</value>
+  </data>
+  <data name="ReminderListEmptyDescription" xml:space="preserve">
+    <value>أضف تذكيرًا عندما تحتاج إليه.</value>
+  </data>
+  <data name="ReminderMetadataSeparator" xml:space="preserve">
+    <value>  ·  </value>
+  </data>
+  <data name="ReminderTitle" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Reminders" xml:space="preserve">
+    <value>التذكيرات</value>
+  </data>
+  <data name="RemindersAppearWhenCompleted" xml:space="preserve">
+    <value>ستظهر التذكيرات هنا عند إكمالها.</value>
+  </data>
+  <data name="RemindersAppearWhenDeleted" xml:space="preserve">
+    <value>ستظهر التذكيرات هنا عند حذفها.</value>
+  </data>
+  <data name="ReminderSavedRefreshFailed" xml:space="preserve">
+    <value>تم حفظ التذكير؛ فشل التحديث</value>
+  </data>
+  <data name="ReminderSectionAfternoon" xml:space="preserve">
+    <value>بعد الظهر</value>
+  </data>
+  <data name="ReminderSectionAllDay" xml:space="preserve">
+    <value>طوال اليوم</value>
+  </data>
+  <data name="ReminderSectionEvening" xml:space="preserve">
+    <value>مساء</value>
+  </data>
+  <data name="ReminderSectionLater" xml:space="preserve">
+    <value>لاحقاً</value>
+  </data>
+  <data name="ReminderSectionMorning" xml:space="preserve">
+    <value>صباح</value>
+  </data>
+  <data name="ReminderSectionNextMonth" xml:space="preserve">
+    <value>الشهر المقبل</value>
+  </data>
+  <data name="ReminderSectionNextWeek" xml:space="preserve">
+    <value>الأسبوع المقبل</value>
+  </data>
+  <data name="ReminderSectionNextYear" xml:space="preserve">
+    <value>العام القادم</value>
+  </data>
+  <data name="ReminderSectionNoDate" xml:space="preserve">
+    <value>بلا تاريخ</value>
+  </data>
+  <data name="ReminderSectionOverdue" xml:space="preserve">
+    <value>متأخرة</value>
+  </data>
+  <data name="ReminderSectionThisMonth" xml:space="preserve">
+    <value>هذا الشهر</value>
+  </data>
+  <data name="ReminderSectionThisWeek" xml:space="preserve">
+    <value>هذا الاسبوع</value>
+  </data>
+  <data name="ReminderSectionThisYear" xml:space="preserve">
+    <value>هذا العام</value>
+  </data>
+  <data name="ReminderSectionToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="ReminderSectionTomorrow" xml:space="preserve">
+    <value>غدًا</value>
+  </data>
+  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>أيقونة Reminders for Windows</value>
+  </data>
+  <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="RemindersStayOnThisPC" xml:space="preserve">
+    <value>تبقى التذكيرات على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>التكرار</value>
+  </data>
+  <data name="RepeatEveryDays" xml:space="preserve">
+    <value>كل {0} يوم</value>
+  </data>
+  <data name="RepeatEveryIntervals" xml:space="preserve">
+    <value>كل {0} فترات</value>
+  </data>
+  <data name="RepeatEveryMonths" xml:space="preserve">
+    <value>كل {0} أشهر</value>
+  </data>
+  <data name="RepeatEveryWeeks" xml:space="preserve">
+    <value>كل {0} أسابيع</value>
+  </data>
+  <data name="RepeatEveryYears" xml:space="preserve">
+    <value>كل {0} سنة</value>
+  </data>
+  <data name="RepeatNeedsDueDate" xml:space="preserve">
+    <value>حدد موعدًا نهائيًا لهذا التكرار.</value>
+  </data>
+  <data name="Repeats" xml:space="preserve">
+    <value>يكرر</value>
+  </data>
+  <data name="ResendCode.Content" xml:space="preserve">
+    <value>إرسال رمز جديد</value>
+  </data>
+  <data name="ResolveConflictDescription" xml:space="preserve">
+    <value>هل تريد الاحتفاظ بالإصدار المعدل على هذا الكمبيوتر، أم الإصدار iCloud الحالي؟</value>
+  </data>
+  <data name="ResolveSyncConflict" xml:space="preserve">
+    <value>حل تعارض المزامنة</value>
+  </data>
+  <data name="RestartSignIn.Content" xml:space="preserve">
+    <value>ابدأ عملية تسجيل دخول جديدة</value>
+  </data>
+  <data name="RestoringSelectedReminders" xml:space="preserve">
+    <value>استعادة التذكيرات المحددة</value>
+  </data>
+  <data name="ReturnToReminders" xml:space="preserve">
+    <value>العودة إلى التذكيرات</value>
+  </data>
+  <data name="ReturnToSignIn" xml:space="preserve">
+    <value>العودة إلى تسجيل الدخول</value>
+  </data>
+  <data name="ReviewICloudSetupButton.Content" xml:space="preserve">
+    <value>قم بمراجعة إعداد iCloud</value>
+  </data>
+  <data name="ReviewSyncSettings" xml:space="preserve">
+    <value>مراجعة إعدادات المزامنة</value>
+  </data>
+  <data name="SampleData" xml:space="preserve">
+    <value>بيانات العينة</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="SaveTaskChanges" xml:space="preserve">
+    <value>هل تريد حفظ تغييرات المهمة؟</value>
+  </data>
+  <data name="SaveYourChangesFirst" xml:space="preserve">
+    <value>احفظ تغييراتك أولاً</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>جدول</value>
+  </data>
+  <data name="ScheduleTextBlock.Text" xml:space="preserve">
+    <value>جدول</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>مدرسة</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>البحث في التذكيرات</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>البحث في التذكيرات</value>
+  </data>
+  <data name="SearchEmptyDescription" xml:space="preserve">
+    <value>حاول إجراء بحث آخر أو قم بمسح حقل البحث.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>تحديد الكل</value>
+  </data>
+  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
+    <value>اختر تذكيرًا</value>
+  </data>
+  <data name="SelectedChangesDiscarded" xml:space="preserve">
+    <value>تم تجاهل التغييرات المحددة</value>
+  </data>
+  <data name="SetADueDate" xml:space="preserve">
+    <value>حدد موعدًا نهائيًا</value>
+  </data>
+  <data name="SetDueDate" xml:space="preserve">
+    <value>تحديد تاريخ الاستحقاق</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
+    <value>الإعدادات والتخزين</value>
+  </data>
+  <data name="SettingsCategories" xml:space="preserve">
+    <value>فئات الإعدادات</value>
+  </data>
+  <data name="SettingsCategory" xml:space="preserve">
+    <value>فئة الإعدادات</value>
+  </data>
+  <data name="SetupAndHelp" xml:space="preserve">
+    <value>الإعداد والمساعدة</value>
+  </data>
+  <data name="SetupBack.Content" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="SetupDataProtectionDetails" xml:space="preserve">
+    <value>على نظام Mac، افتح إعدادات النظام ← اسمك ← iCloud ← حماية البيانات المتقدمة. إذا كان قيد التشغيل، فراجع إرشادات Apple قبل اختيار إيقاف تشغيله أم لا.</value>
+  </data>
+  <data name="SetupDataProtectionDetailsHeading" xml:space="preserve">
+    <value>تعليمات ماك</value>
+  </data>
+  <data name="SetupDataProtectionInstructions" xml:space="preserve">
+    <value>على آيفون أو آيباد
+الإعدادات → اسمك → iCloud → حماية البيانات المتقدمة</value>
+  </data>
+  <data name="SetupDataProtectionLink" xml:space="preserve">
+    <value>اقرأ إرشادات الحماية الخاصة بشركة Apple</value>
+  </data>
+  <data name="SetupDataProtectionNote" xml:space="preserve">
+    <value>يؤدي إيقاف تشغيل هذا إلى تغيير حماية التشفير لحساب iCloud بالكامل. يمكنك الاحتفاظ به واستخدام تذكيرات Apple بدلاً من ذلك.</value>
+  </data>
+  <data name="SetupDataProtectionSummary" xml:space="preserve">
+    <value>يتطلب هذا التطبيق حاليًا إيقاف تشغيل حماية البيانات المتقدمة.</value>
+  </data>
+  <data name="SetupDataProtectionTitle" xml:space="preserve">
+    <value>تحقق من الحماية المتقدمة للبيانات</value>
+  </data>
+  <data name="SetupDemo.Content" xml:space="preserve">
+    <value>حاول عينة البيانات</value>
+  </data>
+  <data name="SetupGuideHeading.Text" xml:space="preserve">
+    <value>iCloud الإعداد</value>
+  </data>
+  <data name="SetupHelpLink.Content" xml:space="preserve">
+    <value>iCloud الإعداد واستكشاف الأخطاء وإصلاحها</value>
+  </data>
+  <data name="SetupImportantNote.Title" xml:space="preserve">
+    <value>قبل أن تغير هذا</value>
+  </data>
+  <data name="SetupNext.Content" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="SetupRemindersDetails" xml:space="preserve">
+    <value>على نظام Mac، افتح إعدادات النظام → اسمك → iCloud، ثم قم بتمكين التذكيرات. إذا لم تكن قد استخدمت تذكيرات iCloud من قبل، فقم بإنشاء قائمة في قسم iCloud في تطبيق تذكيرات Apple.</value>
+  </data>
+  <data name="SetupRemindersDetailsHeading" xml:space="preserve">
+    <value>ماك وتفاصيل الحساب</value>
+  </data>
+  <data name="SetupRemindersInstructions" xml:space="preserve">
+    <value>على آيفون أو آيباد
+الإعدادات ← اسمك ← iCloud ← مشاهدة الكل (أو إظهار الكل)
+قم بتشغيل التذكيرات.</value>
+  </data>
+  <data name="SetupRemindersLink" xml:space="preserve">
+    <value>افتح iCloud التذكيرات</value>
+  </data>
+  <data name="SetupRemindersNote" xml:space="preserve">
+    <value>قم بتسجيل الدخول باستخدام كلمة المرور العادية لحساب Apple الخاص بك. كلمات المرور الخاصة بالتطبيقات لا تعمل مع هذا التطبيق.</value>
+  </data>
+  <data name="SetupRemindersSummary" xml:space="preserve">
+    <value>استخدم حساب Apple الذي يحتوي على قوائم التذكيرات الخاصة بك.</value>
+  </data>
+  <data name="SetupRemindersTitle" xml:space="preserve">
+    <value>قم بتشغيل التذكيرات iCloud</value>
+  </data>
+  <data name="SetupReturn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>إغلاق الإعداد</value>
+  </data>
+  <data name="SetupStepCount" xml:space="preserve">
+    <value>الخطوة {0} من {1}</value>
+    <comment>{0} current step, {1} total steps.</comment>
+  </data>
+  <data name="SetupSupportActions.Header" xml:space="preserve">
+    <value>احصل على مساعدة بشأن هذا الخطأ</value>
+  </data>
+  <data name="SetupVerificationDetails" xml:space="preserve">
+    <value>افتح الإعدادات ← اسمك ← تسجيل الدخول والأمن ← المصادقة الثنائية على جهاز Apple الخاص بك. قم بتمكين المصادقة الثنائية وتأكد من أن رقم الهاتف الموثوق به يمكنه تلقي الرسائل النصية. يمكنك أيضًا إدارة الأرقام الموثوقة على account.apple.com.</value>
+  </data>
+  <data name="SetupVerificationDetailsHeading" xml:space="preserve">
+    <value>خيارات التحقق</value>
+  </data>
+  <data name="SetupVerificationInstructions" xml:space="preserve">
+    <value>احتفظ بجهاز Apple أو هاتف موثوق به بالقرب منك.
+ستختار طريقة التحقق عند تسجيل الدخول.</value>
+  </data>
+  <data name="SetupVerificationLink" xml:space="preserve">
+    <value>إدارة حساب أبل الخاص بك</value>
+  </data>
+  <data name="SetupVerificationNote" xml:space="preserve">
+    <value>اختر تسجيل الدخول باستخدام جهاز Apple لاستخدام مطالبات جهاز Apple، ثم اختر الثقة عند عرضها. للتحقق من صحة النص الأصلي، استخدم الأرقام الستة الموجودة في أحدث رسالة نصية قصيرة. يتم تذكر جلستك الموثوقة على هذا الكمبيوتر حتى تنتهي Apple صلاحيتها أو تلغيها.</value>
+  </data>
+  <data name="SetupVerificationSummary" xml:space="preserve">
+    <value>قم بالتحقق باستخدام جهاز Apple أو رسالة نصية.</value>
+  </data>
+  <data name="SetupVerificationTitle" xml:space="preserve">
+    <value>اختر التحقق</value>
+  </data>
+  <data name="SetupVerifyListsDetails" xml:space="preserve">
+    <value>افتح التذكيرات iCloud باستخدام الرابط أدناه. قم بإنهاء أي إعداد للحساب واقبل أي شروط iCloud محدثة تعرضها Apple. قم بتأكيد ظهور قوائم iCloud، ثم قم بالعودة إلى هنا لتسجيل الدخول. احتفظ بجهاز Apple أو هاتف موثوق به بالقرب منك للتحقق.</value>
+  </data>
+  <data name="SetupVerifyListsDetailsHeading" xml:space="preserve">
+    <value>استكشاف الأخطاء وإصلاحها</value>
+  </data>
+  <data name="SetupVerifyListsInstructions" xml:space="preserve">
+    <value>افتح iCloud التذكيرات أدناه وقم بتسجيل الدخول.
+اقبل أي شروط محدثة، ثم تأكد من ظهور قوائمك.</value>
+  </data>
+  <data name="SetupVerifyListsLink" xml:space="preserve">
+    <value>افتح iCloud التذكيرات</value>
+  </data>
+  <data name="SetupVerifyListsNote" xml:space="preserve">
+    <value>إذا كان المتصفح يعمل ولكن فشل هذا التطبيق، فراجع الخطأ الدقيق ودليل الإعداد. لا يمكن للتطبيق فحص إعدادات الحساب هذه، لذا فإن فشل تسجيل الدخول وحده لا يثبت خطأ ما. يتيح لك استكشاف الأخطاء وإصلاحها أيضًا فتح مجلد سجل التشخيص.</value>
+  </data>
+  <data name="SetupVerifyListsSummary" xml:space="preserve">
+    <value>تأكد من توفر التذكيرات على iCloud.com.</value>
+  </data>
+  <data name="SetupVerifyListsTitle" xml:space="preserve">
+    <value>تحقق من قوائمك</value>
+  </data>
+  <data name="SetupWebAccessDetails" xml:space="preserve">
+    <value>في إعدادات iCloud بجهاز Apple، قم بتشغيل الوصول إلى iCloud البيانات على الويب. في الإصدارات الأحدث، افتح iCloud.com (أو الوصول إلى البيانات على iCloud.com) في تلك الإعدادات وقم بتشغيل السماح بالوصول إلى البيانات.</value>
+  </data>
+  <data name="SetupWebAccessDetailsHeading" xml:space="preserve">
+    <value>تسميات الإعدادات الأخرى</value>
+  </data>
+  <data name="SetupWebAccessInstructions" xml:space="preserve">
+    <value>في إعدادات iCloud بجهاز Apple، قم بتشغيل الوصول إلى iCloud البيانات على الويب.</value>
+  </data>
+  <data name="SetupWebAccessLink" xml:space="preserve">
+    <value>اقرأ إرشادات الوصول إلى الويب الخاصة بشركة Apple</value>
+  </data>
+  <data name="SetupWebAccessNote" xml:space="preserve">
+    <value>عادةً ما تؤدي ميزة "حماية البيانات المتقدمة" إلى إيقاف الوصول إلى الويب. تحقق من الوصول إلى الويب بشكل منفصل، حتى بعد تغيير حماية البيانات المتقدمة. إذا طلب الوصول إلى المتصفح موافقة إضافية على الجهاز، فلن يتعامل هذا التطبيق مع تدفق الموافقة هذا.</value>
+  </data>
+  <data name="SetupWebAccessSummary" xml:space="preserve">
+    <value>اسمح لهذا التطبيق بالوصول إلى تذكيراتك من خلال خدمات الويب الخاصة بـ iCloud.</value>
+  </data>
+  <data name="SetupWebAccessTitle" xml:space="preserve">
+    <value>السماح بالوصول إلى الويب</value>
+  </data>
+  <data name="ShareTheErrorAndAppTextBlock.Text" xml:space="preserve">
+    <value>شارك الخطأ وapp.log مع الدعم. لا ترسل كلمات المرور أو رموز التحقق.</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>التسوق</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>إظهار التذكيرات المكتملة</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إظهار التذكيرات المكتملة</value>
+  </data>
+  <data name="ShowCompleted.OffContent" xml:space="preserve">
+    <value>مكتملة</value>
+  </data>
+  <data name="ShowCompleted.OnContent" xml:space="preserve">
+    <value>مكتملة</value>
+  </data>
+  <data name="SidebarLastSynced" xml:space="preserve">
+    <value>تمت المزامنة {0:t}</value>
+  </data>
+  <data name="SidebarListAccessibleName" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="SidebarLocalAccount" xml:space="preserve">
+    <value>الحساب المحلي · مزامنة iCloud معطلة</value>
+  </data>
+  <data name="SidebarNeverSynced" xml:space="preserve">
+    <value>لم تتم المزامنة بعد</value>
+  </data>
+  <data name="SidebarPendingSync" xml:space="preserve">
+    <value>{0} · {1} معلق</value>
+  </data>
+  <data name="SidebarReadyToSync" xml:space="preserve">
+    <value>جاهز للمزامنة</value>
+  </data>
+  <data name="SidebarSampleData" xml:space="preserve">
+    <value>عينة من البيانات · لا يوجد اتصال iCloud</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>تم تسجيل الدخول</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="SignInCodeAcceptedNext" xml:space="preserve">
+    <value>تم قبول الرمز. تأكد من أن هذا الحساب يمكنه فتح التذكيرات على iCloud.com وإنهاء أي إعداد حساب أو شروط محدثة هناك. قم بمراجعة الوصول إلى الويب، ثم حاول تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="SignInCodeAcceptedTitle" xml:space="preserve">
+    <value>تم قبول الرمز؛ فشل تسجيل الدخول إلى الحساب</value>
+  </data>
+  <data name="SignInDeliveryNext" xml:space="preserve">
+    <value>تأكد من أن رقم هاتفك الموثوق به يمكنه استقبال الرسائل القصيرة، ثم حاول مرة أخرى. قم بمراجعة دليل الإعداد في حالة وصول رسالة نصية ولكن لا يزال التحقق فاشلاً.</value>
+  </data>
+  <data name="SignInDeliveryTitle" xml:space="preserve">
+    <value>لا يمكن طلب رمز التحقق</value>
+  </data>
+  <data name="SignInErrorCopied" xml:space="preserve">
+    <value>تم نسخ الخطأ</value>
+  </data>
+  <data name="SignInErrorCopiedDescription" xml:space="preserve">
+    <value>الصقها في رسالة الدعم الخاصة بك. يمكنك أيضًا إرفاق app.log من مجلد سجل التشخيص.</value>
+  </data>
+  <data name="SignInErrorCopyFailedDescription" xml:space="preserve">
+    <value>حدد رسالة الخطأ وانسخها، أو استخدم app.log من مجلد سجل التشخيص.</value>
+  </data>
+  <data name="SignInFailureDetails" xml:space="preserve">
+    <value>{0}
+
+{1}</value>
+    <comment>{0} error reason. {1} troubleshooting instructions.</comment>
+  </data>
+  <data name="SigningIn" xml:space="preserve">
+    <value>تسجيل الدخول...</value>
+  </data>
+  <data name="SigningOut" xml:space="preserve">
+    <value>تسجيل الخروج...</value>
+  </data>
+  <data name="SigningYouBackIn" xml:space="preserve">
+    <value>جارٍ تسجيل دخولك مرة أخرى...</value>
+  </data>
+  <data name="SignInMissingPhoneNext" xml:space="preserve">
+    <value>اختر استخدام التحقق من جهاز Apple للانتهاء من صفحة تسجيل الدخول الخاصة بـ Apple، أو أضف رقم هاتف موثوقًا يمكنه تلقي الرسائل القصيرة في إعدادات حساب Apple الخاص بك.</value>
+  </data>
+  <data name="SignInMissingPhoneTitle" xml:space="preserve">
+    <value>هناك حاجة إلى رقم هاتف موثوق به</value>
+  </data>
+  <data name="SignInNeeded" xml:space="preserve">
+    <value>تسجيل الدخول مطلوب</value>
+  </data>
+  <data name="SignInNetworkNext" xml:space="preserve">
+    <value>تحقق من اتصالك بالإنترنت وحاول مرة أخرى. إذا كان iCloud.com يعمل ولكن هذا التطبيق لا يزال يفشل، فراجع دليل الإعداد وافتح مجلد سجل التشخيص. لا يؤكد هذا الخطأ أن كلمة المرور أو إعدادات الحساب الخاصة بك خاطئة.</value>
+  </data>
+  <data name="SignInNetworkTitle" xml:space="preserve">
+    <value>تعذر إنهاء الاتصال بـ iCloud</value>
+  </data>
+  <data name="SignInReasonUnknown" xml:space="preserve">
+    <value>لم ينته تسجيل الدخول.</value>
+  </data>
+  <data name="SignInReasonWithHttpStatus" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} error reason. {1} HTTP status, such as HTTP 503.</comment>
+  </data>
+  <data name="SignInRejectedNext" xml:space="preserve">
+    <value>تحقق من حساب Apple وكلمة المرور العادية على iCloud.com. ربما انتهت صلاحية جلسة التحقق أيضًا؛ ابدأ عملية تسجيل دخول جديدة إذا لزم الأمر. قم بمراجعة إعداد الحساب قبل المحاولة مرة أخرى.</value>
+  </data>
+  <data name="SignInRejectedTitle" xml:space="preserve">
+    <value>رفضت Apple محاولة تسجيل الدخول هذه</value>
+  </data>
+  <data name="SignInRequestTimedOut" xml:space="preserve">
+    <value>انتهت مهلة طلب iCloud. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="SignInTermsNext" xml:space="preserve">
+    <value>افتح iCloud.com بنفس الحساب، وراجع شروط Apple المحدثة واقبلها، ثم قم بتسجيل الدخول هنا مرة أخرى.</value>
+  </data>
+  <data name="SignInTermsTitle" xml:space="preserve">
+    <value>شروط iCloud المحدثة تحتاج إلى الاهتمام</value>
+  </data>
+  <data name="SignInTestWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · اختبار تسجيل الدخول</value>
+  </data>
+  <data name="SignInToICloud" xml:space="preserve">
+    <value>تسجيل الدخول إلى iCloud</value>
+  </data>
+  <data name="SignInToResumeSyncing" xml:space="preserve">
+    <value>قم بتسجيل الدخول لاستئناف المزامنة</value>
+  </data>
+  <data name="SignInUnknownNext" xml:space="preserve">
+    <value>لم يتمكن التطبيق من تحديد السبب الدقيق. تحقق من نفس الحساب في iCloud.com، وراجع دليل الإعداد، واستخدم سجل التشخيص إذا استمرت المشكلة.</value>
+  </data>
+  <data name="SignInUnknownTitle" xml:space="preserve">
+    <value>لم ينته تسجيل الدخول</value>
+  </data>
+  <data name="SignInVerificationNext" xml:space="preserve">
+    <value>للتحقق من صحة النص، أدخل الأرقام الستة من أحدث رسالة نصية قصيرة. لاستخدام رمز من جهاز Apple آخر، اختر استخدام التحقق من جهاز Apple وانتهي من صفحة Apple. قم بمراجعة دليل الإعداد إذا استمر فشل عملية التحقق.</value>
+  </data>
+  <data name="SignInVerificationTitle" xml:space="preserve">
+    <value>لم ينته التحقق</value>
+  </data>
+  <data name="SignInWithTextVerificationButton.Content" xml:space="preserve">
+    <value>تسجيل الدخول مع التحقق من النص</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="SignOutDescription" xml:space="preserve">
+    <value>قم بتسجيل الخروج على هذا الكمبيوتر. سيتم الاحتفاظ بالتذكيرات التي تم تنزيلها والتعديلات الموجودة في قائمة الانتظار حتى تقوم بتسجيل الدخول مرة أخرى أو مسح ذاكرة التخزين المؤقت.</value>
+  </data>
+  <data name="SignOutUnsavedChangesWarning" xml:space="preserve">
+    <value>لم يتم حفظ التغييرات في التذكير المفتوح.</value>
+  </data>
+  <data name="SignOutWithoutSaving" xml:space="preserve">
+    <value>تسجيل الخروج دون حفظ؟</value>
+  </data>
+  <data name="SizePanesAutomaticallyMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ضبط حجم الأجزاء تلقائيًا</value>
+  </data>
+  <data name="SomeChangesHaventSynced" xml:space="preserve">
+    <value>لم تتم مزامنة بعض التغييرات</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>فرز</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>فرز التذكيرات</value>
+  </data>
+  <data name="Star" xml:space="preserve">
+    <value>نجم</value>
+  </data>
+  <data name="SubtaskOf" xml:space="preserve">
+    <value>المهمة الفرعية {0}</value>
+  </data>
+  <data name="SyncConflict" xml:space="preserve">
+    <value>تعارض المزامنة</value>
+  </data>
+  <data name="SyncConflictCountMany" xml:space="preserve">
+    <value>{0} تعارضات في المزامنة</value>
+  </data>
+  <data name="SyncConflictCountOne" xml:space="preserve">
+    <value>1 تعارض المزامنة</value>
+  </data>
+  <data name="SyncConflictDescription" xml:space="preserve">
+    <value>تم تغيير هذا التذكير أيضًا في iCloud. افتح تعارضات المزامنة لاختيار الإصدار الذي تريد الاحتفاظ به.</value>
+  </data>
+  <data name="SyncDownloadPreview" xml:space="preserve">
+    <value>تنزيل التذكيرات والقوائم والعلامات وجداول التكرار...</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>فشلت المزامنة</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>جارٍ المزامنة</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>الفاصل الزمني للمزامنة</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>المزامنة الآن</value>
+  </data>
+  <data name="SyncNowNavigationViewItem.Content" xml:space="preserve">
+    <value>المزامنة الآن</value>
+  </data>
+  <data name="SyncProgressDownloadingAll" xml:space="preserve">
+    <value>جارٍ تنزيل التذكيرات والقوائم والعلامات وجداول التكرار...</value>
+  </data>
+  <data name="SyncProgressDownloadingChanges" xml:space="preserve">
+    <value>جارٍ تنزيل التذكيرات التي تم تغييرها...</value>
+  </data>
+  <data name="SyncProgressFallback" xml:space="preserve">
+    <value>معالجة {0}...</value>
+  </data>
+  <data name="SyncProgressFallbackReminders" xml:space="preserve">
+    <value>جارٍ معالجة التذكيرات...</value>
+  </data>
+  <data name="SyncProgressUploading" xml:space="preserve">
+    <value>جارٍ تحميل التغييرات الموجودة في قائمة الانتظار...</value>
+  </data>
+  <data name="SyncRequestedNotice" xml:space="preserve">
+    <value>تم طلب المزامنة. سيتم فحص التغييرات في الخلفية.</value>
+  </data>
+  <data name="SyncServiceNotRunning" xml:space="preserve">
+    <value>خدمة المزامنة ليست قيد التشغيل.</value>
+  </data>
+  <data name="SyncServiceStarting" xml:space="preserve">
+    <value>جارٍ بدء خدمة المزامنة...</value>
+  </data>
+  <data name="SyncServiceUnavailable" xml:space="preserve">
+    <value>خدمة المزامنة غير متوفرة.</value>
+  </data>
+  <data name="SyncSettingsDescription" xml:space="preserve">
+    <value>حافظ على تحديث تذكيراتك وتخلص من مشاكل المزامنة.</value>
+  </data>
+  <data name="SyncStorage" xml:space="preserve">
+    <value>المزامنة والتخزين</value>
+  </data>
+  <data name="SyncWarningConflictDescription" xml:space="preserve">
+    <value>قم بمراجعة تعارضات المزامنة لاختيار الإصدار الذي تريد الاحتفاظ به.</value>
+  </data>
+  <data name="SyncWarningRejectedChangeDescription" xml:space="preserve">
+    <value>iCloud رفض التغيير في قائمة الانتظار. يتم حفظ تعديلاتك على هذا الكمبيوتر. راجع المزامنة والتخزين للحصول على التفاصيل.</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>الوسوم</value>
+  </data>
+  <data name="TagsTextBlock.Text" xml:space="preserve">
+    <value>الوسوم</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>إجراءات المهمة</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>إجراءات المهمة</value>
+  </data>
+  <data name="TaskDetailsTextBlock.Text" xml:space="preserve">
+    <value>تفاصيل المهمة</value>
+  </data>
+  <data name="TaskSavedRefreshFailed" xml:space="preserve">
+    <value>تم حفظ المهمة؛ فشل التحديث</value>
+  </data>
+  <data name="TaskTitle" xml:space="preserve">
+    <value>عنوان المهمة</value>
+  </data>
+  <data name="TextCode.Content" xml:space="preserve">
+    <value>أرسل لي رمزًا</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="ThisPCRemembersYourTrustedSessionTextBlock.Text" xml:space="preserve">
+    <value>يتذكر هذا الكمبيوتر جلستك الموثوقة. قد تطلب Apple في بعض الأحيان التحقق مرة أخرى.</value>
+  </data>
+  <data name="ThisSamplePreviewCannotDiscardReminders" xml:space="preserve">
+    <value>لا يمكن لمعاينة العينة هذه تجاهل التذكيرات.</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>الوقت</value>
+  </data>
+  <data name="TitleRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="TodayNavigationViewItem.Content" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>السفر</value>
+  </data>
+  <data name="TryAgainShortly" xml:space="preserve">
+    <value>حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="UnsyncedChanges" xml:space="preserve">
+    <value>التغييرات غير المتزامنة</value>
+  </data>
+  <data name="UnsyncedRemindersToDiscard" xml:space="preserve">
+    <value>التذكيرات غير المتزامنة التي يجب تجاهلها</value>
+  </data>
+  <data name="UnsyncedSummarySeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="UntitledReminder" xml:space="preserve">
+    <value>تذكير بلا عنوان</value>
+  </data>
+  <data name="UpcomingNavigationViewItem.Content" xml:space="preserve">
+    <value>القادمة</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Reminders for Windows {0} متاح</value>
+  </data>
+  <data name="UpdateButton.Content" xml:space="preserve">
+    <value>التثبيت وإعادة التشغيل</value>
+  </data>
+  <data name="UpdateCheckInProgress" xml:space="preserve">
+    <value>التحقق من التحديث قيد التشغيل بالفعل</value>
+  </data>
+  <data name="UpdateCheckTimedOut" xml:space="preserve">
+    <value>استغرق التحقق من التحديث وقتًا طويلاً. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="UpdatedICloudTerms" xml:space="preserve">
+    <value>تم تحديث شروط iCloud</value>
+  </data>
+  <data name="UpdateDownloadProgress" xml:space="preserve">
+    <value>{0:F0}% تم التنزيل</value>
+  </data>
+  <data name="UpdateInstallConfirmation" xml:space="preserve">
+    <value>سيتم إغلاق Reminders for Windows أثناء تثبيت التحديث، ثم يُعاد فتحه. احفظ أي تعديلات غير مكتملة للتذكير أولاً.</value>
+  </data>
+  <data name="UpdateInstallDescription" xml:space="preserve">
+    <value>قم بتثبيت التحديث وأعد تشغيله عندما تكون جاهزًا. سيتم الاحتفاظ بالتذكيرات وتسجيل الدخول الخاص بك.</value>
+  </data>
+  <data name="UpdateReleaseLinkDescription" xml:space="preserve">
+    <value>قم بتنزيل الإصدار الجديد من GitHub لهذا الإصدار المحمول أو المجمع.</value>
+  </data>
+  <data name="UploadFailed" xml:space="preserve">
+    <value>فشل التحميل</value>
+  </data>
+  <data name="UploadRetryDescription" xml:space="preserve">
+    <value>يتم حفظ تعديلك محليًا وستتم إعادة المحاولة.</value>
+  </data>
+  <data name="UseAppleDeviceVerificationHyperlinkButton.Content" xml:space="preserve">
+    <value>استخدم التحقق من جهاز Apple</value>
+  </data>
+  <data name="UseICloudListColor" xml:space="preserve">
+    <value>استخدم iCloud لون القائمة</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>رمز التحقق</value>
+  </data>
+  <data name="VerifyCode.Content" xml:space="preserve">
+    <value>تحقق</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>الإصدار {0}</value>
+  </data>
+  <data name="ViewSourceOnGitHub" xml:space="preserve">
+    <value>عرض المصدر على جيثب</value>
+  </data>
+  <data name="ViewTitle.Text" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="WaitingToSync" xml:space="preserve">
+    <value>في انتظار المزامنة</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>أسبوعيًا</value>
+  </data>
+  <data name="WeeklyComboBoxItem.Content" xml:space="preserve">
+    <value>أسبوعيًا</value>
+  </data>
+  <data name="WindowsInterfaceStyle" xml:space="preserve">
+    <value>Windows (الأصلي)</value>
+  </data>
+  <data name="Work" xml:space="preserve">
+    <value>العمل</value>
+  </data>
+  <data name="Yearly" xml:space="preserve">
+    <value>سنويًا</value>
+  </data>
+  <data name="YearlyComboBoxItem.Content" xml:space="preserve">
+    <value>سنويًا</value>
+  </data>
+  <data name="YoureSignedOut" xml:space="preserve">
+    <value>لقد قمت بتسجيل الخروج</value>
+  </data>
+  <data name="YoureUpToDate" xml:space="preserve">
+    <value>أنت على اطلاع</value>
+  </data>
+  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
+    <value>تذكيرات iCloud الخاصة بك، في المنزل على نظام Windows.</value>
+  </data>
+  <data name="WelcomeHeading.Text" xml:space="preserve"><value>مرحبًا بك في التذكيرات</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>تذكيرات iCloud الخاصة بك على نظام التشغيل Windows. أولاً، سنتحقق من إعدادات iCloud، ثم يمكنك تسجيل الدخول.</value></data>
+  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>قوائم iCloud الخاصة بك</value></data>
+  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>يمكنك الاطلاع على التذكيرات وتحديثها من أجهزة Apple الخاصة بك.</value></data>
+  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>اليوم والقادم</value></data>
+  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>تعرف على ما هو مستحق اليوم أو القادم بعد ذلك.</value></data>
+  <data name="WelcomeOfflineTitle.Text" xml:space="preserve"><value>الوصول دون اتصال</value></data>
+  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>استخدم التذكيرات التي تم تنزيلها في وضع عدم الاتصال. مزامنة التغييرات عند إعادة الاتصال.</value></data>
+  <data name="WelcomeContinue.Content" xml:space="preserve"><value>البدء</value></data>
+  <data name="WelcomeDemo.Content" xml:space="preserve"><value>حاول باستخدام نماذج التذكير</value></data>
+  <data name="WelcomePrivacy.Content" xml:space="preserve"><value>سياسة الخصوصية</value></data>
+  <data name="ReplayAppTour" xml:space="preserve"><value>خذ جولة التطبيق</value></data>
+  <data name="ReplayAppTourDescription" xml:space="preserve"><value>دليل سريع لعناصر التحكم الرئيسية. يمكنك تخطيها أو إعادة تشغيلها في أي وقت.</value></data>
+  <data name="GettingStarted" xml:space="preserve"><value>ابدء</value></data>
+  <data name="TourStepCount" xml:space="preserve"><value>{0} من {1}</value></data>
+  <data name="TourBack.Content" xml:space="preserve"><value>رجوع</value></data>
+  <data name="TourFinish" xml:space="preserve"><value>تم</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>تخطي الجولة</value></data>
+  <data name="TourNavigationTitle" xml:space="preserve"><value>القوائم الخاصة بك</value></data>
+  <data name="TourNavigationDescription" xml:space="preserve"><value>استخدم الشريط الجانبي للتبديل بين قوائم iCloud، واليوم، والقادم، والجميع.</value></data>
+  <data name="TourNavigationHint" xml:space="preserve"><value>يعرض زر الشريط الجانبي قوائمك أو يخفيها.</value></data>
+  <data name="TourSearchTitle" xml:space="preserve"><value>البحث في التذكيرات</value></data>
+  <data name="TourSearchDescription" xml:space="preserve"><value>البحث في العناوين والملاحظات في العرض الحالي. اختر الكل للبحث عبر قوائمك.</value></data>
+  <data name="TourSearchHint" xml:space="preserve"><value>الاختصار: Ctrl+F</value></data>
+  <data name="TourAddTitle" xml:space="preserve"><value>أضف تذكيرًا</value></data>
+  <data name="TourAddDescription" xml:space="preserve"><value>استخدم زر علامة الجمع لإضافة تذكير. اختر قائمة وأدخل عنوانًا. التواريخ والتفاصيل الأخرى اختيارية.</value></data>
+  <data name="TourAddHint" xml:space="preserve"><value>الاختصار: Ctrl+N</value></data>
+  <data name="TourDetailsTitle" xml:space="preserve"><value>تحرير تذكير</value></data>
+  <data name="TourDetailsDescription" xml:space="preserve"><value>حدد تذكيرًا لتحرير ملاحظاته أو تاريخ الاستحقاق أو جدول التكرار أو المهام الفرعية. احفظ عند الانتهاء.</value></data>
+  <data name="TourDetailsHint" xml:space="preserve"><value>في نافذة ضيقة، استخدم "الرجوع" للعودة إلى القائمة.</value></data>
+  <data name="TourCompleteTitle" xml:space="preserve"><value>أكمل التذكير</value></data>
+  <data name="TourCompleteDescription" xml:space="preserve"><value>حدد الدائرة الموجودة بجانب التذكير لوضع علامة "تم" عليه. استخدم العرض المكتمل أو العرض المكتمل للعثور عليه مرة أخرى.</value></data>
+  <data name="TourCompleteHint" xml:space="preserve"><value>قم بإلغاء تحديد الدائرة لوضع علامة عليها غير مكتملة.</value></data>
+  <data name="TourSyncTitle" xml:space="preserve"><value>المزامنة والإعدادات</value></data>
+  <data name="TourSyncDescription" xml:space="preserve"><value>تتم مزامنة التغييرات تلقائيًا أثناء الاتصال بالإنترنت. افتح الإعدادات لضبط المظهر والإشعارات والمزامنة أو إعادة تشغيل هذه الجولة.</value></data>
+  <data name="TourSyncHint" xml:space="preserve"><value>الاختصار: Ctrl+,</value></data>
+  <data name="TourSyncDemoDescription" xml:space="preserve"><value>تبقى نماذج التذكيرات على هذا الكمبيوتر ولا تتم مزامنتها مع iCloud. افتح الإعدادات لترك عينة من البيانات أو إعادة تشغيل هذه الجولة.</value></data>
+</root>

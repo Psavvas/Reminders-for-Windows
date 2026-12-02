@@ -1,0 +1,2090 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Σχετικά</value>
+  </data>
+  <data name="AboutAppDisclaimer" xml:space="preserve">
+    <value>Η Reminders for Windows είναι μια ανεξάρτητη εφαρμογή και δεν σχετίζεται, δεν υποστηρίζεται ή δεν υποστηρίζεται από Apple Inc. ή Microsoft Corporation. Το iCloud είναι εμπορικό σήμα της Apple Inc. Τα Windows είναι εμπορικό σήμα της Microsoft Corporation. Το Sync χρησιμοποιεί ανεπίσημες διεπαφές iCloud που ενδέχεται να αλλάξουν ή να σταματήσουν να λειτουργούν χωρίς προειδοποίηση.</value>
+  </data>
+  <data name="AboutSettingsDescription" xml:space="preserve">
+    <value>Πληροφορίες και υποστήριξη εφαρμογών.</value>
+  </data>
+  <data name="AboutThisApp" xml:space="preserve">
+    <value>Σχετικά με αυτήν την εφαρμογή</value>
+  </data>
+  <data name="AcceptAndContinue" xml:space="preserve">
+    <value>Αποδεχτείτε και συνεχίστε</value>
+  </data>
+  <data name="AcceptingTerms" xml:space="preserve">
+    <value>Αποδοχή όρων…</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Λογαριασμός</value>
+  </data>
+  <data name="AccountFreePopupTest" xml:space="preserve">
+    <value>Δοκιμή αναδυόμενων παραθύρων χωρίς λογαριασμό</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Προσθήκη υπενθύμισης</value>
+  </data>
+  <data name="AddButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Προσθήκη υπενθύμισης (Ctrl+N)</value>
+  </data>
+  <data name="AddLabel.Text" xml:space="preserve">
+    <value>Προσθήκη υπενθύμισης</value>
+  </data>
+  <data name="AddReminder" xml:space="preserve">
+    <value>Προσθήκη υπενθύμισης</value>
+  </data>
+  <data name="AddSubtask" xml:space="preserve">
+    <value>Προσθήκη δευτερεύουσας εργασίας</value>
+  </data>
+  <data name="AddSubtaskButton.Content" xml:space="preserve">
+    <value>Προσθήκη δευτερεύουσας εργασίας</value>
+  </data>
+  <data name="AddSubtaskParentChanged" xml:space="preserve">
+    <value>Η γονική εργασία άλλαξε. Ανοίξτε το ξανά πριν προσθέσετε μια δευτερεύουσα εργασία.</value>
+  </data>
+  <data name="AddSubtaskUnsavedChangesWarning" xml:space="preserve">
+    <value>Αποθηκεύστε την ανοιχτή εργασία πριν προσθέσετε μια δευτερεύουσα εργασία.</value>
+  </data>
+  <data name="AllDay" xml:space="preserve">
+    <value>Ολοήμερη</value>
+  </data>
+  <data name="AllDayTextBlock.Text" xml:space="preserve">
+    <value>Ολοήμερη</value>
+  </data>
+  <data name="AllNavigationViewItem.Content" xml:space="preserve">
+    <value>Όλες</value>
+  </data>
+  <data name="AnimateRemindersWhenCompleted" xml:space="preserve">
+    <value>Κινούμενη υπενθυμίσεις όταν ολοκληρωθεί.</value>
+  </data>
+  <data name="AppCache" xml:space="preserve">
+    <value>Προσωρινή μνήμη εφαρμογών</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Εμφάνιση</value>
+  </data>
+  <data name="AppleAccountServiceUnavailable" xml:space="preserve">
+    <value>Η υπηρεσία λογαριασμού iCloud της Apple επέστρεψε το HTTP {0}. Επαναλάβετε τη φόρτωση της σύνδεσης Apple για να προσπαθήσετε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppleAccountSettingsDescription" xml:space="preserve">
+    <value>Διαχειριστείτε τον λογαριασμό Apple που χρησιμοποιείται για τις υπενθυμίσεις σας.</value>
+  </data>
+  <data name="AppleClearDue.Content" xml:space="preserve">
+    <value>Καθαρή ημερομηνία λήξης</value>
+  </data>
+  <data name="AppleCompletionButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Επισήμανση υπενθύμισης ως ολοκληρωμένης</value>
+  </data>
+  <data name="AppleConflicts.Content" xml:space="preserve">
+    <value>Συγχρονισμός διενέξεων</value>
+  </data>
+  <data name="AppleDeleteButton.Content" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="AppleDeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Διαγραφή υπενθύμισης</value>
+  </data>
+  <data name="AppleDeviceSignIn.Content" xml:space="preserve">
+    <value>Σύνδεση με συσκευή Apple</value>
+  </data>
+  <data name="AppleIdBox.Header" xml:space="preserve">
+    <value>Apple ID</value>
+  </data>
+  <data name="AppleIdBox.PlaceholderText" xml:space="preserve">
+    <value>you@icloud.com</value>
+  </data>
+  <data name="AppleInterfaceStyle" xml:space="preserve">
+    <value>Στυλ Apple</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Εναλλαγή πλευρικής γραμμής</value>
+  </data>
+  <data name="ApplePaneButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Εναλλαγή πλευρικής γραμμής</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Αναζήτηση υπενθυμίσεων</value>
+  </data>
+  <data name="AppleSearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αναζήτηση υπενθυμίσεων (Ctrl+F)</value>
+  </data>
+  <data name="AppleShowCompleted.Content" xml:space="preserve">
+    <value>Εμφάνιση ολοκληρωμένων</value>
+  </data>
+  <data name="AppleSidebarLists.Text" xml:space="preserve">
+    <value>ΛΊΣΤΕΣ</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+  </data>
+  <data name="AppleSidebarSettings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ρυθμίσεις (Ctrl+,)</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Συγχρονισμός τώρα</value>
+  </data>
+  <data name="AppleSidebarSync.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Συγχρονισμός τώρα</value>
+  </data>
+  <data name="AppleSidebarTags.Text" xml:space="preserve">
+    <value>ΕΤΙΚΈΤΕΣ</value>
+  </data>
+  <data name="AppleSidebarTitle.Text" xml:space="preserve">
+    <value>Υπενθυμίσεις</value>
+  </data>
+  <data name="AppleSignInConnecting" xml:space="preserve">
+    <value>Σύνδεση της περιόδου λειτουργίας της Apple στην εφαρμογή…</value>
+  </data>
+  <data name="AppleSignInCouldNotOpen" xml:space="preserve">
+    <value>Η σύνδεση της Apple δεν ήταν δυνατό να ανοίξει. Επιλέξτε Microsoft Edge WebView2 Runtime ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppleSignInDialogTitle" xml:space="preserve">
+    <value>Είσοδος στην Apple · icloud.com</value>
+  </data>
+  <data name="AppleSignInImportFailed" xml:space="preserve">
+    <value>Η εφαρμογή δεν μπορούσε να διαβάσει ή να αποθηκεύσει την περίοδο σύνδεσης της Apple. Επαναλάβετε τη φόρτωση της σύνδεσης Apple για να προσπαθήσετε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppleSignInImportNetwork" xml:space="preserve">
+    <value>Η σελίδα της Apple ολοκλήρωσε την επαλήθευση, αλλά η εφαρμογή δεν μπόρεσε να συνδεθεί στο iCloud για αποθήκευση της περιόδου σύνδεσης. Επαναλάβετε τη φόρτωση της σύνδεσης στην Apple και δοκιμάστε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppleSignInImportPending" xml:space="preserve">
+    <value>Η Apple δεν έχει ολοκληρώσει την επαλήθευση αυτής της περιόδου σύνδεσης. Ολοκληρώστε τη σύνδεση στη σελίδα της Apple και, στη συνέχεια, επιλέξτε Συνέχεια στην εφαρμογή.</value>
+  </data>
+  <data name="AppleSignInImportRejected" xml:space="preserve">
+    <value>Ο iCloud δεν αποδέχτηκε την περίοδο λειτουργίας που επιστράφηκε από τη σελίδα της Apple. Επαναλάβετε τη φόρτωση της σύνδεσης στην Apple και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="AppleSignInImportTerms" xml:space="preserve">
+    <value>Η Apple απαιτεί ενημερωμένους iCloud όρους. Ολοκληρώστε τα στη σελίδα της Apple και μετά δοκιμάστε ξανά.</value>
+  </data>
+  <data name="AppleSignInInstructions" xml:space="preserve">
+    <value>Συνδεθείτε στην παρακάτω σελίδα της Apple. Επιλέξτε Trust όταν σας προσφέρεται να θυμάστε αυτόν τον υπολογιστή. Το παράθυρο θα κλείσει όταν συνδεθεί. εάν οι υπενθυμίσεις σας εμφανίζονται εδώ, επιλέξτε Συνέχεια στην εφαρμογή.</value>
+  </data>
+  <data name="AppleSignInNavigationBlocked" xml:space="preserve">
+    <value>Αυτή η σελίδα δεν μπορεί να ανοίξει κατά την είσοδο στην Apple. Επιστρέψτε στη σελίδα σύνδεσης ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppleSignInNavigationFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση της σελίδας σύνδεσης της Apple. Επαναλάβετε τη φόρτωση για να προσπαθήσετε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppleSignInPopupFailed" xml:space="preserve">
+    <value>Το παράθυρο σύνδεσης της Apple δεν μπορούσε να ανοίξει. Επαναλάβετε τη φόρτωση και δοκιμάστε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppleSignInRateLimited" xml:space="preserve">
+    <value>Η Apple περιορίζει τα αιτήματα εισόδου (HTTP 429). Περιμένετε λίγο και, στη συνέχεια, φορτώστε ξανά τη σύνδεση Apple.</value>
+  </data>
+  <data name="AppleSignInServiceUnavailable" xml:space="preserve">
+    <value>Η υπηρεσία σύνδεσης της Apple επέστρεψε το HTTP {0}. Επαναλάβετε τη φόρτωση της σύνδεσης Apple για να προσπαθήσετε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="AppLanguage" xml:space="preserve">
+    <value>Γλώσσα εφαρμογής</value>
+    <comment>Label for the setting that selects the application's display language.</comment>
+  </data>
+  <data name="AppLanguageMatchWindows" xml:space="preserve">
+    <value>Χρήση της γλώσσας των Windows</value>
+  </data>
+  <data name="AppLanguageRestartDescription" xml:space="preserve">
+    <value>Η επιλεγμένη γλώσσα θα εφαρμοστεί την επόμενη φορά που θα ανοίξετε την εφαρμογή.</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ταξινόμηση υπενθυμίσεων</value>
+  </data>
+  <data name="AppleSortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ταξινόμηση υπενθυμίσεων</value>
+  </data>
+  <data name="AppleSyncStatus.Text" xml:space="preserve">
+    <value>Έτοιμο για συγχρονισμό</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Αυτόματο</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Πίσω</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Επιστροφή στις υπενθυμίσεις</value>
+  </data>
+  <data name="BackToReminders.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Επιστροφή στις υπενθυμίσεις</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Μπλε</value>
+  </data>
+  <data name="CacheCleared" xml:space="preserve">
+    <value>Η προσωρινή μνήμη διαγράφηκε</value>
+  </data>
+  <data name="CacheClearedSignInPrompt" xml:space="preserve">
+    <value>Η προσωρινή μνήμη διαγράφηκε. Συνδεθείτε για να κατεβάσετε τις υπενθυμίσεις σας.</value>
+  </data>
+  <data name="CacheClearPendingChangesWarning" xml:space="preserve">
+    <value>{0} μη συγχρονισμένες αλλαγές ή διενέξεις. Η εκκαθάριση της προσωρινής μνήμης θα ρωτήσει πριν την απόρριψη.</value>
+  </data>
+  <data name="CachedRemindersAvailable" xml:space="preserve">
+    <value>Οι υπενθυμίσεις στην κρυφή μνήμη και οι τροποποιήσεις σε ουρά παραμένουν διαθέσιμες.</value>
+  </data>
+  <data name="CacheRefreshInProgress" xml:space="preserve">
+    <value>Λήψη νέου αντιγράφου των iCloud υπενθυμίσεων σας…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="ChangeIconAndColor" xml:space="preserve">
+    <value>Αλλαγή εικονιδίου και χρώματος</value>
+  </data>
+  <data name="ChangesDiscarded" xml:space="preserve">
+    <value>Οι αλλαγές απορρίφθηκαν</value>
+  </data>
+  <data name="ChangesDiscardedRefreshFailed" xml:space="preserve">
+    <value>Οι αλλαγές απορρίφθηκαν. η ανανέωση απέτυχε</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Έλεγχος για ενημερώσεις</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Ελεγχος…</value>
+  </data>
+  <data name="CheckingForUpdates" xml:space="preserve">
+    <value>Έλεγχος για ενημερώσεις</value>
+  </data>
+  <data name="CheckingICloudForChanges" xml:space="preserve">
+    <value>Έλεγχος iCloud για αλλαγές…</value>
+  </data>
+  <data name="CheckingYourAccount" xml:space="preserve">
+    <value>Έλεγχος του λογαριασμού σας…</value>
+  </data>
+  <data name="ClearAppCache" xml:space="preserve">
+    <value>Εκκαθάριση της προσωρινής μνήμης της εφαρμογής;</value>
+  </data>
+  <data name="ClearAppCacheAction" xml:space="preserve">
+    <value>Εκκαθάριση της προσωρινής μνήμης της εφαρμογής</value>
+  </data>
+  <data name="ClearCache" xml:space="preserve">
+    <value>Εκκαθάριση προσωρινής μνήμης</value>
+  </data>
+  <data name="ClearCacheDescription" xml:space="preserve">
+    <value>Καταργήστε τις ληφθείσες υπενθυμίσεις και το ιστορικό συγχρονισμού από αυτόν τον υπολογιστή και, στη συνέχεια, πραγματοποιήστε λήψη ενός νέου αντιγράφου από iCloud. Οι προτιμήσεις σύνδεσης και εφαρμογής σας διατηρούνται.</value>
+  </data>
+  <data name="ClearCacheLocalChangesWarning" xml:space="preserve">
+    <value>Οι υπενθυμίσεις που έχουν ήδη αποθηκευτεί στο iCloud θα παραμείνουν εκεί. Οι αλλαγές που αποθηκεύονται μόνο σε αυτόν τον υπολογιστή θα χαθούν.</value>
+  </data>
+  <data name="ClearCachePendingChangesDescription" xml:space="preserve">
+    <value>Αυτά θα απορριφθούν. Εκκαθαρίστε την προσωρινή μνήμη μόνο εάν δεν τα χρειάζεστε πλέον ή ο iCloud συνεχίζει να τα αρνείται.</value>
+  </data>
+  <data name="ClearCacheSettingsDescription" xml:space="preserve">
+    <value>Καταργήστε τις ληφθείσες υπενθυμίσεις και το ιστορικό συγχρονισμού και, στη συνέχεια, πραγματοποιήστε λήψη ενός νέου αντιγράφου. Οι προτιμήσεις σύνδεσης και εφαρμογής διατηρούνται.</value>
+  </data>
+  <data name="ClearCacheUnsavedEditorWarning" xml:space="preserve">
+    <value>Οι μη αποθηκευμένες τροποποιήσεις στην ανοιχτή υπενθύμιση θα απορριφθούν επίσης.</value>
+  </data>
+  <data name="ClearingTheAppCache" xml:space="preserve">
+    <value>Εκκαθάριση της προσωρινής μνήμης της εφαρμογής…</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>Εκκαθάριση επιλογής</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="CodeBox.Header" xml:space="preserve">
+    <value>Κωδικός επαλήθευσης</value>
+  </data>
+  <data name="CollapseSubtasksOf" xml:space="preserve">
+    <value>Σύμπτυξη δευτερευουσών εργασιών του {0}</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Χρώμα</value>
+  </data>
+  <data name="CompletedNavigationViewItem.Content" xml:space="preserve">
+    <value>Ολοκληρωμένες</value>
+  </data>
+  <data name="CompleteParentWithRepeatingSubtasks" xml:space="preserve">
+    <value>Ολοκληρώστε τις επαναλαμβανόμενες δευτερεύουσες εργασίες ξεχωριστά πριν ολοκληρώσετε τη γονική τους εργασία.</value>
+  </data>
+  <data name="CompletionAnimation" xml:space="preserve">
+    <value>Ολοκλήρωση κινουμένων σχεδίων</value>
+  </data>
+  <data name="ConflictCountMany" xml:space="preserve">
+    <value>{0} διενέξεις</value>
+  </data>
+  <data name="ConflictCountOne" xml:space="preserve">
+    <value>{0} σύγκρουση</value>
+  </data>
+  <data name="ConflictItem.Content" xml:space="preserve">
+    <value>Συγχρονισμός διενέξεων</value>
+  </data>
+  <data name="ContactPaulSavvas" xml:space="preserve">
+    <value>Επικοινωνήστε με τον Παύλο Σάββα</value>
+  </data>
+  <data name="ContinueInApp" xml:space="preserve">
+    <value>Συνέχεια στην εφαρμογή</value>
+  </data>
+  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
+    <value>Συνεχίστε στη σελίδα σύνδεσης της Apple.</value>
+  </data>
+  <data name="CopiedSignInError" xml:space="preserve">
+    <value>Reminders for Windows {0}
+{1}
+{2}
+{3}</value>
+    <comment>{0} app version, {1} error title, {2} error reason, {3} next step.</comment>
+  </data>
+  <data name="CopyErrorDetailsButton.Content" xml:space="preserve">
+    <value>Αντιγραφή στοιχείων σφάλματος</value>
+  </data>
+  <data name="CouldNotCheckForUpdates" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις</value>
+  </data>
+  <data name="CouldNotInstallUpdate" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης</value>
+  </data>
+  <data name="CouldntAddReminder" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η προσθήκη υπενθύμισης</value>
+  </data>
+  <data name="CouldntClearCache" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκαθάριση της προσωρινής μνήμης</value>
+  </data>
+  <data name="CouldntCompleteAction" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας</value>
+  </data>
+  <data name="CouldntCopyTheError" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αντιγραφή του σφάλματος</value>
+  </data>
+  <data name="CouldntCustomizeList" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η προσαρμογή της λίστας</value>
+  </data>
+  <data name="CouldntDeleteReminder" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η διαγραφή της υπενθύμισης</value>
+  </data>
+  <data name="CouldntDiscardChanges" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η απόρριψη των αλλαγών</value>
+  </data>
+  <data name="CouldntLeaveTask" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποχώρηση από την εργασία</value>
+  </data>
+  <data name="CouldntLoadChanges" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση των αλλαγών</value>
+  </data>
+  <data name="CouldntLoadReminders" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση υπενθυμίσεων</value>
+  </data>
+  <data name="CouldntOpenPrivacyPolicy" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα της πολιτικής απορρήτου</value>
+  </data>
+  <data name="CouldntOpenReleases" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα των εκδόσεων</value>
+  </data>
+  <data name="CouldntOpenSettings" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα των ρυθμίσεων</value>
+  </data>
+  <data name="CouldntOpenTheBrowser" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης</value>
+  </data>
+  <data name="CouldntSaveListOrder" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποθήκευση της σειράς λίστας</value>
+  </data>
+  <data name="CouldntSaveReminder" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποθήκευση της υπενθύμισης</value>
+  </data>
+  <data name="CouldntSignIn" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η σύνδεση</value>
+  </data>
+  <data name="CouldntSignOut" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποσύνδεση</value>
+  </data>
+  <data name="CouldntUpdateReminder" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ενημέρωση της υπενθύμισης</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Προσαρμοσμένη</value>
+  </data>
+  <data name="CustomRepeat" xml:space="preserve">
+    <value>Προσαρμοσμένη επανάληψη</value>
+  </data>
+  <data name="Daily" xml:space="preserve">
+    <value>Καθημερινά</value>
+  </data>
+  <data name="DailyComboBoxItem.Content" xml:space="preserve">
+    <value>Καθημερινά</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Σκούρο</value>
+  </data>
+  <data name="DefaultList" xml:space="preserve">
+    <value>Προεπιλεγμένη λίστα</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="DeletedNavigationViewItem.Content" xml:space="preserve">
+    <value>Διαγραμμένες</value>
+  </data>
+  <data name="DeleteReminder" xml:space="preserve">
+    <value>Διαγραφή υπενθύμισης;</value>
+  </data>
+  <data name="DeleteReminderDetails" xml:space="preserve">
+    <value>{0}
+
+Τυχόν δευτερεύουσες εργασίες θα διαγραφούν επίσης.</value>
+    <comment>{0} is the user-entered reminder title.</comment>
+  </data>
+  <data name="DeleteTaskMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Διαγραφή εργασίας</value>
+  </data>
+  <data name="DemoMode" xml:space="preserve">
+    <value>Λειτουργία επίδειξης</value>
+  </data>
+  <data name="DemoModeDescription" xml:space="preserve">
+    <value>Τα δείγματα δεδομένων παραμένουν στη μνήμη. Δεν υπάρχει τίποτα συνδεδεμένο στο iCloud.</value>
+  </data>
+  <data name="DemoSyncUnavailable" xml:space="preserve">
+    <value>Τα δείγματα υπενθυμίσεων δεν συγχρονίζονται με iCloud.</value>
+  </data>
+  <data name="DetailAllDay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ολοήμερη</value>
+  </data>
+  <data name="DetailDate.Header" xml:space="preserve">
+    <value>Ημερομηνία λήξης</value>
+  </data>
+  <data name="DetailDate.PlaceholderText" xml:space="preserve">
+    <value>Χωρίς ημερομηνία</value>
+  </data>
+  <data name="DetailFlagged.Header" xml:space="preserve">
+    <value>Επισημασμένο</value>
+  </data>
+  <data name="DetailList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Λίστα εργασιών</value>
+  </data>
+  <data name="DetailList.Header" xml:space="preserve">
+    <value>Λίστα</value>
+  </data>
+  <data name="DetailList.PlaceholderText" xml:space="preserve">
+    <value>Επιλέξτε μια λίστα</value>
+  </data>
+  <data name="DetailMore.Header" xml:space="preserve">
+    <value>Περισσότερες επιλογές</value>
+  </data>
+  <data name="DetailNotes.Header" xml:space="preserve">
+    <value>Σημειώσεις</value>
+  </data>
+  <data name="DetailNotes.PlaceholderText" xml:space="preserve">
+    <value>Προσθήκη σημειώσεων…</value>
+  </data>
+  <data name="DetailPriority.Header" xml:space="preserve">
+    <value>Προτεραιότητα</value>
+  </data>
+  <data name="DetailRepeatChoice.Header" xml:space="preserve">
+    <value>Επανάληψη</value>
+  </data>
+  <data name="DetailRepeatChoice.PlaceholderText" xml:space="preserve">
+    <value>Προσαρμοσμένη επανάληψη</value>
+  </data>
+  <data name="DetailRepeatInterval.Header" xml:space="preserve">
+    <value>Κάθε</value>
+  </data>
+  <data name="DetailsPane" xml:space="preserve">
+    <value>Παράθυρο λεπτομερειών</value>
+  </data>
+  <data name="DetailsPaneSizingDescription" xml:space="preserve">
+    <value>Τα χωρίσματα παραμένουν ευανάγνωστα. Σε κάθε άκρο του ρυθμιστικού, το άνοιγμα μιας εργασίας γεμίζει την περιοχή περιεχομένου. Χρησιμοποιήστε το Back για να επιστρέψετε στη λίστα.</value>
+  </data>
+  <data name="DetailTime.Header" xml:space="preserve">
+    <value>Ώρα</value>
+  </data>
+  <data name="DetailTitle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Τίτλος εργασίας</value>
+  </data>
+  <data name="DetailTitle.PlaceholderText" xml:space="preserve">
+    <value>Τίτλος εργασίας</value>
+  </data>
+  <data name="DiscardCancelled" xml:space="preserve">
+    <value>Η απόρριψη ακυρώθηκε</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>Απόρριψη αλλαγών</value>
+  </data>
+  <data name="DiscardChangesCheckingICloud" xml:space="preserve">
+    <value>Έλεγχος των πιο πρόσφατων iCloud αντιγράφων…</value>
+  </data>
+  <data name="DiscardChangesOpenEditorWarning" xml:space="preserve">
+    <value>Εάν επιλέξετε την ανοιχτή υπενθύμιση, οι μη αποθηκευμένες αλλαγές του προγράμματος επεξεργασίας θα απορριφθούν επίσης.</value>
+  </data>
+  <data name="DiscardChangesRefreshPrompt" xml:space="preserve">
+    <value>Ανανεώστε τη λίστα για να δείτε τις επαναφερμένες υπενθυμίσεις.</value>
+  </data>
+  <data name="DiscardChangesResult" xml:space="preserve">
+    <value>Καταργήθηκαν {0} τοπικές μόνο εργασίες και επαναφέρθηκαν {1} iCloud εργασίες. Οι υπόλοιπες υπενθυμίσεις και η κρυφή μνήμη σας διατηρήθηκαν.</value>
+    <comment>{0} is the number of removed local-only tasks. {1} is the number restored from iCloud.</comment>
+  </data>
+  <data name="DiscardChangesReviewInstructions" xml:space="preserve">
+    <value>Επιλέξτε τις τοπικές αλλαγές προς απόρριψη. Οι νέες εργασίες που υπάρχουν μόνο σε αυτόν τον υπολογιστή θα καταργηθούν. Οι εργασίες που βρίσκονται ήδη στο iCloud θα επιστρέψουν στην πιο πρόσφατη έκδοση iCloud. Αυτό δεν διαγράφει εργασίες από iCloud.</value>
+  </data>
+  <data name="DiscardSelected" xml:space="preserve">
+    <value>Επιλέχθηκε απόρριψη</value>
+  </data>
+  <data name="DiscardSelectedChangesDescription" xml:space="preserve">
+    <value>Καταργήστε επιλεγμένες εργασίες μόνο τοπικές ή επαναφέρετε επιλεγμένες εργασίες από iCloud χωρίς να διαγράψετε την προσωρινή μνήμη της εφαρμογής.</value>
+  </data>
+  <data name="DiscardSelectedWithCount" xml:space="preserve">
+    <value>Απόρριψη επιλεγμένων ({0})</value>
+  </data>
+  <data name="DiscardUnsyncedChanges" xml:space="preserve">
+    <value>Απόρριψη μη συγχρονισμένων αλλαγών</value>
+  </data>
+  <data name="DiscardUnsyncedChangesAndConflicts" xml:space="preserve">
+    <value>Απόρριψη μη συγχρονισμένων αλλαγών και διενέξεων</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Τέλος</value>
+  </data>
+  <data name="DownloadingUpdate" xml:space="preserve">
+    <value>Λήψη ενημέρωσης</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>Ημερομηνία λήξης</value>
+  </data>
+  <data name="DueDateAllDay" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="DueDateAndTime" xml:space="preserve">
+    <value>{0:ddd d MMM} · {0:t}</value>
+  </data>
+  <data name="DueDateNotifications" xml:space="preserve">
+    <value>Ειδοποιήσεις προθεσμίας</value>
+  </data>
+  <data name="DueDateRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Ημερομηνία λήξης</value>
+  </data>
+  <data name="DueTodayAt" xml:space="preserve">
+    <value>Σήμερα, {0:t}</value>
+  </data>
+  <data name="DueTomorrowAt" xml:space="preserve">
+    <value>Αύριο, {0:t}</value>
+  </data>
+  <data name="EditCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>Επεξεργαστείτε αυτήν την προσαρμοσμένη επανάληψη σε μια συσκευή Apple για να διατηρήσετε το πρόγραμμά της.</value>
+  </data>
+  <data name="EditorPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Προεπισκόπηση προγράμματος επεξεργασίας</value>
+  </data>
+  <data name="EditorUnsavedChangesWarning" xml:space="preserve">
+    <value>Οι αλλαγές σε αυτήν την εργασία δεν έχουν αποθηκευτεί.</value>
+  </data>
+  <data name="EmptyServiceResponse" xml:space="preserve">
+    <value>Η απάντηση {0} ήταν κενή.</value>
+  </data>
+  <data name="EmptyStateMessage.Text" xml:space="preserve">
+    <value>Προσθέστε μια υπενθύμιση για να ξεκινήσετε.</value>
+  </data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμη υπενθυμίσεις</value>
+  </data>
+  <data name="EnterAppleDeviceCode" xml:space="preserve">
+    <value>Εισαγάγετε τον κωδικό επαλήθευσης που εμφανίζεται στη συσκευή σας Apple</value>
+  </data>
+  <data name="EnterCodeForPhoneNumber" xml:space="preserve">
+    <value>Εισαγάγετε τον κωδικό που στείλαμε μήνυμα στον {0}</value>
+    <comment>{0} is the masked phone number supplied by Apple.</comment>
+  </data>
+  <data name="EnterGenericVerificationCode" xml:space="preserve">
+    <value>Εισαγάγετε τον εξαψήφιο κωδικό που σας έστειλε η Apple</value>
+  </data>
+  <data name="EnterTextedCode" xml:space="preserve">
+    <value>Εισαγάγετε τον κωδικό που σας στείλαμε μήνυμα</value>
+  </data>
+  <data name="ErrorAppleAccountMismatch" xml:space="preserve">
+    <value>Η Apple επέστρεψε έναν διαφορετικό λογαριασμό. Παρακαλούμε συνδεθείτε ξανά.</value>
+  </data>
+  <data name="ErrorCacheClearNeedsConfirmation" xml:space="preserve">
+    <value>Επιβεβαιώστε την απόρριψη μη συγχρονισμένων αλλαγών και διενέξεων πριν από την εκκαθάριση της προσωρινής μνήμης.</value>
+  </data>
+  <data name="ErrorCouldNotReachICloud" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η προσέγγιση iCloud</value>
+  </data>
+  <data name="ErrorCredentialTooLarge" xml:space="preserve">
+    <value>Τα διαπιστευτήρια είναι πολύ μεγάλα για Windows Credential Manager</value>
+  </data>
+  <data name="ErrorCustomRepeatCompletion" xml:space="preserve">
+    <value>Αυτή η υπενθύμιση έχει έναν προσαρμοσμένο κανόνα επανάληψης. Ολοκληρώστε το σε μια συσκευή Apple για να διατηρήσετε το πρόγραμμά του.</value>
+  </data>
+  <data name="ErrorCustomRepeatOnAppleDevice" xml:space="preserve">
+    <value>Ολοκληρώστε αυτήν την προσαρμοσμένη επανάληψη σε μια συσκευή Apple για να διατηρήσετε το πρόγραμμά της.</value>
+  </data>
+  <data name="ErrorDeviceCodeUnsupported" xml:space="preserve">
+    <value>Η Apple δεν θα επαληθεύσει έναν κωδικό συσκευής από αυτήν την εφαρμογή. Επιλέξτε "Στείλτε μου έναν κωδικό".</value>
+  </data>
+  <data name="ErrorDiscardDuplicateSelection" xml:space="preserve">
+    <value>Επιλέξτε κάθε υπενθύμιση μόνο μία φορά.</value>
+  </data>
+  <data name="ErrorDiscardNeedsConfirmation" xml:space="preserve">
+    <value>Επιβεβαιώστε ποιες μη συγχρονισμένες αλλαγές θα απορριφθούν.</value>
+  </data>
+  <data name="ErrorDiscardNoSelection" xml:space="preserve">
+    <value>Επιλέξτε τις υπενθυμίσεις για απόρριψη.</value>
+  </data>
+  <data name="ErrorDiscardRefreshRequired" xml:space="preserve">
+    <value>Ανανεώστε το iCloud πριν απορρίψετε αυτές τις αλλαγές.</value>
+  </data>
+  <data name="ErrorDiscardReminderIncomplete" xml:space="preserve">
+    <value>Ο iCloud επέστρεψε μια ελλιπή υπενθύμιση. Καμία τοπική αλλαγή δεν απορρίφθηκε.</value>
+  </data>
+  <data name="ErrorDiscardRemindersMissing" xml:space="preserve">
+    <value>Ο iCloud δεν επέστρεψε κάθε υπενθύμιση που ζητήθηκε. Καμία τοπική αλλαγή δεν απορρίφθηκε.</value>
+  </data>
+  <data name="ErrorDiscardSelectionChanged" xml:space="preserve">
+    <value>Αυτές οι υπενθυμίσεις άλλαξαν ενώ τις ελέγχατε. Ανανεώστε τη λίστα και επιλέξτε ξανά.</value>
+  </data>
+  <data name="ErrorDiscardSelectionSize" xml:space="preserve">
+    <value>Επιλέξτε από 1 έως 1.000 υπενθυμίσεις για απόρριψη.</value>
+  </data>
+  <data name="ErrorDiscardSubtasksRequired" xml:space="preserve">
+    <value>Επιλέξτε επίσης τις δευτερεύουσες εργασίες πριν απορρίψετε μια νέα γονική εργασία.</value>
+  </data>
+  <data name="ErrorDueDateOutsideRange" xml:space="preserve">
+    <value>Η ημερομηνία λήξης είναι εκτός του υποστηριζόμενου εύρους</value>
+  </data>
+  <data name="ErrorFieldMustBeText" xml:space="preserve">
+    <value>Το {0} πρέπει να είναι κείμενο</value>
+  </data>
+  <data name="ErrorFieldTooLong" xml:space="preserve">
+    <value>Το {0} είναι μεγαλύτερο από τα υποστηριζόμενα {1} byte</value>
+  </data>
+  <data name="ErrorFinishVerificationInAppleWindow" xml:space="preserve">
+    <value>Ολοκληρώστε την επαλήθευση στο παράθυρο σύνδεσης της Apple.</value>
+  </data>
+  <data name="ErrorICloudAcknowledgmentIncomplete" xml:space="preserve">
+    <value>Ο iCloud δεν αναγνώρισε κάθε αλλαγμένη εγγραφή. Η λειτουργία θα επαναληφθεί.</value>
+  </data>
+  <data name="ErrorICloudPaginationLimit" xml:space="preserve">
+    <value>Η σελιδοποίηση iCloud σταμάτησε να προχωρά ή ξεπέρασε τις 1.000 σελίδες</value>
+  </data>
+  <data name="ErrorICloudResponseTooLarge" xml:space="preserve">
+    <value>Ο iCloud επέστρεψε μια απροσδόκητα μεγάλη απόκριση</value>
+  </data>
+  <data name="ErrorICloudSessionExpired" xml:space="preserve">
+    <value>Η περίοδος iCloud σας έληξε.</value>
+  </data>
+  <data name="ErrorICloudSessionExpiredSignIn" xml:space="preserve">
+    <value>Η περίοδος iCloud σας έληξε. Παρακαλούμε συνδεθείτε ξανά.</value>
+  </data>
+  <data name="ErrorICloudSessionTooLarge" xml:space="preserve">
+    <value>Η περίοδος iCloud είναι απροσδόκητα μεγάλη</value>
+  </data>
+  <data name="ErrorICloudSignInFailed" xml:space="preserve">
+    <value>Η σύνδεση iCloud απέτυχε</value>
+  </data>
+  <data name="ErrorICloudSignInRejected" xml:space="preserve">
+    <value>Ο iCloud απέρριψε τη σύνδεση</value>
+  </data>
+  <data name="ErrorICloudTermsNotAccepted" xml:space="preserve">
+    <value>Η Apple δεν αποδέχτηκε τους ενημερωμένους iCloud όρους.</value>
+  </data>
+  <data name="ErrorICloudUnavailableWillRetry" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η προσέγγιση iCloud. Ο συγχρονισμός θα προσπαθήσει ξανά σύντομα.</value>
+  </data>
+  <data name="ErrorInsecureICloudUrl" xml:space="preserve">
+    <value>Μια μη ασφαλής διεύθυνση URL iCloud απορρίφθηκε</value>
+  </data>
+  <data name="ErrorInvalidCloudKitResponse" xml:space="preserve">
+    <value>Μη έγκυρη απόκριση CloudKit</value>
+  </data>
+  <data name="ErrorInvalidDueDate" xml:space="preserve">
+    <value>μη έγκυρη ημερομηνία λήξης</value>
+  </data>
+  <data name="ErrorInvalidDueDateFormat" xml:space="preserve">
+    <value>Η ημερομηνία λήξης πρέπει να είναι ISO-8601 ή epoch millis</value>
+  </data>
+  <data name="ErrorInvalidICloudReminder" xml:space="preserve">
+    <value>Ο iCloud επέστρεψε μια μη έγκυρη υπενθύμιση.</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInChallenge" xml:space="preserve">
+    <value>Ο iCloud επέστρεψε μια μη έγκυρη πρόκληση σύνδεσης</value>
+  </data>
+  <data name="ErrorInvalidICloudSignInParameters" xml:space="preserve">
+    <value>Ο iCloud επέστρεψε μη έγκυρες παραμέτρους σύνδεσης</value>
+  </data>
+  <data name="ErrorInvalidListOrder" xml:space="preserve">
+    <value>Η σειρά λίστας πρέπει να περιέχει αναγνωριστικά λίστας.</value>
+  </data>
+  <data name="ErrorInvalidLocalCredentials" xml:space="preserve">
+    <value>Το όνομα χρήστη ή ο κωδικός πρόσβασης είναι λανθασμένο.</value>
+  </data>
+  <data name="ErrorInvalidRepeatInterval" xml:space="preserve">
+    <value>Επιλέξτε μια ημερήσια, εβδομαδιαία, μηνιαία ή ετήσια επανάληψη με διάστημα από 1 έως 999.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotClearCache" xml:space="preserve">
+    <value>Οι υπενθυμίσεις τοπικού λογαριασμού αποθηκεύονται μόνο σε αυτόν τον υπολογιστή και δεν αποτελούν προσωρινή μνήμη με δυνατότητα λήψης.</value>
+  </data>
+  <data name="ErrorLocalAccountCannotRestore" xml:space="preserve">
+    <value>Οι υπενθυμίσεις τοπικού λογαριασμού δεν έχουν iCloud αντίγραφο για επαναφορά.</value>
+  </data>
+  <data name="ErrorLocalAccountNoICloud" xml:space="preserve">
+    <value>Αυτός ο λογαριασμός αποθηκεύει υπενθυμίσεις μόνο σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="ErrorLocalAccountStillActive" xml:space="preserve">
+    <value>Αφήστε τον τοπικό λογαριασμό πριν συνδεθείτε ξανά.</value>
+  </data>
+  <data name="ErrorLocalSignInRequired" xml:space="preserve">
+    <value>Χρησιμοποιήστε την τοπική ροή σύνδεσης για αυτόν τον λογαριασμό.</value>
+  </data>
+  <data name="ErrorMissingAppleSession" xml:space="preserve">
+    <value>Λείπει η συνεδρία Apple.</value>
+  </data>
+  <data name="ErrorMissingConflictId" xml:space="preserve">
+    <value>λείπει το αναγνωριστικό σύγκρουσης</value>
+  </data>
+  <data name="ErrorMissingField" xml:space="preserve">
+    <value>λείπει {0}</value>
+  </data>
+  <data name="ErrorMissingSavedICloudCredential" xml:space="preserve">
+    <value>Δεν διατίθεται αποθηκευμένο iCloud διαπιστευτήριο</value>
+  </data>
+  <data name="ErrorMissingWebAuthToken" xml:space="preserve">
+    <value>Η Apple δεν εξέδωσε διακριτικό ελέγχου ταυτότητας ιστού</value>
+  </data>
+  <data name="ErrorNoAppleIDProvided" xml:space="preserve">
+    <value>Δεν παρέχεται Apple ID</value>
+  </data>
+  <data name="ErrorNoSuchReminder" xml:space="preserve">
+    <value>Δεν υπάρχει τέτοια υπενθύμιση: {0}</value>
+  </data>
+  <data name="ErrorNotSignedInToICloud" xml:space="preserve">
+    <value>Δεν έχετε συνδεθεί στο iCloud</value>
+  </data>
+  <data name="ErrorReminderDocumentEditUnsafe" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ασφαλής επεξεργασία του εγγράφου κειμένου αυτής της υπενθύμισης. Ανανεώστε το ή επεξεργαστείτε το κείμενο σε μια συσκευή Apple.</value>
+  </data>
+  <data name="ErrorReminderDocumentTooLarge" xml:space="preserve">
+    <value>Επεξεργαστείτε το μεγάλο έγγραφο κειμένου αυτής της υπενθύμισης σε μια συσκευή Apple.</value>
+  </data>
+  <data name="ErrorReminderEditConflict" xml:space="preserve">
+    <value>Αυτή η υπενθύμιση άλλαξε σε άλλη συσκευή ενώ την επεξεργαζόσασταν.</value>
+  </data>
+  <data name="ErrorReminderListUnavailable" xml:space="preserve">
+    <value>Επιλέξτε μια υπάρχουσα λίστα υπενθυμίσεων.</value>
+  </data>
+  <data name="ErrorReminderOperationRefused" xml:space="preserve">
+    <value>Ο iCloud αρνήθηκε μια λειτουργία υπενθύμισης. Ελέγξτε τις μη συγχρονισμένες αλλαγές στην ενότητα Συγχρονισμός και αποθήκευση στις Ρυθμίσεις.</value>
+  </data>
+  <data name="ErrorReminderOperationRejected" xml:space="preserve">
+    <value>Ο iCloud απέρριψε μια λειτουργία υπενθύμισης</value>
+  </data>
+  <data name="ErrorRemindersServiceUnavailable" xml:space="preserve">
+    <value>Αυτή η περίοδος iCloud δεν αποκάλυψε την υπηρεσία Υπενθυμίσεων</value>
+  </data>
+  <data name="ErrorReminderUnavailable" xml:space="preserve">
+    <value>Αυτή η εργασία δεν είναι πλέον διαθέσιμη.</value>
+  </data>
+  <data name="ErrorRepeatCompletionConflict" xml:space="preserve">
+    <value>Αυτή η επαναλαμβανόμενη υπενθύμιση άλλαξε σε άλλη συσκευή.</value>
+  </data>
+  <data name="ErrorRepeatCompletionLargeDocument" xml:space="preserve">
+    <value>Ολοκληρώστε αυτήν την υπενθύμιση με ένα μεγάλο έγγραφο κειμένου σε μια συσκευή Apple.</value>
+  </data>
+  <data name="ErrorRepeatCompletionMultipleRules" xml:space="preserve">
+    <value>Ολοκληρώστε τις υπενθυμίσεις με πολλούς επαναλαμβανόμενους κανόνες σε μια συσκευή Apple για να διατηρήσετε το πρόγραμμά τους.</value>
+  </data>
+  <data name="ErrorRepeatCompletionNeedsDueDate" xml:space="preserve">
+    <value>Ορίστε μια ημερομηνία λήξης προτού ολοκληρώσετε αυτήν την επαναλαμβανόμενη υπενθύμιση.</value>
+  </data>
+  <data name="ErrorRepeatCompletionRefreshRequired" xml:space="preserve">
+    <value>Ανανεώστε αυτήν την υπενθύμιση πριν ολοκληρώσετε την επανάληψή της.</value>
+  </data>
+  <data name="ErrorRepeatEditConflict" xml:space="preserve">
+    <value>Αυτή η υπενθύμιση ή η επανάληψή της άλλαξε σε άλλη συσκευή. Ελέγξτε τη διένεξη πριν προσπαθήσετε ξανά.</value>
+  </data>
+  <data name="ErrorRepeatEditRefreshRequired" xml:space="preserve">
+    <value>Ανανεώστε αυτήν την υπενθύμιση πριν αλλάξετε την επανάληψη της.</value>
+  </data>
+  <data name="ErrorRepeatEditReminderConflict" xml:space="preserve">
+    <value>Αυτή η υπενθύμιση άλλαξε σε άλλη συσκευή ενώ επεξεργαζόσασταν την επανάληψη της.</value>
+  </data>
+  <data name="ErrorRepeatNeedsDueDate" xml:space="preserve">
+    <value>Μια επαναλαμβανόμενη υπενθύμιση χρειάζεται ημερομηνία λήξης.</value>
+  </data>
+  <data name="ErrorRepeatOutsideDateRange" xml:space="preserve">
+    <value>Η επόμενη επανάληψη είναι εκτός του υποστηριζόμενου εύρους ημερομηνιών.</value>
+  </data>
+  <data name="ErrorRepeatRuleMissing" xml:space="preserve">
+    <value>Ο iCloud δεν επέστρεψε τον κανόνα επανάληψης αυτής της υπενθύμισης.</value>
+  </data>
+  <data name="ErrorRepeatWithSubtasksCompletion" xml:space="preserve">
+    <value>Ολοκληρώστε μια επαναλαμβανόμενη εργασία με δευτερεύουσες εργασίες σε μια συσκευή Apple για να διατηρήσετε το πρόγραμμά της.</value>
+  </data>
+  <data name="ErrorSavedICloudSessionUnreadable" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση της αποθηκευμένης περιόδου λειτουργίας iCloud</value>
+  </data>
+  <data name="ErrorSaveRepeatChangeBeforeCompletion" xml:space="preserve">
+    <value>Αποθηκεύστε την αλλαγή επανάληψης πριν ολοκληρώσετε αυτήν την υπενθύμιση.</value>
+  </data>
+  <data name="ErrorSignInAttemptExpired" xml:space="preserve">
+    <value>Αυτή η προσπάθεια σύνδεσης έχει λήξει. Εισαγάγετε ξανά τον κωδικό πρόσβασής σας.</value>
+  </data>
+  <data name="ErrorSubtaskListMismatch" xml:space="preserve">
+    <value>Μια δευτερεύουσα εργασία πρέπει να χρησιμοποιεί τη λίστα του γονέα της.</value>
+  </data>
+  <data name="ErrorSubtaskParentMustBeUnfinished" xml:space="preserve">
+    <value>Επιλέξτε μια ημιτελή γονική εργασία.</value>
+  </data>
+  <data name="ErrorSubtaskParentUnavailable" xml:space="preserve">
+    <value>Η γονική εργασία δεν είναι πλέον διαθέσιμη σε αυτήν τη λίστα. Κάντε ανανέωση πριν προσθέσετε μια δευτερεύουσα εργασία.</value>
+  </data>
+  <data name="ErrorSubtaskReparentingUnsupported" xml:space="preserve">
+    <value>Δημιουργήστε μια δευτερεύουσα εργασία από τη μητρική της εργασία. Η αλλαγή του γονέα μιας εργασίας δεν υποστηρίζεται.</value>
+  </data>
+  <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
+    <value>Ορισμένες δευτερεύουσες εργασίες περιμένουν να συγχρονιστούν οι γονικές τους εργασίες. Ελέγξτε τις μη συγχρονισμένες αλλαγές στις Ρυθμίσεις.</value>
+  </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>Συγχρονίστε τις εκκρεμείς αλλαγές και επιλύστε τις διενέξεις πριν αλλάξετε περιοχή iCloud.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
+    <value>Συγχρονίστε τις αλλαγές στην ουρά με αυτόν τον λογαριασμό πριν από την εναλλαγή λογαριασμών.</value>
+  </data>
+  <data name="ErrorSwitchAccountNeedsSyncOrCacheClear" xml:space="preserve">
+    <value>Συγχρονίστε τις αλλαγές στην ουρά ή αποσυνδεθείτε και διαγράψτε την προσωρινή μνήμη πριν αλλάξετε λογαριασμό.</value>
+  </data>
+  <data name="ErrorSyncConflictNeedsReview" xml:space="preserve">
+    <value>Ελέγξτε τις αντικρουόμενες αλλαγές στις Ρυθμίσεις.</value>
+  </data>
+  <data name="ErrorSyncOperationFailed" xml:space="preserve">
+    <value>Η λειτουργία συγχρονισμού απέτυχε</value>
+  </data>
+  <data name="ErrorSyncRequestRejected" xml:space="preserve">
+    <value>Ο iCloud απέρριψε το αίτημα συγχρονισμού (HTTP {0}).</value>
+  </data>
+  <data name="ErrorSyncTimedOut" xml:space="preserve">
+    <value>Ο συγχρονισμός έληξε μετά από 10 λεπτά. Υπάρχουν διαθέσιμες υπενθυμίσεις στην κρυφή μνήμη. προσπαθήστε ξανά να συγχρονίσετε.</value>
+  </data>
+  <data name="ErrorTagEditingUnavailable" xml:space="preserve">
+    <value>Η επεξεργασία ετικετών δεν είναι διαθέσιμη. Διαχείριση ετικετών στις υπενθυμίσεις της Apple.</value>
+  </data>
+  <data name="ErrorTrustedPhoneMissing" xml:space="preserve">
+    <value>Η Apple δεν έχει αξιόπιστο αριθμό τηλεφώνου για αυτόν τον λογαριασμό. Προσθέστε ένα στο appleid.apple.com.</value>
+  </data>
+  <data name="ErrorTwoFactorAuthenticationRequired" xml:space="preserve">
+    <value>Απαιτείται έλεγχος ταυτότητας δύο παραγόντων</value>
+  </data>
+  <data name="ErrorUnknownMethod" xml:space="preserve">
+    <value>άγνωστη μέθοδος '{0}'</value>
+  </data>
+  <data name="ErrorUnsafeICloudServiceUrl" xml:space="preserve">
+    <value>Ο iCloud επέστρεψε μια μη ασφαλή διεύθυνση URL υπηρεσίας</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatFrequency" xml:space="preserve">
+    <value>Επιλέξτε ημερήσια, εβδομαδιαία, μηνιαία ή ετήσια επανάληψη.</value>
+  </data>
+  <data name="ErrorUnsupportedRepeatInterval" xml:space="preserve">
+    <value>Το διάστημα επανάληψης αυτής της υπενθύμισης δεν υποστηρίζεται.</value>
+  </data>
+  <data name="ErrorUnsupportedUpdateArchitecture" xml:space="preserve">
+    <value>Μη υποστηριζόμενη αρχιτεκτονική ενημέρωσης.</value>
+  </data>
+  <data name="ErrorUpdateAssetSource" xml:space="preserve">
+    <value>Η λήψη της ενημέρωσης δεν αποτελεί στοιχείο έκδοσης από αυτό το χώρο αποθήκευσης.</value>
+  </data>
+  <data name="ErrorUpdateChecksumMissing" xml:space="preserve">
+    <value>Αυτή η έκδοση δεν έχει έγκυρο άθροισμα ελέγχου SHA-256. Κατεβάστε το μη αυτόματα από το GitHub.</value>
+  </data>
+  <data name="ErrorUpdatedICloudTermsRequired" xml:space="preserve">
+    <value>Η Apple απαιτεί από εσάς να αποδεχτείτε τους ενημερωμένους iCloud όρους.</value>
+  </data>
+  <data name="ErrorUpdatedReminderMissing" xml:space="preserve">
+    <value>Το iCloud δεν επέστρεψε την αλλαγμένη υπενθύμιση.</value>
+  </data>
+  <data name="ErrorUpdateInstallationUnavailable" xml:space="preserve">
+    <value>Η αυτόματη εγκατάσταση είναι διαθέσιμη μόνο για εκδόσεις εγκαταστάτη.</value>
+  </data>
+  <data name="ErrorUpdateInstallerLaunch" xml:space="preserve">
+    <value>Τα Windows δεν μπόρεσαν να ξεκινήσουν το πρόγραμμα εγκατάστασης της ενημέρωσης.</value>
+  </data>
+  <data name="ErrorUpdateInstallerMissing" xml:space="preserve">
+    <value>Αυτή η έκδοση δεν περιλαμβάνει ακόμα το πρόγραμμα εγκατάστασης {0}.</value>
+  </data>
+  <data name="ErrorUpdateInstallerSize" xml:space="preserve">
+    <value>Το μέγεθος του προγράμματος εγκατάστασης ενημέρωσης δεν είναι έγκυρο.</value>
+  </data>
+  <data name="ErrorUpdateSizeExceeded" xml:space="preserve">
+    <value>Η ληφθείσα ενημέρωση υπερβαίνει το αναμενόμενο μέγεθός της.</value>
+  </data>
+  <data name="ErrorUpdateVerificationFailed" xml:space="preserve">
+    <value>Η επαλήθευση της ενημέρωσης απέτυχε. Το πρόγραμμα εγκατάστασης δεν εκτελέστηκε.</value>
+  </data>
+  <data name="ErrorVerificationAccepted" xml:space="preserve">
+    <value>Η Apple αποδέχτηκε τον κωδικό επαλήθευσης, αλλά η σύνδεση λογαριασμού iCloud απέτυχε{0}. Δοκιμάστε ξανά ή συνδεθείτε στο iCloud.com για να ελέγξετε τον λογαριασμό σας.</value>
+    <comment>{0} is an optional HTTP status suffix, including the leading space and parentheses.</comment>
+  </data>
+  <data name="ErrorVerificationAppleReason" xml:space="preserve">
+    <value>{0} Χρησιμοποιήστε τον κωδικό από το πιο πρόσφατο μήνυμα.</value>
+  </data>
+  <data name="ErrorVerificationCodeLength" xml:space="preserve">
+    <value>Ο κωδικός επαλήθευσης πρέπει να περιέχει έξι ψηφία</value>
+  </data>
+  <data name="ErrorVerificationCodeRequired" xml:space="preserve">
+    <value>Εισαγάγετε τον κωδικό επαλήθευσης για να ολοκληρώσετε τη σύνδεση.</value>
+  </data>
+  <data name="ErrorVerificationIncomplete" xml:space="preserve">
+    <value>Η Apple δεν έχει ολοκληρώσει την επαλήθευση αυτής της περιόδου σύνδεσης. Δοκιμάστε να συνδεθείτε ξανά.</value>
+  </data>
+  <data name="ErrorVerificationNoAppleReason" xml:space="preserve">
+    <value>Η Apple αρνήθηκε αυτόν τον κωδικό χωρίς να πει γιατί (HTTP {0}). Χρησιμοποιήστε τον κωδικό από το πιο πρόσφατο μήνυμα.</value>
+  </data>
+  <data name="ErrorVerificationTrustFailed" xml:space="preserve">
+    <value>Η Apple αποδέχτηκε τον κωδικό, αλλά δεν καθιέρωσε την εμπιστοσύνη της περιόδου λειτουργίας. Παρακαλούμε συνδεθείτε ξανά.</value>
+  </data>
+  <data name="ErrorVerificationWrongCode" xml:space="preserve">
+    <value>Εσφαλμένος κωδικός επαλήθευσης. Ελέγξτε τα έξι ψηφία ή ζητήστε νέο κωδικό.</value>
+  </data>
+  <data name="Every" xml:space="preserve">
+    <value>Κάθε</value>
+  </data>
+  <data name="EveryDays" xml:space="preserve">
+    <value>Κάθε (ημέρες)</value>
+  </data>
+  <data name="EveryMonths" xml:space="preserve">
+    <value>Κάθε (μήνες)</value>
+  </data>
+  <data name="EveryWeeks" xml:space="preserve">
+    <value>Κάθε (εβδομάδες)</value>
+  </data>
+  <data name="EveryYears" xml:space="preserve">
+    <value>Κάθε (χρόνια)</value>
+  </data>
+  <data name="ExpandSubtasksOf" xml:space="preserve">
+    <value>Ανάπτυξη δευτερευουσών εργασιών του {0}</value>
+  </data>
+  <data name="FilteredByTag" xml:space="preserve">
+    <value>Φιλτράρισμα κατά ετικέτα</value>
+  </data>
+  <data name="FirstListInSidebar" xml:space="preserve">
+    <value>Πρώτη λίστα στην πλαϊνή γραμμή</value>
+  </data>
+  <data name="Flagged" xml:space="preserve">
+    <value>Επισημασμένο</value>
+  </data>
+  <data name="GateStatus.Text" xml:space="preserve">
+    <value>Έναρξη της υπηρεσίας συγχρονισμού…</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Γενικά</value>
+  </data>
+  <data name="GeneralSettingsDescription" xml:space="preserve">
+    <value>Προεπιλογές εμφάνισης και υπενθύμισης.</value>
+  </data>
+  <data name="Gray" xml:space="preserve">
+    <value>Γκρί</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Πράσινος</value>
+  </data>
+  <data name="Heart" xml:space="preserve">
+    <value>Καρδιά</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Ψηλά</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>Υψηλή προτεραιότητα</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Σπίτι</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>Περιοχή λογαριασμού iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>Όλες οι άλλες χώρες και περιοχές</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>Ηπειρωτική Κίνα</value>
+  </data>
+  <data name="ICloudAccount" xml:space="preserve">
+    <value>iCloud λογαριασμός</value>
+  </data>
+  <data name="ICloudSetup" xml:space="preserve">
+    <value>Ρύθμιση iCloud</value>
+  </data>
+  <data name="ICloudSetupAndTroubleshooting" xml:space="preserve">
+    <value>Ρύθμιση και αντιμετώπιση προβλημάτων iCloud</value>
+  </data>
+  <data name="ICloudSync" xml:space="preserve">
+    <value>iCloud συγχρονισμός</value>
+  </data>
+  <data name="ICloudTermsDescription" xml:space="preserve">
+    <value>Η Apple χρειάζεται να αποδεχτείτε τους ενημερωμένους όρους της πριν από τον συγχρονισμό.</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Εικόνισμα</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>Εισερχόμενα</value>
+  </data>
+  <data name="InstallAndRestart" xml:space="preserve">
+    <value>Εγκατάσταση και επανεκκίνηση</value>
+  </data>
+  <data name="InstallUpdate" xml:space="preserve">
+    <value>Εγκατάσταση ενημέρωσης;</value>
+  </data>
+  <data name="InterfaceStyle" xml:space="preserve">
+    <value>Στυλ διεπαφής</value>
+  </data>
+  <data name="ItsDetailsWillAppearHereTextBlock.Text" xml:space="preserve">
+    <value>Οι λεπτομέρειες του θα εμφανιστούν εδώ.</value>
+  </data>
+  <data name="KeepICloud" xml:space="preserve">
+    <value>Διατήρηση iCloud</value>
+  </data>
+  <data name="KeepThisPC" xml:space="preserve">
+    <value>Κρατήστε αυτόν τον υπολογιστή</value>
+  </data>
+  <data name="LastSyncedAt" xml:space="preserve">
+    <value>Τελευταίος συγχρονισμός {0:g}</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Αργότερα</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Σχέδιο</value>
+  </data>
+  <data name="LeaveLocalAccount" xml:space="preserve">
+    <value>Αποχώρηση από τον τοπικό λογαριασμό</value>
+  </data>
+  <data name="LeaveSampleData" xml:space="preserve">
+    <value>Αφήστε δείγμα δεδομένων</value>
+  </data>
+  <data name="LeaveSessionDescription" xml:space="preserve">
+    <value>Αποχωρήστε από αυτήν την περίοδο σύνδεσης για να επιστρέψετε στη σύνδεση.</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Φωτεινό</value>
+  </data>
+  <data name="Links" xml:space="preserve">
+    <value>Εδαφος διά παιγνίδι γκολφ</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Λίστα</value>
+  </data>
+  <data name="ListAppearanceStorageDescription" xml:space="preserve">
+    <value>Το εικονίδιο, το χρώμα και η σειρά λίστας αποθηκεύονται σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="LocalAccount" xml:space="preserve">
+    <value>Τοπικός λογαριασμός</value>
+  </data>
+  <data name="LocalAccountClearCacheUnavailable" xml:space="preserve">
+    <value>Αυτές οι υπενθυμίσεις υπάρχουν μόνο σε αυτόν τον υπολογιστή, επομένως η εκκαθάριση μιας ληφθείσας προσωρινής μνήμης δεν είναι διαθέσιμη.</value>
+  </data>
+  <data name="LocalAccountRecoveryDescription" xml:space="preserve">
+    <value>Αυτές οι υπενθυμίσεις υπάρχουν μόνο σε αυτόν τον υπολογιστή. Δεν υπάρχει iCloud αντίγραφο για επαναφορά.</value>
+  </data>
+  <data name="LocalAccountSettingsDescription" xml:space="preserve">
+    <value>Διαχειριστείτε την τοπική συνεδρία σας.</value>
+  </data>
+  <data name="LocalAccountStartedDescription" xml:space="preserve">
+    <value>Οι υπενθυμίσεις αποθηκεύονται σε αυτόν τον υπολογιστή. Ο συγχρονισμός iCloud είναι απενεργοποιημένος.</value>
+  </data>
+  <data name="LocalAccountSyncDisabled" xml:space="preserve">
+    <value>Αυτός ο λογαριασμός αποθηκεύει υπενθυμίσεις σε αυτόν τον υπολογιστή. Ο συγχρονισμός iCloud είναι απενεργοποιημένος.</value>
+  </data>
+  <data name="LocalStorage" xml:space="preserve">
+    <value>Τοπική αποθήκευση</value>
+  </data>
+  <data name="LogFolder" xml:space="preserve">
+    <value>Φάκελος καταγραφής</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Χαμηλός</value>
+  </data>
+  <data name="LowPriority" xml:space="preserve">
+    <value>Χαμηλή προτεραιότητα</value>
+  </data>
+  <data name="ManageTagsInAppleRemindersTextBlock.Text" xml:space="preserve">
+    <value>Διαχείριση ετικετών στις υπενθυμίσεις της Apple.</value>
+  </data>
+  <data name="ManualRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Εγχειρίδιο</value>
+  </data>
+  <data name="MarkReminderCompleteCheckBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Επισήμανση υπενθύμισης ως ολοκληρωμένης</value>
+  </data>
+  <data name="MatchingReminderCountMany" xml:space="preserve">
+    <value>{0:N0} αντίστοιχες υπενθυμίσεις</value>
+  </data>
+  <data name="MatchingReminderCountOne" xml:space="preserve">
+    <value>{0} αντίστοιχη υπενθύμιση</value>
+  </data>
+  <data name="MatchWindows" xml:space="preserve">
+    <value>Χρήση των ρυθμίσεων των Windows</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Μέσον</value>
+  </data>
+  <data name="MediumPriority" xml:space="preserve">
+    <value>Μέση προτεραιότητα</value>
+  </data>
+  <data name="MinutesBetweenAutomaticSyncs" xml:space="preserve">
+    <value>Λεπτά μεταξύ των αυτόματων συγχρονισμών.</value>
+  </data>
+  <data name="Monthly" xml:space="preserve">
+    <value>Μηνιαία</value>
+  </data>
+  <data name="MonthlyComboBoxItem.Content" xml:space="preserve">
+    <value>Μηνιαία</value>
+  </data>
+  <data name="MoreOptions" xml:space="preserve">
+    <value>Περισσότερες επιλογές</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Μετακίνηση προς τα κάτω</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Μετακινηθείτε προς τα πάνω</value>
+  </data>
+  <data name="MyListsNavigationViewItemHeader.Content" xml:space="preserve">
+    <value>Οι λίστες μου</value>
+  </data>
+  <data name="Navigation.PaneTitle" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ποτέ</value>
+  </data>
+  <data name="NeverComboBoxItem.Content" xml:space="preserve">
+    <value>Ποτέ</value>
+  </data>
+  <data name="NeverSynced" xml:space="preserve">
+    <value>Δεν έχει ολοκληρωθεί ακόμη ο συγχρονισμός</value>
+  </data>
+  <data name="NewReminder" xml:space="preserve">
+    <value>Νέα υπενθύμιση</value>
+  </data>
+  <data name="NewReminderTitlePlaceholder" xml:space="preserve">
+    <value>Τι χρειάζεται να κάνεις;</value>
+  </data>
+  <data name="NewSubtask" xml:space="preserve">
+    <value>Νέα υποεργασία</value>
+  </data>
+  <data name="NewTask" xml:space="preserve">
+    <value>Νέα εργασία</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="NoChangesToDiscard" xml:space="preserve">
+    <value>Δεν υπάρχουν μη συγχρονισμένες αλλαγές προς απόρριψη.</value>
+  </data>
+  <data name="NoChangesWereDiscarded" xml:space="preserve">
+    <value>Καμία αλλαγή δεν απορρίφθηκε.</value>
+  </data>
+  <data name="NoMatchingReminders" xml:space="preserve">
+    <value>Δεν υπάρχουν αντίστοιχες υπενθυμίσεις</value>
+  </data>
+  <data name="NoPriority" xml:space="preserve">
+    <value>Καμία προτεραιότητα</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Κανένας</value>
+  </data>
+  <data name="NoRemindersHere" xml:space="preserve">
+    <value>Δεν υπάρχουν υπενθυμίσεις εδώ</value>
+  </data>
+  <data name="NotifyAllDayDate" xml:space="preserve">
+    <value>{0:ddd d MMM}</value>
+  </data>
+  <data name="NotifyDueMany" xml:space="preserve">
+    <value>Οφείλονται υπενθυμίσεις {0}</value>
+  </data>
+  <data name="NotifyMissedMany" xml:space="preserve">
+    <value>{0} υπενθυμίσεις έπρεπε να γίνουν όσο λείπατε</value>
+  </data>
+  <data name="NotifyMissedOne" xml:space="preserve">
+    <value>Η υπενθύμιση {0} οφειλόταν ενώ λείπατε</value>
+  </data>
+  <data name="NotifyNamesAndMore" xml:space="preserve">
+    <value>{0} και {1} ακόμη</value>
+    <comment>{0} is a list of reminder titles. {1} is the number of additional reminders.</comment>
+  </data>
+  <data name="NotifyNameSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="NotifyTimedDate" xml:space="preserve">
+    <value>{0:ddd d MMM}, {0:t}</value>
+  </data>
+  <data name="NoUnsyncedChangesOrConflicts" xml:space="preserve">
+    <value>Δεν υπάρχουν μη συγχρονισμένες αλλαγές ή διενέξεις.</value>
+  </data>
+  <data name="NoUpdateAvailable" xml:space="preserve">
+    <value>Δεν υπάρχει νεότερη σταθερή έκδοση.</value>
+  </data>
+  <data name="OpenAddressInBrowser" xml:space="preserve">
+    <value>Ανοίξτε αυτήν τη διεύθυνση στο πρόγραμμα περιήγησής σας: {0}</value>
+  </data>
+  <data name="OpenDiagnosticLogFolderButton.Content" xml:space="preserve">
+    <value>Ανοίξτε το φάκελο διαγνωστικού αρχείου καταγραφής</value>
+  </data>
+  <data name="OpenFolderInExplorer" xml:space="preserve">
+    <value>Ανοίξτε αυτόν τον φάκελο στο File Explorer: {0}</value>
+  </data>
+  <data name="OpenReleases" xml:space="preserve">
+    <value>Προβολή εκδόσεων</value>
+  </data>
+  <data name="OpenYourBrowser" xml:space="preserve">
+    <value>Ανοίξτε το πρόγραμμα περιήγησής σας</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Πορτοκάλι</value>
+  </data>
+  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
+    <value>Ή εισαγάγετε τον λογαριασμό σας για επαλήθευση κειμένου</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Εκπρόθεσμες</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Αλλαγή μεγέθους λεπτομερειών υπενθύμισης</value>
+  </data>
+  <data name="PaneDivider.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Σύρετε για αλλαγή μεγέθους. Σε κάθε άκρη, η επιλογή μιας εργασίας ανοίγει λεπτομέρειες πλήρους πλάτους. Κάντε διπλό κλικ ή πατήστε Αρχική σελίδα για αυτόματη ρύθμιση μεγέθους. Τα πλήκτρα βέλους αλλάζουν μέγεθος.</value>
+  </data>
+  <data name="PasswordBox.Header" xml:space="preserve">
+    <value>Σύνθημα</value>
+  </data>
+  <data name="PendingChangesOrConflictMany" xml:space="preserve">
+    <value>{0} μη συγχρονισμένες αλλαγές ή διενέξεις</value>
+  </data>
+  <data name="PendingChangesOrConflictOne" xml:space="preserve">
+    <value>{0} μη συγχρονισμένη αλλαγή ή διένεξη</value>
+  </data>
+  <data name="PendingICloudSync" xml:space="preserve">
+    <value>Εκκρεμεί συγχρονισμός με iCloud.</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Ροζ</value>
+  </data>
+  <data name="PreferredDetailsWidth" xml:space="preserve">
+    <value>Προτιμώμενο πλάτος λεπτομερειών (%)</value>
+  </data>
+  <data name="PreparingDownload" xml:space="preserve">
+    <value>Προετοιμασία λήψης…</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>Προτεραιότητα</value>
+  </data>
+  <data name="PriorityRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Προτεραιότητα</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Πολιτική απορρήτου</value>
+  </data>
+  <data name="PrivacyPolicyHyperlinkButton.Content" xml:space="preserve">
+    <value>Πολιτική απορρήτου</value>
+  </data>
+  <data name="PrivacyPolicyMissing" xml:space="preserve">
+    <value>Η ομαδοποιημένη πολιτική απορρήτου λείπει.</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Μωβ</value>
+  </data>
+  <data name="QueuedChangeCountMany" xml:space="preserve">
+    <value>{0} αλλαγές στην ουρά</value>
+  </data>
+  <data name="QueuedChangeCountOne" xml:space="preserve">
+    <value>{0} αλλαγή στην ουρά</value>
+  </data>
+  <data name="QueuedChangesReviewDescription" xml:space="preserve">
+    <value>{0} αλλαγές ή διενέξεις στην ουρά. Ελέγξτε τις εργασίες που επηρεάζονται πριν απορρίψετε οτιδήποτε.</value>
+  </data>
+  <data name="RecoveryPreviewWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Προεπισκόπηση ανάκτησης</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Κόκκινος</value>
+  </data>
+  <data name="RefreshList" xml:space="preserve">
+    <value>Ανανέωση λίστας</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Γεμίζω πάλι</value>
+  </data>
+  <data name="Reminder" xml:space="preserve">
+    <value>Υπενθύμιση</value>
+  </data>
+  <data name="ReminderCountMany" xml:space="preserve">
+    <value>{0:N0} υπενθυμίσεις</value>
+  </data>
+  <data name="ReminderCountOne" xml:space="preserve">
+    <value>{0} υπενθύμιση</value>
+  </data>
+  <data name="ReminderListEmptyDescription" xml:space="preserve">
+    <value>Προσθέστε μια υπενθύμιση όποτε τη χρειάζεστε.</value>
+  </data>
+  <data name="ReminderMetadataSeparator" xml:space="preserve">
+    <value>  ·  </value>
+  </data>
+  <data name="ReminderTitle" xml:space="preserve">
+    <value>Τίτλος</value>
+  </data>
+  <data name="Reminders" xml:space="preserve">
+    <value>Υπενθυμίσεις</value>
+  </data>
+  <data name="RemindersAppearWhenCompleted" xml:space="preserve">
+    <value>Οι υπενθυμίσεις θα εμφανιστούν εδώ όταν τις ολοκληρώσετε.</value>
+  </data>
+  <data name="RemindersAppearWhenDeleted" xml:space="preserve">
+    <value>Οι υπενθυμίσεις θα εμφανίζονται εδώ όταν τις διαγράψετε.</value>
+  </data>
+  <data name="ReminderSavedRefreshFailed" xml:space="preserve">
+    <value>Η υπενθύμιση αποθηκεύτηκε. η ανανέωση απέτυχε</value>
+  </data>
+  <data name="ReminderSectionAfternoon" xml:space="preserve">
+    <value>Απόγευμα</value>
+  </data>
+  <data name="ReminderSectionAllDay" xml:space="preserve">
+    <value>Ολοήμερη</value>
+  </data>
+  <data name="ReminderSectionEvening" xml:space="preserve">
+    <value>Απόγευμα</value>
+  </data>
+  <data name="ReminderSectionLater" xml:space="preserve">
+    <value>Αργότερα</value>
+  </data>
+  <data name="ReminderSectionMorning" xml:space="preserve">
+    <value>Πρωί</value>
+  </data>
+  <data name="ReminderSectionNextMonth" xml:space="preserve">
+    <value>Τον επόμενο μήνα</value>
+  </data>
+  <data name="ReminderSectionNextWeek" xml:space="preserve">
+    <value>Από βδομάδα</value>
+  </data>
+  <data name="ReminderSectionNextYear" xml:space="preserve">
+    <value>Προσεχές έτος</value>
+  </data>
+  <data name="ReminderSectionNoDate" xml:space="preserve">
+    <value>Χωρίς ημερομηνία</value>
+  </data>
+  <data name="ReminderSectionOverdue" xml:space="preserve">
+    <value>Εκπρόθεσμες</value>
+  </data>
+  <data name="ReminderSectionThisMonth" xml:space="preserve">
+    <value>Αυτόν τον μήνα</value>
+  </data>
+  <data name="ReminderSectionThisWeek" xml:space="preserve">
+    <value>Αυτή την εβδομάδα</value>
+  </data>
+  <data name="ReminderSectionThisYear" xml:space="preserve">
+    <value>Φέτος</value>
+  </data>
+  <data name="ReminderSectionToday" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="ReminderSectionTomorrow" xml:space="preserve">
+    <value>Αύριο</value>
+  </data>
+  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>εικονίδιο Reminders for Windows</value>
+  </data>
+  <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
+    <value>Reminders for Windows</value>
+  </data>
+  <data name="RemindersStayOnThisPC" xml:space="preserve">
+    <value>Οι υπενθυμίσεις παραμένουν σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="Repeat" xml:space="preserve">
+    <value>Επανάληψη</value>
+  </data>
+  <data name="RepeatEveryDays" xml:space="preserve">
+    <value>Κάθε {0} ημέρες</value>
+  </data>
+  <data name="RepeatEveryIntervals" xml:space="preserve">
+    <value>Κάθε {0} διαστήματα</value>
+  </data>
+  <data name="RepeatEveryMonths" xml:space="preserve">
+    <value>Κάθε {0} μήνες</value>
+  </data>
+  <data name="RepeatEveryWeeks" xml:space="preserve">
+    <value>Κάθε {0} εβδομάδες</value>
+  </data>
+  <data name="RepeatEveryYears" xml:space="preserve">
+    <value>Κάθε {0} χρόνια</value>
+  </data>
+  <data name="RepeatNeedsDueDate" xml:space="preserve">
+    <value>Ορίστε μια ημερομηνία λήξης για αυτήν την επανάληψη.</value>
+  </data>
+  <data name="Repeats" xml:space="preserve">
+    <value>Επαναλαμβάνει</value>
+  </data>
+  <data name="ResendCode.Content" xml:space="preserve">
+    <value>Στείλτε νέο κωδικό</value>
+  </data>
+  <data name="ResolveConflictDescription" xml:space="preserve">
+    <value>Να διατηρήσετε την έκδοση επεξεργασμένη σε αυτόν τον υπολογιστή ή την τρέχουσα έκδοση iCloud;</value>
+  </data>
+  <data name="ResolveSyncConflict" xml:space="preserve">
+    <value>Επίλυση διένεξης συγχρονισμού</value>
+  </data>
+  <data name="RestartSignIn.Content" xml:space="preserve">
+    <value>Ξεκινήστε μια νέα σύνδεση</value>
+  </data>
+  <data name="RestoringSelectedReminders" xml:space="preserve">
+    <value>Επαναφορά επιλεγμένων υπενθυμίσεων</value>
+  </data>
+  <data name="ReturnToReminders" xml:space="preserve">
+    <value>Επιστροφή στις υπενθυμίσεις</value>
+  </data>
+  <data name="ReturnToSignIn" xml:space="preserve">
+    <value>Επιστροφή στη σύνδεση</value>
+  </data>
+  <data name="ReviewICloudSetupButton.Content" xml:space="preserve">
+    <value>Ελέγξτε τη ρύθμιση iCloud</value>
+  </data>
+  <data name="ReviewSyncSettings" xml:space="preserve">
+    <value>Ελέγξτε τις ρυθμίσεις συγχρονισμού</value>
+  </data>
+  <data name="SampleData" xml:space="preserve">
+    <value>Δείγματα δεδομένων</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>Αποθήκευση αλλαγών</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>Αποθήκευση αλλαγών</value>
+  </data>
+  <data name="SaveTaskChanges" xml:space="preserve">
+    <value>Αποθήκευση αλλαγών εργασιών;</value>
+  </data>
+  <data name="SaveYourChangesFirst" xml:space="preserve">
+    <value>Αποθηκεύστε πρώτα τις αλλαγές σας</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Πρόγραμμα</value>
+  </data>
+  <data name="ScheduleTextBlock.Text" xml:space="preserve">
+    <value>Πρόγραμμα</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>Σχολείο</value>
+  </data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Αναζήτηση υπενθυμίσεων</value>
+  </data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve">
+    <value>Αναζήτηση υπενθυμίσεων</value>
+  </data>
+  <data name="SearchEmptyDescription" xml:space="preserve">
+    <value>Δοκιμάστε άλλη αναζήτηση ή διαγράψτε το πεδίο αναζήτησης.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Επιλέξτε όλα</value>
+  </data>
+  <data name="SelectAReminderTextBlock.Text" xml:space="preserve">
+    <value>Επιλέξτε μια υπενθύμιση</value>
+  </data>
+  <data name="SelectedChangesDiscarded" xml:space="preserve">
+    <value>Οι επιλεγμένες αλλαγές απορρίφθηκαν</value>
+  </data>
+  <data name="SetADueDate" xml:space="preserve">
+    <value>Ορίστε μια ημερομηνία λήξης</value>
+  </data>
+  <data name="SetDueDate" xml:space="preserve">
+    <value>Ορίστε ημερομηνία λήξης</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+  </data>
+  <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
+    <value>Ρυθμίσεις και αποθήκευση</value>
+  </data>
+  <data name="SettingsCategories" xml:space="preserve">
+    <value>Κατηγορίες ρυθμίσεων</value>
+  </data>
+  <data name="SettingsCategory" xml:space="preserve">
+    <value>Κατηγορία ρυθμίσεων</value>
+  </data>
+  <data name="SetupAndHelp" xml:space="preserve">
+    <value>Ρύθμιση και βοήθεια</value>
+  </data>
+  <data name="SetupBack.Content" xml:space="preserve">
+    <value>Πίσω</value>
+  </data>
+  <data name="SetupDataProtectionDetails" xml:space="preserve">
+    <value>Σε Mac, ανοίξτε τις Ρυθμίσεις συστήματος → το όνομά σας → iCloud → Προηγμένη προστασία δεδομένων. Εάν είναι ενεργοποιημένο, διαβάστε τις οδηγίες της Apple προτού επιλέξετε αν θα το απενεργοποιήσετε.</value>
+  </data>
+  <data name="SetupDataProtectionDetailsHeading" xml:space="preserve">
+    <value>Οδηγίες Mac</value>
+  </data>
+  <data name="SetupDataProtectionInstructions" xml:space="preserve">
+    <value>Σε iPhone ή iPad
+Ρυθμίσεις → το όνομά σας → iCloud → Προηγμένη προστασία δεδομένων</value>
+  </data>
+  <data name="SetupDataProtectionLink" xml:space="preserve">
+    <value>Διαβάστε τις οδηγίες προστασίας της Apple</value>
+  </data>
+  <data name="SetupDataProtectionNote" xml:space="preserve">
+    <value>Η απενεργοποίηση αλλάζει την προστασία κρυπτογράφησης για ολόκληρο τον λογαριασμό iCloud σας. Μπορείτε να το διατηρήσετε ενεργοποιημένο και να χρησιμοποιήσετε τις Υπενθυμίσεις της Apple.</value>
+  </data>
+  <data name="SetupDataProtectionSummary" xml:space="preserve">
+    <value>Αυτή η εφαρμογή απαιτεί αυτήν τη στιγμή να είναι απενεργοποιημένη η Προηγμένη προστασία δεδομένων.</value>
+  </data>
+  <data name="SetupDataProtectionTitle" xml:space="preserve">
+    <value>Ελέγξτε την Προηγμένη προστασία δεδομένων</value>
+  </data>
+  <data name="SetupDemo.Content" xml:space="preserve">
+    <value>Δοκιμάστε δείγματα δεδομένων</value>
+  </data>
+  <data name="SetupGuideHeading.Text" xml:space="preserve">
+    <value>Ρύθμιση iCloud</value>
+  </data>
+  <data name="SetupHelpLink.Content" xml:space="preserve">
+    <value>Ρύθμιση και αντιμετώπιση προβλημάτων iCloud</value>
+  </data>
+  <data name="SetupImportantNote.Title" xml:space="preserve">
+    <value>Πριν το αλλάξετε αυτό</value>
+  </data>
+  <data name="SetupNext.Content" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="SetupRemindersDetails" xml:space="preserve">
+    <value>Σε Mac, ανοίξτε τις Ρυθμίσεις συστήματος → το όνομά σας → iCloud και, στη συνέχεια, ενεργοποιήστε τις Υπενθυμίσεις. Εάν δεν έχετε χρησιμοποιήσει τις υπενθυμίσεις iCloud στο παρελθόν, δημιουργήστε μια λίστα στην ενότητα iCloud της εφαρμογής Υπενθυμίσεις της Apple.</value>
+  </data>
+  <data name="SetupRemindersDetailsHeading" xml:space="preserve">
+    <value>Mac και λεπτομέρειες λογαριασμού</value>
+  </data>
+  <data name="SetupRemindersInstructions" xml:space="preserve">
+    <value>Σε iPhone ή iPad
+Ρυθμίσεις → το όνομά σας → iCloud → Εμφάνιση όλων (ή Εμφάνιση όλων)
+Ενεργοποιήστε τις Υπενθυμίσεις.</value>
+  </data>
+  <data name="SetupRemindersLink" xml:space="preserve">
+    <value>Ανοίξτε τις iCloud Υπενθυμίσεις</value>
+  </data>
+  <data name="SetupRemindersNote" xml:space="preserve">
+    <value>Συνδεθείτε με τον κανονικό κωδικό πρόσβασης του λογαριασμού σας Apple. Οι κωδικοί πρόσβασης για συγκεκριμένες εφαρμογές δεν λειτουργούν με αυτήν την εφαρμογή.</value>
+  </data>
+  <data name="SetupRemindersSummary" xml:space="preserve">
+    <value>Χρησιμοποιήστε τον λογαριασμό Apple που περιέχει τις λίστες υπενθυμίσεών σας.</value>
+  </data>
+  <data name="SetupRemindersTitle" xml:space="preserve">
+    <value>Ενεργοποιήστε τις υπενθυμίσεις iCloud</value>
+  </data>
+  <data name="SetupReturn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Κλείσιμο της ρύθμισης</value>
+  </data>
+  <data name="SetupStepCount" xml:space="preserve">
+    <value>Βήμα {0} από {1}</value>
+    <comment>{0} current step, {1} total steps.</comment>
+  </data>
+  <data name="SetupSupportActions.Header" xml:space="preserve">
+    <value>Λάβετε βοήθεια με αυτό το σφάλμα</value>
+  </data>
+  <data name="SetupVerificationDetails" xml:space="preserve">
+    <value>Ανοίξτε τις Ρυθμίσεις → το όνομά σας → Είσοδος και ασφάλεια → Έλεγχος ταυτότητας δύο παραγόντων στη συσκευή σας Apple. Ενεργοποιήστε τον έλεγχο ταυτότητας δύο παραγόντων και ελέγξτε ότι ένας αξιόπιστος αριθμός τηλεφώνου μπορεί να λαμβάνει μηνύματα κειμένου. Μπορείτε επίσης να διαχειριστείτε αξιόπιστους αριθμούς στο account.apple.com.</value>
+  </data>
+  <data name="SetupVerificationDetailsHeading" xml:space="preserve">
+    <value>Επιλογές επαλήθευσης</value>
+  </data>
+  <data name="SetupVerificationInstructions" xml:space="preserve">
+    <value>Κρατήστε μια αξιόπιστη συσκευή ή τηλέφωνο Apple κοντά σας.
+Θα επιλέξετε μια μέθοδο επαλήθευσης όταν συνδεθείτε.</value>
+  </data>
+  <data name="SetupVerificationLink" xml:space="preserve">
+    <value>Διαχειριστείτε τον λογαριασμό σας Apple</value>
+  </data>
+  <data name="SetupVerificationNote" xml:space="preserve">
+    <value>Επιλέξτε Είσοδος με μια συσκευή Apple για να χρησιμοποιήσετε τα μηνύματα προτροπής της συσκευής της Apple και, στη συνέχεια, επιλέξτε Εμπιστοσύνη όταν προσφέρεται. Για επαλήθευση εγγενούς κειμένου, χρησιμοποιήστε τα έξι ψηφία στο πιο πρόσφατο SMS. Η αξιόπιστη συνεδρία σας απομνημονεύεται σε αυτόν τον υπολογιστή μέχρι να λήξει ή να την ανακαλέσει η Apple.</value>
+  </data>
+  <data name="SetupVerificationSummary" xml:space="preserve">
+    <value>Επαληθεύστε με μια συσκευή Apple ή ένα μήνυμα κειμένου.</value>
+  </data>
+  <data name="SetupVerificationTitle" xml:space="preserve">
+    <value>Επιλέξτε επαλήθευση</value>
+  </data>
+  <data name="SetupVerifyListsDetails" xml:space="preserve">
+    <value>Ανοίξτε τις iCloud Υπενθυμίσεις χρησιμοποιώντας τον παρακάτω σύνδεσμο. Ολοκληρώστε οποιαδήποτε ρύθμιση λογαριασμού και αποδεχτείτε τυχόν ενημερωμένους iCloud όρους που εμφανίζει η Apple. Επιβεβαιώστε ότι εμφανίζονται οι λίστες iCloud σας και, στη συνέχεια, επιστρέψτε εδώ για να συνδεθείτε. Κρατήστε μια αξιόπιστη συσκευή ή τηλέφωνο Apple κοντά για επαλήθευση.</value>
+  </data>
+  <data name="SetupVerifyListsDetailsHeading" xml:space="preserve">
+    <value>Αντιμετώπιση προβλημάτων</value>
+  </data>
+  <data name="SetupVerifyListsInstructions" xml:space="preserve">
+    <value>Ανοίξτε τις iCloud Υπενθυμίσεις παρακάτω και συνδεθείτε.
+Αποδεχτείτε τυχόν ενημερωμένους όρους και, στη συνέχεια, ελέγξτε ότι εμφανίζονται οι λίστες σας.</value>
+  </data>
+  <data name="SetupVerifyListsLink" xml:space="preserve">
+    <value>Ανοίξτε τις iCloud Υπενθυμίσεις</value>
+  </data>
+  <data name="SetupVerifyListsNote" xml:space="preserve">
+    <value>Εάν το πρόγραμμα περιήγησης λειτουργεί αλλά αυτή η εφαρμογή αποτύχει, ελέγξτε το ακριβές σφάλμα και τον οδηγό εγκατάστασης. Η εφαρμογή δεν μπορεί να ελέγξει αυτές τις ρυθμίσεις λογαριασμού, επομένως μια αποτυχία σύνδεσης από μόνη της δεν αποδεικνύει ότι είναι λάθος. Η αντιμετώπιση προβλημάτων σάς επιτρέπει επίσης να ανοίξετε το φάκελο διαγνωστικού αρχείου καταγραφής.</value>
+  </data>
+  <data name="SetupVerifyListsSummary" xml:space="preserve">
+    <value>Βεβαιωθείτε ότι οι υπενθυμίσεις σας είναι διαθέσιμες στο iCloud.com.</value>
+  </data>
+  <data name="SetupVerifyListsTitle" xml:space="preserve">
+    <value>Ελέγξτε τις λίστες σας</value>
+  </data>
+  <data name="SetupWebAccessDetails" xml:space="preserve">
+    <value>Στις ρυθμίσεις iCloud της συσκευής Apple, ενεργοποιήστε την Access iCloud Data στον Ιστό. Σε νεότερες εκδόσεις, ανοίξτε το iCloud.com (ή το Data Access στο iCloud.com) σε αυτές τις ρυθμίσεις και ενεργοποιήστε το Να επιτρέπεται η πρόσβαση σε δεδομένα.</value>
+  </data>
+  <data name="SetupWebAccessDetailsHeading" xml:space="preserve">
+    <value>Άλλες ετικέτες ρυθμίσεων</value>
+  </data>
+  <data name="SetupWebAccessInstructions" xml:space="preserve">
+    <value>Στις ρυθμίσεις iCloud της συσκευής Apple, ενεργοποιήστε την Access iCloud Data στον Ιστό.</value>
+  </data>
+  <data name="SetupWebAccessLink" xml:space="preserve">
+    <value>Διαβάστε τις οδηγίες της Apple για την πρόσβαση στον ιστό</value>
+  </data>
+  <data name="SetupWebAccessNote" xml:space="preserve">
+    <value>Η Προηγμένη προστασία δεδομένων συνήθως απενεργοποιεί την πρόσβαση στον ιστό. Ελέγξτε την πρόσβαση στον ιστό ξεχωριστά, ακόμη και μετά την αλλαγή της Προηγμένης προστασίας δεδομένων. Εάν η πρόσβαση στο πρόγραμμα περιήγησης ζητά επιπλέον έγκριση συσκευής, αυτή η εφαρμογή δεν χειρίζεται αυτήν τη ροή έγκρισης.</value>
+  </data>
+  <data name="SetupWebAccessSummary" xml:space="preserve">
+    <value>Αφήστε αυτήν την εφαρμογή να φτάσει στις υπενθυμίσεις σας μέσω των υπηρεσιών web του iCloud.</value>
+  </data>
+  <data name="SetupWebAccessTitle" xml:space="preserve">
+    <value>Να επιτρέπεται η πρόσβαση στον ιστό</value>
+  </data>
+  <data name="ShareTheErrorAndAppTextBlock.Text" xml:space="preserve">
+    <value>Μοιραστείτε το σφάλμα και app.log με την υποστήριξη. Μην στέλνετε κωδικούς πρόσβασης ή κωδικούς επαλήθευσης.</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>Ψώνια</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Εμφάνιση ολοκληρωμένων υπενθυμίσεων</value>
+  </data>
+  <data name="ShowCompleted.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Εμφάνιση ολοκληρωμένων υπενθυμίσεων</value>
+  </data>
+  <data name="ShowCompleted.OffContent" xml:space="preserve">
+    <value>Ολοκληρωμένες</value>
+  </data>
+  <data name="ShowCompleted.OnContent" xml:space="preserve">
+    <value>Ολοκληρωμένες</value>
+  </data>
+  <data name="SidebarLastSynced" xml:space="preserve">
+    <value>Συγχρονίστηκε {0:t}</value>
+  </data>
+  <data name="SidebarListAccessibleName" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="SidebarLocalAccount" xml:space="preserve">
+    <value>Τοπικός λογαριασμός · Ο συγχρονισμός iCloud είναι απενεργοποιημένος</value>
+  </data>
+  <data name="SidebarNeverSynced" xml:space="preserve">
+    <value>Δεν έχει συγχρονιστεί ακόμα</value>
+  </data>
+  <data name="SidebarPendingSync" xml:space="preserve">
+    <value>{0} · {1} σε εκκρεμότητα</value>
+  </data>
+  <data name="SidebarReadyToSync" xml:space="preserve">
+    <value>Έτοιμο για συγχρονισμό</value>
+  </data>
+  <data name="SidebarSampleData" xml:space="preserve">
+    <value>Δείγμα δεδομένων · δεν υπάρχει σύνδεση iCloud</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>Συνδεδεμένος</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="SignInCodeAcceptedNext" xml:space="preserve">
+    <value>Ο κωδικός έγινε αποδεκτός. Βεβαιωθείτε ότι αυτός ο λογαριασμός μπορεί να ανοίξει Υπενθυμίσεις στις iCloud.com και ολοκληρώστε οποιαδήποτε ρύθμιση λογαριασμού ή ενημερωμένους όρους εκεί. Ελέγξτε την πρόσβαση στον ιστό και, στη συνέχεια, δοκιμάστε να συνδεθείτε ξανά.</value>
+  </data>
+  <data name="SignInCodeAcceptedTitle" xml:space="preserve">
+    <value>Κωδικός αποδεκτός. η είσοδος στον λογαριασμό απέτυχε</value>
+  </data>
+  <data name="SignInDeliveryNext" xml:space="preserve">
+    <value>Ελέγξτε ότι ο αξιόπιστος αριθμός τηλεφώνου σας μπορεί να λάβει SMS και, στη συνέχεια, δοκιμάστε ξανά. Ανατρέξτε στον οδηγό ρύθμισης εάν φθάνει ένα κείμενο αλλά η επαλήθευση εξακολουθεί να αποτυγχάνει.</value>
+  </data>
+  <data name="SignInDeliveryTitle" xml:space="preserve">
+    <value>Δεν ήταν δυνατό να ζητηθεί κωδικός επαλήθευσης</value>
+  </data>
+  <data name="SignInErrorCopied" xml:space="preserve">
+    <value>Σφάλμα αντιγράφηκε</value>
+  </data>
+  <data name="SignInErrorCopiedDescription" xml:space="preserve">
+    <value>Επικολλήστε το στο μήνυμα υποστήριξης. Μπορείτε επίσης να επισυνάψετε app.log από το φάκελο διαγνωστικού αρχείου καταγραφής.</value>
+  </data>
+  <data name="SignInErrorCopyFailedDescription" xml:space="preserve">
+    <value>Επιλέξτε και αντιγράψτε το μήνυμα σφάλματος ή χρησιμοποιήστε app.log από το φάκελο διαγνωστικού καταγραφής.</value>
+  </data>
+  <data name="SignInFailureDetails" xml:space="preserve">
+    <value>{0}
+
+{1}</value>
+    <comment>{0} error reason. {1} troubleshooting instructions.</comment>
+  </data>
+  <data name="SigningIn" xml:space="preserve">
+    <value>Σύνδεση…</value>
+  </data>
+  <data name="SigningOut" xml:space="preserve">
+    <value>Έξοδος…</value>
+  </data>
+  <data name="SigningYouBackIn" xml:space="preserve">
+    <value>Σύνδεσή σας ξανά…</value>
+  </data>
+  <data name="SignInMissingPhoneNext" xml:space="preserve">
+    <value>Επιλέξτε Χρήση επαλήθευσης συσκευής Apple για να ολοκληρώσετε τη σελίδα σύνδεσης της Apple ή προσθέστε έναν αξιόπιστο αριθμό τηλεφώνου που μπορεί να λαμβάνει SMS στις ρυθμίσεις του λογαριασμού σας Apple.</value>
+  </data>
+  <data name="SignInMissingPhoneTitle" xml:space="preserve">
+    <value>Απαιτείται ένας αξιόπιστος αριθμός τηλεφώνου</value>
+  </data>
+  <data name="SignInNeeded" xml:space="preserve">
+    <value>Απαιτείται σύνδεση</value>
+  </data>
+  <data name="SignInNetworkNext" xml:space="preserve">
+    <value>Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά. Εάν το iCloud.com λειτουργεί αλλά αυτή η εφαρμογή εξακολουθεί να αποτυγχάνει, ανατρέξτε στον οδηγό εγκατάστασης και ανοίξτε το φάκελο καταγραφής διαγνωστικών. Αυτό το σφάλμα δεν επιβεβαιώνει ότι ο κωδικός πρόσβασης ή οι ρυθμίσεις του λογαριασμού σας είναι λάθος.</value>
+  </data>
+  <data name="SignInNetworkTitle" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης στο iCloud</value>
+  </data>
+  <data name="SignInReasonUnknown" xml:space="preserve">
+    <value>Η σύνδεση δεν ολοκληρώθηκε.</value>
+  </data>
+  <data name="SignInReasonWithHttpStatus" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} error reason. {1} HTTP status, such as HTTP 503.</comment>
+  </data>
+  <data name="SignInRejectedNext" xml:space="preserve">
+    <value>Ελέγξτε τον Λογαριασμό Apple και τον κανονικό κωδικό πρόσβασης στο iCloud.com. Μια περίοδος επαλήθευσης μπορεί επίσης να έχει λήξει. ξεκινήστε μια νέα σύνδεση εάν χρειάζεται. Ελέγξτε τη ρύθμιση του λογαριασμού πριν προσπαθήσετε ξανά.</value>
+  </data>
+  <data name="SignInRejectedTitle" xml:space="preserve">
+    <value>Η Apple απέρριψε αυτήν την προσπάθεια σύνδεσης</value>
+  </data>
+  <data name="SignInRequestTimedOut" xml:space="preserve">
+    <value>Το χρονικό όριο του αιτήματος iCloud έληξε. Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="SignInTermsNext" xml:space="preserve">
+    <value>Ανοίξτε το iCloud.com με τον ίδιο λογαριασμό, ελέγξτε και αποδεχτείτε τους ενημερωμένους όρους της Apple και, στη συνέχεια, συνδεθείτε ξανά εδώ.</value>
+  </data>
+  <data name="SignInTermsTitle" xml:space="preserve">
+    <value>Οι ενημερωμένοι iCloud όροι χρειάζονται προσοχή</value>
+  </data>
+  <data name="SignInTestWindowTitle" xml:space="preserve">
+    <value>Reminders for Windows · Δοκιμή σύνδεσης</value>
+  </data>
+  <data name="SignInToICloud" xml:space="preserve">
+    <value>Συνδεθείτε στο iCloud</value>
+  </data>
+  <data name="SignInToResumeSyncing" xml:space="preserve">
+    <value>Συνδεθείτε για να συνεχιστεί ο συγχρονισμός</value>
+  </data>
+  <data name="SignInUnknownNext" xml:space="preserve">
+    <value>Η εφαρμογή δεν μπόρεσε να προσδιορίσει την ακριβή αιτία. Ελέγξτε τον ίδιο λογαριασμό στο iCloud.com, διαβάστε τον οδηγό εγκατάστασης και χρησιμοποιήστε το αρχείο καταγραφής διαγνωστικών αν το πρόβλημα συνεχίζεται.</value>
+  </data>
+  <data name="SignInUnknownTitle" xml:space="preserve">
+    <value>Η σύνδεση δεν ολοκληρώθηκε</value>
+  </data>
+  <data name="SignInVerificationNext" xml:space="preserve">
+    <value>Για επαλήθευση κειμένου, εισαγάγετε τα έξι ψηφία από το πιο πρόσφατο SMS. Για να χρησιμοποιήσετε έναν κωδικό από άλλη συσκευή Apple, επιλέξτε Χρήση επαλήθευσης συσκευής Apple και ολοκληρώστε τη σελίδα της Apple. Ελέγξτε τον οδηγό εγκατάστασης εάν η επαλήθευση εξακολουθεί να αποτυγχάνει.</value>
+  </data>
+  <data name="SignInVerificationTitle" xml:space="preserve">
+    <value>Η επαλήθευση δεν ολοκληρώθηκε</value>
+  </data>
+  <data name="SignInWithTextVerificationButton.Content" xml:space="preserve">
+    <value>Συνδεθείτε με επαλήθευση κειμένου</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Αποσύνδεση</value>
+  </data>
+  <data name="SignOutDescription" xml:space="preserve">
+    <value>Αποσυνδεθείτε σε αυτόν τον υπολογιστή. Οι ληφθείσες υπενθυμίσεις και οι τροποποιήσεις σε ουρά θα διατηρηθούν μέχρι να συνδεθείτε ξανά ή να διαγράψετε την προσωρινή μνήμη.</value>
+  </data>
+  <data name="SignOutUnsavedChangesWarning" xml:space="preserve">
+    <value>Οι αλλαγές στην ανοιχτή υπενθύμιση δεν έχουν αποθηκευτεί.</value>
+  </data>
+  <data name="SignOutWithoutSaving" xml:space="preserve">
+    <value>Αποσύνδεση χωρίς αποθήκευση;</value>
+  </data>
+  <data name="SizePanesAutomaticallyMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Αυτόματο μέγεθος τμημάτων</value>
+  </data>
+  <data name="SomeChangesHaventSynced" xml:space="preserve">
+    <value>Ορισμένες αλλαγές δεν έχουν συγχρονιστεί</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Είδος</value>
+  </data>
+  <data name="SortButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ταξινόμηση υπενθυμίσεων</value>
+  </data>
+  <data name="Star" xml:space="preserve">
+    <value>Αστέρι</value>
+  </data>
+  <data name="SubtaskOf" xml:space="preserve">
+    <value>Υποεργασία του {0}</value>
+  </data>
+  <data name="SyncConflict" xml:space="preserve">
+    <value>Διένεξη συγχρονισμού</value>
+  </data>
+  <data name="SyncConflictCountMany" xml:space="preserve">
+    <value>{0} διενέξεις συγχρονισμού</value>
+  </data>
+  <data name="SyncConflictCountOne" xml:space="preserve">
+    <value>1 διένεξη συγχρονισμού</value>
+  </data>
+  <data name="SyncConflictDescription" xml:space="preserve">
+    <value>Αυτή η υπενθύμιση άλλαξε επίσης στο iCloud. Ανοίξτε τις διενέξεις συγχρονισμού για να επιλέξετε ποια έκδοση θα διατηρηθεί.</value>
+  </data>
+  <data name="SyncDownloadPreview" xml:space="preserve">
+    <value>Λήψη υπενθυμίσεων, λιστών, ετικετών και επαναλαμβανόμενων προγραμμάτων…</value>
+  </data>
+  <data name="SyncFailed" xml:space="preserve">
+    <value>Ο συγχρονισμός απέτυχε</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Συγχρονισμός</value>
+  </data>
+  <data name="SyncInterval" xml:space="preserve">
+    <value>Διάστημα συγχρονισμού</value>
+  </data>
+  <data name="SyncNow" xml:space="preserve">
+    <value>Συγχρονισμός τώρα</value>
+  </data>
+  <data name="SyncNowNavigationViewItem.Content" xml:space="preserve">
+    <value>Συγχρονισμός τώρα</value>
+  </data>
+  <data name="SyncProgressDownloadingAll" xml:space="preserve">
+    <value>Λήψη υπενθυμίσεων, λιστών, ετικετών και επαναλαμβανόμενων χρονοδιαγραμμάτων...</value>
+  </data>
+  <data name="SyncProgressDownloadingChanges" xml:space="preserve">
+    <value>Λήψη αλλαγμένων υπενθυμίσεων...</value>
+  </data>
+  <data name="SyncProgressFallback" xml:space="preserve">
+    <value>Επεξεργασία {0}...</value>
+  </data>
+  <data name="SyncProgressFallbackReminders" xml:space="preserve">
+    <value>Επεξεργασία υπενθυμίσεων...</value>
+  </data>
+  <data name="SyncProgressUploading" xml:space="preserve">
+    <value>Μεταφόρτωση αλλαγών στην ουρά...</value>
+  </data>
+  <data name="SyncRequestedNotice" xml:space="preserve">
+    <value>Ζητήθηκε συγχρονισμός. Οι αλλαγές θα ελέγχονται στο παρασκήνιο.</value>
+  </data>
+  <data name="SyncServiceNotRunning" xml:space="preserve">
+    <value>Η υπηρεσία συγχρονισμού δεν εκτελείται.</value>
+  </data>
+  <data name="SyncServiceStarting" xml:space="preserve">
+    <value>Έναρξη της υπηρεσίας συγχρονισμού…</value>
+  </data>
+  <data name="SyncServiceUnavailable" xml:space="preserve">
+    <value>Η υπηρεσία συγχρονισμού δεν είναι διαθέσιμη.</value>
+  </data>
+  <data name="SyncSettingsDescription" xml:space="preserve">
+    <value>Διατηρήστε τις υπενθυμίσεις σας ενημερωμένες και ανακτήστε από προβλήματα συγχρονισμού.</value>
+  </data>
+  <data name="SyncStorage" xml:space="preserve">
+    <value>Συγχρονισμός και αποθήκευση</value>
+  </data>
+  <data name="SyncWarningConflictDescription" xml:space="preserve">
+    <value>Ελέγξτε τις διενέξεις συγχρονισμού για να επιλέξετε ποια έκδοση θα διατηρήσετε.</value>
+  </data>
+  <data name="SyncWarningRejectedChangeDescription" xml:space="preserve">
+    <value>Ο iCloud αρνήθηκε μια αλλαγή στην ουρά. Οι επεξεργασίες σας αποθηκεύονται σε αυτόν τον υπολογιστή. Ελέγξτε τον Συγχρονισμό και την αποθήκευση για λεπτομέρειες.</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Ετικέτες</value>
+  </data>
+  <data name="TagsTextBlock.Text" xml:space="preserve">
+    <value>Ετικέτες</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ενέργειες εργασιών</value>
+  </data>
+  <data name="TaskActionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ενέργειες εργασιών</value>
+  </data>
+  <data name="TaskDetailsTextBlock.Text" xml:space="preserve">
+    <value>Λεπτομέρειες εργασίας</value>
+  </data>
+  <data name="TaskSavedRefreshFailed" xml:space="preserve">
+    <value>Η εργασία αποθηκεύτηκε. η ανανέωση απέτυχε</value>
+  </data>
+  <data name="TaskTitle" xml:space="preserve">
+    <value>Τίτλος εργασίας</value>
+  </data>
+  <data name="TextCode.Content" xml:space="preserve">
+    <value>Στείλε μου έναν κωδικό</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Θέμα</value>
+  </data>
+  <data name="ThisPCRemembersYourTrustedSessionTextBlock.Text" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής θυμάται την αξιόπιστη συνεδρία σας. Η Apple μπορεί περιστασιακά να απαιτεί ξανά επαλήθευση.</value>
+  </data>
+  <data name="ThisSamplePreviewCannotDiscardReminders" xml:space="preserve">
+    <value>Αυτό το δείγμα προεπισκόπησης δεν μπορεί να απορρίψει υπενθυμίσεις.</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Ώρα</value>
+  </data>
+  <data name="TitleRadioMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Τίτλος</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="TodayNavigationViewItem.Content" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="Travel" xml:space="preserve">
+    <value>Ταξίδι</value>
+  </data>
+  <data name="TryAgainShortly" xml:space="preserve">
+    <value>Δοκιμάστε ξανά σε λίγο.</value>
+  </data>
+  <data name="UnsyncedChanges" xml:space="preserve">
+    <value>Μη συγχρονισμένες αλλαγές</value>
+  </data>
+  <data name="UnsyncedRemindersToDiscard" xml:space="preserve">
+    <value>Μη συγχρονισμένες υπενθυμίσεις για απόρριψη</value>
+  </data>
+  <data name="UnsyncedSummarySeparator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="UntitledReminder" xml:space="preserve">
+    <value>Υπενθύμιση χωρίς τίτλο</value>
+  </data>
+  <data name="UpcomingNavigationViewItem.Content" xml:space="preserve">
+    <value>Προσεχείς</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Reminders for Windows {0} είναι διαθέσιμο</value>
+  </data>
+  <data name="UpdateButton.Content" xml:space="preserve">
+    <value>Εγκατάσταση και επανεκκίνηση</value>
+  </data>
+  <data name="UpdateCheckInProgress" xml:space="preserve">
+    <value>Εκτελείται ήδη ένας έλεγχος ενημέρωσης</value>
+  </data>
+  <data name="UpdateCheckTimedOut" xml:space="preserve">
+    <value>Ο έλεγχος ενημέρωσης κράτησε πάρα πολύ. Δοκιμάστε ξανά.</value>
+  </data>
+  <data name="UpdatedICloudTerms" xml:space="preserve">
+    <value>Ενημερώθηκαν iCloud όροι</value>
+  </data>
+  <data name="UpdateDownloadProgress" xml:space="preserve">
+    <value>Έγινε λήψη του {0:F0}%.</value>
+  </data>
+  <data name="UpdateInstallConfirmation" xml:space="preserve">
+    <value>Το Reminders for Windows θα κλείσει κατά την εγκατάσταση της ενημέρωσης και μετά θα ανοίξει ξανά. Αποθηκεύστε πρώτα τυχόν ημιτελείς αλλαγές υπενθύμισης.</value>
+  </data>
+  <data name="UpdateInstallDescription" xml:space="preserve">
+    <value>Εγκαταστήστε την ενημέρωση και επανεκκινήστε όταν είστε έτοιμοι. Οι υπενθυμίσεις και η σύνδεσή σας θα διατηρηθούν.</value>
+  </data>
+  <data name="UpdateReleaseLinkDescription" xml:space="preserve">
+    <value>Κατεβάστε τη νέα έκδοση από το GitHub για αυτήν τη φορητή ή συσκευασμένη έκδοση.</value>
+  </data>
+  <data name="UploadFailed" xml:space="preserve">
+    <value>Η μεταφόρτωση απέτυχε</value>
+  </data>
+  <data name="UploadRetryDescription" xml:space="preserve">
+    <value>Η επεξεργασία σας αποθηκεύεται τοπικά και θα επαναληφθεί.</value>
+  </data>
+  <data name="UseAppleDeviceVerificationHyperlinkButton.Content" xml:space="preserve">
+    <value>Χρησιμοποιήστε την επαλήθευση συσκευής Apple</value>
+  </data>
+  <data name="UseICloudListColor" xml:space="preserve">
+    <value>Χρησιμοποιήστε το χρώμα της λίστας iCloud</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>Κωδικός επαλήθευσης</value>
+  </data>
+  <data name="VerifyCode.Content" xml:space="preserve">
+    <value>Επαληθεύω</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Έκδοση {0}</value>
+  </data>
+  <data name="ViewSourceOnGitHub" xml:space="preserve">
+    <value>Δείτε την πηγή στο GitHub</value>
+  </data>
+  <data name="ViewTitle.Text" xml:space="preserve">
+    <value>Σήμερα</value>
+  </data>
+  <data name="WaitingToSync" xml:space="preserve">
+    <value>Αναμονή συγχρονισμού</value>
+  </data>
+  <data name="Weekly" xml:space="preserve">
+    <value>Εβδομαδιαία</value>
+  </data>
+  <data name="WeeklyComboBoxItem.Content" xml:space="preserve">
+    <value>Εβδομαδιαία</value>
+  </data>
+  <data name="WindowsInterfaceStyle" xml:space="preserve">
+    <value>Windows (αρχικό)</value>
+  </data>
+  <data name="Work" xml:space="preserve">
+    <value>Εργασία</value>
+  </data>
+  <data name="Yearly" xml:space="preserve">
+    <value>Ετησίως</value>
+  </data>
+  <data name="YearlyComboBoxItem.Content" xml:space="preserve">
+    <value>Ετησίως</value>
+  </data>
+  <data name="YoureSignedOut" xml:space="preserve">
+    <value>Έχετε αποσυνδεθεί</value>
+  </data>
+  <data name="YoureUpToDate" xml:space="preserve">
+    <value>Είσαι ενημερωμένος</value>
+  </data>
+  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
+    <value>Οι iCloud υπενθυμίσεις σας, στο σπίτι στα Windows.</value>
+  </data>
+  <data name="WelcomeHeading.Text" xml:space="preserve"><value>Καλώς ήρθατε στις Υπενθυμίσεις</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Οι iCloud υπενθυμίσεις σας στα Windows. Αρχικά, θα ελέγξουμε τις ρυθμίσεις iCloud σας και, στη συνέχεια, μπορείτε να συνδεθείτε.</value></data>
+  <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Οι iCloud λίστες σας</value></data>
+  <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Δείτε και ενημερώστε τις υπενθυμίσεις από τις συσκευές σας Apple.</value></data>
+  <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Σήμερα και Ερχόμενοι</value></data>
+  <data name="WelcomeFocusDescription.Text" xml:space="preserve"><value>Δείτε τι αναμένεται σήμερα ή το επόμενο.</value></data>
+  <data name="WelcomeOfflineTitle.Text" xml:space="preserve"><value>Πρόσβαση εκτός σύνδεσης</value></data>
+  <data name="WelcomeOfflineDescription.Text" xml:space="preserve"><value>Χρησιμοποιήστε τις ληφθείσες υπενθυμίσεις εκτός σύνδεσης. Αλλάζει τον συγχρονισμό όταν επανασυνδέεστε.</value></data>
+  <data name="WelcomeContinue.Content" xml:space="preserve"><value>Έναρξη</value></data>
+  <data name="WelcomeDemo.Content" xml:space="preserve"><value>Δοκιμάστε με δείγματα υπενθυμίσεων</value></data>
+  <data name="WelcomePrivacy.Content" xml:space="preserve"><value>Πολιτική απορρήτου</value></data>
+  <data name="ReplayAppTour" xml:space="preserve"><value>Κάντε την περιήγηση της εφαρμογής</value></data>
+  <data name="ReplayAppTourDescription" xml:space="preserve"><value>Ένας γρήγορος οδηγός για τα κύρια χειριστήρια. Μπορείτε να το παραλείψετε ή να το επαναλάβετε ανά πάσα στιγμή.</value></data>
+  <data name="GettingStarted" xml:space="preserve"><value>Ξεκινώντας</value></data>
+  <data name="TourStepCount" xml:space="preserve"><value>{0} από {1}</value></data>
+  <data name="TourBack.Content" xml:space="preserve"><value>Πίσω</value></data>
+  <data name="TourFinish" xml:space="preserve"><value>Τέλος</value></data>
+  <data name="TourSkip" xml:space="preserve"><value>Παράλειψη περιήγησης</value></data>
+  <data name="TourNavigationTitle" xml:space="preserve"><value>Οι λίστες σας</value></data>
+  <data name="TourNavigationDescription" xml:space="preserve"><value>Χρησιμοποιήστε την πλαϊνή γραμμή για εναλλαγή μεταξύ των λιστών iCloud, Σήμερα, Επόμενες και Όλα.</value></data>
+  <data name="TourNavigationHint" xml:space="preserve"><value>Το κουμπί της πλαϊνής γραμμής εμφανίζει ή αποκρύπτει τις λίστες σας.</value></data>
+  <data name="TourSearchTitle" xml:space="preserve"><value>Αναζήτηση υπενθυμίσεων</value></data>
+  <data name="TourSearchDescription" xml:space="preserve"><value>Αναζήτηση τίτλων και σημειώσεων στην τρέχουσα προβολή. Επιλέξτε Όλα για αναζήτηση στις λίστες σας.</value></data>
+  <data name="TourSearchHint" xml:space="preserve"><value>Συντόμευση: Ctrl+F</value></data>
+  <data name="TourAddTitle" xml:space="preserve"><value>Προσθέστε μια υπενθύμιση</value></data>
+  <data name="TourAddDescription" xml:space="preserve"><value>Χρησιμοποιήστε το κουμπί συν για να προσθέσετε μια υπενθύμιση. Επιλέξτε μια λίστα και πληκτρολογήστε έναν τίτλο. Οι ημερομηνίες και άλλες λεπτομέρειες είναι προαιρετικές.</value></data>
+  <data name="TourAddHint" xml:space="preserve"><value>Συντόμευση: Ctrl+N</value></data>
+  <data name="TourDetailsTitle" xml:space="preserve"><value>Επεξεργασία υπενθύμισης</value></data>
+  <data name="TourDetailsDescription" xml:space="preserve"><value>Επιλέξτε μια υπενθύμιση για να επεξεργαστείτε τις σημειώσεις, την ημερομηνία λήξης, το πρόγραμμα επανάληψης ή τις δευτερεύουσες εργασίες. Αποθήκευση όταν τελειώσετε.</value></data>
+  <data name="TourDetailsHint" xml:space="preserve"><value>Σε ένα στενό παράθυρο, χρησιμοποιήστε το Back για να επιστρέψετε στη λίστα.</value></data>
+  <data name="TourCompleteTitle" xml:space="preserve"><value>Συμπληρώστε μια υπενθύμιση</value></data>
+  <data name="TourCompleteDescription" xml:space="preserve"><value>Ελέγξτε τον κύκλο δίπλα σε μια υπενθύμιση για να τον επισημάνετε ως ολοκληρωμένο. Χρησιμοποιήστε την προβολή Εμφάνιση ολοκληρωμένη ή την προβολή Ολοκληρώθηκε για να τη βρείτε ξανά.</value></data>
+  <data name="TourCompleteHint" xml:space="preserve"><value>Καταργήστε την επιλογή του κύκλου για να τον επισημάνετε ως μη ολοκληρωμένο.</value></data>
+  <data name="TourSyncTitle" xml:space="preserve"><value>Συγχρονισμός και ρυθμίσεις</value></data>
+  <data name="TourSyncDescription" xml:space="preserve"><value>Αλλάζει τον συγχρονισμό αυτόματα ενώ είστε συνδεδεμένοι. Ανοίξτε τις Ρυθμίσεις για να προσαρμόσετε την εμφάνιση, τις ειδοποιήσεις και να συγχρονίσετε ή να επαναλάβετε αυτήν την περιήγηση.</value></data>
+  <data name="TourSyncHint" xml:space="preserve"><value>Συντόμευση: Ctrl+,</value></data>
+  <data name="TourSyncDemoDescription" xml:space="preserve"><value>Τα δείγματα υπενθυμίσεων παραμένουν σε αυτόν τον υπολογιστή και δεν συγχρονίζονται με iCloud. Ανοίξτε τις Ρυθμίσεις για να αφήσετε δείγματα δεδομένων ή να επαναλάβετε αυτήν την περιήγηση.</value></data>
+</root>

@@ -1,0 +1,66 @@
+name: Update translations
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-translations
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Refresh WinUI catalogs
+        env:
+          GT_API_KEY: ${{ secrets.GT_API_KEY }}
+          GT_PROJECT_ID: ${{ vars.GT_PROJECT_ID }}
+        run: |
+          if [[ -z "$GT_API_KEY" || -z "$GT_PROJECT_ID" ]]; then
+            echo "::error::Set the GT_API_KEY repository secret and the GT_PROJECT_ID repository variable."
+            exit 1
+          fi
+          npx --yes gt@2.28.5 translate --config gt.config.json --save-local
+
+      - name: Validate translated catalogs
+        run: |
+          project=tests/Reminders.Core.Tests/Reminders.Core.Tests.csproj
+          dotnet restore "$project" --locked-mode
+          dotnet run --project "$project" -c Release --no-restore
+
+      - name: Stage translations for review
+        run: |
+          staging="$RUNNER_TEMP/translated-resources"
+          mkdir -p "$staging"
+          for catalog in src/Reminders.WinUI/Strings/*/Resources.resw; do
+            if [[ "$catalog" != */en-US/Resources.resw ]]; then
+              cp --parents "$catalog" "$staging"
+            fi
+          done
+          if [[ -f gt-lock.json ]]; then
+            cp gt-lock.json "$staging"
+          fi
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: translated-resources
+          path: ${{ runner.temp }}/translated-resources/
+          if-no-files-found: error

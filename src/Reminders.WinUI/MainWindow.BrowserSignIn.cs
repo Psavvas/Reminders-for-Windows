@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Web.WebView2.Core;
 using Reminders.Windows.Services;
+using Reminders.Core;
 using System.Text.Json.Nodes;
 using Windows.Storage.Streams;
 
@@ -13,6 +14,7 @@ public sealed partial class MainWindow
     {
         if (_dialogOpen || _verificationBusy) return;
         _dialogOpen = true;
+        var region = SelectedICloudRegion;
         using var lifetime = new CancellationTokenSource();
         var host = new Grid { Width = Math.Clamp(Root.ActualWidth - 100, 320, 850), Height = Math.Clamp(Root.ActualHeight - 210, 300, 620) };
         var browser = new WebView2(); host.Children.Add(browser);
@@ -21,7 +23,7 @@ public sealed partial class MainWindow
         var pendingPopups = new List<Task>();
         var message = new TextBlock { Text = L10n.Get("AppleSignInInstructions"), TextWrapping = TextWrapping.Wrap };
         var panel = new StackPanel { Spacing = 12 }; panel.Children.Add(message); panel.Children.Add(host);
-        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.Get("AppleSignInDialogTitle"), Content = panel,
+        var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.ForRegion(L10n.Get("AppleSignInDialogTitle"), region), Content = panel,
             CloseButtonText = L10n.Get("Cancel"), PrimaryButtonText = L10n.Get("ContinueInApp"), IsPrimaryButtonEnabled = false,
             SecondaryButtonText = L10n.Get("Reload"), IsSecondaryButtonEnabled = false };
         dialog.Resources["ContentDialogMaxWidth"] = 1000d;
@@ -39,7 +41,7 @@ public sealed partial class MainWindow
 #if DEBUG
             if (AppleSignInPreview.Enabled) { browser.CoreWebView2.NavigateToString(AppleSignInPreview.Html); return; }
 #endif
-            browser.CoreWebView2.Navigate(AppleSignInPolicy.StartUrl);
+            browser.CoreWebView2.Navigate(region.RemindersUrl);
         }
 
         void ShowFailure(AppleSignInFailure failure)
@@ -75,7 +77,7 @@ public sealed partial class MainWindow
                 // only local markup and a blank child; there are no remote links.
                 if (AppleSignInPreview.Enabled) return;
 #endif
-                if (e.Uri != "about:blank" && (!Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri) || !AppleSignInPolicy.IsAppleUri(uri)))
+                if (e.Uri != "about:blank" && (!Uri.TryCreate(e.Uri, UriKind.Absolute, out var uri) || !region.IsAppleUri(uri)))
                 {
                     e.Cancel = true;
                     ShowFailure(new(new("AppleSignInNavigationBlocked"), "apple sign-in: stage=navigation blocked_destination"));
@@ -86,7 +88,7 @@ public sealed partial class MainWindow
             core.NewWindowRequested += (_, e) =>
             {
                 e.Handled = true;
-                if (closed || importing || !AppleSignInPolicy.IsPopupUri(e.Uri)) return;
+                if (closed || importing || !AppleSignInPolicy.IsPopupUri(e.Uri, region)) return;
                 var deferral = e.GetDeferral();
                 pendingPopups.Add(OpenPopupAsync(view, e, deferral));
             };
@@ -94,21 +96,21 @@ public sealed partial class MainWindow
             core.PermissionRequested += (_, e) => e.State = CoreWebView2PermissionState.Deny;
             core.WebResourceResponseReceived += (_, e) =>
             {
-                if (closed || finished || !Uri.TryCreate(e.Request.Uri, UriKind.Absolute, out var uri) || !AppleSignInPolicy.IsAppleUri(uri)) return;
-                if (AppleSignInPolicy.HttpFailure(uri, e.Response.StatusCode) is { } failure) ShowFailure(failure);
-                else if (AppleSignInPolicy.Stage(uri) is { } stage) AppLog.Info($"apple sign-in: stage={stage} endpoint={AppleSignInPolicy.AccountEndpoint(uri)} HTTP {e.Response.StatusCode}");
-                if (AppleSignInPolicy.Stage(uri) == "authentication")
+                if (closed || finished || !Uri.TryCreate(e.Request.Uri, UriKind.Absolute, out var uri) || !region.IsAppleUri(uri)) return;
+                if (AppleSignInPolicy.HttpFailure(uri, e.Response.StatusCode, region) is { } failure) ShowFailure(failure);
+                else if (AppleSignInPolicy.Stage(uri, region) is { } stage) AppLog.Info($"apple sign-in: stage={stage} endpoint={AppleSignInPolicy.AccountEndpoint(uri)} HTTP {e.Response.StatusCode}");
+                if (AppleSignInPolicy.Stage(uri, region) == "authentication")
                     foreach (var header in new[] { "X-Apple-TwoSV-Trust-Token", "X-Apple-Session-Token" })
                         if (e.Response.Headers.Contains(header)) authHeaders[header] = e.Response.Headers.GetHeader(header);
                 // A usable Reminders page may be restored without a fresh
                 // account-login response. Validate its cookies independently.
-                if (!remindersObserved && AppleSignInPolicy.IsRemindersResponse(uri, e.Response.StatusCode))
+                if (!remindersObserved && AppleSignInPolicy.IsRemindersResponse(uri, e.Response.StatusCode, region))
                 {
                     remindersObserved = true;
                     AppLog.Info("apple sign-in: stage=reminders session_detected");
                     import = QueueCookieImportAsync(import, core);
                 }
-                if (e.Response.StatusCode != 200 || uri.Host != "setup.icloud.com" || AppleSignInPolicy.AccountEndpoint(uri) is not ("accountLogin" or "validate" or "loginOrCreateAccount")) return;
+                if (e.Response.StatusCode != 200 || !region.IsSetupUri(uri) || AppleSignInPolicy.AccountEndpoint(uri) is not ("accountLogin" or "validate" or "loginOrCreateAccount")) return;
                 // Do not drop a successful validation while an earlier account
                 // response is being read. Trust may change between responses.
                 import = QueueImportAsync(import, core, e);
@@ -187,10 +189,10 @@ public sealed partial class MainWindow
                     ["account_country"] = request?["accountCountryCode"]?.DeepClone(),
                     ["browser_cookie_session"] = true, ["user_agent"] = core.Settings.UserAgent,
                     ["client_id"] = clientId ?? Guid.NewGuid().ToString(),
-                    ["cookies"] = JsonSerializerNode(cookies)
+                    ["cookies"] = JsonSerializerNode(cookies, region)
                 };
                 if (closed) return;
-                await _sync.CallAsync("browser_login", new { apple_id = account, state }, lifetime.Token);
+                await _sync.CallAsync("browser_login", new { apple_id = account, state, icloud_region = region.Id }, lifetime.Token);
                 finished = true;
                 AppLog.Info("apple sign-in: stage=import completed");
                 PasswordBox.Password = ""; CodeBox.Text = "";
@@ -222,7 +224,7 @@ public sealed partial class MainWindow
 #endif
                 environment = await CoreWebView2Environment.CreateWithOptionsAsync(null, folder, new CoreWebView2EnvironmentOptions());
                 if (closed) return;
-                options = environment.CreateCoreWebView2ControllerOptions(); options.ProfileName = "AppleSignIn"; options.IsInPrivateModeEnabled = true;
+                options = environment.CreateCoreWebView2ControllerOptions(); options.ProfileName = region == ICloudRegion.MainlandChina ? "AppleSignInChina" : "AppleSignIn"; options.IsInPrivateModeEnabled = true;
                 await browser.EnsureCoreWebView2Async(environment, options);
                 if (closed) return;
                 Configure(browser);
@@ -272,8 +274,8 @@ public sealed partial class MainWindow
         if (finished) { _lastSignInFailure = null; await BootAsync(); }
     }
 
-    private static JsonArray JsonSerializerNode(IEnumerable<CoreWebView2Cookie> cookies) => new(cookies
-        .Where(c => AppleSignInPolicy.IsAppleUri(new Uri("https://" + c.Domain.TrimStart('.'))))
+    private static JsonArray JsonSerializerNode(IEnumerable<CoreWebView2Cookie> cookies, ICloudRegion region) => new(cookies
+        .Where(c => region.IsAppleHost(c.Domain.TrimStart('.')))
         .Select(c => new JsonObject { ["name"] = c.Name, ["value"] = c.Value, ["domain"] = c.Domain, ["path"] = c.Path, ["http_only"] = c.IsHttpOnly,
             ["expires"] = c.IsSession ? 0 : (long)c.Expires }).Cast<JsonNode>().ToArray());
 

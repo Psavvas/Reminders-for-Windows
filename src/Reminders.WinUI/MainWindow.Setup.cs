@@ -13,12 +13,32 @@ public sealed partial class MainWindow
     private int _setupStep;
     private SignInFailure? _lastSignInFailure;
     private Control? _setupReturnFocus;
+    private ICloudRegion SelectedICloudRegion => SignInRegionPicker.SelectedIndex == 1
+        ? ICloudRegion.MainlandChina : ICloudRegion.Worldwide;
+
+    private void InitializeICloudRegionChoices()
+    {
+        var labels = new[] { L10n.Get("ICloudRegionWorldwide"), L10n.Get("ICloudRegionMainlandChina") };
+        foreach (var picker in new[] { SignInRegionPicker, SetupRegionPicker })
+        {
+            picker.Header = L10n.Get("ICloudAccountRegion");
+            picker.ItemsSource = labels;
+            picker.SelectedIndex = 0;
+        }
+        SetupRegionPicker.SelectionChanged += (_, _) =>
+        {
+            SignInRegionPicker.SelectedIndex = SetupRegionPicker.SelectedIndex;
+            if (SetupGuide.Visibility == Visibility.Visible)
+                RenderSetupRegionText(ICloudSetupGuide.Steps[_setupStep]);
+        };
+    }
 
     private void ShowSetupGuide(bool firstRun = false)
     {
         if (_verificationBusy || _dialogOpen || AppTourActive) return;
         _setupFirstRun = firstRun;
         _setupStep = firstRun ? 0 : _lastSignInFailure?.GuideStep ?? 0;
+        SetupRegionPicker.SelectedIndex = SignInRegionPicker.SelectedIndex;
         _setupReturnFocus = Root.XamlRoot is { } root
             ? Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(root) as Control : null;
         // The hidden views must not be reachable by keyboard shortcuts or Tab.
@@ -50,12 +70,10 @@ public sealed partial class MainWindow
         SetupProgress.Value = _setupStep + 1;
         SetupStepIcon.Glyph = step.Glyph;
         SetupStepTitle.Text = step.Title;
-        SetupStepSummary.Text = step.Summary;
-        SetupStepInstructions.Text = step.QuickInstructions;
-        SetupStepDetails.Text = step.Instructions;
-        SetupStepNote.Text = step.Note;
+        SetupRegionPicker.Visibility = _setupStep == 0 && (_setupFirstRun || LoginFields.Visibility == Visibility.Visible)
+            ? Visibility.Visible : Visibility.Collapsed;
+        RenderSetupRegionText(step);
         SetupStepNote.Visibility = step.ImportantNote ? Visibility.Collapsed : Visibility.Visible;
-        SetupImportantNote.Message = step.Note;
         SetupImportantNote.IsOpen = step.ImportantNote;
         SetupImportantNote.Visibility = step.ImportantNote ? Visibility.Visible : Visibility.Collapsed;
         SetupDetailsHeading.Text = step.DetailsTitle;
@@ -68,6 +86,16 @@ public sealed partial class MainWindow
         SetupNext.Content = _setupStep < ICloudSetupGuide.Steps.Count - 1 ? L10n.Get("Next") : _setupFirstRun ? L10n.Get("SignIn") : L10n.Get("Done");
         SetupGuideScroll.ChangeView(null, 0, null, true);
         SetupStepTitle.Focus(FocusState.Programmatic);
+    }
+
+    private void RenderSetupRegionText(ICloudSetupStep step)
+    {
+        var region = SelectedICloudRegion;
+        SetupStepSummary.Text = L10n.ForRegion(step.Summary, region);
+        SetupStepInstructions.Text = L10n.ForRegion(step.QuickInstructions, region);
+        SetupStepDetails.Text = L10n.ForRegion(step.Instructions, region);
+        SetupStepNote.Text = L10n.ForRegion(step.Note, region);
+        SetupImportantNote.Message = SetupStepNote.Text;
     }
 
     private void Root_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -130,12 +158,13 @@ public sealed partial class MainWindow
 
     private async void SetupStepLink_Click(object sender, RoutedEventArgs e)
     {
+        var link = ICloudSetupGuide.Steps[_setupStep].Link ?? SelectedICloudRegion.RemindersUrl;
         try
         {
-            if (!await global::Windows.System.Launcher.LaunchUriAsync(new Uri(ICloudSetupGuide.Steps[_setupStep].Link)))
-                ShowSetupNotice(L10n.Get("OpenYourBrowser"), ICloudSetupGuide.Steps[_setupStep].Link);
+            if (!await global::Windows.System.Launcher.LaunchUriAsync(new Uri(link)))
+                ShowSetupNotice(L10n.Get("OpenYourBrowser"), link);
         }
-        catch { ShowSetupNotice(L10n.Get("CouldntOpenTheBrowser"), L10n.Format("OpenAddressInBrowser", ICloudSetupGuide.Steps[_setupStep].Link)); }
+        catch { ShowSetupNotice(L10n.Get("CouldntOpenTheBrowser"), L10n.Format("OpenAddressInBrowser", link)); }
     }
 
     private void ShowSignInError(Exception error, SignInStage stage)
@@ -151,7 +180,9 @@ public sealed partial class MainWindow
         var syncError = error as SyncException;
         var code = error is OperationCanceledException ? "NETWORK" : syncError?.Code;
         var message = error is OperationCanceledException ? L10n.Get("SignInRequestTimedOut") : L10n.Error(error);
-        _lastSignInFailure = SignInTroubleshooting.Explain(code, message, syncError?.Detail, stage, L10n.Message, error.GetPresentation()?.Key);
+        var region = SelectedICloudRegion;
+        _lastSignInFailure = SignInTroubleshooting.Explain(code, L10n.ForRegion(message, region), syncError?.Detail, stage,
+            presentation => L10n.ForRegion(L10n.Message(presentation), region), error.GetPresentation()?.Key);
         GateError.Title = _lastSignInFailure.Title;
         GateError.Message = L10n.Format("SignInFailureDetails", _lastSignInFailure.Reason, _lastSignInFailure.NextStep);
         GateError.IsOpen = true;

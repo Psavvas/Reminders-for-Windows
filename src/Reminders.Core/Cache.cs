@@ -297,7 +297,28 @@ internal sealed partial class Cache : IDisposable
         Execute("DELETE FROM meta WHERE key GLOB 'id_alias:*'");
         SetMeta("disabled_tag_writes", null);
     }
-    public void Purge() => Transaction(() => { PurgeData(); return true; });
+    private ICloudRegion AccountRegion => ICloudRegion.Find(Meta("icloud_region")) ?? ICloudRegion.Worldwide;
+    private bool IsDifferentAccount(string account, ICloudRegion region) =>
+        Meta("apple_id") is { Length: > 0 } previous &&
+        (!string.Equals(previous.Trim(), account, StringComparison.OrdinalIgnoreCase) || AccountRegion != region);
+
+    public void CheckAccountSwitch(string account, ICloudRegion region, string errorKey)
+    {
+        if (IsDifferentAccount(account, region) && (Pending(1).Count > 0 || Conflicts.Count > 0))
+            throw CoreException.Bad("Sync queued changes and resolve conflicts before switching iCloud accounts or regions.")
+                .WithPresentation(AccountRegion != region ? "ErrorSwitchICloudRegion" : errorKey);
+    }
+
+    public void SaveAccount(string account, ICloudRegion region, string errorKey, Action? saveSession = null) => Transaction(() =>
+    {
+        CheckAccountSwitch(account, region, errorKey);
+        if (IsDifferentAccount(account, region)) PurgeData();
+        saveSession?.Invoke();
+        SetMeta("apple_id", account);
+        SetMeta("icloud_region", region.Id);
+        if (saveSession is not null) SetMeta("signed_out", null);
+        return true;
+    });
     public JsonNode Clear(bool discardPending) => Transaction(() =>
     {
         var pending = Query("SELECT COUNT(*) AS count FROM outbox")[0].Number("count");

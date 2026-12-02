@@ -8,13 +8,13 @@ internal sealed record AppleSignInFailure(PresentationMessage Message, string Di
 
 internal static class AppleSignInPolicy
 {
-    public const string StartUrl = "https://www.icloud.com/reminders/";
-
-    public static bool IsRemindersResponse(Uri uri, int status)
+    public static bool IsRemindersResponse(Uri uri, int status, ICloudRegion? region = null)
     {
+        region ??= ICloudRegion.Worldwide;
+        if (status != 200 || !region.IsAppleUri(uri)) return false;
+        var service = "ckdatabasews." + region.Domain;
         var path = uri.AbsolutePath;
-        return status == 200 && IsAppleUri(uri) &&
-            (uri.Host == "ckdatabasews.icloud.com" || uri.Host.EndsWith("-ckdatabasews.icloud.com", StringComparison.OrdinalIgnoreCase)) &&
+        return (uri.Host == service || uri.Host.EndsWith("-" + service, StringComparison.OrdinalIgnoreCase)) &&
             path.StartsWith("/database/1/com.apple.reminders/production/private/", StringComparison.Ordinal) &&
             (path.EndsWith("/records/query", StringComparison.Ordinal) || path.EndsWith("/changes/zone", StringComparison.Ordinal));
     }
@@ -29,20 +29,17 @@ internal static class AppleSignInPolicy
         return HasText(identity["appleId"]) || HasText(identity["primaryEmail"]);
     }
 
-    public static bool IsAppleUri(Uri uri) => uri.Scheme == "https" && uri.UserInfo.Length == 0 &&
-        (uri.Host == "icloud.com" || uri.Host.EndsWith(".icloud.com", StringComparison.OrdinalIgnoreCase) ||
-         uri.Host == "apple.com" || uri.Host.EndsWith(".apple.com", StringComparison.OrdinalIgnoreCase));
-
     // window.open() can create a blank child before navigating it. Keep that
     // child attached to its opener; all subsequent navigations are checked.
-    public static bool IsPopupUri(string address) => address == "about:blank" ||
-        Uri.TryCreate(address, UriKind.Absolute, out var uri) && IsAppleUri(uri);
+    public static bool IsPopupUri(string address, ICloudRegion? region = null) => address == "about:blank" ||
+        Uri.TryCreate(address, UriKind.Absolute, out var uri) && (region ?? ICloudRegion.Worldwide).IsAppleUri(uri);
 
-    public static string? Stage(Uri uri)
+    public static string? Stage(Uri uri, ICloudRegion? region = null)
     {
-        if (!IsAppleUri(uri)) return null;
+        region ??= ICloudRegion.Worldwide;
+        if (!region.IsAppleUri(uri)) return null;
         if (uri.Host == "idmsa.apple.com" && uri.AbsolutePath.StartsWith("/appleauth/auth", StringComparison.Ordinal)) return "authentication";
-        if (uri.Host == "setup.icloud.com" && uri.AbsolutePath.StartsWith("/setup/ws/1/", StringComparison.Ordinal)) return "account";
+        if (region.IsSetupUri(uri) && uri.AbsolutePath.StartsWith("/setup/ws/1/", StringComparison.Ordinal)) return "account";
         return null;
     }
 
@@ -54,9 +51,9 @@ internal static class AppleSignInPolicy
         _ => "other"
     };
 
-    public static AppleSignInFailure? HttpFailure(Uri uri, int status)
+    public static AppleSignInFailure? HttpFailure(Uri uri, int status, ICloudRegion? region = null)
     {
-        var stage = Stage(uri);
+        var stage = Stage(uri, region);
         // Apple's normal authentication exchange uses 401 and 409 for
         // challenges. Neither means that a device prompt failed to arrive.
         if (stage is null || status is not (>= 500 and <= 599) and not 429) return null;

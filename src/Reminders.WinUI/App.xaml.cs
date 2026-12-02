@@ -10,7 +10,13 @@ public partial class App : Application
         UnhandledException += (_, args) => Services.AppLog.Error("Unhandled UI exception", args.Exception);
         Services.AppLog.Info("Starting Reminders " + typeof(App).Assembly.GetName().Version + " build=" +
             System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(App).Assembly)?.InformationalVersion);
-        try { InitializeComponent(); }
+        try
+        {
+            var language = Services.UiPreferences.LoadLanguage();
+            if (Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride != language)
+                Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = language;
+            InitializeComponent();
+        }
         catch (Exception error)
         {
             Services.AppLog.Error("Application resources could not be initialized", error);

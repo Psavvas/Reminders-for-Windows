@@ -40,7 +40,7 @@ if (-not $SkipBuild) {
     & (Join-Path $PSScriptRoot 'build-windows.ps1') -Architecture $Architecture
     if ($LASTEXITCODE -ne 0) { throw "The $Architecture production build failed." }
 }
-foreach ($required in @('Reminders.exe', 'Reminders.Core.dll')) {
+foreach ($required in @('Reminders.exe', 'Reminders.Core.dll', 'Reminders.pri')) {
     if (-not (Test-Path -LiteralPath (Join-Path $portableOutput $required))) {
         throw "$required is missing from $portableOutput. Run .\scripts\build-windows.ps1 -Architecture $Architecture first."
     }
@@ -55,6 +55,11 @@ if (-not $iscc) {
         (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe')
     ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
 }
+$sdkRoot = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+$makePri = Get-ChildItem $sdkRoot -Recurse -Filter makepri.exe -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -match '\\x64\\makepri\.exe$' } |
+    Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
+if (-not $makePri) { throw 'MakePri.exe was not found in the installed Windows SDK.' }
 if (-not $iscc) {
     throw 'Inno Setup 6 was not found. Install it with "winget install JRSoftware.InnoSetup" or "choco install innosetup".'
 }
@@ -68,20 +73,31 @@ $arch = if ($Architecture -eq 'ARM64') { 'arm64' } else { 'x64' }
 
 New-Item -ItemType Directory -Force -Path $installerOutput | Out-Null
 
-& $iscc `
-    "/DAppVersion=$version" `
-    "/DArch=$arch" `
-    "/DSourceDir=$([IO.Path]::GetFullPath($portableOutput).TrimEnd('\'))" `
-    "/DOutputDir=$([IO.Path]::GetFullPath($installerOutput).TrimEnd('\'))" `
-    "/DIconFile=$([IO.Path]::GetFullPath($icon))" `
-    $script
-if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed to build the installer.' }
+$languageDir = Join-Path ([IO.Path]::GetTempPath()) "reminders-installer-languages-$([guid]::NewGuid().ToString('N'))"
+try {
+    New-Item -ItemType Directory -Path $languageDir | Out-Null
+    & (Join-Path $PSScriptRoot 'installer\new-language-indexes.ps1') -MakePri $makePri.FullName `
+        -SourceIndex (Join-Path $portableOutput 'Reminders.pri') `
+        -Manifest (Join-Path $repository 'src\Reminders.Package\Package.appxmanifest') -OutputDir $languageDir
+
+    & $iscc `
+        "/DAppVersion=$version" `
+        "/DArch=$arch" `
+        "/DSourceDir=$([IO.Path]::GetFullPath($portableOutput).TrimEnd('\'))" `
+        "/DOutputDir=$([IO.Path]::GetFullPath($installerOutput).TrimEnd('\'))" `
+        "/DIconFile=$([IO.Path]::GetFullPath($icon))" `
+        "/DLanguageDir=$languageDir" `
+        $script
+    if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed to build the installer.' }
+}
+finally {
+    if (Test-Path -LiteralPath $languageDir) { Remove-Item -LiteralPath $languageDir -Recurse -Force }
+}
 
 $installer = Join-Path $installerOutput "Reminders-for-Windows-$arch-Setup.exe"
 if (-not (Test-Path -LiteralPath $installer)) { throw "Inno Setup reported success but $installer is missing." }
 
 if ($CertificateThumbprint) {
-    $sdkRoot = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
     $signTool = Get-ChildItem $sdkRoot -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue |
         Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
         Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
