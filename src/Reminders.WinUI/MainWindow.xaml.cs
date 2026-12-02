@@ -203,6 +203,7 @@ public sealed partial class MainWindow : Window
             LoadDemo();
             return;
         }
+        PrepareWhatsNew();
         if (_uiPreferences.ShouldShowWelcome) { ShowWelcome(); return; }
         if (!_uiPreferences.ICloudSetupCompleted) { ShowSetupGuide(firstRun: true); return; }
         await StartAccountAsync();
@@ -211,6 +212,9 @@ public sealed partial class MainWindow : Window
     private async Task StartAccountAsync()
     {
         await BootAsync();
+        await ShowWhatsNewAsync();
+        if (_windowClosed) return;
+        TryShowFirstAppTour();
         _updateTimer.Start();
         await CheckForUpdatesAsync(false);
     }

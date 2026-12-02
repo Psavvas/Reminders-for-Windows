@@ -2087,4 +2087,25 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="TourSyncDescription" xml:space="preserve"><value>Änderungen werden automatisch synchronisiert, während Sie online sind. Öffnen Sie die Einstellungen, um das Erscheinungsbild, die Benachrichtigungen und die Synchronisierung anzupassen oder diese Tour erneut abzuspielen.</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>Verknüpfung: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>Beispielerinnerungen bleiben auf diesem PC und werden nicht mit iCloud synchronisiert. Öffnen Sie die Einstellungen, um Beispieldaten zu hinterlassen oder diese Tour erneut abzuspielen.</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Was ist neu?</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>Weitere Anzeigesprachen</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>Die App unterstützt jetzt 13 Anzeigesprachen. In Windows Setup können Sie eine Sprache zusätzlich zu Englisch oder alle Sprachen installieren.</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>iCloud in Festlandchina</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>Wenn Ihr Apple-Account iCloud in Festlandchina verwendet, wählen Sie bei der Anmeldung Festlandchina aus.</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>Um die Region zu wechseln, melden Sie sich in den Accounteinstellungen ab und wählen Sie bei der nächsten Anmeldung die gewünschte Region aus.</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>Accounteinstellungen</value>
+  </data>
 </root>

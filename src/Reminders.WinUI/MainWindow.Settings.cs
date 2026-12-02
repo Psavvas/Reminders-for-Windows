@@ -9,6 +9,8 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
+    private const int AccountSettingsCategory = 2;
+
     private static Button SettingsAction(string label) => new()
     {
         Content = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center },
@@ -59,6 +61,21 @@ public sealed partial class MainWindow
         return panel;
     }
 
+    private static ComboBox CreateAppLanguagePicker(string savedLanguage)
+    {
+        var picker = new ComboBox
+        {
+            Style = (Style)Application.Current.Resources["SettingsChoiceStyle"],
+            SelectedValuePath = nameof(ComboBoxItem.Tag)
+        };
+        picker.Items.Add(new ComboBoxItem { Content = L10n.Get("AppLanguageMatchWindows"), Tag = "" });
+        foreach (var (tag, name) in UiLanguages.Options)
+            if (UiPreferences.IsLanguageInstalled(tag))
+                picker.Items.Add(new ComboBoxItem { Content = name, Tag = tag, Language = tag });
+        picker.SelectedValue = savedLanguage;
+        return picker;
+    }
+
     private async void Settings_Click(object sender, RoutedEventArgs e) => await ShowSettingsAsync();
 
     private async Task ShowSettingsAsync(int initialCategory = 0)
@@ -84,12 +101,7 @@ public sealed partial class MainWindow
             if (IsSyncRecoveryPreview) syncStatus = JsonSerializer.SerializeToElement(new { pending_pushes = 3, conflicts = 1 });
             var choiceStyle = (Style)Application.Current.Resources["SettingsChoiceStyle"];
             var savedLanguage = UiPreferences.LoadLanguage();
-            var language = new ComboBox { Style = choiceStyle, SelectedValuePath = nameof(ComboBoxItem.Tag) };
-            language.Items.Add(new ComboBoxItem { Content = L10n.Get("AppLanguageMatchWindows"), Tag = "" });
-            foreach (var (tag, name) in UiLanguages.Options)
-                if (UiPreferences.IsLanguageInstalled(tag))
-                    language.Items.Add(new ComboBoxItem { Content = name, Tag = tag, Language = tag });
-            language.SelectedValue = savedLanguage;
+            var language = CreateAppLanguagePicker(savedLanguage);
             var theme = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("MatchWindows"), L10n.Get("Light"), L10n.Get("Dark") }, SelectedIndex = _settings.Text("theme", "system") switch { "light" => 1, "dark" => 2, _ => 0 } };
             var interfaceStyle = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("WindowsInterfaceStyle"), L10n.Get("AppleInterfaceStyle") }, SelectedIndex = IsAppleStyle ? 1 : 0 };
             var paneSizing = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("Automatic"), L10n.Get("Custom") }, SelectedIndex = _uiPreferences.DetailPaneFraction is null ? 0 : 1 };

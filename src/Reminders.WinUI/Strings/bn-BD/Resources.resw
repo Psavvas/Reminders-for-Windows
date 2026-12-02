@@ -2087,4 +2087,25 @@
   <data name="TourSyncDescription" xml:space="preserve"><value>অনলাইন থাকাকালীন পরিবর্তনগুলি স্বয়ংক্রিয়ভাবে সিঙ্ক হয়৷ চেহারা, বিজ্ঞপ্তি এবং সিঙ্ক সামঞ্জস্য করতে সেটিংস খুলুন বা এই সফরটি পুনরায় চালান।</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>শর্টকাট: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>নমুনা অনুস্মারক এই পিসিতে থাকে এবং iCloud এ সিঙ্ক হয় না। নমুনা ডেটা ছেড়ে যেতে বা এই ট্যুর রিপ্লে করতে সেটিংস খুলুন।</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>নতুন কী</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>আরও প্রদর্শন ভাষা</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>অনুস্মারক এখন ১৩টি প্রদর্শন ভাষা সমর্থন করে। Windows সেটআপে ইংরেজির সঙ্গে একটি ভাষা অথবা সব ভাষা ইনস্টল করা যায়।</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>চীনের মূল ভূখণ্ডে iCloud</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>আপনার Apple অ্যাকাউন্ট চীনের মূল ভূখণ্ডের iCloud ব্যবহার করলে সাইন ইন করার সময় চীনের মূল ভূখণ্ড বেছে নিন।</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>অঞ্চল পরিবর্তন করতে অ্যাকাউন্ট সেটিংস থেকে সাইন আউট করুন এবং পরের বার সাইন ইন করার সময় অঞ্চল বেছে নিন।</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>অ্যাকাউন্ট সেটিংস</value>
+  </data>
 </root>

@@ -2087,4 +2087,25 @@
   <data name="TourSyncDescription" xml:space="preserve"><value>ऑनलाइन रहते समय परिवर्तन स्वचालित रूप से समन्वयित होते हैं. उपस्थिति, सूचनाओं और सिंक को समायोजित करने या इस दौरे को फिर से चलाने के लिए सेटिंग्स खोलें।</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>शॉर्टकट: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>नमूना अनुस्मारक इस पीसी पर रहते हैं और iCloud से सिंक नहीं होते हैं। नमूना डेटा छोड़ने या इस दौरे को दोबारा चलाने के लिए सेटिंग्स खोलें।</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>नया क्या है</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>इंटरफ़ेस की और भाषाएँ</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>रिमाइंडर अब 13 भाषाओं में उपलब्ध है। Windows सेटअप में अंग्रेज़ी के साथ एक भाषा या सभी भाषाएँ इंस्टॉल कर सकते हैं।</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>मुख्यभूमि चीन में iCloud</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>अगर आपका Apple खाता मुख्यभूमि चीन में iCloud का इस्तेमाल करता है, तो साइन इन करते समय मुख्यभूमि चीन चुनें।</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>क्षेत्र बदलने के लिए खाते की सेटिंग में साइन आउट करें और अगली बार साइन इन करते समय क्षेत्र चुनें।</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>खाते की सेटिंग</value>
+  </data>
 </root>
