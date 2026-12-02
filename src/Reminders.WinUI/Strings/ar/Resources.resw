@@ -850,6 +850,9 @@
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>تنتظر بعض المهام الفرعية مزامنة المهام الأصلية الخاصة بها. قم بمراجعة التغييرات غير المتزامنة في الإعدادات.</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>زامن التغييرات المعلّقة وحلّ التعارضات قبل تغيير منطقة iCloud.</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>مزامنة التغييرات المدرجة في قائمة الانتظار مع هذا الحساب قبل تبديل الحسابات.</value>
   </data>
@@ -1000,6 +1003,15 @@
   </data>
   <data name="Home" xml:space="preserve">
     <value>بيت</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>منطقة حساب iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>جميع البلدان والمناطق الأخرى</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>بر الصين الرئيسي</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>حساب iCloud</value>

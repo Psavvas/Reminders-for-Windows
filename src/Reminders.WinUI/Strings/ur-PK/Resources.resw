@@ -850,6 +850,9 @@
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>کچھ ذیلی کام اپنے پیرنٹ ٹاسک کے مطابقت پذیر ہونے کا انتظار کر رہے ہیں۔ ترتیبات میں غیر مطابقت پذیر تبدیلیوں کا جائزہ لیں۔</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>iCloud کا خطہ بدلنے سے پہلے زیر التوا تبدیلیاں ہم وقت کریں اور ٹکراؤ حل کریں۔</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>اکاؤنٹس سوئچ کرنے سے پہلے قطار میں لگی تبدیلیوں کو اس اکاؤنٹ کے ساتھ ہم آہنگ کریں۔</value>
   </data>
@@ -1000,6 +1003,15 @@
   </data>
   <data name="Home" xml:space="preserve">
     <value>گھر</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>iCloud اکاؤنٹ کا خطہ</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>تمام دیگر ممالک اور خطے</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>مین لینڈ چین</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud اکاؤنٹ</value>

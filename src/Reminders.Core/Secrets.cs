@@ -64,11 +64,16 @@ internal sealed class WindowsSecrets : ISecrets
     public void Delete(string service, string account) { if (account.Length > 0 && !CredDelete(Target(service, account), 1, 0) && Marshal.GetLastWin32Error() != 1168) throw new Win32Exception(); }
 }
 
-internal sealed class SecretStore(ISecrets vault)
+internal sealed class SecretStore(ISecrets vault, string suffix = "")
 {
     internal const string PasswordService = "com.paulsavvas.reminders-sync.password";
     internal const string SessionService = "com.paulsavvas.reminders-sync.session";
-    private static string Chunk(char slot, int index) => $"com.paulsavvas.reminders-sync.session.chunk.{slot}.{index:00}";
+    private string Chunk(char slot, int index) => $"com.paulsavvas.reminders-sync.session.chunk.{slot}.{index:00}{suffix}";
+    internal SecretStore ForRegion(ICloudRegion region)
+    {
+        var requestedSuffix = region == ICloudRegion.Worldwide ? "" : "." + region.Id;
+        return suffix == requestedSuffix ? this : new(vault, requestedSuffix);
+    }
     internal static List<string> Chunks(string value)
     {
         var result = new List<string>(); var start = 0;
@@ -80,25 +85,25 @@ internal sealed class SecretStore(ISecrets vault)
         var parts = value?.Split(':');
         return parts is { Length: 4 } && parts[0] == "chunks" && parts[1] == "v1" && parts[2] is "a" or "b" && int.TryParse(parts[3], out var count) && count is > 0 and <= 64 ? (parts[2][0], count) : null;
     }
-    public string? Password(string account) => vault.Read(PasswordService, account);
+    public string? Password(string account) => vault.Read(PasswordService + suffix, account);
     public bool HasPassword(string account) { try { return Password(account) is not null; } catch (Exception) { return false; } }
-    public void Password(string account, string value) => vault.Write(PasswordService, account, value);
+    public void Password(string account, string value) => vault.Write(PasswordService + suffix, account, value);
     public string? Session(string account)
     {
-        var value = vault.Read(SessionService, account); if (Manifest(value) is not { } manifest) return value;
+        var value = vault.Read(SessionService + suffix, account); if (Manifest(value) is not { } manifest) return value;
         return string.Concat(Enumerable.Range(0, manifest.Count).Select(i => vault.Read(Chunk(manifest.Slot, i), account) ?? throw new CoreException("ERROR", "Could not read the saved iCloud session").WithPresentation("ErrorSavedICloudSessionUnreadable")));
     }
     public void Session(string account, string value)
     {
         var chunks = Chunks(value); if (chunks.Count > 64) throw new CoreException("ERROR", "The iCloud session is unexpectedly large").WithPresentation("ErrorICloudSessionTooLarge");
-        var previous = Manifest(vault.Read(SessionService, account)); var slot = previous?.Slot == 'a' ? 'b' : 'a';
+        var previous = Manifest(vault.Read(SessionService + suffix, account)); var slot = previous?.Slot == 'a' ? 'b' : 'a';
         for (var i = 0; i < chunks.Count; i++) vault.Write(Chunk(slot, i), account, chunks[i]);
-        vault.Write(SessionService, account, $"chunks:v1:{slot}:{chunks.Count}");
+        vault.Write(SessionService + suffix, account, $"chunks:v1:{slot}:{chunks.Count}");
         if (previous is { } old) for (var i = 0; i < old.Count; i++) vault.Delete(Chunk(old.Slot, i), account);
     }
     public void Delete(string account)
     {
-        vault.Delete(PasswordService, account); vault.Delete(SessionService, account);
+        vault.Delete(PasswordService + suffix, account); vault.Delete(SessionService + suffix, account);
         foreach (var slot in new[] { 'a', 'b' }) for (var i = 0; i < 64; i++) vault.Delete(Chunk(slot, i), account);
     }
 }

@@ -274,6 +274,7 @@ try
 finally { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools(); Directory.Delete(shutdownRoot, true); }
 await AuthVerificationChecks.RunAsync(Check);
 await BrowserSessionTrustChecks.RunAsync(Check);
+await ICloudRegionChecks.RunAsync(Check);
 await SignOutChecks.RunAsync(Check);
 await CacheRecoveryChecks.RunAsync(Check);
 await UnsyncedRecoveryChecks.RunAsync(Check);

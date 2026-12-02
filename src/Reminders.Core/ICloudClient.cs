@@ -7,36 +7,39 @@ internal sealed partial class ICloudClient : IDisposable
     private readonly SecretStore secrets;
     private readonly Func<HttpMessageHandler>? handlerFactory;
     private AppleAuth auth;
+    private SecretStore RegionSecrets => secrets.ForRegion(Region);
     public string Account { get; private set; }
+    public ICloudRegion Region => auth.Region;
     internal event Action<string>? Diagnostic;
     public bool Connected { get; private set; }
     public bool PendingTwoFactor { get; private set; }
     public bool Restoring { get; set; }
     public bool RestoreRetryable { get; private set; }
     public string RestoreDetail { get; private set; } = "";
-    public ICloudClient(string account, SecretStore secrets, Func<HttpMessageHandler>? handlerFactory = null)
+    public ICloudClient(string account, SecretStore secrets, Func<HttpMessageHandler>? handlerFactory = null, ICloudRegion? region = null)
     {
         Account = account; this.secrets = secrets; this.handlerFactory = handlerFactory;
-        auth = new AppleAuth(J.Parse(secrets.Session(account)) as JsonObject, handlerFactory);
+        region ??= ICloudRegion.Worldwide;
+        auth = new AppleAuth(J.Parse(secrets.ForRegion(region).Session(account)) as JsonObject, handlerFactory, region);
         auth.Diagnostic += message => Diagnostic?.Invoke(message);
     }
-    public void SetAccount(string account)
+    public void SetAccount(string account, ICloudRegion region)
     {
-        if (account == Account) return;
-        auth.Dispose(); auth = new AppleAuth(null, handlerFactory); Account = account; Connected = false; PendingTwoFactor = false;
+        if (account == Account && Region == region) return;
+        auth.Dispose(); auth = new AppleAuth(null, handlerFactory, region); Account = account; Connected = false; PendingTwoFactor = false;
         auth.Diagnostic += message => Diagnostic?.Invoke(message);
     }
-    public JsonObject Status => new() { ["authenticated"] = Connected && !PendingTwoFactor, ["apple_id"] = Account, ["needs_2fa"] = PendingTwoFactor, ["trusted_session"] = auth.State.Flag("trusted_session"), ["restoring"] = Restoring, ["can_restore"] = secrets.HasPassword(Account), ["two_factor"] = auth.TwoFactorStatus };
+    public JsonObject Status => new() { ["authenticated"] = Connected && !PendingTwoFactor, ["apple_id"] = Account, ["icloud_region"] = Region.Id, ["needs_2fa"] = PendingTwoFactor, ["trusted_session"] = auth.State.Flag("trusted_session"), ["restoring"] = Restoring, ["can_restore"] = RegionSecrets.HasPassword(Account), ["two_factor"] = auth.TwoFactorStatus };
     public async Task<JsonNode> Connect(string? password, bool remember, bool acceptTerms, CancellationToken token)
     {
-        password ??= secrets.Password(Account) ?? throw new CoreException("AUTH_REQUIRED", "No saved iCloud credential is available").WithPresentation("ErrorMissingSavedICloudCredential");
+        password ??= RegionSecrets.Password(Account) ?? throw new CoreException("AUTH_REQUIRED", "No saved iCloud credential is available").WithPresentation("ErrorMissingSavedICloudCredential");
         try
         {
             await auth.SignIn(Account, password, acceptTerms, token); PendingTwoFactor = auth.RequiresTwoFactor; Connected = !PendingTwoFactor;
-            if (remember) secrets.Password(Account, password); Persist();
+            if (remember) RegionSecrets.Password(Account, password); Persist();
             if (PendingTwoFactor) throw new CoreException("2FA_REQUIRED", "Two-factor authentication required").WithPresentation("ErrorTwoFactorAuthenticationRequired"); return Status;
         }
-        catch (CoreException ex) when (ex.Code == "2FA_REQUIRED") { PendingTwoFactor = true; Connected = false; if (remember) secrets.Password(Account, password); Persist(); throw; }
+        catch (CoreException ex) when (ex.Code == "2FA_REQUIRED") { PendingTwoFactor = true; Connected = false; if (remember) RegionSecrets.Password(Account, password); Persist(); throw; }
     }
     public async Task<bool> Restore(CancellationToken token)
     {
@@ -49,7 +52,7 @@ internal sealed partial class ICloudClient : IDisposable
             else await Connect(null, true, false, token);
             RestoreRetryable = false; RestoreDetail = ""; return true;
         }
-        catch (CoreException ex) { RestoreRetryable = ex.Code == "NETWORK" && (auth.State.Text("session_token") is not null || auth.State.Flag("browser_cookie_session") && auth.State.Array("cookies").Count > 0 || secrets.Password(Account) is not null); RestoreDetail = ex.Detail; return false; }
+        catch (CoreException ex) { RestoreRetryable = ex.Code == "NETWORK" && (auth.State.Text("session_token") is not null || auth.State.Flag("browser_cookie_session") && auth.State.Array("cookies").Count > 0 || RegionSecrets.Password(Account) is not null); RestoreDetail = ex.Detail; return false; }
         finally { Restoring = false; }
     }
     public Task<JsonNode> RequestCode(bool sms, CancellationToken token) => auth.RequestCode(sms, token);
@@ -58,10 +61,11 @@ internal sealed partial class ICloudClient : IDisposable
         try { await auth.SubmitCode(code, token); PendingTwoFactor = false; Connected = true; return Status; }
         finally { Persist(); }
     }
-    public async Task<JsonNode> ImportBrowserSession(string? expectedAccount, JsonObject state, CancellationToken token, Action<string>? validateAccount = null)
+    public async Task<JsonNode> ImportBrowserSession(string? expectedAccount, JsonObject state, CancellationToken token,
+        Action<string>? validateAccount = null, ICloudRegion? region = null, Action<string, Action>? commitAccount = null)
     {
         if (!state.Flag("browser_cookie_session") || state.Array("cookies").Count == 0) state.Required("session_token", 16384);
-        var candidate = new AppleAuth((JsonObject)state.DeepClone(), handlerFactory);
+        var candidate = new AppleAuth((JsonObject)state.DeepClone(), handlerFactory, region ?? Region);
         candidate.Diagnostic += message => Diagnostic?.Invoke(message);
         try
         {
@@ -75,7 +79,9 @@ internal sealed partial class ICloudClient : IDisposable
             await CheckBrowserAccess(candidate, token);
             token.ThrowIfCancellationRequested();
             candidate.SaveCookies();
-            secrets.Session(account, candidate.State.ToJsonString());
+            void SaveSession() => secrets.ForRegion(candidate.Region).Session(account, candidate.State.ToJsonString());
+            if (commitAccount is null) SaveSession();
+            else commitAccount(account, SaveSession);
             auth.Dispose(); auth = candidate; Account = account; PendingTwoFactor = false; Connected = true;
             return Status;
         }
@@ -84,9 +90,9 @@ internal sealed partial class ICloudClient : IDisposable
     private static Task CheckBrowserAccess(AppleAuth session, CancellationToken token) =>
         session.State.Flag("browser_cookie_session") && !session.State.Flag("trusted_session")
             ? new CloudKit(session).CheckAccess(token) : Task.CompletedTask;
-    internal void Persist() { auth.SaveCookies(); secrets.Session(Account, auth.State.ToJsonString()); }
+    internal void Persist() { auth.SaveCookies(); RegionSecrets.Session(Account, auth.State.ToJsonString()); }
     public void Invalidate() { Connected = false; PendingTwoFactor = false; }
-    public void SignOut() { secrets.Delete(Account); Invalidate(); auth.Dispose(); auth = new AppleAuth(null, handlerFactory); auth.Diagnostic += message => Diagnostic?.Invoke(message); }
+    public void SignOut() { RegionSecrets.Delete(Account); Invalidate(); auth.Dispose(); auth = new AppleAuth(null, handlerFactory, Region); auth.Diagnostic += message => Diagnostic?.Invoke(message); }
     private CloudKit Cloud => Connected && !PendingTwoFactor ? new(auth) : throw new CoreException("AUTH_REQUIRED", "Not signed in to iCloud").WithPresentation("ErrorNotSignedInToICloud");
     public Task<string?> Cursor(CancellationToken token) => Cloud.Cursor(token);
     public Task<(JsonArray Records, string? Cursor)> Changes(string? cursor, CancellationToken token) => Cloud.Changes(cursor, ["Reminder", "List", "Hashtag", "RecurrenceRule"], token);

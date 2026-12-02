@@ -850,6 +850,9 @@ Quaisquer subtarefas também serão excluídas.</value>
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>Algumas subtarefas estão aguardando a sincronização de suas tarefas pai. Revise as alterações não sincronizadas nas configurações.</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>Sincronize as alterações pendentes e resolva os conflitos antes de mudar a região do iCloud.</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>Sincronize as alterações na fila com esta conta antes de trocar de conta.</value>
   </data>
@@ -1000,6 +1003,15 @@ Quaisquer subtarefas também serão excluídas.</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Lar</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>Região da conta do iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>Todos os outros países e regiões</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>China continental</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud conta</value>

@@ -850,6 +850,9 @@
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>Ορισμένες δευτερεύουσες εργασίες περιμένουν να συγχρονιστούν οι γονικές τους εργασίες. Ελέγξτε τις μη συγχρονισμένες αλλαγές στις Ρυθμίσεις.</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>Συγχρονίστε τις εκκρεμείς αλλαγές και επιλύστε τις διενέξεις πριν αλλάξετε περιοχή iCloud.</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>Συγχρονίστε τις αλλαγές στην ουρά με αυτόν τον λογαριασμό πριν από την εναλλαγή λογαριασμών.</value>
   </data>
@@ -1000,6 +1003,15 @@
   </data>
   <data name="Home" xml:space="preserve">
     <value>Σπίτι</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>Περιοχή λογαριασμού iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>Όλες οι άλλες χώρες και περιοχές</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>Ηπειρωτική Κίνα</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud λογαριασμός</value>

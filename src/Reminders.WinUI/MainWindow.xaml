@@ -242,6 +242,7 @@
           the panel enough to clip the fields below it too. -->
      <TextBlock x:Uid="GateStatus" x:Name="GateStatus" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Stretch" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
      <StackPanel x:Name="LoginFields" Spacing="12" Visibility="Collapsed">
+      <ComboBox x:Name="SignInRegionPicker" HorizontalAlignment="Stretch"/>
       <Button x:Uid="AppleDeviceSignIn" x:Name="AppleDeviceSignIn" HorizontalAlignment="Stretch" Click="BrowserSignIn_Click"/>
       <TextBlock x:Uid="ContinueOnAppleSSignInTextBlock" TextWrapping="Wrap" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
       <TextBlock x:Uid="OrEnterYourAccountForTextTextBlock" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
@@ -314,6 +315,7 @@
      </StackPanel>
      <ScrollViewer x:Name="SetupGuideScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top">
      <StackPanel Spacing="16">
+      <ComboBox x:Name="SetupRegionPicker" HorizontalAlignment="Stretch" Visibility="Collapsed"/>
       <InfoBar x:Name="SetupFailure" IsOpen="False" Severity="Warning" IsClosable="False"/>
       <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
        <Border Width="42" Height="42" CornerRadius="12" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Top">

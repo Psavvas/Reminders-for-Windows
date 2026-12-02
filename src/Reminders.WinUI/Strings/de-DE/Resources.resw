@@ -850,6 +850,9 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>Einige Unteraufgaben warten auf die Synchronisierung ihrer übergeordneten Aufgaben. Überprüfen Sie nicht synchronisierte Änderungen in den Einstellungen.</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>Synchronisieren Sie ausstehende Änderungen und lösen Sie Konflikte, bevor Sie die iCloud-Region wechseln.</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>Synchronisieren Sie Änderungen in der Warteschlange mit diesem Konto, bevor Sie das Konto wechseln.</value>
   </data>
@@ -1000,6 +1003,15 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Heim</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>Region des iCloud-Accounts</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>Alle anderen Länder und Regionen</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>Festlandchina</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud-Konto</value>

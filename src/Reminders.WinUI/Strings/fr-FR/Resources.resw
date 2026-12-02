@@ -849,6 +849,9 @@ Toutes les sous-tâches seront également supprimées.</value>
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>Certaines sous-tâches attendent la synchronisation de leurs tâches parentes. Examinez les modifications non synchronisées dans les paramètres.</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>Synchronisez les modifications en attente et résolvez les conflits avant de changer de région iCloud.</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>Synchronisez les modifications mises en file d’attente avec ce compte avant de changer de compte.</value>
   </data>
@@ -999,6 +1002,15 @@ Toutes les sous-tâches seront également supprimées.</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Maison</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>Région du compte iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>Tous les autres pays et régions</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>Chine continentale</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>Compte iCloud</value>

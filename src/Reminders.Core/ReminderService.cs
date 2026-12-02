@@ -27,7 +27,8 @@ public sealed partial class ReminderService : IAsyncDisposable
     internal ReminderService(string dataDirectory, ISecrets secrets, Func<HttpMessageHandler>? handlerFactory = null)
     {
         cache = new Cache(Path.Combine(dataDirectory, "cache.db"));
-        cloudClient = new ICloudClient((cache.Meta("apple_id") ?? "").Trim().ToLowerInvariant(), new SecretStore(secrets), handlerFactory);
+        cloudClient = new ICloudClient((cache.Meta("apple_id") ?? "").Trim().ToLowerInvariant(), new SecretStore(secrets), handlerFactory,
+            ICloudRegion.Find(cache.Meta("icloud_region")) ?? ICloudRegion.Worldwide);
         client.Diagnostic += message => Diagnostic?.Invoke(message);
         authSnapshot = client.Status; sync = new(cache, client, clientGate, Emit);
     }
@@ -140,6 +141,14 @@ public sealed partial class ReminderService : IAsyncDisposable
         var result = await Dispatch(method, p, linked.Token);
         return JsonSerializer.SerializeToElement(result);
     }
+
+    private ICloudRegion RequestedRegion(JsonObject parameters)
+    {
+        var id = parameters.Optional("icloud_region", 16);
+        if (id is null) return client.Region;
+        return ICloudRegion.Find(id) ?? throw CoreException.Bad("Choose a supported iCloud region.").WithPresentation("ErrorInvalidICloudSignInParameters");
+    }
+
     private async Task<JsonNode?> Dispatch(string method, JsonObject p, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
@@ -155,11 +164,9 @@ public sealed partial class ReminderService : IAsyncDisposable
                 var password = p.Optional("password", 4096);
                 var login = await WithClient(async () =>
                 {
-                    // Mixing another account's cached reminders with a new session
-                    // would upload edits to the wrong CloudKit container.
-                    if (client.Account.Length > 0 && client.Account != account && cache.Pending(1).Count > 0) throw CoreException.Bad("Sync queued changes or sign out and clear the cache before switching accounts.").WithPresentation("ErrorSwitchAccountNeedsSyncOrCacheClear");
-                    if (client.Account.Length > 0 && client.Account != account) cache.Purge();
-                    client.SetAccount(account); cache.SetMeta("apple_id", account);
+                    var region = RequestedRegion(p);
+                    cache.SaveAccount(account, region, "ErrorSwitchAccountNeedsSyncOrCacheClear");
+                    client.SetAccount(account, region);
                     return await client.Connect(password, cache.Settings.Flag("remember_password"), p.Flag("accept_terms"), token);
                 }, token);
                 cache.SetMeta("signed_out", null);
@@ -171,14 +178,11 @@ public sealed partial class ReminderService : IAsyncDisposable
                 var browserState = p["state"] as JsonObject ?? throw CoreException.Bad("Missing Apple session.").WithPresentation("ErrorMissingAppleSession");
                 var browserLogin = await WithClient(async () =>
                 {
-                    var switching = false;
-                    var authenticated = await client.ImportBrowserSession(browserAccount, browserState, token, account =>
-                    {
-                        switching = client.Account.Length > 0 && client.Account != account;
-                        if (switching && cache.Pending(1).Count > 0) throw CoreException.Bad("Sync queued changes with this account before switching accounts.").WithPresentation("ErrorSwitchAccountNeedsSync");
-                    });
-                    if (switching) cache.Purge();
-                    cache.SetMeta("apple_id", authenticated.Required("apple_id")); cache.SetMeta("signed_out", null); return authenticated;
+                    var region = RequestedRegion(p);
+                    const string switchError = "ErrorSwitchAccountNeedsSync";
+                    return await client.ImportBrowserSession(browserAccount, browserState, token,
+                        account => cache.CheckAccountSwitch(account, region, switchError), region,
+                        (account, saveSession) => cache.SaveAccount(account, region, switchError, saveSession));
                 }, token);
                 ResumeBackgroundWork();
                 QueueSync(cache.Lists.Count == 0); return browserLogin;

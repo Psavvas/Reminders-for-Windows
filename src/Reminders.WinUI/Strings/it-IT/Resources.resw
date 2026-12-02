@@ -850,6 +850,9 @@ Verranno eliminate anche eventuali attività secondarie.</value>
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>Alcune attività secondarie sono in attesa che le attività principali vengano sincronizzate. Controlla le modifiche non sincronizzate nelle Impostazioni.</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>Sincronizza le modifiche in sospeso e risolvi i conflitti prima di cambiare area geografica di iCloud.</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>Sincronizza le modifiche in coda con questo account prima di cambiare account.</value>
   </data>
@@ -1000,6 +1003,15 @@ Verranno eliminate anche eventuali attività secondarie.</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Casa</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>Area geografica dell’account iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>Tutti gli altri Paesi e aree geografiche</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>Cina continentale</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>conto iCloud</value>

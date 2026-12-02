@@ -850,6 +850,9 @@ Subtugas apa pun juga akan dihapus.</value>
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>Beberapa subtugas menunggu tugas induknya disinkronkan. Tinjau perubahan yang tidak disinkronkan di Pengaturan.</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>Sinkronkan perubahan yang tertunda dan selesaikan konflik sebelum mengganti wilayah iCloud.</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>Sinkronkan perubahan dalam antrean dengan akun ini sebelum berpindah akun.</value>
   </data>
@@ -1000,6 +1003,15 @@ Subtugas apa pun juga akan dihapus.</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Rumah</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>Wilayah akun iCloud</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>Semua negara dan wilayah lainnya</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>Tiongkok daratan</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud akun</value>

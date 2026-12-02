@@ -74,6 +74,14 @@ changes encryption protection for the whole iCloud account; the guide explains
 that choice and links to Apple's help. The app does not inspect or change these
 settings for you.
 
+For **iCloud account region**, choose **China mainland** for an account using iCloud
+operated by GCBD. That option uses `www.icloud.com.cn` and `setup.icloud.com.cn`.
+Choose **All other countries and regions** for the worldwide iCloud service at
+`www.icloud.com` and `setup.icloud.com`. Both use `idmsa.apple.com` for Apple
+authentication and the CloudKit server returned for the signed-in account.
+The app remembers the region with the signed-in account. Sync pending changes
+and resolve conflicts before switching regions. [Apple’s iCloud guidance for China mainland](https://support.apple.com/en-us/111754) · [China-region fork](https://github.com/0Gemini/Reminders-for-Windows-cn)
+
 Completion is remembered on this PC. Reopen the guide from the sign-in screen,
 an error's **Review iCloud setup** button, or **Settings → Sync & storage → iCloud setup and
 troubleshooting**. Error guidance preserves Apple's message and offers next

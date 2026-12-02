@@ -68,6 +68,7 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        InitializeICloudRegionChoices();
         if (Microsoft.Windows.Globalization.ApplicationLanguages.Languages.FirstOrDefault() is { } language)
         {
             Root.Language = language;
@@ -225,6 +226,8 @@ public sealed partial class MainWindow : Window
             SetGateState(L10n.Get("CheckingYourAccount"));
             var status = await _sync.CallAsync("auth_status", new { });
             if (_accountBusy) return;
+            if (status.Text("apple_id") is { Length: > 0 } && ICloudRegion.Find(status.Text("icloud_region")) is { } region)
+                SignInRegionPicker.SelectedIndex = region == ICloudRegion.MainlandChina ? 1 : 0;
             _settings = await _sync.CallAsync("settings", new { });
             if (_accountBusy) return;
             ApplyTheme(_settings.Text("theme", "system"));
@@ -521,7 +524,7 @@ public sealed partial class MainWindow : Window
             else
             {
                 if (!_sync.IsRunning) await _sync.StartAsync();
-                await _sync.CallAsync("login", new { apple_id = AppleIdBox.Text.Trim(), password = PasswordBox.Password });
+                await _sync.CallAsync("login", new { apple_id = AppleIdBox.Text.Trim(), password = PasswordBox.Password, icloud_region = SelectedICloudRegion.Id });
             }
             PasswordBox.Password = ""; _lastSignInFailure = null; await BootAsync();
             if (_sync.IsLocalDemo) ShowInfo(L10n.Get("LocalAccount"), L10n.Get("LocalAccountStartedDescription"), InfoBarSeverity.Informational);
@@ -536,7 +539,7 @@ public sealed partial class MainWindow : Window
         if (await dialog.ShowAsync() == ContentDialogResult.Primary)
         {
             SetGateState(L10n.Get("AcceptingTerms"));
-            try { await _sync.CallAsync("login", new { apple_id = AppleIdBox.Text.Trim(), password = PasswordBox.Password, accept_terms = true }); PasswordBox.Password = ""; _lastSignInFailure = null; await BootAsync(); }
+            try { await _sync.CallAsync("login", new { apple_id = AppleIdBox.Text.Trim(), password = PasswordBox.Password, accept_terms = true, icloud_region = SelectedICloudRegion.Id }); PasswordBox.Password = ""; _lastSignInFailure = null; await BootAsync(); }
             catch (SyncException error) when (error.Code == "2FA_REQUIRED") { await RequestCodeAsync(); }
             catch (Exception error) { ShowLogin(); ShowSignInError(error, SignInStage.Password); }
         }

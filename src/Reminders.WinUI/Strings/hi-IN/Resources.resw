@@ -850,6 +850,9 @@
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>कुछ उपकार्य अपने मूल कार्यों के समन्वयित होने की प्रतीक्षा कर रहे हैं। सेटिंग्स में अनसिंक किए गए परिवर्तनों की समीक्षा करें।</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>iCloud का क्षेत्र बदलने से पहले लंबित बदलाव सिंक करें और टकराव सुलझाएँ।</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>खाते बदलने से पहले इस खाते के साथ पंक्तिबद्ध परिवर्तनों को सिंक करें।</value>
   </data>
@@ -1000,6 +1003,15 @@
   </data>
   <data name="Home" xml:space="preserve">
     <value>घर</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>iCloud खाते का क्षेत्र</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>अन्य सभी देश और क्षेत्र</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>मुख्यभूमि चीन</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud खाता</value>

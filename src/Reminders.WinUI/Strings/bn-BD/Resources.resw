@@ -850,6 +850,9 @@
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>কিছু সাবটাস্ক তাদের মূল কাজগুলি সিঙ্ক করার জন্য অপেক্ষা করছে। সেটিংসে সিঙ্ক না হওয়া পরিবর্তনগুলি পর্যালোচনা করুন৷</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>iCloud অঞ্চল বদলানোর আগে বাকি পরিবর্তন সিঙ্ক করুন এবং বিরোধ মেটান।</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>অ্যাকাউন্ট স্যুইচ করার আগে এই অ্যাকাউন্টের সাথে সারিবদ্ধ পরিবর্তনগুলি সিঙ্ক করুন।</value>
   </data>
@@ -1000,6 +1003,15 @@
   </data>
   <data name="Home" xml:space="preserve">
     <value>বাড়ি</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>iCloud অ্যাকাউন্টের অঞ্চল</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>অন্য সব দেশ ও অঞ্চল</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>চীনের মূল ভূখণ্ড</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud অ্যাকাউন্ট</value>

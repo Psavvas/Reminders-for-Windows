@@ -850,6 +850,9 @@
   <data name="ErrorSubtaskUploadAwaitingParent" xml:space="preserve">
     <value>一些子任务正在等待其父任务同步。在“设置”中查看未同步的更改。</value>
   </data>
+  <data name="ErrorSwitchICloudRegion" xml:space="preserve">
+    <value>切换 iCloud 地区前，请先同步待处理的更改并解决冲突。</value>
+  </data>
   <data name="ErrorSwitchAccountNeedsSync" xml:space="preserve">
     <value>在切换帐户之前，将排队的更改与此帐户同步。</value>
   </data>
@@ -1000,6 +1003,15 @@
   </data>
   <data name="Home" xml:space="preserve">
     <value>家</value>
+  </data>
+  <data name="ICloudAccountRegion" xml:space="preserve">
+    <value>iCloud 账户地区</value>
+  </data>
+  <data name="ICloudRegionWorldwide" xml:space="preserve">
+    <value>其他国家或地区</value>
+  </data>
+  <data name="ICloudRegionMainlandChina" xml:space="preserve">
+    <value>中国大陆</value>
   </data>
   <data name="ICloudAccount" xml:space="preserve">
     <value>iCloud 帐户</value>
