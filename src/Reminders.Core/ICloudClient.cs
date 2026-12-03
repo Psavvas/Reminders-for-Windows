@@ -110,7 +110,7 @@ internal sealed partial class ICloudClient : IDisposable
     public async Task<JsonArray> RemindersFor(string list, CancellationToken token)
     {
         var filters = new JsonArray(); foreach (var (name, value) in new[] { ("List", CloudKit.Reference(list)), ("includeCompleted", CloudKit.Number(1)), ("LookupValidatingReference", CloudKit.Number(1)) }) filters.Add(new JsonObject { ["fieldName"] = name, ["comparator"] = "EQUALS", ["fieldValue"] = value });
-        var records = await Cloud.Query("reminderList", filters, token); return new JsonArray(records.OfType<JsonObject>().Where(r => r.Text("recordType") == "Reminder").Select(ToReminder).Where(r => r is not null).ToArray());
+        var records = await Cloud.Query("reminderList", filters, token); return new JsonArray(records.OfType<JsonObject>().Where(r => r.Text("recordType") == "Reminder").Select(r => ToReminder(r)).Where(r => r is not null).ToArray());
     }
     public async Task<Dictionary<string, JsonArray>> Tags(IEnumerable<string> ids, CancellationToken token)
     {
@@ -131,15 +131,26 @@ internal sealed partial class ICloudClient : IDisposable
         }
         return result;
     }
-    internal static JsonObject? ToReminder(JsonNode r)
+    private static DateTimeOffset? ReadTimestamp(JsonNode record, string field) =>
+        CloudKit.Field(record, field) is JsonValue value && value.TryGetValue<long>(out var milliseconds)
+            ? TimeUtil.FromCloudTimestamp(milliseconds) : null;
+
+    // Native all-day reminders can encode a calendar date as midnight UTC.
+    // Older Windows writes can instead carry an absolute local-midnight instant.
+    private static bool HasDateOnlyDue(JsonNode record, DateTimeOffset? due) =>
+        CloudKit.Int(record, "AllDay") != 0 && due?.TimeOfDay == TimeSpan.Zero;
+
+    internal static JsonObject? ToReminder(JsonNode r, TimeZoneInfo? localZone = null)
     {
         if (r.Text("recordName") is not { Length: > 0 } id) return null;
         var zone = CloudKit.Text(r, "TimeZone");
-        string? Timestamp(string name) => CloudKit.Field(r, name) is JsonValue v && v.TryGetValue<long>(out var ms) ? TimeUtil.Iso(DateTimeOffset.FromUnixTimeMilliseconds(ms)) : null;
+        var due = ReadTimestamp(r, "DueDate");
+        if (due is { } date && HasDateOnlyDue(r, date)) due = TimeUtil.Anchor(date.Date, localZone ?? TimeUtil.Zone());
+        string? Timestamp(string name) => ReadTimestamp(r, name) is { } value ? TimeUtil.Iso(value) : null;
         return new JsonObject
         {
             ["id"] = id, ["list_id"] = CloudKit.Field(r, "List").Text("recordName") ?? "", ["parent_id"] = CloudKit.Field(r, "ParentReminder").Text("recordName"), ["title"] = AppleDocument.Decode(CloudKit.Field(r, "TitleDocument")?.ToString()) ?? CloudKit.Text(r, "Title") ?? "", ["description"] = AppleDocument.Decode(CloudKit.Field(r, "NotesDocument")?.ToString()) ?? CloudKit.Text(r, "Description") ?? "",
-            ["due_date"] = CloudKit.Field(r, "DueDate") is JsonValue v && v.TryGetValue<long>(out var due) ? TimeUtil.Iso(TimeUtil.FromCloudTimestamp(due)) : null, ["time_zone"] = zone, ["recurrence_ids"] = CloudKit.Field(r, "RecurrenceRuleIDs")?.DeepClone() ?? new JsonArray(),
+            ["due_date"] = due is { } instant ? TimeUtil.Iso(instant) : null, ["time_zone"] = zone, ["recurrence_ids"] = CloudKit.Field(r, "RecurrenceRuleIDs")?.DeepClone() ?? new JsonArray(),
             ["priority"] = CloudKit.Int(r, "Priority"), ["completed"] = CloudKit.Int(r, "Completed") != 0, ["completed_date"] = Timestamp("CompletionDate"), ["flagged"] = CloudKit.Int(r, "Flagged") != 0, ["all_day"] = CloudKit.Int(r, "AllDay") != 0, ["deleted"] = CloudKit.Int(r, "Deleted") != 0, ["created"] = Timestamp("CreationDate"), ["modified"] = Timestamp("LastModifiedDate"), ["change_tag"] = r.Text("recordChangeTag"), ["tags"] = new JsonArray(), ["hashtag_ids"] = new JsonArray(), ["dirty"] = 0, ["notified"] = 0
         };
     }
@@ -162,7 +173,15 @@ internal sealed partial class ICloudClient : IDisposable
         }
         foreach (var (json, cloud) in new[] { ("priority", "Priority"), ("completed", "Completed"), ("flagged", "Flagged"), ("deleted", "Deleted"), ("all_day", "AllDay") }) if (patch.ContainsKey(json)) { fields[cloud] = CloudKit.Number(patch.Number(json, patch.Flag(json) ? 1 : 0)); tokens.Add(json == "all_day" ? "allDay" : json); }
         if (patch.ContainsKey("completed")) { fields["CompletionDate"] = CloudKit.Timestamp(patch.Flag("completed") ? DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() : null); tokens.Add("completionDate"); }
-        if (patch.ContainsKey("due_date")) { fields["DueDate"] = CloudKit.Timestamp(patch.Text("due_date") is { } due ? TimeUtil.ToCloudTimestamp(TimeUtil.Parse(due)) : null); tokens.Add("dueDate"); }
+        if (patch.ContainsKey("due_date"))
+        {
+            DateTimeOffset? due = patch.Text("due_date") is { } value ? TimeUtil.Parse(value) : null;
+            var staysAllDay = !patch.ContainsKey("all_day") || patch.Flag("all_day");
+            if (due is { } date && staysAllDay && HasDateOnlyDue(record, ReadTimestamp(record, "DueDate")))
+                due = TimeUtil.CloudDate(date.LocalDateTime);
+            fields["DueDate"] = CloudKit.Timestamp(due is { } instant ? TimeUtil.ToCloudTimestamp(instant) : null);
+            tokens.Add("dueDate");
+        }
         fields["LastModifiedDate"] = CloudKit.Timestamp(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); tokens.Add("lastModifiedDate"); fields["ResolutionTokenMap"] = CloudKit.ResolutionTokens(tokens, record);
         // The earlier tag writer invented a token that Apple's Reminders model
         // does not define. Preserve all other field conflict-resolution tokens.

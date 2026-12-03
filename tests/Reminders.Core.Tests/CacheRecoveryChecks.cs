@@ -71,7 +71,11 @@ internal static class CacheRecoveryChecks
                 if (path.EndsWith("/accountLogin")) return Reply(Account);
                 if (!path.EndsWith("/changes/zone")) { writes++; throw new InvalidOperationException("unexpected write or request"); }
                 var body = J.Parse(await request.Content!.ReadAsStringAsync(token));
-                if (Interlocked.Increment(ref downloads) == 1) { blocked.TrySetResult(); await Task.Delay(Timeout.Infinite, token); }
+                if (Interlocked.Increment(ref downloads) == 1)
+                {
+                    check(body.Array("zones")[0].Text("syncToken") is null, "upgrading the due-date conversion refreshes records with an existing sync cursor");
+                    blocked.TrySetResult(); await Task.Delay(Timeout.Infinite, token);
+                }
                 check(body.Array("zones")[0].Text("syncToken") is null, "reset starts a full download without the stale cursor");
                 return Reply(J.Node(new { zones = new[] { new { records = new[] { RemoteList, RemoteReminder }, syncToken = "fresh-cursor" } } }));
             })))

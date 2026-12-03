@@ -50,9 +50,13 @@ internal sealed partial class ICloudClient
         if (ids.Count != 1) throw CoreException.Bad("Complete reminders with multiple repeat rules on an Apple device to preserve their schedule.").WithPresentation("ErrorRepeatCompletionMultipleRules");
         var ruleId = ids[0]!.ToString(); if (!ruleId.StartsWith("RecurrenceRule/")) ruleId = "RecurrenceRule/" + ruleId;
         var rule = (await Cloud.Lookup(ruleId, token)).FirstOrDefault() ?? throw CoreException.Bad("iCloud did not return this reminder's repeat rule.").WithPresentation("ErrorRepeatRuleMissing");
-        var due = ToReminder(original)!.Text("due_date") ?? throw CoreException.Bad("Set a due date before completing this repeating reminder.").WithPresentation("ErrorRepeatCompletionNeedsDueDate");
+        var due = ReadTimestamp(original, "DueDate") ?? throw CoreException.Bad("Set a due date before completing this repeating reminder.").WithPresentation("ErrorRepeatCompletionNeedsDueDate");
+        var dateOnly = HasDateOnlyDue(original, due);
         var now = DateTimeOffset.UtcNow;
-        var next = Recurrence.Next(rule, due, CloudKit.Text(original, "TimeZone"), now, out var consumed);
+        // Compare date-only occurrences against the local calendar in the same
+        // encoding as the stored date and the repeat rule's end timestamp.
+        var cutoff = dateOnly ? TimeUtil.CloudDate(now.LocalDateTime) : now;
+        var next = Recurrence.Next(rule, TimeUtil.Iso(due), dateOnly ? "UTC" : CloudKit.Text(original, "TimeZone"), cutoff, out var consumed);
         if (next is null)
         {
             var last = UpdateFields(original, patch);
@@ -60,7 +64,8 @@ internal sealed partial class ICloudClient
             var final = original.DeepClone(); foreach (var pair in last) final["fields"]![pair.Key] = pair.Value?.DeepClone();
             return MergeResult(final, reply);
         }
-        var activePatch = (JsonObject)patch.DeepClone(); activePatch["completed"] = false; activePatch["due_date"] = next;
+        var activePatch = (JsonObject)patch.DeepClone(); activePatch["completed"] = false;
+        activePatch["due_date"] = dateOnly ? TimeUtil.Iso(TimeUtil.Anchor(TimeUtil.Parse(next).Date, TimeUtil.Zone())) : next;
         var active = UpdateFields(original, activePatch);
         if (CloudKit.Field(original, "StartDate") is JsonValue start && start.TryGetValue<long>(out var startMs))
         {
@@ -76,7 +81,11 @@ internal sealed partial class ICloudClient
         foreach (var name in new[] { "TitleDocument", "NotesDocument" })
             if (CloudKit.Field(original, name) is null && CloudKit.Field(original, name + "Asset") is not null)
                 throw CoreException.Bad("Complete this reminder with a large text document on an Apple device.").WithPresentation("ErrorRepeatCompletionLargeDocument");
-        var context = new JsonObject { ["fields"] = new JsonObject { ["TimeZone"] = original["fields"]?["TimeZone"]?.DeepClone() } };
+        var context = new JsonObject { ["fields"] = new JsonObject
+        {
+            ["AllDay"] = original["fields"]?["AllDay"]?.DeepClone(),
+            ["DueDate"] = original["fields"]?["DueDate"]?.DeepClone()
+        } };
         var past = UpdateFields(context, historyPatch);
         past["List"] = CloudKit.Reference(CloudKit.Field(original, "List").Text("recordName") ?? throw CoreException.Bad("Refresh this reminder before completing its repeat.").WithPresentation("ErrorRepeatCompletionRefreshRequired"));
         past["Deleted"] = CloudKit.Number(0);

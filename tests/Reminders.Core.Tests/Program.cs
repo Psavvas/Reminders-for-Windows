@@ -41,6 +41,22 @@ Equal(romeDue, TimeUtil.FromCloudTimestamp(TimeUtil.ToCloudTimestamp(romeDue)), 
 Equal(TimeUtil.Iso(romeDue), ICloudClient.ToReminder(romeRecord)!.Text("due_date"), "Rome winter due time reads as an absolute timestamp");
 var romeUpdate = ICloudClient.UpdateFields(romeRecord, new() { ["due_date"] = TimeUtil.Iso(romeDue) });
 Equal(romeDue.ToUnixTimeMilliseconds(), CloudKit.Field(new JsonObject { ["fields"] = romeUpdate }, "DueDate")!.GetValue<long>(), "Rome winter due time writes as an absolute timestamp");
+var midnightUtc = TimeUtil.Parse("2026-12-30T00:00:00Z");
+var nativeDate = J.Node(new { recordName = "Reminder/all-day", fields = new
+{
+    AllDay = CloudKit.Number(1), TimeZone = CloudKit.String("America/New_York"),
+    DueDate = CloudKit.Timestamp(midnightUtc.ToUnixTimeMilliseconds())
+} });
+Equal("2026-12-30T05:00:00.000000Z", ICloudClient.ToReminder(nativeDate, ny)!.Text("due_date"), "native all-day date stays December 30 west of UTC");
+Equal("2026-12-29T23:00:00.000000Z", ICloudClient.ToReminder(nativeDate, TimeUtil.Zone("Europe/Rome"))!.Text("due_date"), "native all-day date starts at local midnight east of UTC");
+var timedMidnight = nativeDate.DeepClone(); timedMidnight["fields"]!["AllDay"] = CloudKit.Number(0);
+Equal(TimeUtil.Iso(midnightUtc), ICloudClient.ToReminder(timedMidnight, ny)!.Text("due_date"), "timed midnight retains the original instant");
+var legacyDate = nativeDate.DeepClone(); legacyDate["fields"]!["DueDate"] = CloudKit.Timestamp(midnightUtc.AddHours(5).ToUnixTimeMilliseconds());
+Equal("2026-12-30T05:00:00.000000Z", ICloudClient.ToReminder(legacyDate, ny)!.Text("due_date"), "legacy all-day local-midnight instant is preserved");
+var rescheduled = ICloudClient.UpdateFields(nativeDate, new() { ["due_date"] = TimeUtil.Normalize(JsonValue.Create("2026-12-31"), true) });
+Equal(midnightUtc.AddDays(1).ToUnixTimeMilliseconds(), rescheduled["DueDate"].Number("value"), "rescheduling a native all-day reminder writes midnight UTC for the selected date");
+var timedEdit = ICloudClient.UpdateFields(nativeDate, new() { ["due_date"] = TimeUtil.Iso(romeDue), ["all_day"] = false });
+Equal(romeDue.ToUnixTimeMilliseconds(), timedEdit["DueDate"].Number("value"), "changing a native all-day reminder to timed preserves the specified instant");
 var vault = new MemorySecrets(); var secrets = new SecretStore(vault); var session = new string('a', 999) + "🛫" + new string('b', 2300);
 secrets.Session("test", session); Equal(session, secrets.Session("test"), "chunked session");
 Check(SecretStore.Chunks(session).All(c => c.Length <= 1000 && !char.IsHighSurrogate(c[^1])), "chunks preserve surrogate pairs");

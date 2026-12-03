@@ -29,6 +29,7 @@ internal static class TimeUtil
     public static string Tomorrow => Iso(Anchor(TimeZoneInfo.ConvertTime(DateTimeOffset.Now, Zone()).Date.AddDays(1), Zone()));
     public static DateTimeOffset FromCloudTimestamp(long ms) => DateTimeOffset.FromUnixTimeMilliseconds(ms);
     public static long ToCloudTimestamp(DateTimeOffset instant) => instant.ToUnixTimeMilliseconds();
+    public static DateTimeOffset CloudDate(DateTime date) => new(date.Year, date.Month, date.Day, 0, 0, 0, TimeSpan.Zero);
     public static string? Normalize(JsonNode? value, bool allDay)
     {
         if (value is null || value.ToString() == "") return null;
