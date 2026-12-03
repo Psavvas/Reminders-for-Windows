@@ -32,12 +32,11 @@ function Install([string[]]$extra) {
     }
 }
 
-try {
-    New-Item -ItemType Directory -Path $temp | Out-Null
-    Install @('/APPLANGUAGE=de-DE')
-    if ((Get-Content -LiteralPath $marker -Raw) -ne 'de-de') { throw 'Setup did not select German.' }
-    $slimSize = (Get-Item -LiteralPath $index).Length
-    if ($slimSize -ge $fullIndex.Length) { throw 'The German install did not reduce the index size.' }
+function Assert-InstalledLanguage([string]$tag) {
+    if ((Get-Content -LiteralPath $marker -Raw) -ne $tag) { throw "Setup did not select $tag." }
+    if ((Get-Item -LiteralPath $index).Length -ge $fullIndex.Length) {
+        throw "The $tag install did not reduce the index size."
+    }
     $result = @(& $makePri.FullName dump /if $index /of $dump /dt detailed /o 2>&1)
     if ($LASTEXITCODE -ne 0) { $result | Write-Host; throw 'Could not inspect the installed index.' }
     [xml]$resources = Get-Content -LiteralPath $dump -Raw
@@ -45,26 +44,37 @@ try {
     $appStrings = $map.SelectSingleNode("ResourceMapSubtree[@name='Resources']")
     $languages = @($appStrings.SelectNodes(".//Candidate/QualifierSet/Qualifier[@name='Language']") |
         ForEach-Object { $_.GetAttribute('value') } | Sort-Object -Unique)
-    if (($languages -join ',') -ne 'DE-DE,EN-US') {
-        throw "Expected German and English app strings. Found: $($languages -join ', ')."
+    $expected = @('en-us', $tag) | Sort-Object
+    if (($languages -join ',') -ne ($expected -join ',')) {
+        throw "Expected $($expected -join ', ') app strings. Found: $($languages -join ', ')."
     }
     foreach ($file in @('App.xbf', 'MainWindow.xbf')) {
         if (-not $map.SelectSingleNode("ResourceMapSubtree[@name='Files']/NamedResource[@name='$file']/Candidate")) {
             throw "The selected installer index is missing $file."
         }
     }
+}
+
+try {
+    New-Item -ItemType Directory -Path $temp | Out-Null
+    Install @('/APPLANGUAGE=de-DE')
+    Assert-InstalledLanguage 'de-de'
+    $slimSize = (Get-Item -LiteralPath $index).Length
 
     Install @()
     if ((Get-Content -LiteralPath $marker -Raw) -ne 'de-de' -or (Get-Item -LiteralPath $index).Length -ne $slimSize) {
         throw 'Silent upgrade did not retain the German installation.'
     }
 
+    Install @('/APPLANGUAGE=zh-CN')
+    Assert-InstalledLanguage 'zh-cn'
+
     Install @('/APPLANGUAGE=all')
     if ((Get-Content -LiteralPath $marker -Raw) -ne 'all' -or
         (Get-FileHash -LiteralPath $index).Hash -ne (Get-FileHash -LiteralPath $fullIndex.FullName).Hash) {
         throw 'All languages did not restore the full index.'
     }
-    Write-Host "German-only app resources save $($fullIndex.Length - $slimSize) bytes. Upgrade and full install checks passed."
+    Write-Host "German app resources save $($fullIndex.Length - $slimSize) bytes. Chinese, upgrade, and full install checks passed."
 }
 finally {
     $uninstaller = Join-Path $install 'unins000.exe'
