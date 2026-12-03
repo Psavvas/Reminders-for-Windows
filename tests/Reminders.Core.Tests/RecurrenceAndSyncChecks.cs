@@ -103,6 +103,18 @@ internal static class RecurrenceAndSyncChecks
             ["fields"] = new JsonObject { ["Frequency"] = CloudKit.Number(1), ["Interval"] = CloudKit.Number(1), ["Reminder"] = CloudKit.Reference("Reminder/apple-weekly") } };
         var appleAdvanced = await client.Update("Reminder/apple-weekly", J.Node(new { completed = true, completion_id = "Reminder/apple-weekly-history" }).AsObject(), "apple", default);
         check(Math.Abs((TimeUtil.Parse(appleAdvanced.Required("due_date")) - appleDue.AddDays(7)).TotalMilliseconds) < 1, "completing an Apple-created weekly reminder preserves its seven-day schedule");
+        var allDayDue = new DateTimeOffset(DateTime.SpecifyKind(DateTime.Today.AddDays(-1), DateTimeKind.Utc));
+        var allDayFields = records["Reminder/apple-weekly"]["fields"]!.AsObject();
+        allDayFields["AllDay"] = CloudKit.Number(1);
+        allDayFields["TimeZone"] = CloudKit.String("America/Los_Angeles");
+        allDayFields["DueDate"] = CloudKit.Timestamp(allDayDue.ToUnixTimeMilliseconds());
+        var nextDate = allDayDue.AddDays(7);
+        records["RecurrenceRule/apple-weekly"]["fields"]!["EndDate"] = CloudKit.Timestamp(nextDate.ToUnixTimeMilliseconds());
+        var allDayCompletion = J.Node(new { completed = true, completion_id = "Reminder/apple-weekly-all-day-history" }).AsObject();
+        var allDayAdvanced = await client.Update("Reminder/apple-weekly", allDayCompletion, appleAdvanced.Text("change_tag"), default);
+        check(TimeUtil.Parse(allDayAdvanced.Required("due_date")).LocalDateTime.Date == nextDate.Date, "the final all-day repeat stays on its calendar date");
+        check(CloudKit.Field(records["Reminder/apple-weekly"], "DueDate")!.GetValue<long>() == nextDate.ToUnixTimeMilliseconds(), "the next all-day occurrence keeps the midnight UTC format");
+        check(CloudKit.Field(records["Reminder/apple-weekly-all-day-history"], "DueDate")!.GetValue<long>() == allDayDue.ToUnixTimeMilliseconds(), "all-day history retains the original calendar date on the wire");
         check(CloudKit.Int(records["RecurrenceRule/apple-weekly"], "Frequency") == 1, "completion preserves Apple's original weekly rule value");
 
         var root = Path.Combine(Path.GetTempPath(), "reminders-feature-tests-" + Guid.NewGuid().ToString("N"));
