@@ -4,6 +4,8 @@ namespace Reminders.Core;
 
 internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim clientGate, Action<string, JsonNode> emit)
 {
+    // Rebuild cached due dates using the date-only CloudKit conversion.
+    private const string ReadProtocolVersion = "5";
     private readonly SemaphoreSlim serial = new(1, 1);
     private long requested, completed;
     private int fullRequested;
@@ -31,7 +33,7 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
                 {
                     Progress("SyncProgressUploading", "Uploading queued changes...");
                     var push = await Recover(() => Push(deadline.Token), deadline.Token);
-                    var needsFull = force || cache.Meta("sync_cursor") is null || cache.Meta("cloudkit_read_protocol") != "4";
+                    var needsFull = force || cache.Meta("sync_cursor") is null || cache.Meta("cloudkit_read_protocol") != ReadProtocolVersion;
                     var pull = await Recover(() => needsFull ? Full(deadline.Token) : Delta(deadline.Token), deadline.Token);
                     Interlocked.Exchange(ref completed, generation);
                     if (push.Number("failed") > 0)
@@ -81,7 +83,7 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
         var (records, cursor) = await WithClient(() => client.Changes(null, token), token);
         cache.ApplyRecords(records, full: true);
         if (cursor is not null) cache.SetMeta("sync_cursor", cursor);
-        cache.SetMeta("last_full_sync", TimeUtil.Now); cache.SetMeta("last_sync", TimeUtil.Now); cache.SetMeta("cloudkit_read_protocol", "4");
+        cache.SetMeta("last_full_sync", TimeUtil.Now); cache.SetMeta("last_sync", TimeUtil.Now); cache.SetMeta("cloudkit_read_protocol", ReadProtocolVersion);
         await WithClient(() => { client.Persist(); return Task.FromResult(true); }, token);
         var result = J.Node(new { mode = "full", records = records.Count }); emit("sync_downloaded", result.DeepClone()); return result;
     }

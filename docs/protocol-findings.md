@@ -6,9 +6,12 @@ details of private Apple interfaces, not a supported Apple service contract.
 ## Records and synchronization
 
 - Reminders use the private `com.apple.reminders` CloudKit container. Titles and
-  notes use Apple's document encoding; due dates and repeat end dates are absolute
-  CloudKit timestamps. The reminder's time zone preserves calendar-based repeat
-  behavior across daylight-saving changes.
+  notes use Apple's document encoding. Timed due dates and repeat end dates are
+  CloudKit timestamps. When an all-day due date arrives at midnight UTC, the UTC
+  date is the calendar date, which Windows displays and schedules at local
+  midnight. All-day due timestamps outside midnight UTC retain their original
+  instant for compatibility with older Windows writes. Timed repeats use the
+  reminder's time zone to preserve wall-clock time across daylight-saving changes.
 - Sync requests Reminder, List, Hashtag and RecurrenceRule records in one paginated
   zone-change stream. Batch application and cursor updates are transactional.
 - Mutations use current revision tags and preserve fields outside the requested

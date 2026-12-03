@@ -856,7 +856,7 @@ public sealed partial class MainWindow : Window
             AddSubtaskButton.IsEnabled = !reminder.Completed && !reminder.Deleted;
             DetailPriority.SelectedItem = DetailPriority.Items.OfType<ComboBoxItem>()
                 .FirstOrDefault(item => item.Tag is long value && value == reminder.Priority);
-            if (DateTimeOffset.TryParse(reminder.DueDate, out var due)) { DetailDate.Date = due; DetailTime.Time = due.LocalDateTime.TimeOfDay; } else DetailDate.Date = null;
+            if (DateTimeOffset.TryParse(reminder.DueDate, out var due)) { DetailDate.Date = due.ToLocalTime(); DetailTime.Time = due.LocalDateTime.TimeOfDay; } else DetailDate.Date = null;
             DetailAllDay.IsOn = reminder.AllDay; DetailTime.IsEnabled = !reminder.AllDay; DetailFlagged.IsOn = reminder.Flagged;
             var customRepeat = reminder.Recurrence?.Supported == false;
             DetailRepeatChoice.IsEnabled = !customRepeat;

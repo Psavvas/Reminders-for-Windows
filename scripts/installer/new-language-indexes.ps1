@@ -39,7 +39,9 @@ foreach ($entry in $manifestXml.Package.Resources.Resource) {
     $size = (Get-Item -LiteralPath $index).Length
     if ($size -ge $fullSize) { throw "The $tag resource index ($size bytes) did not shrink from the full index ($fullSize bytes)." }
     Write-Host "App resources for ${tag}: $size bytes ($($fullSize - $size) bytes saved)."
-    $label = [Globalization.CultureInfo]::GetCultureInfo($tag).NativeName.Replace("'", "''")
+    # Keep the Chinese option readable even without Windows' supplemental CJK fonts.
+    $label = if ($tag -eq 'zh-cn') { 'Simplified Chinese' } else { [Globalization.CultureInfo]::GetCultureInfo($tag).NativeName }
+    $label = $label.Replace("'", "''")
     $options.Add(("  AddAppLanguage('{0}', '{1}');" -f $tag, $label))
     $files.Add(('Source: "{0}"; DestDir: "{{app}}"; DestName: "Reminders.pri"; Flags: ignoreversion; Check: InstallLanguage(''{1}'')' -f $index, $tag))
 }
