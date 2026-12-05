@@ -2086,4 +2086,25 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="TourSyncDescription" xml:space="preserve"><value>Les modifications se synchronisent automatiquement en ligne. Ouvrez les paramètres pour ajuster l’apparence, les notifications et la synchronisation, ou rejouer cette visite.</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>Raccourci : Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>Les exemples de rappels restent sur ce PC et ne sont pas synchronisés avec iCloud. Ouvrez Paramètres pour laisser des exemples de données ou rejouer cette visite.</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Nouveautés</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>Plus de langues d’affichage</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>Rappels est désormais disponible en 13 langues. Le programme d’installation Windows permet d’installer une langue en plus de l’anglais, ou toutes les langues.</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>iCloud en Chine continentale</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>Si votre compte Apple utilise iCloud en Chine continentale, sélectionnez Chine continentale lors de la connexion.</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>Pour changer de région, déconnectez-vous dans les paramètres du compte et choisissez une région lors de votre prochaine connexion.</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>Paramètres du compte</value>
+  </data>
 </root>

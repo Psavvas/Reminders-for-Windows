@@ -2087,4 +2087,25 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="TourSyncDescription" xml:space="preserve"><value>Le modifiche vengono sincronizzate automaticamente mentre sei online. Apri Impostazioni per modificare l'aspetto, le notifiche e la sincronizzazione oppure riproduci questo tour.</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>Scorciatoia: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>I promemoria di esempio rimangono su questo PC e non vengono sincronizzati con iCloud. Apri Impostazioni per lasciare dati di esempio o riprodurre questo tour.</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Novità</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>Più lingue per l’interfaccia</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>Promemoria ora è disponibile in 13 lingue. Durante l’installazione su Windows puoi scegliere una lingua oltre all’inglese oppure tutte le lingue.</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>iCloud in Cina continentale</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>Se il tuo account Apple usa iCloud in Cina continentale, scegli Cina continentale quando accedi.</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>Per cambiare area geografica, disconnettiti dall’account nelle impostazioni e scegli l’area geografica al prossimo accesso.</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>Impostazioni account</value>
+  </data>
 </root>

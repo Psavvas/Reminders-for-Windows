@@ -34,6 +34,19 @@ internal static class OnboardingChecks
             "Derived onboarding decisions are not stored as preferences");
         check(JsonSerializer.Deserialize<UiPreferenceData>("{}")!.ShouldShowWelcome,
             "Older preferences without completed setup still enter the welcome");
+
+        const int whatsNewRevision = 1;
+        var newInstall = new UiPreferenceData();
+        check(!newInstall.ShouldOfferWhatsNew(whatsNewRevision), "Fresh profiles go straight to the welcome");
+        check(upgraded.ShouldOfferWhatsNew(whatsNewRevision), "An existing profile sees the first update highlights");
+        upgraded.LastSeenWhatsNewRevision = whatsNewRevision;
+        var acknowledged = RoundTrip(upgraded);
+        check(!acknowledged.ShouldOfferWhatsNew(whatsNewRevision), "Acknowledgement prevents the same highlights after restart");
+        check(!acknowledged.ShouldOfferWhatsNew(whatsNewRevision - 1), "Downgrading does not replay older highlights");
+        check(acknowledged.ShouldOfferWhatsNew(whatsNewRevision + 1), "The next highlight revision shows once");
+        newInstall.LastSeenWhatsNewRevision = whatsNewRevision;
+        newInstall.WelcomeCompleted = true;
+        check(!RoundTrip(newInstall).ShouldOfferWhatsNew(whatsNewRevision), "Completing welcome does not replay the installed revision");
     }
 
     private static UiPreferenceData RoundTrip(UiPreferenceData value) =>

@@ -2087,4 +2087,25 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="TourSyncDescription" xml:space="preserve"><value>Changes sync automatically while online. Open Settings to adjust appearance, notifications, and sync, or replay this tour.</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>Shortcut: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>Sample reminders stay on this PC and do not sync to iCloud. Open Settings to leave sample data or replay this tour.</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>What's new</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>More display languages</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>Reminders now supports 13 display languages. Windows Setup lets you install one language plus English, or all languages.</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>iCloud in China mainland</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>If your Apple Account uses iCloud in China mainland, choose China mainland when signing in.</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>To change regions, sign out in Account settings and select a region at your next sign-in.</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>Account settings</value>
+  </data>
 </root>

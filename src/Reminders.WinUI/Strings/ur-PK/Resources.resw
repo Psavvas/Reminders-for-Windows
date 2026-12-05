@@ -2087,4 +2087,25 @@
   <data name="TourSyncDescription" xml:space="preserve"><value>تبدیلیاں آن لائن ہونے پر خود بخود مطابقت پذیر ہوجاتی ہیں۔ ظاہری شکل، اطلاعات اور مطابقت پذیری کو ایڈجسٹ کرنے یا اس ٹور کو دوبارہ چلانے کے لیے ترتیبات کھولیں۔</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>شارٹ کٹ: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>نمونے کی یاد دہانیاں اس PC پر رہتی ہیں اور iCloud سے مطابقت پذیر نہیں ہوتی ہیں۔ نمونہ ڈیٹا چھوڑنے یا اس ٹور کو دوبارہ چلانے کے لیے ترتیبات کھولیں۔</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>نیا کیا ہے</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>ڈسپلے کی مزید زبانیں</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>یاد دہانیاں اب 13 زبانوں میں دستیاب ہیں۔ Windows سیٹ اپ میں انگریزی کے ساتھ ایک زبان یا تمام زبانیں انسٹال کی جا سکتی ہیں۔</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>مین لینڈ چین میں iCloud</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>اگر آپ کا Apple اکاؤنٹ مین لینڈ چین میں iCloud استعمال کرتا ہے تو سائن ان کرتے وقت مین لینڈ چین منتخب کریں۔</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>خطہ بدلنے کے لیے اکاؤنٹ کی ترتیبات میں سائن آؤٹ کریں اور اگلی بار سائن ان کرتے وقت خطہ منتخب کریں۔</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>اکاؤنٹ کی ترتیبات</value>
+  </data>
 </root>
