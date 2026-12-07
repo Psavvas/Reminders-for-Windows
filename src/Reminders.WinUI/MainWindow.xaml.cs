@@ -25,6 +25,8 @@ public sealed partial class MainWindow : Window
     private long _accountEpoch;
     private readonly Microsoft.UI.Xaml.Data.CollectionViewSource _sectionView = new() { IsSourceGrouped = true };
     private string _sectionSignature = "";
+    private string? _reminderListContext;
+    private EventHandler<object>? _restoreReminderScrollHandler;
     private bool _regrouping;
     private DateTime _reminderDate = DateTime.Today;
     private readonly DispatcherTimer _searchTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
@@ -417,10 +419,10 @@ public sealed partial class MainWindow : Window
         }).ToList();
         if (_view.Kind != NavKind.Smart || _view.Key is not ("today" or "upcoming"))
         {
-            var signature = ReminderHierarchy.FlatSignature(families);
-            if (!force && signature == _sectionSignature) return;
+            var flatSignature = ReminderHierarchy.FlatSignature(families);
+            if (!force && flatSignature == _sectionSignature) return;
             _regrouping = true;
-            try { var visible = families.SelectMany(Visible).ToList(); SetReminderListItemsSource(visible); ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id); _sectionSignature = signature; }
+            try { var visible = families.SelectMany(Visible).ToList(); SetReminderListItemsSource(visible); ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id); _sectionSignature = flatSignature; }
             finally { _regrouping = false; }
             return;
         }
@@ -440,15 +442,30 @@ public sealed partial class MainWindow : Window
     private void SetReminderListItemsSource(object itemsSource)
     {
         var scrollViewer = FindReminderScrollViewer();
-        var verticalOffset = scrollViewer?.VerticalOffset ?? 0;
+        var context = JsonSerializer.Serialize(new
+        {
+            _view.Kind,
+            _view.Key,
+            Search = string.IsNullOrWhiteSpace(SearchBox.Text) ? null : SearchBox.Text.Trim(),
+            _sort,
+            IncludeCompleted = ShowCompleted.IsOn,
+            Date = _reminderDate
+        });
+        var verticalOffset = context == _reminderListContext ? scrollViewer?.VerticalOffset ?? 0 : 0;
+        if (_restoreReminderScrollHandler is not null)
+            ReminderList.LayoutUpdated -= _restoreReminderScrollHandler;
         ReminderList.ItemsSource = itemsSource;
-        if (scrollViewer is null || verticalOffset <= 0) return;
-        EventHandler<object>? restoreScroll = null;
+        _reminderListContext = context;
+        if (scrollViewer is null) return;
+        EventHandler<object> restoreScroll = null!;
         restoreScroll = (_, _) =>
         {
             ReminderList.LayoutUpdated -= restoreScroll;
+            if (ReferenceEquals(_restoreReminderScrollHandler, restoreScroll))
+                _restoreReminderScrollHandler = null;
             scrollViewer.ChangeView(null, verticalOffset, null, true);
         };
+        _restoreReminderScrollHandler = restoreScroll;
         ReminderList.LayoutUpdated += restoreScroll;
     }
     private ScrollViewer? FindReminderScrollViewer()
