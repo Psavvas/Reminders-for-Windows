@@ -71,7 +71,7 @@ public sealed partial class MainWindow
         DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
         {
             if (!_firstTourPending || _uiPreferences.AppTourCompleted || _windowClosed || AppTourActive
-                || _dialogOpen || _verificationBusy || _accountBusy || _accountLoads > 0 || AuthGate.Visibility != Visibility.Collapsed
+                || _whatsNewPending || _dialogOpen || _verificationBusy || _accountBusy || _accountLoads > 0 || AuthGate.Visibility != Visibility.Collapsed
                 || SetupGuide.Visibility == Visibility.Visible || WelcomeScreen.Visibility == Visibility.Visible) return;
             _firstTourPending = false;
             ShowAppTour();

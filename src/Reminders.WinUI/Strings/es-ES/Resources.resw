@@ -2086,4 +2086,25 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="TourSyncDescription" xml:space="preserve"><value>Los cambios se sincronizan automáticamente mientras estás en línea. Abra Configuración para ajustar la apariencia, las notificaciones y la sincronización, o reproducir este recorrido.</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>Atajo: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>Los recordatorios de muestra permanecen en esta PC y no se sincronizan con iCloud. Abra Configuración para dejar datos de muestra o reproducir este recorrido.</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Novedades</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>Más idiomas de la interfaz</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>Recordatorios ahora admite 13 idiomas. El instalador de Windows te permite instalar un idioma junto con el inglés, o bien todos los idiomas.</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>iCloud en China continental</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>Si tu cuenta de Apple usa iCloud en China continental, elige China continental al iniciar sesión.</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>Para cambiar de región, cierra sesión en los ajustes de la cuenta y elige la región la próxima vez que inicies sesión.</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>Ajustes de la cuenta</value>
+  </data>
 </root>

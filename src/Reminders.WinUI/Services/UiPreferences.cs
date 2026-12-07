@@ -124,6 +124,7 @@ internal sealed class UiPreferenceData
     public bool ICloudSetupCompleted { get; set; }
     public bool WelcomeCompleted { get; set; }
     public bool AppTourCompleted { get; set; }
+    public int LastSeenWhatsNewRevision { get; set; }
 
     // Existing installations have already passed setup and should go straight
     // to their account. New installs see the welcome before the iCloud guide.
@@ -131,6 +132,9 @@ internal sealed class UiPreferenceData
     public bool ShouldShowWelcome => !WelcomeCompleted && !ICloudSetupCompleted;
 
     public bool ShouldOfferAppTour(bool authenticated) => authenticated && !AppTourCompleted;
+
+    public bool ShouldOfferWhatsNew(int currentRevision) => LastSeenWhatsNewRevision < currentRevision
+        && (LastSeenWhatsNewRevision > 0 || WelcomeCompleted || ICloudSetupCompleted);
 }
 
 internal sealed class ListAppearance

@@ -2087,4 +2087,25 @@
   <data name="TourSyncDescription" xml:space="preserve"><value>在线时自动更改同步。打开“设置”以调整外观、通知和同步，或重播此游览。</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>快捷方式：Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>示例提醒保留在此电脑上，不会同步到 iCloud。打开“设置”以留下示例数据或重播此游览。</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>新增功能</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>更多显示语言</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>提醒事项现已支持 13 种显示语言。Windows 安装程序可安装英语和另一种语言，也可安装所有语言。</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>中国大陆的 iCloud</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>如果你的 Apple 账户使用中国大陆的 iCloud，请在登录时选择中国大陆。</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>如需更改地区，请在账户设置中退出登录，然后在下次登录时选择地区。</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>账户设置</value>
+  </data>
 </root>
