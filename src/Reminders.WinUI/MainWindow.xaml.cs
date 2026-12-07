@@ -25,6 +25,8 @@ public sealed partial class MainWindow : Window
     private long _accountEpoch;
     private readonly Microsoft.UI.Xaml.Data.CollectionViewSource _sectionView = new() { IsSourceGrouped = true };
     private string _sectionSignature = "";
+    private string? _reminderListContext;
+    private EventHandler<object>? _restoreReminderScrollHandler;
     private bool _regrouping;
     private DateTime _reminderDate = DateTime.Today;
     private readonly DispatcherTimer _searchTimer = new() { Interval = TimeSpan.FromMilliseconds(250) };
@@ -421,10 +423,11 @@ public sealed partial class MainWindow : Window
         }).ToList();
         if (_view.Kind != NavKind.Smart || _view.Key is not ("today" or "upcoming"))
         {
+            var flatSignature = ReminderHierarchy.FlatSignature(families);
+            if (!force && flatSignature == _sectionSignature) return;
             _regrouping = true;
-            try { var visible = families.SelectMany(Visible).ToList(); ReminderList.ItemsSource = visible; ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id); }
+            try { var visible = families.SelectMany(Visible).ToList(); SetReminderListItemsSource(visible); ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id); _sectionSignature = flatSignature; }
             finally { _regrouping = false; }
-            _sectionSignature = "";
             return;
         }
         var groups = ReminderGrouping.Group(families, _view.Key, _sort, DateTimeOffset.Now);
@@ -434,11 +437,52 @@ public sealed partial class MainWindow : Window
         try
         {
             _sectionView.Source = groups.Select(group => new ReminderSection(L10n.Get($"ReminderSection{group.Section}"), group.Items.SelectMany(Visible))).ToList();
-            ReminderList.ItemsSource = _sectionView.View;
+            SetReminderListItemsSource(_sectionView.View);
             ReminderList.SelectedItem = _reminders.FirstOrDefault(row => row.Id == _selected?.Id);
             _sectionSignature = signature;
         }
         finally { _regrouping = false; }
+    }
+    private void SetReminderListItemsSource(object itemsSource)
+    {
+        var scrollViewer = FindReminderScrollViewer();
+        var context = JsonSerializer.Serialize(new
+        {
+            _view.Kind,
+            _view.Key,
+            Search = string.IsNullOrWhiteSpace(SearchBox.Text) ? null : SearchBox.Text.Trim(),
+            _sort,
+            IncludeCompleted = ShowCompleted.IsOn,
+            Date = _reminderDate
+        });
+        var verticalOffset = context == _reminderListContext ? scrollViewer?.VerticalOffset ?? 0 : 0;
+        if (_restoreReminderScrollHandler is not null)
+            ReminderList.LayoutUpdated -= _restoreReminderScrollHandler;
+        ReminderList.ItemsSource = itemsSource;
+        _reminderListContext = context;
+        if (scrollViewer is null) return;
+        EventHandler<object> restoreScroll = null!;
+        restoreScroll = (_, _) =>
+        {
+            ReminderList.LayoutUpdated -= restoreScroll;
+            if (ReferenceEquals(_restoreReminderScrollHandler, restoreScroll))
+                _restoreReminderScrollHandler = null;
+            scrollViewer.ChangeView(null, verticalOffset, null, true);
+        };
+        _restoreReminderScrollHandler = restoreScroll;
+        ReminderList.LayoutUpdated += restoreScroll;
+    }
+    private ScrollViewer? FindReminderScrollViewer()
+    {
+        var pending = new Stack<DependencyObject>();
+        pending.Push(ReminderList);
+        while (pending.TryPop(out var source))
+        {
+            if (source is ScrollViewer scrollViewer) return scrollViewer;
+            for (var child = 0; child < Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(source); child++)
+                pending.Push(Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(source, child));
+        }
+        return null;
     }
     private async Task RefreshStatusAsync()
     {
