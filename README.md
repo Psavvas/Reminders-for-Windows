@@ -41,6 +41,9 @@ Credential Manager entries retain their formats and names.
 See the [documentation index](docs/README.md) for user guides, developer notes,
 validation and protocol research.
 
+To help with the project, read [Contributing](CONTRIBUTING.md) and our
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Quick start: demo mode
 
 To test the installed app without an iCloud account, use the
