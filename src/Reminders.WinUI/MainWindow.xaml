@@ -67,7 +67,7 @@
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <Grid Margin="16,12,10,8">
       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-      <TextBlock x:Uid="AppleSidebarTitle" FontSize="18" FontWeight="Bold" Foreground="{ThemeResource AppleTextBrush}" VerticalAlignment="Center"/>
+      <TextBlock x:Uid="AppleSidebarTitle" FontSize="18" FontWeight="Bold" Foreground="{ThemeResource AppleTextBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
       <Button Grid.Column="1" Style="{StaticResource AppleToolbarButtonStyle}" Click="AppleSync_Click" x:Uid="AppleSidebarSync"><FontIcon Glyph="&#xE895;" FontSize="16"/></Button>
       <Button Grid.Column="2" Style="{StaticResource AppleToolbarButtonStyle}" Click="AppleSettings_Click" x:Uid="AppleSidebarSettings"><FontIcon Glyph="&#xE713;" FontSize="16"/></Button>
      </Grid>

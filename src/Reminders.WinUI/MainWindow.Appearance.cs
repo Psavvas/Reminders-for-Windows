@@ -247,10 +247,10 @@ public sealed partial class MainWindow
 
     private ListViewItem AppleNavigationRow(NavEntry entry)
     {
+        var hideCount = entry.Kind == NavKind.Smart && entry.Key == "completed";
         var grid = new Grid { MinHeight = 36, Padding = new Thickness(8, 0, 10, 0), ColumnSpacing = 9 };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
         grid.ColumnDefinitions.Add(new ColumnDefinition());
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
         var iconSize = entry.Kind == NavKind.Smart ? 24 : 22;
         var icon = new Border
@@ -265,19 +265,24 @@ public sealed partial class MainWindow
             Text = entry.Label, FontSize = 14, Foreground = AppleBrush("AppleTextBrush"),
             TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center
         };
-        var count = new TextBlock
-        {
-            Text = entry.Count > 0 ? entry.Count.ToString("N0") : "", FontSize = 12,
-            Foreground = AppleBrush("AppleSecondaryBrush"), VerticalAlignment = VerticalAlignment.Center
-        };
+        ToolTipService.SetToolTip(title, entry.Label);
         Grid.SetColumn(title, 1);
-        Grid.SetColumn(count, 2);
         grid.Children.Add(icon);
         grid.Children.Add(title);
-        grid.Children.Add(count);
+        if (!hideCount && entry.Count > 0)
+        {
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            var count = new TextBlock
+            {
+                Text = entry.Count.ToString("N0"), FontSize = 12,
+                Foreground = AppleBrush("AppleSecondaryBrush"), VerticalAlignment = VerticalAlignment.Center
+            };
+            Grid.SetColumn(count, 2);
+            grid.Children.Add(count);
+        }
         var row = new ListViewItem { Content = grid, Tag = entry, Style = (Style)Root.Resources["AppleRowStyle"] };
         var countLabel = L10n.Format(entry.Count == 1 ? "ReminderCountOne" : "ReminderCountMany", entry.Count);
-        AutomationProperties.SetName(row, L10n.Format("SidebarListAccessibleName", entry.Label, countLabel));
+        AutomationProperties.SetName(row, hideCount ? entry.Label : L10n.Format("SidebarListAccessibleName", entry.Label, countLabel));
         return row;
     }
 
