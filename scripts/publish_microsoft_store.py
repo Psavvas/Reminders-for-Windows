@@ -57,7 +57,7 @@ def json_request(method, url, label, *, token=None, payload=None):
         response = request(method, url, label, token=token, data=json.dumps(payload).encode(),
                            headers={"Content-Type": "application/json"})
     with response:
-        return json.load(response)
+        return None if method == "DELETE" else json.load(response)
 
 
 def version_parts(version, count):
@@ -253,7 +253,24 @@ def wait_for_ingestion(call, path, submission):
                        "Check its status in Partner Center or rerun the workflow.")
 
 
-def submit(call, identity, version, files, notes, check_only):
+def replace_older_submission(call, submission, pending_id, version):
+    if submission["status"] not in {"PendingCommit", "CommitStarted", "PreProcessing",
+                                     "PreProcessingFailed", "Certification", "CertificationFailed"}:
+        raise PublishError(f"Submission {pending_id} cannot be replaced in state {submission['status']}.")
+    active = [package for package in submission["applicationPackages"]
+              if package["fileStatus"] != "PendingDelete"]
+    names = [re.fullmatch(r"Reminders-for-Windows-([0-9]+(?:\.[0-9]+){3})-(x64|arm64)-[0-9]+\.msix",
+                          package["fileName"]) for package in active]
+    if (len(names) != 2 or not all(names)
+            or {match[2] for match in names} != set(ARCHITECTURES.values())
+            or any(version_parts(match[1], 4)[:3] >= version for match in names)):
+        raise PublishError(f"Submission {pending_id} is not an older two-architecture release from this publisher.")
+    report(f"Replacing older pending submission {pending_id} in state {submission['status']}.")
+    call("DELETE", f"/submissions/{pending_id}")
+    report(f"Cancelled older pending submission {pending_id} to submit the newer release.")
+
+
+def submit(call, identity, version, files, notes, check_only, replace_pending_id=""):
     app = call("GET", "")
     if (app["packageIdentityName"] != identity["Name"] or app["publisherName"] != identity["Publisher"]):
         raise PublishError("STORE_PRODUCT_ID does not match the packages' Partner Center identity.")
@@ -285,14 +302,20 @@ def submit(call, identity, version, files, notes, check_only):
     if pending_id:
         path = f"/submissions/{pending_id}"
         submission = call("GET", path)
+        if replace_pending_id and replace_pending_id != pending_id:
+            raise PublishError(f"Pending submission {pending_id} does not match the requested replacement ID.")
         if not files.keys() <= {package["fileName"] for package in submission["applicationPackages"]}:
-            raise PublishError(f"Partner Center already has submission {pending_id}. "
-                               "Resolve it before retrying this GitHub release.")
-        if submission["status"] != "PendingCommit":
+            if replace_pending_id != pending_id:
+                raise PublishError(f"Partner Center already has submission {pending_id}. "
+                                   "Resolve it before retrying this GitHub release.")
+            replace_older_submission(call, submission, pending_id, version)
+            pending_id = None
+        elif submission["status"] != "PendingCommit":
             wait_for_ingestion(call, path, pending_id)
             return
-        report(f"Resuming Partner Center submission {pending_id}.")
-    else:
+        else:
+            report(f"Resuming Partner Center submission {pending_id}.")
+    if not pending_id:
         submission = call("POST", "/submissions")
         pending_id = submission["id"]
         path = f"/submissions/{pending_id}"
@@ -335,7 +358,8 @@ def main():
             return json_request(method, f"{STORE}/v1.0/my/applications/{app_id}{path}",
                                 f"Partner Center {method} {path or 'app'}", token=store_token, payload=payload)
 
-        submit(call, identity, version, files, notes, os.environ.get("CHECK_ONLY") == "true")
+        submit(call, identity, version, files, notes, os.environ.get("CHECK_ONLY") == "true",
+               os.environ.get("REPLACE_PENDING_ID", ""))
 
 
 if __name__ == "__main__":

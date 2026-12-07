@@ -134,6 +134,68 @@ class SubmissionTests(unittest.TestCase):
         store.submit(self.call, IDENTITY, (1, 2, 0), FILES, "Improved sync", True)
         self.assertTrue(all(method == "GET" for method, _ in self.calls))
 
+    @patch.object(store, "upload_zip")
+    def test_explicit_replacement_submits_newer_packages_after_cancelling_older_pending(self, upload):
+        self.app["pendingApplicationSubmission"] = {"id": "2"}
+        fresh = dict(copy.deepcopy(self.draft), id="3")
+        self.draft["status"] = "PreProcessing"
+        self.draft["applicationPackages"] = [
+            {"fileName": f"Reminders-for-Windows-1.1.1.0-{arch}-50.msix", "fileStatus": "Uploaded"}
+            for arch in ("x64", "arm64")
+        ]
+
+        def call(method, path, payload=None):
+            self.calls.append((method, path))
+            return {
+                ("GET", ""): self.app,
+                ("GET", "/submissions/1"): self.published,
+                ("GET", "/submissions/2"): self.draft,
+                ("DELETE", "/submissions/2"): None,
+                ("POST", "/submissions"): fresh,
+                ("PUT", "/submissions/3"): payload,
+                ("POST", "/submissions/3/commit"): {},
+                ("GET", "/submissions/3/status"): {"status": "Certification"},
+            }[method, path]
+
+        store.submit(call, IDENTITY, (1, 2, 0), FILES, "Improved sync", False, "2")
+        self.assertEqual(self.calls[-6:], [
+            ("GET", "/submissions/2"), ("DELETE", "/submissions/2"),
+            ("POST", "/submissions"), ("PUT", "/submissions/3"),
+            ("POST", "/submissions/3/commit"), ("GET", "/submissions/3/status"),
+        ])
+        upload.assert_called_once_with(UPLOAD_URL, FILES)
+
+    def test_replacement_requires_the_exact_pending_id(self):
+        self.app["pendingApplicationSubmission"] = {"id": "2"}
+        with self.assertRaisesRegex(store.PublishError, "does not match"):
+            store.submit(self.call, IDENTITY, (1, 2, 0), FILES, "Improved sync", False, "99")
+        self.assertTrue(all(method == "GET" for method, _ in self.calls))
+
+    def test_replacement_refuses_unknown_packages_current_versions_and_publishing(self):
+        for names, status in (
+            (["unrelated-x64.msix", "unrelated-arm64.msix"], "PendingCommit"),
+            (list(FILES), "PendingCommit"),
+            ([f"Reminders-for-Windows-1.1.1.0-{arch}-50.msix" for arch in ("x64", "arm64")], "Publishing"),
+            (["Reminders-for-Windows-1.1.1.0-x64-50.msix"] * 2, "PendingCommit"),
+        ):
+            with self.subTest(names=names, status=status):
+                pending = {"status": status, "applicationPackages": [
+                    {"fileName": name, "fileStatus": "Uploaded"} for name in names
+                ]}
+                with self.assertRaises(store.PublishError):
+                    store.replace_older_submission(self.call, pending, "2", (1, 2, 0))
+        self.assertEqual(self.calls, [])
+
+    def test_check_only_never_cancels_a_pending_submission(self):
+        self.app["pendingApplicationSubmission"] = {"id": "2"}
+        store.submit(self.call, IDENTITY, (1, 2, 0), FILES, "Improved sync", True, "2")
+        self.assertTrue(all(method == "GET" for method, _ in self.calls))
+
+    @patch.object(store, "request", return_value=io.BytesIO())
+    def test_delete_accepts_an_empty_success_response(self, request):
+        self.assertIsNone(store.json_request("DELETE", "https://example.test/submission", "Cancel submission"))
+        request.assert_called_once()
+
     def test_partner_center_rejection_is_reported(self):
         def status_call(method, path):
             return {"status": "PreProcessingFailed"}

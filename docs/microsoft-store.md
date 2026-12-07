@@ -53,6 +53,15 @@ after creating a draft, check the logged submission ID in Partner Center and
 clear that incomplete draft before retrying. Partner Center also shows the
 certification report if Microsoft rejects a submission.
 
+To supersede an older pending upload created by this workflow, manually run the
+workflow on `main` for the newer published tag and enter the exact older
+submission ID in **replace-pending-id**. This cancels that pending submission
+before uploading the newer release. The script requires the ID to match, both
+active packages to use this publisher's release filenames, and both package
+versions to be older. It refuses to replace a submission already publishing;
+Microsoft can also reject cancellation in other processing states. Ordinary
+runs never cancel pending submissions, and **check-only** never writes to the Store.
+
 ## Package signing and identity
 
 Microsoft signs MSIX apps distributed through the Store. Users install the

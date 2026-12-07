@@ -13,6 +13,10 @@ on:
         description: Verify the release and Partner Center access without submitting
         type: boolean
         default: false
+      replace-pending-id:
+        description: Exact older pending submission ID to cancel before submitting this release (optional)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -49,6 +53,7 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
           RELEASE_ID: ${{ github.event.release.id }}
           CHECK_ONLY: ${{ inputs.check-only }}
+          REPLACE_PENDING_ID: ${{ inputs.replace-pending-id }}
           STORE_PRODUCT_ID: '9PH6GW0M6G86'
           STORE_TENANT_ID: ${{ secrets.STORE_TENANT_ID }}
           STORE_CLIENT_ID: ${{ secrets.STORE_CLIENT_ID }}
