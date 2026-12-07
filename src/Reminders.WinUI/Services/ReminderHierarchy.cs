@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Reminders.Windows.Services;
 
 public interface IHierarchicalReminder : IScheduledReminder
@@ -25,6 +27,10 @@ public sealed class ReminderFamily<T>(T root, IReadOnlyList<HierarchyRow<T>> row
 
 public static class ReminderHierarchy
 {
+    public static string FlatSignature<T>(IEnumerable<ReminderFamily<T>> families) where T : class, IHierarchicalReminder =>
+        "flat:" + JsonSerializer.Serialize(families.SelectMany(family =>
+            family.Rows.Select(row => new { row.Item.Id, row.Hidden, row.Depth })));
+
     public static IReadOnlyList<ReminderFamily<T>> Build<T>(IEnumerable<T> source, IReadOnlySet<string> collapsed) where T : class, IHierarchicalReminder
     {
         var items = source.DistinctBy(item => item.Id).ToArray();

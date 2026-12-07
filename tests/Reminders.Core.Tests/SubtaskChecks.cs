@@ -99,6 +99,10 @@ internal static class SubtaskChecks
         check(families[0].Rows.Select(row => row.Depth).SequenceEqual(new[] { 0, 1, 2 }), "nested depth is preserved");
         var collapsed = ReminderHierarchy.Build(input, new HashSet<string> { "parent" });
         check(collapsed.SelectMany(family => family.Rows).Count(row => !row.Hidden) == 3, "collapsing hides only descendants and keeps unrelated tasks");
+        var signature = ReminderHierarchy.FlatSignature(families);
+        check(signature.StartsWith("flat:", StringComparison.Ordinal)
+            && signature == ReminderHierarchy.FlatSignature(ReminderHierarchy.Build(input, new HashSet<string>())), "flat hierarchy signature is stable and namespaced");
+        check(signature != ReminderHierarchy.FlatSignature(collapsed), "flat hierarchy signature changes when visible rows change");
         check(families.SelectMany(family => family.Rows).Any(row => row.Item.Id == "orphan" && row.Depth == 0), "missing parents never hide their tasks");
         var cycle = ReminderHierarchy.Build(new[] { Item("a", "b"), Item("b", "a"), Item("self", "self") }, new HashSet<string>());
         check(cycle.SelectMany(family => family.Rows).Count() == 3, "malformed cycles render each task once without looping");

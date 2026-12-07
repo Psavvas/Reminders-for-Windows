@@ -2087,4 +2087,25 @@
   <data name="TourSyncDescription" xml:space="preserve"><value>تتم مزامنة التغييرات تلقائيًا أثناء الاتصال بالإنترنت. افتح الإعدادات لضبط المظهر والإشعارات والمزامنة أو إعادة تشغيل هذه الجولة.</value></data>
   <data name="TourSyncHint" xml:space="preserve"><value>الاختصار: Ctrl+,</value></data>
   <data name="TourSyncDemoDescription" xml:space="preserve"><value>تبقى نماذج التذكيرات على هذا الكمبيوتر ولا تتم مزامنتها مع iCloud. افتح الإعدادات لترك عينة من البيانات أو إعادة تشغيل هذه الجولة.</value></data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>ما الجديد</value>
+  </data>
+  <data name="WhatsNewLanguageTitle" xml:space="preserve">
+    <value>لغات عرض إضافية</value>
+  </data>
+  <data name="WhatsNewLanguages" xml:space="preserve">
+    <value>يدعم تطبيق التذكيرات الآن 13 لغة عرض. يتيح لك برنامج إعداد Windows تثبيت لغة واحدة إلى جانب الإنجليزية، أو تثبيت جميع اللغات.</value>
+  </data>
+  <data name="WhatsNewChinaTitle" xml:space="preserve">
+    <value>iCloud في بر الصين الرئيسي</value>
+  </data>
+  <data name="WhatsNewChina" xml:space="preserve">
+    <value>إذا كان حساب Apple الخاص بك يستخدم iCloud في بر الصين الرئيسي، فاختر بر الصين الرئيسي عند تسجيل الدخول.</value>
+  </data>
+  <data name="WhatsNewChangeRegion" xml:space="preserve">
+    <value>لتغيير المنطقة، سجّل الخروج من إعدادات الحساب واختر المنطقة عند تسجيل الدخول مجددًا.</value>
+  </data>
+  <data name="WhatsNewAccountSettings" xml:space="preserve">
+    <value>إعدادات الحساب</value>
+  </data>
 </root>

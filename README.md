@@ -133,6 +133,9 @@ then upgrades the existing installation and reopens. Reminder data, queued
 changes, preferences and sign-in credentials are kept. Save unfinished edits
 before restarting. Failed checks never prevent normal app use.
 
+After an update with new highlights, **What's new** opens once with a summary
+and the settings for those features.
+
 Install a build containing the updater once to enable it. Portable, development
 and MSIX builds offer a link to the release instead of running an installer.
 
