@@ -2090,22 +2090,16 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>ما الجديد</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>لغات عرض إضافية</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>شريط جانبي أوضح بنمط Apple</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>يدعم تطبيق التذكيرات الآن 13 لغة عرض. يتيح لك برنامج إعداد Windows تثبيت لغة واحدة إلى جانب الإنجليزية، أو تثبيت جميع اللغات.</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>لم يعد قسم المهام المكتملة يعرض عدد المهام. تتوفر مساحة أكبر لأسماء القوائم، ويمكن عرض الاسم بالكامل عند تمرير المؤشر.</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>iCloud في بر الصين الرئيسي</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>احتفظ بموضعك</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>إذا كان حساب Apple الخاص بك يستخدم iCloud في بر الصين الرئيسي، فاختر بر الصين الرئيسي عند تسجيل الدخول.</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>لتغيير المنطقة، سجّل الخروج من إعدادات الحساب واختر المنطقة عند تسجيل الدخول مجددًا.</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>إعدادات الحساب</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>لم تعد تحديثات الخلفية والمزامنة تعيد قائمة التذكيرات إلى الأعلى.</value>
   </data>
 </root>

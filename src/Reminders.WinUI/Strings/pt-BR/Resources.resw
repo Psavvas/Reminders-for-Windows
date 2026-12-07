@@ -2090,22 +2090,16 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Novidades</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>Mais idiomas de exibição</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>Barra lateral no estilo Apple mais limpa</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>Lembretes agora está disponível em 13 idiomas. O instalador do Windows permite instalar um idioma além do inglês, ou todos os idiomas.</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>Concluídos não mostra mais a contagem de tarefas. Os nomes das listas têm mais espaço e aparecem completos ao passar o cursor.</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>iCloud na China continental</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>Mantenha sua posição</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>Se sua Conta Apple usa o iCloud na China continental, selecione China continental ao iniciar sessão.</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>Para mudar de região, saia da conta nas configurações e selecione a região na próxima vez que entrar.</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>Configurações da conta</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>As atualizações em segundo plano e a sincronização não levam mais a lista de lembretes de volta ao início.</value>
   </data>
 </root>

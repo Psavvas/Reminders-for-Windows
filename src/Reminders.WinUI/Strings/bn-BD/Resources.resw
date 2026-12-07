@@ -2090,22 +2090,16 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>নতুন কী</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>আরও প্রদর্শন ভাষা</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>আরও পরিচ্ছন্ন Apple-স্টাইলের সাইডবার</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>অনুস্মারক এখন ১৩টি প্রদর্শন ভাষা সমর্থন করে। Windows সেটআপে ইংরেজির সঙ্গে একটি ভাষা অথবা সব ভাষা ইনস্টল করা যায়।</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>সম্পন্ন বিভাগে আর কাজের সংখ্যা দেখানো হয় না। তালিকার নামের জন্য আরও জায়গা আছে এবং টুলটিপে পুরো নাম দেখা যায়।</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>চীনের মূল ভূখণ্ডে iCloud</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>আপনার অবস্থান বজায় রাখুন</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>আপনার Apple অ্যাকাউন্ট চীনের মূল ভূখণ্ডের iCloud ব্যবহার করলে সাইন ইন করার সময় চীনের মূল ভূখণ্ড বেছে নিন।</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>অঞ্চল পরিবর্তন করতে অ্যাকাউন্ট সেটিংস থেকে সাইন আউট করুন এবং পরের বার সাইন ইন করার সময় অঞ্চল বেছে নিন।</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>অ্যাকাউন্ট সেটিংস</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>ব্যাকগ্রাউন্ড রিফ্রেশ ও সিঙ্কের কারণে রিমাইন্ডারের তালিকা আর একেবারে উপরে ফিরে যায় না।</value>
   </data>
 </root>

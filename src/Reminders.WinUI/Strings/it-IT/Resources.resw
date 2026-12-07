@@ -2090,22 +2090,16 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Novità</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>Più lingue per l’interfaccia</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>Una barra laterale in stile Apple più ordinata</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>Promemoria ora è disponibile in 13 lingue. Durante l’installazione su Windows puoi scegliere una lingua oltre all’inglese oppure tutte le lingue.</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>Completati non mostra più il numero di attività. I nomi degli elenchi hanno più spazio e appaiono per intero al passaggio del puntatore.</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>iCloud in Cina continentale</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>Mantieni la tua posizione</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>Se il tuo account Apple usa iCloud in Cina continentale, scegli Cina continentale quando accedi.</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>Per cambiare area geografica, disconnettiti dall’account nelle impostazioni e scegli l’area geografica al prossimo accesso.</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>Impostazioni account</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>Gli aggiornamenti in background e la sincronizzazione non riportano più l’elenco dei promemoria all’inizio.</value>
   </data>
 </root>

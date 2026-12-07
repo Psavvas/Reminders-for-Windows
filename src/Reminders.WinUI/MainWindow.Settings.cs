@@ -9,8 +9,6 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private const int AccountSettingsCategory = 2;
-
     private static Button SettingsAction(string label) => new()
     {
         Content = new TextBlock { Text = label, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center },

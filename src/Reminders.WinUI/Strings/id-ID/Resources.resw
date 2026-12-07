@@ -2090,22 +2090,16 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Yang baru</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>Lebih banyak bahasa tampilan</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>Bilah samping bergaya Apple yang lebih rapi</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>Pengingat kini tersedia dalam 13 bahasa. Penginstal Windows memungkinkan Anda memasang satu bahasa bersama bahasa Inggris atau semua bahasa.</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>Selesai tidak lagi menampilkan jumlah tugas. Nama daftar mendapat lebih banyak ruang, dengan nama lengkap ditampilkan saat penunjuk diarahkan ke sana.</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>iCloud di Tiongkok daratan</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>Pertahankan posisi Anda</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>Jika Akun Apple Anda menggunakan iCloud di Tiongkok daratan, pilih Tiongkok daratan saat masuk.</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>Untuk berganti wilayah, keluar melalui pengaturan akun lalu pilih wilayah saat masuk kembali.</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>Pengaturan akun</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>Penyegaran latar belakang dan sinkronisasi tidak lagi mengembalikan daftar pengingat ke bagian paling atas.</value>
   </data>
 </root>

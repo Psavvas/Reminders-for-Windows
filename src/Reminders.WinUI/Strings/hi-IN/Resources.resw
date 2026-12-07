@@ -2090,22 +2090,16 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>नया क्या है</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>इंटरफ़ेस की और भाषाएँ</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>अधिक साफ़-सुथरा Apple-शैली का साइडबार</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>रिमाइंडर अब 13 भाषाओं में उपलब्ध है। Windows सेटअप में अंग्रेज़ी के साथ एक भाषा या सभी भाषाएँ इंस्टॉल कर सकते हैं।</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>पूरे किए गए कार्यों की संख्या अब नहीं दिखती। सूची के नामों के लिए अधिक जगह है और टूलटिप में पूरे नाम दिखते हैं।</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>मुख्यभूमि चीन में iCloud</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>आपकी जगह बनी रहेगी</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>अगर आपका Apple खाता मुख्यभूमि चीन में iCloud का इस्तेमाल करता है, तो साइन इन करते समय मुख्यभूमि चीन चुनें।</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>क्षेत्र बदलने के लिए खाते की सेटिंग में साइन आउट करें और अगली बार साइन इन करते समय क्षेत्र चुनें।</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>खाते की सेटिंग</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>बैकग्राउंड रीफ़्रेश और सिंक से अब रिमाइंडर सूची वापस ऊपर नहीं जाती।</value>
   </data>
 </root>

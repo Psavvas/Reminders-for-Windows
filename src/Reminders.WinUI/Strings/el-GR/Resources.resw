@@ -2090,22 +2090,16 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Τι νέο υπάρχει</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>Περισσότερες γλώσσες εμφάνισης</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>Πιο λιτή πλαϊνή γραμμή σε στυλ Apple</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>Οι Υπενθυμίσεις υποστηρίζουν πλέον 13 γλώσσες εμφάνισης. Στην εγκατάσταση για Windows μπορείτε να εγκαταστήσετε μία γλώσσα μαζί με τα Αγγλικά ή όλες τις γλώσσες.</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>Η προβολή Ολοκληρωμένα δεν εμφανίζει πλέον τον αριθμό εργασιών. Τα ονόματα λιστών έχουν περισσότερο χώρο και εμφανίζονται ολόκληρα όταν περνάτε τον δείκτη από πάνω τους.</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>iCloud στην ηπειρωτική Κίνα</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>Κρατήστε τη θέση σας</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>Εάν ο λογαριασμός σας Apple χρησιμοποιεί το iCloud στην ηπειρωτική Κίνα, επιλέξτε «Ηπειρωτική Κίνα» κατά τη σύνδεση.</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>Για να αλλάξετε περιοχή, αποσυνδεθείτε από τις ρυθμίσεις λογαριασμού και επιλέξτε περιοχή την επόμενη φορά που θα συνδεθείτε.</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>Ρυθμίσεις λογαριασμού</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>Η ανανέωση στο παρασκήνιο και ο συγχρονισμός δεν επαναφέρουν πλέον τη λίστα υπενθυμίσεων στην κορυφή.</value>
   </data>
 </root>

@@ -2090,22 +2090,16 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>新增功能</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>更多显示语言</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>更简洁的 Apple 风格侧边栏</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>提醒事项现已支持 13 种显示语言。Windows 安装程序可安装英语和另一种语言，也可安装所有语言。</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>“已完成”不再显示任务数量。列表名称有更多显示空间，悬停时可查看完整名称。</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>中国大陆的 iCloud</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>保留浏览位置</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>如果你的 Apple 账户使用中国大陆的 iCloud，请在登录时选择中国大陆。</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>如需更改地区，请在账户设置中退出登录，然后在下次登录时选择地区。</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>账户设置</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>后台刷新和同步不再使提醒事项列表跳回顶部。</value>
   </data>
 </root>

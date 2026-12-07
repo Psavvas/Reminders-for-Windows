@@ -2090,22 +2090,16 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>What's new</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>More display languages</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>A cleaner Apple-style sidebar</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>Reminders now supports 13 display languages. Windows Setup lets you install one language plus English, or all languages.</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>Completed no longer shows a task count. List names have more space, with tooltips for full names.</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>iCloud in China mainland</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>Keep your place</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>If your Apple Account uses iCloud in China mainland, choose China mainland when signing in.</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>To change regions, sign out in Account settings and select a region at your next sign-in.</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>Account settings</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>Background refreshes and sync no longer jump your reminder list back to the top.</value>
   </data>
 </root>

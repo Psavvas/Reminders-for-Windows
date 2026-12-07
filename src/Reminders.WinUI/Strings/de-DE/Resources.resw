@@ -2090,22 +2090,16 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Was ist neu?</value>
   </data>
-  <data name="WhatsNewLanguageTitle" xml:space="preserve">
-    <value>Weitere Anzeigesprachen</value>
+  <data name="WhatsNewSidebarTitle" xml:space="preserve">
+    <value>Übersichtlichere Seitenleiste im Apple-Stil</value>
   </data>
-  <data name="WhatsNewLanguages" xml:space="preserve">
-    <value>Die App unterstützt jetzt 13 Anzeigesprachen. In Windows Setup können Sie eine Sprache zusätzlich zu Englisch oder alle Sprachen installieren.</value>
+  <data name="WhatsNewSidebar" xml:space="preserve">
+    <value>Erledigt zeigt keine Aufgabenanzahl mehr an. Listennamen haben mehr Platz und werden beim Darüberfahren vollständig angezeigt.</value>
   </data>
-  <data name="WhatsNewChinaTitle" xml:space="preserve">
-    <value>iCloud in Festlandchina</value>
+  <data name="WhatsNewScrollTitle" xml:space="preserve">
+    <value>Behalten Sie Ihre Position</value>
   </data>
-  <data name="WhatsNewChina" xml:space="preserve">
-    <value>Wenn Ihr Apple-Account iCloud in Festlandchina verwendet, wählen Sie bei der Anmeldung Festlandchina aus.</value>
-  </data>
-  <data name="WhatsNewChangeRegion" xml:space="preserve">
-    <value>Um die Region zu wechseln, melden Sie sich in den Accounteinstellungen ab und wählen Sie bei der nächsten Anmeldung die gewünschte Region aus.</value>
-  </data>
-  <data name="WhatsNewAccountSettings" xml:space="preserve">
-    <value>Accounteinstellungen</value>
+  <data name="WhatsNewScroll" xml:space="preserve">
+    <value>Aktualisierungen im Hintergrund und die Synchronisierung setzen die Erinnerungsliste nicht mehr an den Anfang zurück.</value>
   </data>
 </root>

@@ -6,7 +6,7 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private const int WhatsNewRevision = 1;
+    private const int WhatsNewRevision = 2;
     private bool _whatsNewPending;
 
     private void PrepareWhatsNew()
@@ -23,8 +23,6 @@ public sealed partial class MainWindow
         SaveUiPreferences();
     }
 
-    private bool CanChooseSignInRegion => LoginFields.Visibility == Visibility.Visible && !_accountBusy && !_verificationBusy;
-
     private async Task ShowWhatsNewAsync()
     {
         if (!_whatsNewPending) return;
@@ -32,39 +30,12 @@ public sealed partial class MainWindow
         if (_windowClosed || _dialogOpen || AppTourActive || _accountBusy || _verificationBusy || Root.XamlRoot is null) return;
 
         _dialogOpen = true;
-        var openAccount = false;
+        var openSettings = false;
         try
         {
-            var savedLanguage = UiPreferences.LoadLanguage();
-            var language = CreateAppLanguagePicker(savedLanguage);
-            language.Header = L10n.Get("AppLanguage");
-            var languageOptions = new StackPanel { Spacing = 8 };
-            languageOptions.Children.Add(SettingsDescription(L10n.Get("WhatsNewLanguages")));
-            languageOptions.Children.Add(language);
-            languageOptions.Children.Add(SettingsDescription(L10n.Get("AppLanguageRestartDescription")));
-
-            var canOpenAccount = _sync.IsRunning && !_sync.IsLocalDemo && AuthGate.Visibility == Visibility.Collapsed;
-            var regionOptions = new StackPanel { Spacing = 8 };
-            regionOptions.Children.Add(SettingsDescription(L10n.Get("WhatsNewChina")));
-            var originalRegion = SignInRegionPicker.SelectedIndex;
-            ComboBox? region = null;
-            if (CanChooseSignInRegion)
-            {
-                region = new ComboBox
-                {
-                    Style = (Style)Application.Current.Resources["SettingsChoiceStyle"],
-                    Header = L10n.Get("ICloudAccountRegion"),
-                    ItemsSource = SignInRegionPicker.ItemsSource,
-                    SelectedIndex = originalRegion
-                };
-                regionOptions.Children.Add(region);
-            }
-            else if (canOpenAccount)
-                regionOptions.Children.Add(SettingsDescription(L10n.Get("WhatsNewChangeRegion")));
-
             var content = new StackPanel { Spacing = 12 };
-            content.Children.Add(SettingsCard(L10n.Get("WhatsNewLanguageTitle"), languageOptions));
-            content.Children.Add(SettingsCard(L10n.Get("WhatsNewChinaTitle"), regionOptions));
+            content.Children.Add(SettingsCard(L10n.Get("WhatsNewSidebarTitle"), SettingsDescription(L10n.Get("WhatsNewSidebar"))));
+            content.Children.Add(SettingsCard(L10n.Get("WhatsNewScrollTitle"), SettingsDescription(L10n.Get("WhatsNewScroll"))));
             var dialog = new ContentDialog
             {
                 XamlRoot = Root.XamlRoot,
@@ -72,29 +43,14 @@ public sealed partial class MainWindow
                 FlowDirection = Root.FlowDirection,
                 Title = L10n.Get("WhatsNewTitle"),
                 Content = new ScrollViewer { Content = content, MaxHeight = 440 },
-                PrimaryButtonText = L10n.Get("SaveChanges"),
-                IsPrimaryButtonEnabled = false,
-                SecondaryButtonText = canOpenAccount ? L10n.Get("WhatsNewAccountSettings") : "",
+                PrimaryButtonText = AuthGate.Visibility == Visibility.Collapsed ? L10n.Get("Settings") : "",
                 CloseButtonText = L10n.Get("Done"),
                 DefaultButton = ContentDialogButton.Close
             };
-            void UpdateSave() => dialog.IsPrimaryButtonEnabled =
-                language.SelectedValue is string selectedLanguage && selectedLanguage != savedLanguage
-                || region is not null && region.SelectedIndex != originalRegion;
-            language.SelectionChanged += (_, _) => UpdateSave();
-            if (region is not null) region.SelectionChanged += (_, _) => UpdateSave();
-
             var result = await dialog.ShowAsync();
             if (_windowClosed) return;
             RememberWhatsNew();
-            if (result == ContentDialogResult.Primary)
-            {
-                if (language.SelectedValue is string selectedLanguage && selectedLanguage != savedLanguage)
-                    UiPreferences.SaveLanguage(selectedLanguage);
-                if (region is not null && CanChooseSignInRegion)
-                    SignInRegionPicker.SelectedIndex = region.SelectedIndex;
-            }
-            openAccount = result == ContentDialogResult.Secondary;
+            openSettings = result == ContentDialogResult.Primary;
         }
         catch (Exception error)
         {
@@ -111,6 +67,6 @@ public sealed partial class MainWindow
         }
         finally { _dialogOpen = false; }
 
-        if (openAccount) await ShowSettingsAsync(AccountSettingsCategory);
+        if (openSettings) await ShowSettingsAsync();
     }
 }
