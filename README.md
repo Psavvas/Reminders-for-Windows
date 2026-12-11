@@ -23,16 +23,6 @@ Read the [Privacy Policy](PRIVACY.md) for account data, iCloud syncing, local
 storage, notifications, update checks, and removal instructions. The same policy
 is available offline from the sign-in screen and **Settings → About → Privacy policy**.
 
-## App previews
-
-![The Today list and reminder details in the Apple-style interface on Windows](docs/images/reminders.png)
-
-| Welcome | iCloud setup |
-| --- | --- |
-| [![Welcome screen with a sample reminders option](docs/images/welcome.png)](docs/images/welcome.png) | [![First step of the interactive iCloud setup guide](docs/images/setup.png)](docs/images/setup.png) |
-| **iCloud sign-in** | **Settings** |
-| [![The iCloud sign-in card centered in the app window](docs/images/sign-in.png)](docs/images/sign-in.png) | [![General settings for the Windows app](docs/images/settings.png)](docs/images/settings.png) |
-
 ## Develop in Visual Studio
 
 Open **Reminders.Windows.sln** in Visual Studio 2022 or newer with .NET desktop
