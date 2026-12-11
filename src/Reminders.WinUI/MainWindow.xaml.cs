@@ -55,6 +55,7 @@ public sealed partial class MainWindow : Window
     private string? _detailBaseline;
     private bool _demo;
     private DateTimeOffset _lastSyncRequest = DateTimeOffset.MinValue;
+    private string _idleSyncStatus = L10n.Get("SidebarReadyToSync");
     private (string Message, double? Fraction)? _syncProgress;
     private Action? _settingsSyncProgressChanged;
     private Action<JsonElement>? _settingsSyncStatusChanged;
@@ -76,6 +77,8 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         InitializeICloudRegionChoices();
+        AutomationProperties.SetName(WindowsSyncItem, L10n.Get("SyncNow"));
+        UpdateSidebarSync();
         AutomationProperties.SetName(SignInBack, L10n.Get("Back"));
         ToolTipService.SetToolTip(SignInBack, L10n.Get("Back"));
         GateError.RegisterPropertyChangedCallback(InfoBar.IsOpenProperty, (_, _) =>
@@ -561,9 +564,9 @@ public sealed partial class MainWindow : Window
             var lastSync = DateTimeOffset.TryParse(status.Text("last_sync"), out var synced)
                 ? L10n.Format("SidebarLastSynced", synced.LocalDateTime) : L10n.Get("SidebarNeverSynced");
             var pendingCount = status.Number("pending_pushes");
-            AppleSyncStatus.Text = _sync.IsLocalDemo ? L10n.Get("SidebarLocalAccount")
-                : status.Flag("running") ? L10n.Get("Syncing")
+            _idleSyncStatus = _sync.IsLocalDemo ? L10n.Get("SidebarLocalAccount")
                 : pendingCount > 0 ? L10n.Format("SidebarPendingSync", lastSync, pendingCount) : lastSync;
+            UpdateSidebarSync();
         }
         catch { }
     }
@@ -776,6 +779,8 @@ public sealed partial class MainWindow : Window
     {
         _accountEpoch++; _navigationLoads.Invalidate(); _reminderLoads.Invalidate();
         _demo = true; AuthGate.Visibility = Visibility.Collapsed;
+        _idleSyncStatus = L10n.Get("SidebarSampleData");
+        FinishSyncProgress();
         _settings = JsonDocument.Parse("""{"theme":"system","sync_minutes":1,"notifications_enabled":true}""").RootElement.Clone(); ApplyTheme("system");
         _lists = DemoData.CreateLists();
         _tags = ["errands"];
@@ -1185,8 +1190,6 @@ public sealed partial class MainWindow : Window
     }
     private void ShowInfo(string title, string message, InfoBarSeverity severity)
     {
-        AppSyncProgress.Visibility = Visibility.Collapsed;
-        AppSyncBar.IsIndeterminate = false;
         AppInfoBar.ActionButton = null;
         AppInfoBar.Title = title;
         AppInfoBar.Message = message;
@@ -1197,24 +1200,33 @@ public sealed partial class MainWindow : Window
     private void ShowSyncProgress(string message, double? fraction = null)
     {
         _syncProgress = (message, fraction);
-        var showBanner = AppSyncProgress.Visibility == Visibility.Collapsed;
-        AppInfoBar.ActionButton = null;
-        AppInfoBar.Title = L10n.Get("Syncing");
-        AppInfoBar.Message = message;
-        AppInfoBar.Severity = InfoBarSeverity.Informational;
-        UpdateSyncMeter(AppSyncBar, AppSyncPercent, _syncProgress);
-        AppSyncProgress.Visibility = Visibility.Visible;
-        if (showBanner) AppInfoBar.IsOpen = true;
+        UpdateSidebarSync();
         _settingsSyncProgressChanged?.Invoke();
     }
 
     private void FinishSyncProgress()
     {
         _syncProgress = null;
-        if (AppSyncProgress.Visibility == Visibility.Visible) AppInfoBar.IsOpen = false;
-        AppSyncProgress.Visibility = Visibility.Collapsed;
-        AppSyncBar.IsIndeterminate = false;
+        UpdateSidebarSync();
         _settingsSyncProgressChanged?.Invoke();
+    }
+
+    private void UpdateSidebarSync()
+    {
+        // A status refresh can arrive between progress events. Keep the latest
+        // timestamp for when the sync ends without interrupting its meter.
+        var active = _syncProgress.HasValue;
+        var status = active ? L10n.Get("Syncing") : _idleSyncStatus;
+        WindowsSyncStatus.Text = AppleSyncStatus.Text = status;
+        Grid.SetColumnSpan(WindowsSyncStatus, active ? 1 : 3);
+        WindowsSyncBar.Visibility = AppleSyncBar.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+        UpdateSyncMeter(WindowsSyncBar, WindowsSyncPercent, _syncProgress);
+        UpdateSyncMeter(AppleSyncBar, AppleSyncPercent, _syncProgress);
+
+        var detail = _syncProgress is { } progress ? $"{progress.Message} {WindowsSyncPercent.Text}".TrimEnd() : status;
+        AutomationProperties.SetItemStatus(WindowsSyncItem, detail);
+        ToolTipService.SetToolTip(WindowsSyncItem, $"{L10n.Get("SyncNow")}\n{detail}");
+        ToolTipService.SetToolTip(AppleSyncStatus, detail);
     }
 
     private static void UpdateSyncMeter(ProgressBar bar, TextBlock percent, (string Message, double? Fraction)? progress)
@@ -1264,10 +1276,12 @@ public sealed partial class MainWindow : Window
                 var recovery = new Button { Content = L10n.Get("ReviewSyncSettings") };
                 recovery.Click += async (_, _) => await ShowSettingsAsync(1);
                 AppInfoBar.ActionButton = recovery;
+                await RefreshStatusAsync();
                 break;
             case "sync_error":
                 FinishSyncProgress();
                 ShowInfo(L10n.Get("SyncFailed"), L10n.EventMessage(e.Data, L10n.Get("TryAgainShortly")), InfoBarSeverity.Error);
+                await RefreshStatusAsync();
                 break;
             case "push_failed": ShowInfo(L10n.Get("UploadFailed"), L10n.EventMessage(e.Data.Property("error"), L10n.Get("UploadRetryDescription")), InfoBarSeverity.Error); break;
             case "conflict": ShowInfo(L10n.Get("SyncConflict"), L10n.Get("SyncConflictDescription"), InfoBarSeverity.Warning); await RefreshStatusAsync(); break;

@@ -73,7 +73,19 @@
    </NavigationView.MenuItems>
    <NavigationView.FooterMenuItems>
     <NavigationViewItem x:Uid="ConflictItem" x:Name="ConflictItem" SelectsOnInvoked="False" Tag="conflicts" Visibility="Collapsed"><NavigationViewItem.Icon><FontIcon Glyph="&#xE814;"/></NavigationViewItem.Icon></NavigationViewItem>
-    <NavigationViewItem x:Uid="SyncNowNavigationViewItem" SelectsOnInvoked="False" Tag="sync"><NavigationViewItem.Icon><FontIcon Glyph="&#xE895;"/></NavigationViewItem.Icon></NavigationViewItem>
+    <NavigationViewItem x:Name="WindowsSyncItem" SelectsOnInvoked="False" Tag="sync" HorizontalContentAlignment="Stretch">
+     <NavigationViewItem.Icon><FontIcon Glyph="&#xE895;"/></NavigationViewItem.Icon>
+     <StackPanel Spacing="2" Margin="0,5">
+      <ContentPresenter x:Uid="SyncNowNavigationViewItem"/>
+      <Grid ColumnSpacing="8">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBlock x:Name="WindowsSyncStatus" Grid.ColumnSpan="3" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                  TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       <ProgressBar x:Name="WindowsSyncBar" Grid.Column="1" VerticalAlignment="Center" Visibility="Collapsed" IsTabStop="False"/>
+       <TextBlock x:Name="WindowsSyncPercent" Grid.Column="2" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
+      </Grid>
+     </StackPanel>
+    </NavigationViewItem>
    </NavigationView.FooterMenuItems>
    <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition x:Name="AppleSidebarColumn" Width="0"/><ColumnDefinition/></Grid.ColumnDefinitions>
@@ -102,7 +114,13 @@
      </ScrollViewer>
      <StackPanel Grid.Row="2" BorderBrush="{ThemeResource AppleDividerBrush}" BorderThickness="0,1,0,0" Padding="18,12" Spacing="4">
       <Button x:Name="AppleConflicts" x:Uid="AppleConflicts" Visibility="Collapsed" Click="AppleConflicts_Click"/>
-      <TextBlock x:Name="AppleSyncStatus" x:Uid="AppleSyncStatus" Foreground="{ThemeResource AppleSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+      <Grid ColumnSpacing="8">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBlock x:Name="AppleSyncStatus" x:Uid="AppleSyncStatus" Foreground="{ThemeResource AppleSecondaryBrush}"
+                  FontSize="12" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+       <TextBlock x:Name="AppleSyncPercent" Grid.Column="1" FontSize="12" Foreground="{ThemeResource AppleSecondaryBrush}" Visibility="Collapsed"/>
+      </Grid>
+      <ProgressBar x:Name="AppleSyncBar" Visibility="Collapsed" IsTabStop="False"/>
      </StackPanel>
     </Grid>
     <Grid x:Name="ReminderLayout" Grid.Column="1" SizeChanged="ReminderLayout_SizeChanged" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
@@ -153,9 +171,9 @@
         </DataTemplate>
        </ListView.ItemTemplate>
       </ListView>
-      <ScrollViewer x:Name="EmptyState" Grid.Row="2" Visibility="Collapsed" HorizontalScrollBarVisibility="Disabled"
-                    VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
-       <StackPanel Spacing="8" Margin="20" MaxWidth="320">
+      <ScrollViewer x:Name="EmptyState" Grid.Row="2" Visibility="Collapsed" VerticalAlignment="Center"
+                    VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+       <StackPanel Spacing="8" Margin="20" MaxWidth="320" HorizontalAlignment="Center">
         <Border Width="60" Height="60" CornerRadius="18" Margin="0,0,0,6" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
          <FontIcon x:Name="EmptyStateIcon" FontSize="28" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" AutomationProperties.AccessibilityView="Raw"/>
         </Border>
@@ -247,14 +265,7 @@
      </Border>
      <Border x:Name="AppBannerSurface" Visibility="Collapsed" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" Translation="0,0,16">
       <Border.Shadow><ThemeShadow/></Border.Shadow>
-      <StackPanel>
-       <InfoBar x:Name="AppInfoBar" IsOpen="False" Visibility="Collapsed" IsClosable="True" CornerRadius="0" BorderThickness="0"/>
-       <Grid x:Name="AppSyncProgress" Visibility="Collapsed" Margin="24,0,24,12" ColumnSpacing="12">
-        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-        <ProgressBar x:Name="AppSyncBar" VerticalAlignment="Center" IsTabStop="False"/>
-        <TextBlock x:Name="AppSyncPercent" Grid.Column="1" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-       </Grid>
-      </StackPanel>
+      <InfoBar x:Name="AppInfoBar" IsOpen="False" Visibility="Collapsed" IsClosable="True" CornerRadius="0" BorderThickness="0"/>
      </Border>
     </StackPanel>
    </Grid>

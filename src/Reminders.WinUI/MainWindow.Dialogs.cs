@@ -37,8 +37,7 @@ public sealed partial class MainWindow
             else if (args.InvokedItemContainer?.Tag?.ToString() == "sync")
             {
                 RestoreNavigationSelection();
-                if (_demo) ShowInfo(L10n.Get("DemoMode"), L10n.Get("DemoSyncUnavailable"), InfoBarSeverity.Informational);
-                else await RequestAutoSyncAsync();
+                await RequestManualSyncAsync();
             }
             else if (args.InvokedItemContainer?.Tag?.ToString() == "conflicts")
             {

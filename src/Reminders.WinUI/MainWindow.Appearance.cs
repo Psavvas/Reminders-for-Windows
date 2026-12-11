@@ -315,7 +315,6 @@ public sealed partial class MainWindow
         _appleSmartCounts["all"] = active.Count;
         _appleSmartCounts["completed"] = _demoRows.Count(row => row.Completed && !row.Deleted);
         _appleSmartCounts["deleted"] = _demoRows.Count(row => row.Deleted);
-        AppleSyncStatus.Text = L10n.Get("SidebarSampleData");
         foreach (var list in _lists) list.Count = active.Count(row => row.ListId == list.Id);
         RebuildAppleNavigation();
     }
@@ -362,7 +361,9 @@ public sealed partial class MainWindow
     private void AppleShowCompleted_Click(object sender, RoutedEventArgs e) => ShowCompleted.IsOn = AppleShowCompleted.IsChecked == true;
     private void AppleClearDue_Click(object sender, RoutedEventArgs e) => DetailDate.Date = null;
     private async void AppleSettings_Click(object sender, RoutedEventArgs e) => await ShowSettingsAsync();
-    private async void AppleSync_Click(object sender, RoutedEventArgs e)
+    private async void AppleSync_Click(object sender, RoutedEventArgs e) => await RequestManualSyncAsync();
+
+    private async Task RequestManualSyncAsync()
     {
         if (_demo || _sync.IsLocalDemo)
             ShowInfo(L10n.Get("LocalStorage"), L10n.Get(_demo ? "DemoModeDescription" : "LocalAccountSyncDisabled"), InfoBarSeverity.Informational);

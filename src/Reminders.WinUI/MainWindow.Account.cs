@@ -61,7 +61,7 @@ public sealed partial class MainWindow
         _lastSignInFailure = null; _lastSyncRequest = DateTimeOffset.MinValue;
         _appleSmartCounts.Clear();
         AppleConflicts.Visibility = ConflictItem.Visibility = Visibility.Collapsed;
-        AppleSyncStatus.Text = L10n.Get("SidebarReadyToSync");
+        _idleSyncStatus = L10n.Get("SidebarReadyToSync");
         FinishSyncProgress(); AppInfoBar.IsOpen = false; GateError.IsOpen = false;
         _uiPreferences = Services.UiPreferences.Load();
         SetPanePinned(_uiPreferences.NavigationPaneOpen, persist: false);
