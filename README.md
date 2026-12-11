@@ -4,6 +4,10 @@
 # Reminders for Windows
 
 **A native WinUI 3 client for iCloud Reminders, written in C#/.NET.**
+
+<a href="https://apps.microsoft.com/detail/9PH6GW0M6G86">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get Reminders for Windows from the Microsoft Store">
+</a>
 </div>
 
 Apple does not ship Reminders for Windows. This project provides an offline-capable
@@ -18,6 +22,16 @@ in Microsoft Edge WebView2; the reminder interface uses native Windows controls.
 Read the [Privacy Policy](PRIVACY.md) for account data, iCloud syncing, local
 storage, notifications, update checks, and removal instructions. The same policy
 is available offline from the sign-in screen and **Settings → About → Privacy policy**.
+
+## App previews
+
+![The Today list and reminder details in the Apple-style interface on Windows](docs/images/reminders.png)
+
+| Welcome | iCloud setup |
+| --- | --- |
+| [![Welcome screen with a sample reminders option](docs/images/welcome.png)](docs/images/welcome.png) | [![First step of the interactive iCloud setup guide](docs/images/setup.png)](docs/images/setup.png) |
+| **iCloud sign-in** | **Settings** |
+| [![The iCloud sign-in card centered in the app window](docs/images/sign-in.png)](docs/images/sign-in.png) | [![General settings for the Windows app](docs/images/settings.png)](docs/images/settings.png) |
 
 ## Develop in Visual Studio
 
