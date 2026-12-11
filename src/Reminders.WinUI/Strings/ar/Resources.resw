@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>جارٍ مسح ذاكرة التخزين المؤقت للتطبيق…</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>مسح البحث</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>مسح التحديد</value>
   </data>
@@ -1501,7 +1504,7 @@
     <value>الإعدادات</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>الإعدادات والتخزين</value>
+    <value>الإعدادات</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>فئات الإعدادات</value>
@@ -1544,7 +1547,7 @@
     <value>iCloud الإعداد</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud الإعداد واستكشاف الأخطاء وإصلاحها</value>
+    <value>الإعداد والمساعدة</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>قبل أن تغير هذا</value>
@@ -2027,7 +2030,7 @@
     <value>أسبوعيًا</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (الأصلي)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>العمل</value>
@@ -2045,7 +2048,7 @@
     <value>أنت على اطلاع</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>مرحبًا بك في التذكيرات</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>تذكيرات iCloud الخاصة بك على نظام التشغيل Windows. أولاً، سنتحقق من إعدادات iCloud، ثم يمكنك تسجيل الدخول.</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>تذكيرات iCloud الخاصة بك على نظام التشغيل Windows.</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>قوائم iCloud الخاصة بك</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>يمكنك الاطلاع على التذكيرات وتحديثها من أجهزة Apple الخاصة بك.</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>اليوم والقادم</value></data>

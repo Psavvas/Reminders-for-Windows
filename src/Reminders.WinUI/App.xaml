@@ -4,8 +4,29 @@
  <Application.Resources>
   <ResourceDictionary>
    <ResourceDictionary.MergedDictionaries><XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/></ResourceDictionary.MergedDictionaries>
+   <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+     <SolidColorBrush x:Key="EntrySurface" Color="#FFFFFF"/>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Default">
+     <SolidColorBrush x:Key="EntrySurface" Color="#2B2B2B"/>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="HighContrast">
+     <SolidColorBrush x:Key="EntrySurface" Color="{ThemeResource SystemColorWindowColor}"/>
+    </ResourceDictionary>
+   </ResourceDictionary.ThemeDictionaries>
+   <Style x:Key="EntryCardStyle" TargetType="Border">
+    <Setter Property="Background" Value="{ThemeResource EntrySurface}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="18"/>
+    <Setter Property="Padding" Value="28"/>
+    <Setter Property="Margin" Value="24"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+   </Style>
    <Style x:Key="SettingsCardStyle" TargetType="Border">
-    <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
+    <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
     <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
     <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="16"/>
    </Style>
@@ -18,11 +39,13 @@
     <Setter Property="Background" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
    </Style>
    <Style x:Key="SettingsChoiceStyle" TargetType="ComboBox">
-    <Setter Property="MinWidth" Value="0"/><Setter Property="MinHeight" Value="40"/>
-    <Setter Property="Padding" Value="12,8,12,8"/>
+    <Setter Property="CornerRadius" Value="5"/>
+    <Setter Property="MinWidth" Value="0"/><Setter Property="MinHeight" Value="36"/>
+    <Setter Property="Padding" Value="12,6,12,6"/>
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
    </Style>
    <Style x:Key="SettingsActionStyle" TargetType="Button">
+    <Setter Property="CornerRadius" Value="5"/>
     <Setter Property="MinHeight" Value="40"/><Setter Property="Padding" Value="16,10"/>
     <Setter Property="HorizontalAlignment" Value="Left"/>
     <Setter Property="HorizontalContentAlignment" Value="Center"/>

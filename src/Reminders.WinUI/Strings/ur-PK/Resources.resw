@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>ایپ کیشے کو صاف کیا جا رہا ہے…</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>تلاش صاف کریں</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>انتخاب صاف کریں۔</value>
   </data>
@@ -1501,7 +1504,7 @@
     <value>ترتیبات</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>ترتیبات اور اسٹوریج</value>
+    <value>ترتیبات</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>ترتیبات کے زمرے</value>
@@ -1544,7 +1547,7 @@
     <value>iCloud سیٹ اپ</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud سیٹ اپ اور ٹربل شوٹنگ</value>
+    <value>سیٹ اپ اور مدد</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>اس سے پہلے کہ آپ اسے تبدیل کریں۔</value>
@@ -2027,7 +2030,7 @@
     <value>ہفتہ وار</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (اصل)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>کام</value>
@@ -2045,7 +2048,7 @@
     <value>آپ اپ ٹو ڈیٹ ہیں۔</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>یاد دہانیوں میں خوش آمدید</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>ونڈوز پر آپ کی iCloud یاد دہانیاں۔ سب سے پہلے، ہم آپ کی iCloud ترتیبات چیک کریں گے، پھر آپ سائن ان کر سکتے ہیں۔</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>ونڈوز پر آپ کی iCloud یاد دہانیاں۔</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>آپ کی iCloud فہرستیں۔</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>اپنے Apple آلات سے یاد دہانیوں کو دیکھیں اور اپ ڈیٹ کریں۔</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>آج اور آنے والا</value></data>

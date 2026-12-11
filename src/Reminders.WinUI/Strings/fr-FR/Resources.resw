@@ -294,6 +294,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>Vider le cache de l’application…</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>Effacer la sélection</value>
   </data>
@@ -1500,7 +1503,7 @@ Toutes les sous-tâches seront également supprimées.</value>
     <value>Paramètres</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>Paramètres et stockage</value>
+    <value>Paramètres</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>Catégories de paramètres</value>
@@ -1543,7 +1546,7 @@ Paramètres → votre nom → iCloud → Protection avancée des données</value
     <value>Configuration iCloud</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>Configuration et dépannage de iCloud</value>
+    <value>Configuration et aide</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>Avant de changer ça</value>
@@ -2026,7 +2029,7 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
     <value>Hebdomadaire</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (original)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>Travail</value>
@@ -2044,7 +2047,7 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
     <value>Vous êtes à jour</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Bienvenue dans les rappels</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Vos rappels iCloud sous Windows. Tout d’abord, nous vérifierons vos paramètres iCloud, puis vous pourrez vous connecter.</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Vos rappels iCloud sous Windows.</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Vos listes iCloud</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Consultez et mettez à jour les rappels de vos appareils Apple.</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Aujourd’hui et À venir</value></data>

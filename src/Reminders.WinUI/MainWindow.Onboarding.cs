@@ -20,7 +20,8 @@ public sealed partial class MainWindow
         Navigation.IsEnabled = false;
         AuthGate.IsEnabled = false;
         WelcomeScreen.Visibility = Visibility.Visible;
-        UpdateWelcomeLayout();
+        WelcomeStyle.SelectedStyle = _uiPreferences.InterfaceStyle;
+        UpdateEntryLayout();
         WelcomeContinue.Focus(FocusState.Programmatic);
     }
 
@@ -33,6 +34,7 @@ public sealed partial class MainWindow
 
     private void WelcomeContinue_Click(object sender, RoutedEventArgs e)
     {
+        ApplyWelcomeStyle();
         _uiPreferences.WelcomeCompleted = true;
         SaveUiPreferences();
         CloseWelcome();
@@ -42,21 +44,16 @@ public sealed partial class MainWindow
     private void WelcomeDemo_Click(object sender, RoutedEventArgs e)
     {
         // Exploring sample data must not complete setup or the real account's tour.
+        ApplyWelcomeStyle();
         CloseWelcome();
         LoadDemo();
         ShowAppTour();
     }
 
-    private void UpdateWelcomeLayout()
+    private void ApplyWelcomeStyle()
     {
-        if (WelcomeCard is null || Root.ActualWidth <= 0) return;
-        var narrow = Root.ActualWidth < 600;
-        var margin = Root.ActualWidth < 480 ? 12 : 24;
-        WelcomeCard.Margin = new Thickness(margin);
-        WelcomeCard.Padding = new Thickness(narrow ? 20 : 28);
-        WelcomeCard.Width = Math.Max(0, Math.Min(560, Root.ActualWidth - 2 * margin));
-        WelcomeCard.MaxHeight = Math.Max(160, Root.ActualHeight - 2 * margin);
-        WelcomeHeading.FontSize = narrow ? 24 : 28;
+        _uiPreferences.InterfaceStyle = WelcomeStyle.SelectedStyle;
+        ApplyInterfaceStyle();
     }
 
     private void OfferFirstAppTour(bool authenticated)

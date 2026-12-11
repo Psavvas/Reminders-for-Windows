@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>Εκκαθάριση της προσωρινής μνήμης της εφαρμογής…</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Εκκαθάριση αναζήτησης</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>Εκκαθάριση επιλογής</value>
   </data>
@@ -1501,7 +1504,7 @@
     <value>Ρυθμίσεις</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>Ρυθμίσεις και αποθήκευση</value>
+    <value>Ρυθμίσεις</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>Κατηγορίες ρυθμίσεων</value>
@@ -1544,7 +1547,7 @@
     <value>Ρύθμιση iCloud</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>Ρύθμιση και αντιμετώπιση προβλημάτων iCloud</value>
+    <value>Ρύθμιση και βοήθεια</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>Πριν το αλλάξετε αυτό</value>
@@ -2027,7 +2030,7 @@
     <value>Εβδομαδιαία</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (αρχικό)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>Εργασία</value>
@@ -2045,7 +2048,7 @@
     <value>Είσαι ενημερωμένος</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Καλώς ήρθατε στις Υπενθυμίσεις</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Οι iCloud υπενθυμίσεις σας στα Windows. Αρχικά, θα ελέγξουμε τις ρυθμίσεις iCloud σας και, στη συνέχεια, μπορείτε να συνδεθείτε.</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Οι iCloud υπενθυμίσεις σας στα Windows.</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Οι iCloud λίστες σας</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Δείτε και ενημερώστε τις υπενθυμίσεις από τις συσκευές σας Apple.</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Σήμερα και Ερχόμενοι</value></data>

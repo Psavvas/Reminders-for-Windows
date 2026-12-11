@@ -331,7 +331,12 @@ public sealed partial class MainWindow
             _appleSearchOpen = true;
             UpdateSearchVisibility();
         }
-        SearchBox.Focus(FocusState.Programmatic);
+        // On first reveal the text box is created during layout.
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (SearchRow.Visibility == Visibility.Visible && !_dialogOpen && !AppTourActive)
+                SearchBox.Focus(FocusState.Programmatic);
+        });
     }
     private void AppleSearch_Click(object sender, RoutedEventArgs e)
     {

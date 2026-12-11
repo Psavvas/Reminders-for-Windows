@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>Menghapus cache aplikasi…</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Hapus pencarian</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>Hapus pilihan</value>
   </data>
@@ -1501,7 +1504,7 @@ Subtugas apa pun juga akan dihapus.</value>
     <value>Pengaturan</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>Pengaturan dan penyimpanan</value>
+    <value>Pengaturan</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>Kategori pengaturan</value>
@@ -1544,7 +1547,7 @@ Pengaturan → nama Anda → iCloud → Perlindungan Data Tingkat Lanjut</value>
     <value>pengaturan iCloud</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud pengaturan dan pemecahan masalah</value>
+    <value>Pengaturan dan bantuan</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>Sebelum Anda mengubahnya</value>
@@ -2027,7 +2030,7 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
     <value>Setiap minggu</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (asli)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>Pekerjaan</value>
@@ -2045,7 +2048,7 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
     <value>Anda terkini</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Selamat datang di Pengingat</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Pengingat iCloud Anda di Windows. Pertama, kami akan memeriksa pengaturan iCloud Anda, lalu Anda dapat masuk.</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Pengingat iCloud Anda di Windows.</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Daftar iCloud Anda</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Lihat dan perbarui pengingat dari perangkat Apple Anda.</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Hari Ini dan Mendatang</value></data>

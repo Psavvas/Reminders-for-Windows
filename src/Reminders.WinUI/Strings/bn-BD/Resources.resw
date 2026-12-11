@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>অ্যাপ ক্যাশে সাফ করা হচ্ছে...</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>অনুসন্ধান মুছুন</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>নির্বাচন পরিষ্কার করুন</value>
   </data>
@@ -1501,7 +1504,7 @@
     <value>সেটিংস</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>সেটিংস এবং স্টোরেজ</value>
+    <value>সেটিংস</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>সেটিংস বিভাগ</value>
@@ -1544,7 +1547,7 @@
     <value>iCloud সেটআপ</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud সেটআপ এবং সমস্যা সমাধান</value>
+    <value>সেটআপ এবং সাহায্য</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>আপনি এটি পরিবর্তন করার আগে</value>
@@ -2027,7 +2030,7 @@
     <value>সাপ্তাহিক</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (মূল)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>কাজ</value>
@@ -2045,7 +2048,7 @@
     <value>আপনি আপ টু ডেট</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>অনুস্মারকে স্বাগতম</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Windows এ আপনার iCloud অনুস্মারক। প্রথমে, আমরা আপনার iCloud সেটিংস চেক করব, তারপর আপনি সাইন ইন করতে পারবেন৷</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Windows এ আপনার iCloud অনুস্মারক।</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>আপনার iCloud তালিকা</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>আপনার Apple ডিভাইসগুলি থেকে অনুস্মারকগুলি দেখুন এবং আপডেট করুন৷</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>আজ এবং আসন্ন</value></data>

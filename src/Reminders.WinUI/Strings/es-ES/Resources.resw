@@ -294,6 +294,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>Borrando el caché de la aplicación…</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Borrar búsqueda</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>Borrar selección</value>
   </data>
@@ -1500,7 +1503,7 @@ También se eliminarán todas las subtareas.</value>
     <value>Configuración</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>Configuración y almacenamiento</value>
+    <value>Configuración</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>Categorías de configuración</value>
@@ -1543,7 +1546,7 @@ Configuración → su nombre → iCloud → Protección de datos avanzada</value
     <value>Configuración iCloud</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud configuración y solución de problemas</value>
+    <value>Configuración y ayuda</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>Antes de cambiar esto</value>
@@ -2026,7 +2029,7 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
     <value>Semanalmente</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (original)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>Trabajo</value>
@@ -2044,7 +2047,7 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
     <value>Estás al día</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Bienvenido a Recordatorios</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Tus recordatorios iCloud en Windows. Primero, verificaremos su configuración de iCloud y luego podrá iniciar sesión.</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Tus recordatorios iCloud en Windows.</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Tus listas iCloud</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Vea y actualice los recordatorios de sus dispositivos Apple.</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Hoy y Próximos</value></data>

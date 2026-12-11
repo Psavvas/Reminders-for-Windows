@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>Limpando o cache do aplicativo…</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Limpar pesquisa</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>Limpar seleção</value>
   </data>
@@ -1501,7 +1504,7 @@ Quaisquer subtarefas também serão excluídas.</value>
     <value>Configurações</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>Configurações e armazenamento</value>
+    <value>Configurações</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>Categorias de configurações</value>
@@ -1544,7 +1547,7 @@ Configurações → seu nome → iCloud → Proteção Avançada de Dados</value
     <value>configuração iCloud</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud configuração e solução de problemas</value>
+    <value>Configuração e ajuda</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>Antes de mudar isso</value>
@@ -2027,7 +2030,7 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
     <value>Semanalmente</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (original)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>Trabalho</value>
@@ -2045,7 +2048,7 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
     <value>Você está atualizado</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Boas-vindas aos Lembretes</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Seus lembretes iCloud no Windows. Primeiro, verificaremos suas configurações de iCloud e então você poderá fazer login.</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Seus lembretes iCloud no Windows.</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>Suas listas iCloud</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>Veja e atualize os lembretes dos seus dispositivos Apple.</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>Hoje e Próximo</value></data>

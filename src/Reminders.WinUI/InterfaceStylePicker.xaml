@@ -1,0 +1,96 @@
+<UserControl x:Class="Reminders.Windows.InterfaceStylePicker"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <Style x:Key="LayoutOption" TargetType="RadioButton">
+   <Setter Property="HorizontalAlignment" Value="Stretch"/>
+   <Setter Property="VerticalAlignment" Value="Stretch"/>
+   <Setter Property="MinWidth" Value="0"/>
+   <Setter Property="CornerRadius" Value="10"/>
+   <Setter Property="FocusVisualMargin" Value="-3"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Grid Background="Transparent" CornerRadius="10">
+       <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+         <VisualState x:Name="Normal"/>
+         <VisualState x:Name="PointerOver">
+          <VisualState.Setters><Setter Target="Surface.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/></VisualState.Setters>
+         </VisualState>
+         <VisualState x:Name="Pressed">
+          <VisualState.Setters><Setter Target="Surface.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}"/></VisualState.Setters>
+         </VisualState>
+         <VisualState x:Name="Disabled">
+          <VisualState.Setters><Setter Target="Surface.Opacity" Value="0.5"/></VisualState.Setters>
+         </VisualState>
+        </VisualStateGroup>
+        <VisualStateGroup x:Name="CheckStates">
+         <VisualState x:Name="Unchecked"/>
+         <VisualState x:Name="Checked">
+          <VisualState.Setters>
+           <Setter Target="Outline.Visibility" Value="Visible"/>
+           <Setter Target="Check.Visibility" Value="Visible"/>
+          </VisualState.Setters>
+         </VisualState>
+        </VisualStateGroup>
+       </VisualStateManager.VisualStateGroups>
+       <Border x:Name="Surface" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderThickness="1"
+               BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" CornerRadius="10" Padding="12,10">
+        <ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch"/>
+       </Border>
+       <Border x:Name="Outline" Visibility="Collapsed" BorderThickness="2" CornerRadius="10" BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"/>
+       <FontIcon x:Name="Check" Visibility="Collapsed" Glyph="&#xE930;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12" FontSize="16" AutomationProperties.AccessibilityView="Raw"/>
+      </Grid>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="PreviewLabel" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="Margin" Value="0,0,22,0"/>
+  </Style>
+ </UserControl.Resources>
+ <StackPanel Spacing="8">
+  <TextBlock x:Name="Heading" TextWrapping="Wrap" FontWeight="SemiBold"/>
+  <Grid ColumnSpacing="12">
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <RadioButton x:Name="WindowsOption" Style="{StaticResource LayoutOption}">
+    <StackPanel Spacing="8">
+     <Viewbox Height="56" AutomationProperties.AccessibilityView="Raw">
+      <Grid Width="168" Height="60" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" CornerRadius="5">
+       <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Margin="46,5,0,0" CornerRadius="5,0,0,0"/>
+       <Border Background="{ThemeResource SubtleFillColorTertiaryBrush}" Margin="4,10,126,38" CornerRadius="2"/>
+       <Path Stroke="{ThemeResource AccentFillColorDefaultBrush}" StrokeThickness="3" Data="M5,13 V19 M145,15 H159"/>
+       <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" StrokeThickness="3" Data="M12,16 H35 M12,29 H30 M12,42 H34 M55,15 H92"/>
+       <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" Opacity="0.6" StrokeThickness="2" Data="M69,29 H136 M69,40 H118 M69,51 H143"/>
+       <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" Data="M55,26 h6 v6 h-6 Z M55,37 h6 v6 h-6 Z M55,48 h6 v6 h-6 Z"/>
+      </Grid>
+     </Viewbox>
+     <TextBlock x:Name="WindowsLabel" Style="{StaticResource PreviewLabel}"/>
+    </StackPanel>
+   </RadioButton>
+   <RadioButton x:Name="AppleOption" Grid.Column="1" Style="{StaticResource LayoutOption}">
+    <StackPanel Spacing="8">
+     <Viewbox Height="56" AutomationProperties.AccessibilityView="Raw">
+      <Grid Width="168" Height="60" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" CornerRadius="5">
+       <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" Margin="46,0,0,0"/>
+       <Border Background="{ThemeResource SubtleFillColorTertiaryBrush}" Margin="4,8,126,40" CornerRadius="4"/>
+       <Ellipse Fill="#3478F6" Width="7" Height="7" Margin="8,10,153,43"/>
+       <Ellipse Fill="#FF493F" Width="7" Height="7" Margin="8,23,153,30"/>
+       <Ellipse Fill="#8490A2" Width="7" Height="7" Margin="8,36,153,17"/>
+       <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" Opacity="0.6" StrokeThickness="2" Data="M19,14 H36 M19,27 H32 M19,40 H36 M69,27 H136 M69,39 H118 M69,51 H143"/>
+       <Path Stroke="#3478F6" StrokeThickness="5" Data="M55,13 H95"/>
+       <Ellipse Fill="#3478F6" Width="10" Height="10" Margin="148,8,10,42"/>
+       <Path Stroke="{ThemeResource TextFillColorSecondaryBrush}" Data="M55,27 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M55,39 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M55,51 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0"/>
+      </Grid>
+     </Viewbox>
+     <TextBlock x:Name="AppleLabel" Style="{StaticResource PreviewLabel}"/>
+    </StackPanel>
+   </RadioButton>
+  </Grid>
+ </StackPanel>
+</UserControl>

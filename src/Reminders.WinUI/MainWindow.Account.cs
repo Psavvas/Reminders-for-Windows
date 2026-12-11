@@ -109,7 +109,11 @@ public sealed partial class MainWindow
             await BootAsync();
             if (AuthGate.Visibility == Visibility.Collapsed)
                 ShowInfo(L10n.Get("CacheCleared"), L10n.Get("CacheRefreshInProgress"), InfoBarSeverity.Informational);
-            else if (LoginFields.Visibility == Visibility.Visible) GateStatus.Text = L10n.Get("CacheClearedSignInPrompt");
+            else if (LoginFields.Visibility == Visibility.Visible)
+            {
+                GateStatus.Text = L10n.Get("CacheClearedSignInPrompt");
+                GateStatus.Visibility = Visibility.Visible;
+            }
         }
         catch (Exception error)
         {

@@ -22,7 +22,7 @@ public sealed partial class MainWindow
 
     private static Border SettingsCard(string title, params UIElement[] content)
     {
-        var panel = new StackPanel { Spacing = 12 };
+        var panel = new StackPanel { Spacing = 10 };
         var heading = new TextBlock { Text = title, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, FontSize = 16, TextWrapping = TextWrapping.Wrap };
         AutomationProperties.SetHeadingLevel(heading, AutomationHeadingLevel.Level2);
         panel.Children.Add(heading);
@@ -39,14 +39,19 @@ public sealed partial class MainWindow
     private static Grid SettingsRow(string title, string? description, FrameworkElement control, double controlWidth = 208)
     {
         AutomationProperties.SetName(control, title);
+        var text = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
+        text.Children.Add(new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap });
+        if (description is not null) text.Children.Add(SettingsDescription(description));
+        return SettingsRow(text, control, controlWidth);
+    }
+
+    private static Grid SettingsRow(FrameworkElement text, FrameworkElement control, double controlWidth)
+    {
         var row = new Grid { ColumnSpacing = 16 };
         row.ColumnDefinitions.Add(new() { Width = new GridLength(1, GridUnitType.Star) });
         row.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
         row.RowDefinitions.Add(new() { Height = GridLength.Auto });
         row.RowDefinitions.Add(new() { Height = new GridLength(0) });
-        var text = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap });
-        if (description is not null) text.Children.Add(SettingsDescription(description));
         Grid.SetColumn(control, 1);
         control.Width = controlWidth;
         control.VerticalAlignment = VerticalAlignment.Center;
@@ -54,28 +59,16 @@ public sealed partial class MainWindow
         row.Children.Add(control);
         row.SizeChanged += (_, _) =>
         {
-            var compact = row.ActualWidth < 480;
+            var compact = row.ActualWidth < controlWidth + 184;
             row.RowSpacing = compact ? 6 : 0;
             row.RowDefinitions[1].Height = compact ? GridLength.Auto : new GridLength(0);
             Grid.SetColumn(control, compact ? 0 : 1); Grid.SetRow(control, compact ? 1 : 0);
             Grid.SetColumnSpan(text, compact ? 2 : 1); Grid.SetColumnSpan(control, compact ? 2 : 1);
-            var stretch = compact && control is ComboBox;
+            var stretch = compact && control is ComboBox or NumberBox;
             control.HorizontalAlignment = stretch ? HorizontalAlignment.Stretch : compact ? HorizontalAlignment.Left : HorizontalAlignment.Right;
             control.Width = stretch ? double.NaN : Math.Min(controlWidth, row.ActualWidth);
         };
         return row;
-    }
-
-    private static StackPanel SettingsPage(string title, string description)
-    {
-        var heading = new TextBlock { Text = title, FontSize = 24, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
-        AutomationProperties.SetHeadingLevel(heading, AutomationHeadingLevel.Level1);
-        var header = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 0, 4) };
-        header.Children.Add(heading);
-        header.Children.Add(SettingsDescription(description));
-        var panel = new StackPanel { Spacing = 12 };
-        panel.Children.Add(header);
-        return panel;
     }
 
     private static ComboBox CreateAppLanguagePicker(string savedLanguage)
@@ -120,7 +113,7 @@ public sealed partial class MainWindow
             var savedLanguage = UiPreferences.LoadLanguage();
             var language = CreateAppLanguagePicker(savedLanguage);
             var theme = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("MatchWindows"), L10n.Get("Light"), L10n.Get("Dark") }, SelectedIndex = _settings.Text("theme", "system") switch { "light" => 1, "dark" => 2, _ => 0 } };
-            var interfaceStyle = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("WindowsInterfaceStyle"), L10n.Get("AppleInterfaceStyle") }, SelectedIndex = IsAppleStyle ? 1 : 0 };
+            var interfaceStyle = new InterfaceStylePicker { SelectedStyle = _uiPreferences.InterfaceStyle };
             var paneSizing = new ComboBox { Style = choiceStyle, ItemsSource = new[] { L10n.Get("Automatic"), L10n.Get("Custom") }, SelectedIndex = _uiPreferences.DetailPaneFraction is null ? 0 : 1 };
             var detailWidth = new Slider { Header = L10n.Get("PreferredDetailsWidth"), Minimum = 0, Maximum = 100, StepFrequency = 1, Value = Math.Clamp(_uiPreferences.DetailPaneFraction ?? .5, 0, 1) * 100 };
             var customLayout = new StackPanel { Spacing = 8, Visibility = paneSizing.SelectedIndex == 1 ? Visibility.Visible : Visibility.Collapsed };
@@ -134,22 +127,29 @@ public sealed partial class MainWindow
             defaultList.ItemsSource = new[] { new ReminderList { Id = "", Title = L10n.Get("FirstListInSidebar") } }.Concat(OrderedLists()).ToList();
             defaultList.SelectedValue = _settings.Text("default_list_id", ""); if (defaultList.SelectedIndex < 0) defaultList.SelectedIndex = 0;
 
-            var general = SettingsPage(L10n.Get("General"), L10n.Get("GeneralSettingsDescription"));
+            var general = new StackPanel { Spacing = 12 };
             general.Children.Add(SettingsCard(L10n.Get("Appearance"),
-                SettingsRow(L10n.Get("AppLanguage"), L10n.Get("AppLanguageRestartDescription"), language),
-                SettingsRow(L10n.Get("InterfaceStyle"), null, interfaceStyle), SettingsRow(L10n.Get("Theme"), null, theme),
-                SettingsRow(L10n.Get("CompletionAnimation"), L10n.Get("AnimateRemindersWhenCompleted"), animation, 60)));
+                interfaceStyle,
+                SettingsRow(L10n.Get("Theme"), null, theme),
+                SettingsRow(L10n.Get("AppLanguage"), L10n.Get("AppLanguageRestartDescription"), language)));
+            general.Children.Add(SettingsCard(L10n.Get("Reminders"),
+                SettingsRow(L10n.Get("DefaultList"), null, defaultList),
+                SettingsRow(L10n.Get("DueDateNotifications"), null, notifications, 48),
+                SettingsRow(L10n.Get("CompletionAnimation"), L10n.Get("AnimateRemindersWhenCompleted"), animation, 48)));
             general.Children.Add(SettingsCard(L10n.Get("Layout"), SettingsRow(L10n.Get("DetailsPane"), null, paneSizing), customLayout));
-            general.Children.Add(SettingsCard(L10n.Get("Reminders"), SettingsRow(L10n.Get("DefaultList"), null, defaultList), SettingsRow(L10n.Get("DueDateNotifications"), null, notifications, 60)));
 
-            var syncPage = SettingsPage(L10n.Get("SyncStorage"), L10n.Get("SyncSettingsDescription"));
+            var syncPage = new StackPanel { Spacing = 12 };
             var syncNow = SettingsAction(L10n.Get("SyncNow"));
             var syncNotice = new InfoBar { IsOpen = false, IsClosable = true };
             var syncContent = new StackPanel { Spacing = 12 };
-            var lastSync = DateTimeOffset.TryParse(syncStatus.Text("last_sync"), out var time) ? L10n.Format("LastSyncedAt", time.ToLocalTime()) : L10n.Get("NeverSynced");
-            syncContent.Children.Add(SettingsDescription(local ? L10n.Get("LocalAccountSyncDisabled") : lastSync));
-            if (!local) syncContent.Children.Add(SettingsRow(L10n.Get("SyncInterval"), L10n.Get("MinutesBetweenAutomaticSyncs"), sync, 128));
-            if (!local) syncContent.Children.Add(syncNow);
+            var lastSync = new TextBlock { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+            if (local) syncContent.Children.Add(SettingsDescription(L10n.Get("LocalAccountSyncDisabled")));
+            else
+            {
+                syncContent.Children.Add(SettingsRow(lastSync, syncNow, 144));
+                AutomationProperties.SetName(syncNow, L10n.Get("SyncNow"));
+                syncContent.Children.Add(SettingsRow(L10n.Get("SyncInterval"), L10n.Get("MinutesBetweenAutomaticSyncs"), sync, 128));
+            }
             var syncProgressMessage = SettingsDescription("");
             AutomationProperties.SetLiveSetting(syncProgressMessage, AutomationLiveSetting.Polite);
             var syncProgressBar = new ProgressBar { VerticalAlignment = VerticalAlignment.Center, IsTabStop = false };
@@ -200,26 +200,34 @@ public sealed partial class MainWindow
             };
             var discardUnsynced = SettingsAction(L10n.Get("DiscardUnsyncedChanges"));
             var unsyncedStatus = SettingsDescription("");
-            void UpdateUnsyncedStatus(JsonElement status)
+            var cacheWarning = SettingsDescription("");
+            void UpdateStorageStatus(JsonElement status)
             {
                 syncStatus = status;
+                if (!local)
+                    lastSync.Text = DateTimeOffset.TryParse(status.Text("last_sync"), out var time)
+                        ? L10n.Format("LastSyncedAt", time.ToLocalTime()) : L10n.Get("NeverSynced");
                 var count = status.Number("pending_pushes") + status.Number("conflicts");
                 unsyncedStatus.Text = count > 0 ? L10n.Format("QueuedChangesReviewDescription", count) : L10n.Get("NoUnsyncedChangesOrConflicts");
-                discardUnsynced.IsEnabled = (!local || IsSyncRecoveryPreview) && !_updateBusy && count > 0;
+                var canReview = (!local || IsSyncRecoveryPreview) && count > 0;
+                discardUnsynced.Visibility = canReview ? Visibility.Visible : Visibility.Collapsed;
+                discardUnsynced.IsEnabled = canReview && !_updateBusy;
+                cacheWarning.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+                cacheWarning.Text = count > 0 ? L10n.Format("CacheClearPendingChangesWarning", count) : "";
             }
-            UpdateUnsyncedStatus(syncStatus);
+            UpdateStorageStatus(syncStatus);
+            if (!local) _settingsSyncStatusChanged = UpdateStorageStatus;
             syncPage.Children.Add(SettingsCard(L10n.Get("UnsyncedChanges"), SettingsDescription(local && !IsSyncRecoveryPreview
                 ? L10n.Get("LocalAccountRecoveryDescription")
                 : L10n.Get("DiscardSelectedChangesDescription")), unsyncedStatus, discardUnsynced));
             var clearCache = SettingsAction(L10n.Get("ClearAppCacheAction")); clearCache.IsEnabled = !local && !_updateBusy;
-            var pending = syncStatus.Number("pending_pushes") + syncStatus.Number("conflicts");
             syncPage.Children.Add(SettingsCard(L10n.Get("AppCache"), SettingsDescription(local
                 ? L10n.Get("LocalAccountClearCacheUnavailable")
                 : L10n.Get("ClearCacheSettingsDescription")),
-                SettingsDescription(pending > 0 ? L10n.Format("CacheClearPendingChangesWarning", pending) : L10n.Get("NoUnsyncedChangesOrConflicts")), clearCache));
+                cacheWarning, clearCache));
             var setup = SettingsAction(L10n.Get("ICloudSetupAndTroubleshooting")); syncPage.Children.Add(setup);
 
-            var account = SettingsPage(L10n.Get("Account"), local ? L10n.Get("LocalAccountSettingsDescription") : L10n.Get("AppleAccountSettingsDescription"));
+            var account = new StackPanel { Spacing = 12 };
             var accountName = local ? (_demo ? L10n.Get("SampleData") : L10n.Get("LocalAccount")) : auth.Text("apple_id", L10n.Get("ICloudAccount"));
             if (string.IsNullOrWhiteSpace(accountName)) accountName = L10n.Get("ICloudAccount");
             var signOut = SettingsAction(_demo ? L10n.Get("LeaveSampleData") : _sync.IsLocalDemo ? L10n.Get("LeaveLocalAccount") : L10n.Get("SignOut"));
@@ -227,7 +235,7 @@ public sealed partial class MainWindow
             account.Children.Add(SettingsCard(accountName, SettingsDescription(local ? L10n.Get("RemindersStayOnThisPC") : auth.Flag("authenticated") ? L10n.Get("SignedIn") : L10n.Get("SignInNeeded")),
                 SettingsDescription(local ? L10n.Get("LeaveSessionDescription") : L10n.Get("SignOutDescription")), signOut));
 
-            var about = SettingsPage(L10n.Get("About"), L10n.Get("AboutSettingsDescription"));
+            var about = new StackPanel { Spacing = 12 };
             var updates = SettingsAction(L10n.Get("CheckForUpdates")); updates.IsEnabled = !_demo;
             var updateProgress = new ProgressRing { Width = 20, Height = 20, IsActive = false, Visibility = Visibility.Collapsed };
             AutomationProperties.SetName(updateProgress, L10n.Get("CheckingForUpdates"));
@@ -270,25 +278,32 @@ public sealed partial class MainWindow
             appTour.IsEnabled = AuthGate.Visibility == Visibility.Collapsed;
             about.Children.Add(SettingsCard(L10n.Get("GettingStarted"), SettingsDescription(L10n.Get("ReplayAppTourDescription")), appTour));
 
-            var names = new[] { L10n.Get("General"), L10n.Get("SyncStorage"), L10n.Get("Account"), L10n.Get("About") };
-            var pages = new[] { general, syncPage, account, about };
+            var pages = new (string Title, string Description, Symbol Icon, StackPanel Content)[]
+            {
+                (L10n.Get("General"), L10n.Get("GeneralSettingsDescription"), Symbol.Setting, general),
+                (L10n.Get("SyncStorage"), L10n.Get("SyncSettingsDescription"), Symbol.Sync, syncPage),
+                (L10n.Get("Account"), L10n.Get(local ? "LocalAccountSettingsDescription" : "AppleAccountSettingsDescription"), Symbol.Contact, account),
+                (L10n.Get("About"), L10n.Get("AboutSettingsDescription"), Symbol.Help, about)
+            };
             var nav = new ListView { SelectionMode = ListViewSelectionMode.Single, IsItemClickEnabled = false, Padding = new Thickness(0) };
             ScrollViewer.SetHorizontalScrollBarVisibility(nav, ScrollBarVisibility.Disabled);
-            var symbols = new[] { Symbol.Setting, Symbol.Sync, Symbol.Contact, Symbol.Help };
-            for (var i = 0; i < names.Length; i++)
+            foreach (var page in pages)
             {
                 var label = new Grid { ColumnSpacing = 12 };
                 label.ColumnDefinitions.Add(new() { Width = new GridLength(20) }); label.ColumnDefinitions.Add(new());
-                var icon = new SymbolIcon { Symbol = symbols[i], Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center };
+                var icon = new SymbolIcon { Symbol = page.Icon, Width = 20, Height = 20, VerticalAlignment = VerticalAlignment.Center };
                 AutomationProperties.SetAccessibilityView(icon, AccessibilityView.Raw);
-                var text = new TextBlock { Text = names[i], VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+                var text = new TextBlock { Text = page.Title, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
                 Grid.SetColumn(text, 1); label.Children.Add(icon); label.Children.Add(text);
-                var item = new ListViewItem { Content = label, Padding = new Thickness(16, 12, 16, 12), Margin = new Thickness(0, 0, 0, 4),
-                    MinHeight = 48, HorizontalContentAlignment = HorizontalAlignment.Stretch, CornerRadius = new CornerRadius(6) };
-                AutomationProperties.SetName(item, names[i]); nav.Items.Add(item);
+                var item = new ListViewItem { Content = label, Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 0, 4),
+                    MinHeight = 42, HorizontalContentAlignment = HorizontalAlignment.Stretch, CornerRadius = new CornerRadius(6) };
+                AutomationProperties.SetName(item, page.Title);
+                AutomationProperties.SetHelpText(item, page.Description);
+                ToolTipService.SetToolTip(item, page.Description);
+                nav.Items.Add(item);
             }
             AutomationProperties.SetName(nav, L10n.Get("SettingsCategories"));
-            var compactNav = new ComboBox { Style = choiceStyle, ItemsSource = names, Margin = new Thickness(0, 0, 0, 12) };
+            var compactNav = new ComboBox { Style = choiceStyle, ItemsSource = pages.Select(page => page.Title).ToArray(), Margin = new Thickness(0, 0, 0, 12) };
             AutomationProperties.SetName(compactNav, L10n.Get("SettingsCategory"));
             var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0, 0, 8, 0) };
             const double sidebarWidth = 176;
@@ -304,7 +319,10 @@ public sealed partial class MainWindow
             {
                 if (selecting || index < 0 || index >= pages.Length) return;
                 selecting = true;
-                nav.SelectedIndex = index; compactNav.SelectedIndex = index; scroll.Content = pages[index];
+                nav.SelectedIndex = index;
+                compactNav.SelectedIndex = index;
+                AutomationProperties.SetHelpText(compactNav, pages[index].Description);
+                scroll.Content = pages[index].Content;
                 if (scroll.XamlRoot is not null) scroll.ChangeView(null, 0, null);
                 selecting = false;
             }
@@ -315,13 +333,26 @@ public sealed partial class MainWindow
                 layout.Width = Math.Clamp(Root.ActualWidth - 72, 0, 900);
                 layout.Height = Math.Clamp(Root.ActualHeight - 196, 96, 580);
                 var compact = layout.Width < 680;
+                var focusCategory = compact ? nav.FocusState != FocusState.Unfocused : compactNav.FocusState != FocusState.Unfocused;
                 compactNav.Visibility = compact ? Visibility.Visible : Visibility.Collapsed; nav.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+                if (focusCategory)
+                {
+                    if (compact) compactNav.Focus(FocusState.Programmatic);
+                    else nav.Focus(FocusState.Programmatic);
+                }
                 layout.ColumnDefinitions[0].Width = new GridLength(compact ? 0 : sidebarWidth); layout.ColumnSpacing = compact ? 0 : 16;
                 if (recoveryReview is not null) { recoveryReview.View.Width = layout.Width; recoveryReview.View.Height = layout.Height; }
             }
             resize = (_, _) => Resize(); Root.SizeChanged += resize; Resize(); SelectCategory(Math.Clamp(initialCategory, 0, pages.Length - 1));
             var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, RequestedTheme = Root.RequestedTheme, FlowDirection = Root.FlowDirection, Title = L10n.Get("Settings"), Content = layout,
                 PrimaryButtonText = L10n.Get("SaveChanges"), CloseButtonText = L10n.Get("Cancel"), DefaultButton = ContentDialogButton.Primary };
+            // Preview inside the dialog only. Saving applies the theme to the window.
+            theme.SelectionChanged += (_, _) => dialog.RequestedTheme = theme.SelectedIndex switch
+            {
+                1 => ElementTheme.Light,
+                2 => ElementTheme.Dark,
+                _ => ElementTheme.Default
+            };
             dialog.Resources["ContentDialogMaxWidth"] = 1020d;
             dialog.Resources["ContentDialogMinWidth"] = 0d;
             dialog.Resources["ExpanderChevronMargin"] = new Thickness(16, 0, 16, 0);
@@ -354,7 +385,7 @@ public sealed partial class MainWindow
                     if (updateCancellation.IsCancellationRequested) return;
                     if (rows.Count == 0)
                     {
-                        RestoreSettings(); UpdateUnsyncedStatus(await _sync.CallAsync("sync_status", new { }));
+                        RestoreSettings(); UpdateStorageStatus(await _sync.CallAsync("sync_status", new { }));
                         syncNotice.Severity = InfoBarSeverity.Informational; syncNotice.Message = L10n.Get("NoChangesToDiscard"); syncNotice.IsOpen = true; return;
                     }
                     recoveryReview = new SyncRecoveryReview(rows, () =>
@@ -379,7 +410,7 @@ public sealed partial class MainWindow
                 {
                     recoveryLoading = false;
                     if (recoveryReview is { } review) review.Refresh.IsEnabled = true;
-                    if (!updateCancellation.IsCancellationRequested) UpdateUnsyncedStatus(syncStatus);
+                    if (!updateCancellation.IsCancellationRequested) UpdateStorageStatus(syncStatus);
                 }
             }
             discardUnsynced.Click += async (_, _) => { recoveryWork = LoadRecoveryReview(); await recoveryWork; };
@@ -398,7 +429,7 @@ public sealed partial class MainWindow
                     discardCommitted = true;
                     if (_selected is { } open && selected.Any(row => row.Id == open.Id)) ShowDetail(null);
                     await RefreshAllAsync();
-                    UpdateUnsyncedStatus(await _sync.CallAsync("sync_status", new { }));
+                    UpdateStorageStatus(await _sync.CallAsync("sync_status", new { }));
                     RestoreSettings(); syncNotice.Severity = InfoBarSeverity.Success; syncNotice.Title = L10n.Get("SelectedChangesDiscarded");
                     syncNotice.Message = L10n.Format("DiscardChangesResult", outcome.Number("removed_local"), outcome.Number("restored_from_icloud"));
                     syncNotice.IsOpen = true;
@@ -466,7 +497,7 @@ public sealed partial class MainWindow
             var values = new { theme = themeValue, sync_minutes = (int)Math.Clamp(sync.Value, 1, 60), notifications_enabled = notifications.IsOn, default_list_id = defaultList.SelectedValue as string };
             _settings = _demo ? JsonSerializer.SerializeToElement(values) : await _sync.CallAsync("set_settings", values);
             _uiPreferences.CompletionAnimation = animation.IsOn; _uiPreferences.DetailPaneFraction = paneSizing.SelectedIndex == 0 ? null : detailWidth.Value / 100;
-            _uiPreferences.InterfaceStyle = interfaceStyle.SelectedIndex == 1 ? "apple" : "windows";
+            _uiPreferences.InterfaceStyle = interfaceStyle.SelectedStyle;
             if (language.SelectedValue is string selectedLanguage && selectedLanguage != savedLanguage)
                 UiPreferences.SaveLanguage(selectedLanguage);
             SaveUiPreferences(); ApplyTheme(themeValue); ApplyInterfaceStyle();
@@ -479,6 +510,7 @@ public sealed partial class MainWindow
         finally
         {
             _settingsSyncProgressChanged = null;
+            _settingsSyncStatusChanged = null;
             updateCancellation.Cancel();
             await updateCheck;
             await recoveryWork;

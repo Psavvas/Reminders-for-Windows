@@ -72,11 +72,14 @@ public sealed partial class MainWindow
             var index = SetupSteps.Children.Count;
             var button = new Button
             {
-                Content = new FontIcon { Glyph = step.Glyph, FontSize = 16 },
-                MinHeight = 36,
-                Padding = new Thickness(0),
+                Style = (Style)Application.Current.Resources["SubtleButtonStyle"],
+                Content = new ProgressBar { Maximum = 1, IsTabStop = false },
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                MinHeight = 28,
+                Padding = new Thickness(2, 0, 2, 0),
                 HorizontalAlignment = HorizontalAlignment.Stretch
             };
+            AutomationProperties.SetAccessibilityView((ProgressBar)button.Content, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
             AutomationProperties.SetName(button, step.Title);
             ToolTipService.SetToolTip(button, step.Title);
             button.Click += (_, _) =>
@@ -93,16 +96,15 @@ public sealed partial class MainWindow
 
     private void RenderSetupStep()
     {
-        UpdateSetupCardHeight();
+        UpdateEntryLayout();
         var step = ICloudSetupGuide.Steps[_setupStep];
         SetupStepCount.Text = L10n.Format("SetupStepCount", _setupStep + 1, ICloudSetupGuide.Steps.Count);
         _furthestSetupStep = Math.Max(_furthestSetupStep, _setupStep);
         for (var i = 0; i < SetupSteps.Children.Count; i++)
         {
             var button = (Button)SetupSteps.Children[i];
-            button.IsEnabled = i <= _furthestSetupStep;
-            if (i == _setupStep) button.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
-            else button.ClearValue(FrameworkElement.StyleProperty);
+            button.IsEnabled = !_setupFirstRun || i <= _furthestSetupStep;
+            ((ProgressBar)button.Content).Value = i <= _setupStep ? 1 : 0;
             AutomationProperties.SetItemStatus(button, i == _setupStep ? SetupStepCount.Text : "");
         }
         SetupStepIcon.Glyph = step.Glyph;
@@ -138,22 +140,26 @@ public sealed partial class MainWindow
 
     private void Root_SizeChanged(object sender, SizeChangedEventArgs e)
     {
-        if (AuthCard is not null)
-            AuthCard.Width = Math.Clamp(e.NewSize.Width - AuthCard.Margin.Left - AuthCard.Margin.Right, 0, AuthCard.MaxWidth);
-        UpdateSetupCardHeight();
+        UpdateEntryLayout();
         UpdateAppleSidebarLayout();
-        UpdateWelcomeLayout();
     }
-    private void UpdateSetupCardHeight()
+
+    private void UpdateEntryLayout()
     {
-        if (SetupCard is null || Root.ActualHeight <= 0) return;
+        if (SetupCard is null || Root.ActualWidth <= 0) return;
         var narrow = Root.ActualWidth < 600;
         var margin = Root.ActualWidth < 480 ? 12 : 24;
-        SetupCard.Margin = new Thickness(margin);
-        SetupCard.Padding = new Thickness(narrow ? 20 : 28);
-        SetupCard.Width = Math.Max(0, Math.Min(560, Root.ActualWidth - 2 * margin));
-        SetupCard.MaxHeight = Math.Max(160, Root.ActualHeight - 2 * margin);
-        if (SetupStepTitle is not null) SetupStepTitle.FontSize = narrow ? 22 : 26;
+        foreach (var card in new[] { AuthCard, WelcomeCard, SetupCard })
+        {
+            card.Margin = new Thickness(margin);
+            card.Padding = new Thickness(narrow ? 18 : 28);
+            card.Width = Math.Clamp(Root.ActualWidth - 2 * margin, 0, card.MaxWidth);
+        }
+        WelcomeCard.MaxHeight = SetupCard.MaxHeight = Math.Max(160, Root.ActualHeight - 2 * margin);
+        WelcomeContent.Spacing = narrow ? 12 : 20;
+        SetupStepTitle.FontSize = narrow ? 22 : 26;
+        WelcomeHeading.FontSize = narrow ? 22 : 28;
+        GateHeading.FontSize = narrow ? 23 : 26;
     }
 
     private void CloseSetupGuide()
@@ -167,7 +173,7 @@ public sealed partial class MainWindow
             else if (CodeFields.Visibility == Visibility.Visible) CodeBox.Focus(FocusState.Programmatic);
             else if (LoginFields.Visibility == Visibility.Visible)
             {
-                if (TextVerificationOptions.IsExpanded) AppleIdBox.Focus(FocusState.Programmatic);
+                if (Credentials.Visibility == Visibility.Visible) AppleIdBox.Focus(FocusState.Programmatic);
                 else AppleDeviceSignIn.Focus(FocusState.Programmatic);
             }
         }

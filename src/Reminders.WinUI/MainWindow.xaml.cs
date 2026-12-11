@@ -57,6 +57,7 @@ public sealed partial class MainWindow : Window
     private DateTimeOffset _lastSyncRequest = DateTimeOffset.MinValue;
     private (string Message, double? Fraction)? _syncProgress;
     private Action? _settingsSyncProgressChanged;
+    private Action<JsonElement>? _settingsSyncStatusChanged;
     private bool _bootStarted;
     private bool _notificationsRegistered;
     private bool _panePinnedOpen;
@@ -75,6 +76,10 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         InitializeICloudRegionChoices();
+        AutomationProperties.SetName(SignInBack, L10n.Get("Back"));
+        ToolTipService.SetToolTip(SignInBack, L10n.Get("Back"));
+        GateError.RegisterPropertyChangedCallback(InfoBar.IsOpenProperty, (_, _) =>
+            GateError.Visibility = GateError.IsOpen ? Visibility.Visible : Visibility.Collapsed);
         if (Microsoft.Windows.Globalization.ApplicationLanguages.Languages.FirstOrDefault() is { } language)
         {
             Root.Language = language;
@@ -282,6 +287,7 @@ public sealed partial class MainWindow : Window
         GateStatus.Text = status; GateStatus.Visibility = Visibility.Visible;
         GateProgress.Visibility = progress ? Visibility.Visible : Visibility.Collapsed;
         LoginFields.Visibility = Visibility.Collapsed; CodeFields.Visibility = Visibility.Collapsed; GateError.IsOpen = false;
+        SignInBack.Visibility = Visibility.Collapsed;
         SetupHelpLink.IsEnabled = !progress;
     }
     private void ShowLogin(string? status = null)
@@ -292,10 +298,34 @@ public sealed partial class MainWindow : Window
         GateStatus.Text = status ?? "";
         GateStatus.Visibility = status is null ? Visibility.Collapsed : Visibility.Visible;
         LoginFields.Visibility = Visibility.Visible; CodeFields.Visibility = Visibility.Collapsed;
-        TextVerificationOptions.IsExpanded = !string.IsNullOrWhiteSpace(AppleIdBox.Text);
-        if (!TextVerificationOptions.IsExpanded) AppleDeviceSignIn.Focus(FocusState.Programmatic);
-        else AppleIdBox.Focus(FocusState.Programmatic);
         SetupHelpLink.IsEnabled = true;
+        ShowSignInMethods(useText: !string.IsNullOrWhiteSpace(AppleIdBox.Text));
+    }
+
+    private void ShowSignInMethods(bool useText)
+    {
+        SignInMethods.Visibility = useText ? Visibility.Collapsed : Visibility.Visible;
+        Credentials.Visibility = SignInBack.Visibility = useText ? Visibility.Visible : Visibility.Collapsed;
+        if (useText) AppleIdBox.Focus(FocusState.Programmatic);
+        else AppleDeviceSignIn.Focus(FocusState.Programmatic);
+    }
+
+    private void TextSignIn_Click(object sender, RoutedEventArgs e) => ShowSignInMethods(useText: true);
+
+    private void SignInBack_Click(object sender, RoutedEventArgs e)
+    {
+        PasswordBox.Password = "";
+        GateError.IsOpen = false;
+        ShowSignInMethods(useText: false);
+    }
+
+    private void SignInField_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key != global::Windows.System.VirtualKey.Enter || e.KeyStatus.WasKeyDown || _verificationBusy) return;
+        e.Handled = true;
+        if (ReferenceEquals(sender, AppleIdBox)) PasswordBox.Focus(FocusState.Keyboard);
+        else if (ReferenceEquals(sender, PasswordBox)) SignIn_Click(sender, e);
+        else if (ReferenceEquals(sender, CodeBox)) Verify_Click(sender, e);
     }
 
     private async Task RefreshAllAsync()
@@ -384,9 +414,14 @@ public sealed partial class MainWindow : Window
         RebuildReminderSections(force: true);
         EmptyState.Visibility = _reminders.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var searching = !string.IsNullOrWhiteSpace(SearchBox.Text);
+        var archived = _view.Kind == NavKind.Smart && _view.Key is "completed" or "deleted";
+        var canAdd = _view.Kind == NavKind.List || (_view.Kind == NavKind.Smart && _view.Key is "today" or "all");
+        EmptyStateIcon.Glyph = searching ? "\uE721" : archived ? (_view.Key == "completed" ? "\uE73E" : "\uE74D") : "\uE90C";
+        EmptyStateAction.Content = L10n.Get(searching ? "ClearSearch" : "AddReminder");
+        EmptyStateAction.Visibility = searching || canAdd ? Visibility.Visible : Visibility.Collapsed;
         EmptyStateTitle.Text = searching ? L10n.Get("NoMatchingReminders") : L10n.Get("NoRemindersHere");
         EmptyStateMessage.Text = searching ? L10n.Get("SearchEmptyDescription")
-            : _view.Kind == NavKind.Smart && _view.Key is "completed" or "deleted"
+            : archived
                 ? L10n.Get(_view.Key == "completed" ? "RemindersAppearWhenCompleted" : "RemindersAppearWhenDeleted")
                 : L10n.Get("ReminderListEmptyDescription");
         var count = _reminders.Count(row => !row.ContextOnly);
@@ -396,6 +431,20 @@ public sealed partial class MainWindow : Window
             : (count == 1 ? "ReminderCountOne" : "ReminderCountMany");
         RowCount.Text = L10n.Format(countKey, count);
     }
+
+    private async void EmptyStateAction_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(SearchBox.Text))
+        {
+            await ShowNewReminderAsync();
+            return;
+        }
+        _searchTimer.Stop();
+        SearchBox.Text = "";
+        RevealSearch();
+        await LoadRemindersAsync();
+    }
+
     private void SetReminderRows(IEnumerable<ReminderItem> rows)
     {
         var selectedId = _selected?.Id;
@@ -505,6 +554,7 @@ public sealed partial class MainWindow : Window
         {
             var status = await _sync.CallAsync("sync_status", new { });
             if (_windowClosed || accountEpoch != _accountEpoch || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
+            _settingsSyncStatusChanged?.Invoke(status);
             var conflicts = status.Number("conflicts"); ConflictItem.Visibility = conflicts > 0 ? Visibility.Visible : Visibility.Collapsed; ConflictItem.Content = conflicts == 1 ? L10n.Get("SyncConflictCountOne") : L10n.Format("SyncConflictCountMany", conflicts);
             AppleConflicts.Visibility = ConflictItem.Visibility;
             AppleConflicts.Content = ConflictItem.Content;
@@ -572,6 +622,8 @@ public sealed partial class MainWindow : Window
 
     private async void SignIn_Click(object sender, RoutedEventArgs e)
     {
+        if (string.IsNullOrWhiteSpace(AppleIdBox.Text)) { AppleIdBox.Focus(FocusState.Programmatic); return; }
+        if (PasswordBox.Password.Length == 0) { PasswordBox.Focus(FocusState.Programmatic); return; }
         SetGateState(L10n.Get("SigningIn"));
         try
         {
@@ -614,6 +666,8 @@ public sealed partial class MainWindow : Window
         TextCode.IsEnabled = enabled;
         SetupHelpLink.IsEnabled = enabled;
         RestartSignIn.IsEnabled = enabled;
+        if (enabled && AuthGate.Visibility == Visibility.Visible && CodeFields.Visibility == Visibility.Visible)
+            CodeBox.Focus(FocusState.Programmatic);
     }
 
     private async void Verify_Click(object sender, RoutedEventArgs e)
@@ -650,7 +704,9 @@ public sealed partial class MainWindow : Window
         _verificationBusy = true;
         SetVerificationControlsEnabled(false);
         GateError.IsOpen = false;
-        GateProgress.Visibility = Visibility.Collapsed;
+        GateProgress.Visibility = Visibility.Visible;
+        GateHeading.Text = L10n.Get("VerificationCode");
+        GateStatus.Visibility = Visibility.Collapsed;
         LoginFields.Visibility = Visibility.Collapsed;
         CodeFields.Visibility = Visibility.Visible;
         CodeBox.Text = "";
@@ -661,7 +717,7 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception error)
         {
-            GateStatus.Text = L10n.Get("VerificationCode");
+            GateProgress.Visibility = Visibility.Collapsed;
             ShowSignInError(error, SignInStage.Delivery);
         }
         finally { _verificationBusy = false; SetVerificationControlsEnabled(true); }
@@ -675,6 +731,7 @@ public sealed partial class MainWindow : Window
         LoginFields.Visibility = Visibility.Collapsed;
         CodeFields.Visibility = Visibility.Visible;
         GateHeading.Text = L10n.Get("VerificationCode");
+        if (!_verificationBusy) SetVerificationControlsEnabled(true);
         GateStatus.Text = DeliveryMessage(twoFactor);
         GateStatus.Visibility = Visibility.Visible;
         // Offered only while Apple has a number to text, and only as a choice --

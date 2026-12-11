@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>ऐप कैश साफ़ किया जा रहा है...</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>खोज साफ़ करें</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>स्पष्ट चयन</value>
   </data>
@@ -1501,7 +1504,7 @@
     <value>सेटिंग्स</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>सेटिंग्स और भंडारण</value>
+    <value>सेटिंग्स</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>सेटिंग्स श्रेणियां</value>
@@ -1544,7 +1547,7 @@
     <value>iCloud सेटअप</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud सेटअप और समस्या निवारण</value>
+    <value>सेटअप और सहायता</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>इससे पहले कि आप इसे बदलें</value>
@@ -2027,7 +2030,7 @@
     <value>साप्ताहिक</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows (मूल)</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>काम</value>
@@ -2045,7 +2048,7 @@
     <value>आप अप टू डेट हैं</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>रिमाइंडर में आपका स्वागत है</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>विंडोज़ पर आपका iCloud अनुस्मारक। सबसे पहले, हम आपकी iCloud सेटिंग जांचेंगे, फिर आप साइन इन कर सकते हैं।</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>विंडोज़ पर आपका iCloud अनुस्मारक।</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>आपकी iCloud सूचियाँ</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>अपने Apple डिवाइस से अनुस्मारक देखें और अपडेट करें।</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>आज और आगामी</value></data>

@@ -295,6 +295,9 @@
   <data name="ClearingTheAppCache" xml:space="preserve">
     <value>清除应用程序缓存...</value>
   </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
   <data name="ClearSelection" xml:space="preserve">
     <value>清除选择</value>
   </data>
@@ -1501,7 +1504,7 @@
     <value>设置</value>
   </data>
   <data name="SettingsAndStorageHyperlinkButton.Content" xml:space="preserve">
-    <value>设置和存储</value>
+    <value>设置</value>
   </data>
   <data name="SettingsCategories" xml:space="preserve">
     <value>设置类别</value>
@@ -1544,7 +1547,7 @@
     <value>iCloud 设置</value>
   </data>
   <data name="SetupHelpLink.Content" xml:space="preserve">
-    <value>iCloud 设置和故障排除</value>
+    <value>设置和帮助</value>
   </data>
   <data name="SetupImportantNote.Title" xml:space="preserve">
     <value>在你改变这个之前</value>
@@ -2027,7 +2030,7 @@
     <value>每周</value>
   </data>
   <data name="WindowsInterfaceStyle" xml:space="preserve">
-    <value>Windows（原版）</value>
+    <value>Windows</value>
   </data>
   <data name="Work" xml:space="preserve">
     <value>工作</value>
@@ -2045,7 +2048,7 @@
     <value>你是最新的</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>欢迎使用提醒事项</value></data>
-  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>您在 Windows 上的 iCloud 提醒。首先，我们将检查您的 iCloud 设置，然后您就可以登录。</value></data>
+  <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>您在 Windows 上的 iCloud 提醒。</value></data>
   <data name="WelcomeSyncTitle.Text" xml:space="preserve"><value>您的 iCloud 列表</value></data>
   <data name="WelcomeSyncDescription.Text" xml:space="preserve"><value>查看并更新 Apple 设备上的提醒。</value></data>
   <data name="WelcomeFocusTitle.Text" xml:space="preserve"><value>今天和即将到来的</value></data>
