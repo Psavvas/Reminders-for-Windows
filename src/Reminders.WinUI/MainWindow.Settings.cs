@@ -165,6 +165,13 @@ public sealed partial class MainWindow
             syncProgressPanel.Children.Add(syncMeter);
             syncContent.Children.Add(syncProgressPanel);
             syncContent.Children.Add(syncNotice);
+            var setup = new HyperlinkButton
+            {
+                Content = new TextBlock { Text = L10n.Get("ICloudSetupAndTroubleshooting"), TextWrapping = TextWrapping.Wrap },
+                HorizontalAlignment = HorizontalAlignment.Left,
+                Padding = new Thickness(0, 4, 0, 4)
+            };
+            syncContent.Children.Add(setup);
             syncPage.Children.Add(SettingsCard(local ? L10n.Get("LocalStorage") : L10n.Get("ICloudSync"), syncContent));
             var requestingSync = false;
             void UpdateSettingsSyncProgress()
@@ -225,7 +232,6 @@ public sealed partial class MainWindow
                 ? L10n.Get("LocalAccountClearCacheUnavailable")
                 : L10n.Get("ClearCacheSettingsDescription")),
                 cacheWarning, clearCache));
-            var setup = SettingsAction(L10n.Get("ICloudSetupAndTroubleshooting")); syncPage.Children.Add(setup);
 
             var account = new StackPanel { Spacing = 12 };
             var accountName = local ? (_demo ? L10n.Get("SampleData") : L10n.Get("LocalAccount")) : auth.Text("apple_id", L10n.Get("ICloudAccount"));
@@ -272,11 +278,11 @@ public sealed partial class MainWindow
                 }
             };
             about.Children.Add(SettingsCard(L10n.Get("Links"), privacy, new HyperlinkButton { Content = new TextBlock { Text = L10n.Get("ViewSourceOnGitHub"), TextWrapping = TextWrapping.Wrap }, NavigateUri = new Uri("https://github.com/Psavvas/Reminders-for-Windows"), Padding = new Thickness(12, 8, 12, 8), HorizontalAlignment = HorizontalAlignment.Left }));
-            about.Children.Add(new Expander { Header = L10n.Get("AboutThisApp"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
-                Content = SettingsDescription(L10n.Get("AboutAppDisclaimer")) });
             var appTour = SettingsAction(L10n.Get("ReplayAppTour"));
             appTour.IsEnabled = AuthGate.Visibility == Visibility.Collapsed;
             about.Children.Add(SettingsCard(L10n.Get("GettingStarted"), SettingsDescription(L10n.Get("ReplayAppTourDescription")), appTour));
+            about.Children.Add(new Expander { Header = L10n.Get("AboutThisApp"), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                Content = SettingsDescription(L10n.Get("AboutAppDisclaimer")) });
 
             var pages = new (string Title, string Description, Symbol Icon, StackPanel Content)[]
             {
