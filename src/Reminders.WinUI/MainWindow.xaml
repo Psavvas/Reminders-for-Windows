@@ -80,7 +80,7 @@
       <Grid ColumnSpacing="8">
        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
        <TextBlock x:Name="WindowsSyncStatus" Grid.ColumnSpan="3" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                  TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                  TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
        <ProgressBar x:Name="WindowsSyncBar" Grid.Column="1" VerticalAlignment="Center" Visibility="Collapsed" IsTabStop="False"/>
        <TextBlock x:Name="WindowsSyncPercent" Grid.Column="2" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
       </Grid>
