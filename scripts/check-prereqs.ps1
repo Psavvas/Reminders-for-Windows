@@ -22,7 +22,7 @@ function Test-Command([string]$Label, [string]$Command) {
 
 Write-Host "`nBuild prerequisites`n" -ForegroundColor Cyan
 Test-Command '.NET SDK' 'dotnet'
-Write-Host '  [optional] Bun (translation refreshes)' -ForegroundColor DarkGray
+Write-Host '  [not needed] Node.js / npm' -ForegroundColor DarkGray
 
 if ($Demo) {
     if ($problems.Count) { Write-Host "`nMissing: $($problems -join ', ')" -ForegroundColor Red; exit 1 }

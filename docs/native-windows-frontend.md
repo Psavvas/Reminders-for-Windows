@@ -141,8 +141,7 @@ list. Demo mode intentionally does not write preferences.
 
 ## Build
 
-The native Windows build uses the .NET SDK. Bun is only required when refreshing translations.
-Run these commands from the repository root:
+Node.js and npm are not used. Run these commands from the repository root:
 
 ```powershell
 .\scripts\run-windows.ps1
