@@ -238,16 +238,16 @@ Edit the [English WinUI resource catalog](src/Reminders.WinUI/Strings/en-US/Reso
 
 To use [General Translation](https://generaltranslation.com/en-US/docs/cli/reference/formats/resx-files) for a future refresh, confirm the project has sufficient translation quota. In GitHub, set `GT_API_KEY` as an Actions repository secret and `GT_PROJECT_ID` as an Actions repository variable. Once the workflow is on `main`, open **Actions → Update translations → Run workflow** and select `main`. Download the `translated-resources` artifact from the successful run and extract it into the repository root to review the catalogs and any updated lockfile.
 
-From the repository root, run the CLI with Node.js 20 or later:
+With Bun installed, run the CLI from the repository root:
 
 ```sh
-npx --yes gt@2.28.5 translate --config gt.config.json --dry-run
+bun x --bun gt@2.28.5 translate --config gt.config.json --dry-run
 ```
 
 To refresh translations, set `GT_PROJECT_ID` and `GT_API_KEY` for your General Translation project in your shell, then run:
 
 ```sh
-npx --yes gt@2.28.5 translate --config gt.config.json --save-local
+bun x --bun gt@2.28.5 translate --config gt.config.json --save-local
 ```
 
 On the first run, review the generated strings against the existing catalogs. After the first download, `--save-local` syncs edits tracked by `gt-lock.json`. Run the backend tests below and commit the reviewed catalogs and the generated lockfile together. The Windows build packages the checked-in resources and works without General Translation credentials.
