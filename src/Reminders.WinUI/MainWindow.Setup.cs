@@ -138,6 +138,8 @@ public sealed partial class MainWindow
 
     private void Root_SizeChanged(object sender, SizeChangedEventArgs e)
     {
+        if (AuthCard is not null)
+            AuthCard.Width = Math.Clamp(e.NewSize.Width - AuthCard.Margin.Left - AuthCard.Margin.Right, 0, AuthCard.MaxWidth);
         UpdateSetupCardHeight();
         UpdateAppleSidebarLayout();
         UpdateWelcomeLayout();

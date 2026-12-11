@@ -237,8 +237,11 @@
   </NavigationView>
 
   <ContentControl x:Name="AuthGate" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-   <ScrollViewer Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
-   <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="24" MaxWidth="440" Margin="16" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+   <ScrollViewer Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" HorizontalScrollBarVisibility="Disabled"
+                 VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
+   <Grid>
+   <Border x:Name="AuthCard" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+           BorderThickness="1" CornerRadius="16" Padding="24" MaxWidth="440" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center">
     <Border.Transitions><TransitionCollection><EntranceThemeTransition FromVerticalOffset="24"/></TransitionCollection></Border.Transitions>
     <StackPanel Spacing="12">
      <StackPanel Spacing="8" Margin="0,0,0,4">
@@ -289,6 +292,7 @@
      </Border>
     </StackPanel>
    </Border>
+   </Grid>
    </ScrollViewer>
   </ContentControl>
 
