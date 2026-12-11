@@ -2087,16 +2087,28 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Was ist neu?</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Fälligkeitsdaten entfernen</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>Synchronisierung im Blick</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Entfernen Sie ein Fälligkeitsdatum in den Erinnerungsdetails.</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>In der Seitenleiste sehen Sie den Zeitpunkt der letzten Synchronisierung und den aktuellen Fortschritt.</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>Erinnerungen per Drag &amp; Drop</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>Ziehen Sie Aufgaben in der manuellen Ansicht, um sie neu anzuordnen, oder auf eine andere Liste, um sie zu verschieben. Die manuelle Reihenfolge wird auf diesem Gerät gespeichert.</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>Fälligkeitsdaten entfernen</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>Entfernen Sie ein Fälligkeitsdatum in den Erinnerungsdetails.</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>Einfachere Einrichtung</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>Folgen Sie der Anleitung für iCloud und sehen Sie sich beide Layouts in den Einstellungen an.</value>
   </data>
 </root>

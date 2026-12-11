@@ -2087,16 +2087,28 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>新增功能</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>清除截止日期</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>同步状态一目了然</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>在提醒事项详情中使用“清除截止日期”即可移除截止日期。</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>在侧边栏查看上次同步时间和当前同步进度。</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>拖放提醒事项</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>在“手动”视图中拖动任务即可重新排序，也可以将任务拖到其他列表中移动。手动顺序保存在此设备上。</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>清除截止日期</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>在提醒事项详情中使用“清除截止日期”即可移除截止日期。</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>设置更简单</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>按照 iCloud 设置指南完成设置，并在“设置”中预览两种布局。</value>
   </data>
 </root>

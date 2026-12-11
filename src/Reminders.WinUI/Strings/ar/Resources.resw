@@ -2087,16 +2087,28 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>ما الجديد</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>مسح تواريخ الاستحقاق</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>حالة المزامنة في لمحة</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>استخدم «مسح تاريخ الاستحقاق» في تفاصيل التذكير لإزالة التاريخ.</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>اطّلع على وقت آخر مزامنة وتابع تقدّم المزامنة في الشريط الجانبي.</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>اسحب التذكيرات وأفلتها</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>اسحب المهام لإعادة ترتيبها في العرض اليدوي، أو أفلت مهمة على قائمة أخرى لنقلها. يُحفظ الترتيب اليدوي على هذا الجهاز.</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>مسح تواريخ الاستحقاق</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>استخدم «مسح تاريخ الاستحقاق» في تفاصيل التذكير لإزالة التاريخ.</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>إعداد أسهل</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>اتّبع دليل إعداد iCloud وعاين كلا التخطيطين في الإعدادات.</value>
   </data>
 </root>

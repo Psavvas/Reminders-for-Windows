@@ -2087,16 +2087,28 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>What's new</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Clear due dates</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>Sync status at a glance</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Use Clear due date in reminder details to remove a due date.</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>See the last sync time and follow sync progress in the sidebar.</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>Drag and drop reminders</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
-    <value>Drag tasks to reorder them in Manual view, or drop one onto another list to move it. Manual order is saved on this device.</value>
+  <data name="WhatsNewDragDrop" xml:space="preserve">
+    <value>Drag reminders between lists or reorder them in Manual view. Your order stays on this device.</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>Clear a due date</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>Choose Clear due date in reminder details to keep the reminder without a deadline.</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>Simpler setup</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>Follow the iCloud setup guide and preview both layouts in Settings.</value>
   </data>
 </root>

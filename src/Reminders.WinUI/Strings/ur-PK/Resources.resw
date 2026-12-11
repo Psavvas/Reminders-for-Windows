@@ -2087,16 +2087,28 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>نیا کیا ہے</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>آخری تاریخیں صاف کریں</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>سنک کی صورتحال ایک نظر میں</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>تاریخ ہٹانے کے لیے یاد دہانی کی تفصیلات میں آخری تاریخ صاف کریں استعمال کریں۔</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>سائیڈ بار میں آخری سنک کا وقت دیکھیں اور جاری سنک کی پیش رفت پر نظر رکھیں۔</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>یاد دہانیوں کو گھسیٹ کر چھوڑیں</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>دستی منظر میں کاموں کو گھسیٹ کر ترتیب دیں، یا منتقل کرنے کے لیے انہیں دوسری فہرست پر چھوڑیں۔ دستی ترتیب اس ڈیوائس پر محفوظ ہوتی ہے۔</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>آخری تاریخیں صاف کریں</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>تاریخ ہٹانے کے لیے یاد دہانی کی تفصیلات میں آخری تاریخ صاف کریں استعمال کریں۔</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>آسان سیٹ اپ</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>iCloud سیٹ اپ گائیڈ پر عمل کریں اور سیٹنگز میں دونوں لے آؤٹس کا پیش منظر دیکھیں۔</value>
   </data>
 </root>

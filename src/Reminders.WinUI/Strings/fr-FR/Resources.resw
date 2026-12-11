@@ -2086,16 +2086,28 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Nouveautés</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Effacer les dates d’échéance</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>La synchronisation en un coup d’œil</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Utilisez Effacer la date d’échéance dans les détails du rappel pour supprimer une date.</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>Consultez l’heure de la dernière synchronisation et suivez la progression de la synchronisation en cours dans la barre latérale.</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>Glisser-déposer des rappels</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>Faites glisser les tâches pour les réorganiser en mode Manuel, ou déposez-en une sur une autre liste pour la déplacer. L’ordre manuel est enregistré sur cet appareil.</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>Effacer les dates d’échéance</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>Utilisez Effacer la date d’échéance dans les détails du rappel pour supprimer une date.</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>Configuration simplifiée</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>Suivez le guide de configuration d’iCloud et prévisualisez les deux interfaces dans les paramètres.</value>
   </data>
 </root>

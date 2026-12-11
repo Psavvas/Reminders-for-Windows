@@ -2087,16 +2087,28 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Τι νέο υπάρχει</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Εκκαθάριση ημερομηνιών λήξης</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>Ο συγχρονισμός με μια ματιά</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Χρησιμοποιήστε την επιλογή Εκκαθάριση ημερομηνίας λήξης στις λεπτομέρειες της υπενθύμισης για να αφαιρέσετε μια ημερομηνία.</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>Δείτε στην πλαϊνή γραμμή την ώρα του τελευταίου συγχρονισμού και την πρόοδο του τρέχοντος.</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>Μεταφορά και απόθεση υπενθυμίσεων</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>Σύρετε εργασίες για να τις αναδιατάξετε στη Μη αυτόματη προβολή ή αποθέστε μία σε άλλη λίστα για να τη μετακινήσετε. Η μη αυτόματη σειρά αποθηκεύεται σε αυτήν τη συσκευή.</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>Εκκαθάριση ημερομηνιών λήξης</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>Χρησιμοποιήστε την επιλογή Εκκαθάριση ημερομηνίας λήξης στις λεπτομέρειες της υπενθύμισης για να αφαιρέσετε μια ημερομηνία.</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>Πιο εύκολη ρύθμιση</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>Ακολουθήστε τον οδηγό ρύθμισης του iCloud και δείτε σε προεπισκόπηση και τις δύο διατάξεις στις Ρυθμίσεις.</value>
   </data>
 </root>

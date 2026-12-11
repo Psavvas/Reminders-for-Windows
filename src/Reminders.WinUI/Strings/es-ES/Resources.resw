@@ -2086,16 +2086,28 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Novedades</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Quita las fechas de vencimiento</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>Sincronización de un vistazo</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Usa «Quitar fecha de vencimiento» en los detalles del recordatorio para eliminar una fecha.</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>Consulta la hora de la última sincronización y el progreso actual en la barra lateral.</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>Arrastra y suelta recordatorios</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>Arrastra tareas para reordenarlas en la vista Manual o suéltalas en otra lista para moverlas. El orden manual se guarda en este dispositivo.</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>Quita las fechas de vencimiento</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>Usa «Quitar fecha de vencimiento» en los detalles del recordatorio para eliminar una fecha.</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>Configuración más sencilla</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>Sigue la guía de configuración de iCloud y previsualiza ambos diseños en Configuración.</value>
   </data>
 </root>

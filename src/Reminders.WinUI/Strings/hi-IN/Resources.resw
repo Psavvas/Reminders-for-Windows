@@ -2087,16 +2087,28 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>नया क्या है</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>नियत तारीख़ें हटाएँ</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>एक नज़र में सिंक की स्थिति</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>तारीख़ हटाने के लिए रिमाइंडर विवरण में नियत तारीख़ हटाएँ का उपयोग करें।</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>साइडबार में पिछले सिंक का समय और मौजूदा सिंक की प्रगति देखें।</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>रिमाइंडर खींचकर छोड़ें</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>मैन्युअल दृश्य में कार्यों को खींचकर क्रम बदलें, या उन्हें दूसरी सूची में छोड़कर स्थानांतरित करें। मैन्युअल क्रम इस डिवाइस पर सहेजा जाता है।</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>नियत तारीख़ें हटाएँ</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>तारीख़ हटाने के लिए रिमाइंडर विवरण में नियत तारीख़ हटाएँ का उपयोग करें।</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>आसान सेटअप</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>iCloud सेटअप गाइड के निर्देशों का पालन करें और सेटिंग्स में दोनों लेआउट का पूर्वावलोकन देखें।</value>
   </data>
 </root>

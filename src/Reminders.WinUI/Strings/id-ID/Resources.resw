@@ -2087,16 +2087,28 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Yang baru</value>
   </data>
-  <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Hapus tanggal jatuh tempo</value>
+  <data name="WhatsNewSyncTitle" xml:space="preserve">
+    <value>Sekilas status sinkronisasi</value>
   </data>
-  <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Gunakan Hapus tanggal jatuh tempo di detail pengingat untuk menghapus tanggal.</value>
+  <data name="WhatsNewSync" xml:space="preserve">
+    <value>Lihat waktu sinkronisasi terakhir dan pantau kemajuannya di bilah sisi.</value>
   </data>
-  <data name="WhatsNewScrollTitle" xml:space="preserve">
+  <data name="WhatsNewDragDropTitle" xml:space="preserve">
     <value>Seret dan lepas pengingat</value>
   </data>
-  <data name="WhatsNewScroll" xml:space="preserve">
+  <data name="WhatsNewDragDrop" xml:space="preserve">
     <value>Seret tugas untuk mengurutkannya dalam tampilan Manual, atau lepaskan ke daftar lain untuk memindahkannya. Urutan manual disimpan di perangkat ini.</value>
+  </data>
+  <data name="WhatsNewDueDateTitle" xml:space="preserve">
+    <value>Hapus tanggal jatuh tempo</value>
+  </data>
+  <data name="WhatsNewDueDate" xml:space="preserve">
+    <value>Gunakan Hapus tanggal jatuh tempo di detail pengingat untuk menghapus tanggal.</value>
+  </data>
+  <data name="WhatsNewSetupTitle" xml:space="preserve">
+    <value>Pengaturan lebih mudah</value>
+  </data>
+  <data name="WhatsNewSetup" xml:space="preserve">
+    <value>Ikuti panduan pengaturan iCloud dan lihat pratinjau kedua tata letak di Pengaturan.</value>
   </data>
 </root>
