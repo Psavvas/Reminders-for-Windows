@@ -2091,15 +2091,15 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
     <value>Yang baru</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Bilah samping bergaya Apple yang lebih rapi</value>
+    <value>Hapus tanggal jatuh tempo</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Selesai tidak lagi menampilkan jumlah tugas. Nama daftar mendapat lebih banyak ruang, dengan nama lengkap ditampilkan saat penunjuk diarahkan ke sana.</value>
+    <value>Gunakan Hapus tanggal jatuh tempo di detail pengingat untuk menghapus tanggal.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>Pertahankan posisi Anda</value>
+    <value>Seret dan lepas pengingat</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>Penyegaran latar belakang dan sinkronisasi tidak lagi mengembalikan daftar pengingat ke bagian paling atas.</value>
+    <value>Seret tugas untuk mengurutkannya dalam tampilan Manual, atau lepaskan ke daftar lain untuk memindahkannya. Urutan manual disimpan di perangkat ini.</value>
   </data>
 </root>

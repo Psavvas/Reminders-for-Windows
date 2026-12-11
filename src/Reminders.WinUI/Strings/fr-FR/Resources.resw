@@ -2090,15 +2090,15 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
     <value>Nouveautés</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Une barre latérale de style Apple plus épurée</value>
+    <value>Effacer les dates d’échéance</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>La vue Terminés n’affiche plus le nombre de tâches. Les noms de listes ont plus de place et s’affichent en entier au survol.</value>
+    <value>Utilisez Effacer la date d’échéance dans les détails du rappel pour supprimer une date.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>Gardez votre position</value>
+    <value>Glisser-déposer des rappels</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>Les actualisations en arrière-plan et la synchronisation ne ramènent plus la liste des rappels en haut.</value>
+    <value>Faites glisser les tâches pour les réorganiser en mode Manuel, ou déposez-en une sur une autre liste pour la déplacer. L’ordre manuel est enregistré sur cet appareil.</value>
   </data>
 </root>

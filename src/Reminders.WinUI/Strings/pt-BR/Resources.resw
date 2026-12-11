@@ -2091,15 +2091,15 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
     <value>Novidades</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Barra lateral no estilo Apple mais limpa</value>
+    <value>Remova datas de vencimento</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Concluídos não mostra mais a contagem de tarefas. Os nomes das listas têm mais espaço e aparecem completos ao passar o cursor.</value>
+    <value>Use Remover data de vencimento nos detalhes do lembrete para apagar uma data.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>Mantenha sua posição</value>
+    <value>Arraste e solte lembretes</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>As atualizações em segundo plano e a sincronização não levam mais a lista de lembretes de volta ao início.</value>
+    <value>Arraste tarefas para reordená-las na exibição Manual ou solte uma em outra lista para movê-la. A ordem manual é salva neste dispositivo.</value>
   </data>
 </root>

@@ -2090,15 +2090,15 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
     <value>Novedades</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Una barra lateral de estilo Apple más limpia</value>
+    <value>Quita las fechas de vencimiento</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Completados ya no muestra el número de tareas. Los nombres de las listas tienen más espacio y se muestran completos al pasar el cursor.</value>
+    <value>Usa «Quitar fecha de vencimiento» en los detalles del recordatorio para eliminar una fecha.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>Conserva tu posición</value>
+    <value>Arrastra y suelta recordatorios</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>Las actualizaciones en segundo plano y la sincronización ya no devuelven la lista de recordatorios al principio.</value>
+    <value>Arrastra tareas para reordenarlas en la vista Manual o suéltalas en otra lista para moverlas. El orden manual se guarda en este dispositivo.</value>
   </data>
 </root>

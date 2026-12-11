@@ -143,6 +143,17 @@ internal sealed partial class Cache : IDisposable
                 }
                 IncludeParents(rows, p);
             }
+            if (p.Text("sort") is null or "manual" && p.Text("list_id") is { } orderedList
+                && Settings["reminder_order"] is JsonObject orders && orders[orderedList] is JsonArray savedOrder)
+            {
+                var positions = savedOrder.Select((id, index) => (Id: id?.ToString(), Index: index))
+                    .Where(item => item.Id is not null).ToDictionary(item => item.Id!, item => item.Index);
+                rows = new JsonArray(rows.OfType<JsonObject>()
+                    .Select((row, index) => (Row: row, Index: index))
+                    .OrderBy(item => positions.GetValueOrDefault(item.Row.Required("id"), int.MaxValue))
+                    .ThenBy(item => item.Index)
+                    .Select(item => item.Row.DeepClone()).ToArray());
+            }
             return rows;
         }
     }
@@ -260,7 +271,7 @@ internal sealed partial class Cache : IDisposable
     {
         get
         {
-            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>() });
+            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>(), reminder_order = new JsonObject() });
             if (J.Parse(Meta("settings")) is JsonObject stored) foreach (var pair in stored) if (defaults.ContainsKey(pair.Key)) defaults[pair.Key] = pair.Value?.DeepClone();
             return defaults;
         }
@@ -269,6 +280,11 @@ internal sealed partial class Cache : IDisposable
     {
         if (patch.ContainsKey("list_order") && (patch["list_order"] is not JsonArray order || order.Count > 10000 || order.Any(v => v is not JsonValue text || !text.TryGetValue<string>(out var id) || id.Length is 0 or > 2048)))
             throw CoreException.Bad("List order must contain list identifiers.").WithPresentation("ErrorInvalidListOrder");
+        if (patch.ContainsKey("reminder_order") && (patch["reminder_order"] is not JsonObject reminderOrder || reminderOrder.Count > 10000
+            || reminderOrder.Any(pair => pair.Key.Length is 0 or > 2048 || pair.Value is not JsonArray ids || ids.Count > 10000
+                || ids.Any(id => id is not JsonValue text || !text.TryGetValue<string>(out var reminderId) || reminderId.Length is 0 or > 2048)
+                || ids.Select(id => id?.ToString()).Distinct(StringComparer.Ordinal).Count() != ids.Count)))
+            throw CoreException.Bad("Reminder order must map list identifiers to unique reminder identifiers.").WithPresentation("ErrorInvalidReminderOrder");
         lock (gate) { var s = Settings; foreach (var p in patch) if (s.ContainsKey(p.Key)) s[p.Key] = p.Value?.DeepClone(); SetMeta("settings", s.ToJsonString()); return s; }
     }
     public void Enqueue(string id, string op, JsonNode payload, string? tag) => Execute("INSERT INTO outbox(reminder_id,op,payload,base_tag,created_at) VALUES(@p0,@p1,@p2,@p3,@p4)", id, op, payload.ToJsonString(), tag, TimeUtil.Now);
@@ -284,6 +300,14 @@ internal sealed partial class Cache : IDisposable
         Execute("UPDATE reminders SET parent_id=@p0 WHERE parent_id=@p1", newId, oldId);
         Execute("UPDATE outbox SET payload=json_set(payload,'$.parent_id',@p0) WHERE json_extract(payload,'$.parent_id')=@p1", newId, oldId);
         foreach (var table in new[] { "tags", "outbox" }) Execute($"UPDATE {table} SET reminder_id=@p0 WHERE reminder_id=@p1", newId, oldId);
+        if (J.Parse(Meta("settings")) is JsonObject settings && settings["reminder_order"] is JsonObject reminderOrder)
+        {
+            foreach (var listOrder in reminderOrder)
+                if (listOrder.Value is JsonArray ids)
+                    for (var index = 0; index < ids.Count; index++)
+                        if (ids[index]?.ToString() == oldId) ids[index] = newId;
+            SetMeta("settings", settings.ToJsonString());
+        }
         SetMeta("id_alias:" + oldId, newId); return true;
     });
     public JsonArray Conflicts

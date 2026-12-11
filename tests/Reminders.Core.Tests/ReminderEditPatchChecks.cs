@@ -35,6 +35,10 @@ internal static class ReminderEditPatchChecks
             saved = await Call(service, "reminder", new { id });
             check(!saved.Flag("all_day") && DateTimeOffset.Parse(saved.Required("due_date"), System.Globalization.CultureInfo.InvariantCulture) ==
                 new DateTimeOffset(2026, 11, 3, 14, 0, 0, TimeSpan.Zero), "an explicit timed-date edit sends its all-day state with the date");
+            var clearDate = dated.DeepClone().AsObject(); clearDate["Date"] = null; clearDate["Time"] = null;
+            values["due_date"] = null;
+            await Call(service, "update_reminder", ReminderEditPatch.Build(id, dated.ToJsonString(), clearDate.ToJsonString(), values));
+            check((await Call(service, "reminder", new { id })).Text("due_date") is null, "clearing a due date persists a null schedule");
         }
         finally { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools(); if (Directory.Exists(root)) Directory.Delete(root, true); }
     }

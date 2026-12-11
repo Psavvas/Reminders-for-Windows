@@ -2091,15 +2091,15 @@
     <value>नया क्या है</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>अधिक साफ़-सुथरा Apple-शैली का साइडबार</value>
+    <value>नियत तारीख़ें हटाएँ</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>पूरे किए गए कार्यों की संख्या अब नहीं दिखती। सूची के नामों के लिए अधिक जगह है और टूलटिप में पूरे नाम दिखते हैं।</value>
+    <value>तारीख़ हटाने के लिए रिमाइंडर विवरण में नियत तारीख़ हटाएँ का उपयोग करें।</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>आपकी जगह बनी रहेगी</value>
+    <value>रिमाइंडर खींचकर छोड़ें</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>बैकग्राउंड रीफ़्रेश और सिंक से अब रिमाइंडर सूची वापस ऊपर नहीं जाती।</value>
+    <value>मैन्युअल दृश्य में कार्यों को खींचकर क्रम बदलें, या उन्हें दूसरी सूची में छोड़कर स्थानांतरित करें। मैन्युअल क्रम इस डिवाइस पर सहेजा जाता है।</value>
   </data>
 </root>

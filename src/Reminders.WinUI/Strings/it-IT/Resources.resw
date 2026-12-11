@@ -2091,15 +2091,15 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
     <value>Novità</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Una barra laterale in stile Apple più ordinata</value>
+    <value>Rimuovi le date di scadenza</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Completati non mostra più il numero di attività. I nomi degli elenchi hanno più spazio e appaiono per intero al passaggio del puntatore.</value>
+    <value>Usa Rimuovi data di scadenza nei dettagli del promemoria per eliminare una data.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>Mantieni la tua posizione</value>
+    <value>Trascina e rilascia i promemoria</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>Gli aggiornamenti in background e la sincronizzazione non riportano più l’elenco dei promemoria all’inizio.</value>
+    <value>Trascina le attività per riordinarle nella vista Manuale oppure rilasciane una su un altro elenco per spostarla. L’ordine manuale viene salvato su questo dispositivo.</value>
   </data>
 </root>

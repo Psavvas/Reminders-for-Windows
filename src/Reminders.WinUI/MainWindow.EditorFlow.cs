@@ -2,6 +2,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Reminders.Windows.Services;
+using Windows.ApplicationModel.DataTransfer;
 
 namespace Reminders.Windows;
 
@@ -11,6 +12,78 @@ public sealed partial class MainWindow
     private bool _detailTransition;
     private bool _allowWindowClose;
     private bool _windowClosed;
+    private string? _draggedReminderId;
+    private bool _draggedToAnotherList;
+
+    private void ReminderList_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
+    {
+        var reminder = e.Items.OfType<ReminderItem>().FirstOrDefault();
+        if (reminder is null) { e.Cancel = true; return; }
+        _draggedReminderId = reminder.Id;
+        _draggedToAnotherList = false;
+        e.Data.SetText(reminder.Id);
+        e.Data.RequestedOperation = DataPackageOperation.Move;
+    }
+
+    private async void ReminderList_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs e)
+    {
+        try
+        {
+            if (!_draggedToAnotherList && ReminderList.CanReorderItems) await SaveManualReminderOrderAsync();
+        }
+        catch (Exception error) { ShowInfo(L10n.Get("CouldntSaveListOrder"), L10n.Error(error), InfoBarSeverity.Error); }
+        finally { _draggedReminderId = null; _draggedToAnotherList = false; }
+    }
+
+    private async Task SaveManualReminderOrderAsync()
+    {
+        if (_view.Kind != NavKind.List || _sort != "manual") return;
+        var listId = _view.Key;
+        var visible = ReminderList.Items.OfType<ReminderItem>().Where(row => row.ListId == listId).Select(row => row.Id);
+        var existing = _settings.ValueKind == JsonValueKind.Object && _settings.TryGetProperty("reminder_order", out var saved)
+            && saved.ValueKind == JsonValueKind.Object && saved.TryGetProperty(listId, out var savedList)
+            && savedList.ValueKind == JsonValueKind.Array
+                ? savedList.EnumerateArray().Select(value => value.GetString() ?? "")
+                : Enumerable.Empty<string>();
+        var order = visible.Concat(existing).Concat(_reminders.Where(row => row.ListId == listId).Select(row => row.Id))
+            .Where(id => id.Length > 0).Distinct(StringComparer.Ordinal).ToList();
+        if (_demo) { _demoReminderOrder[listId] = order; LoadDemoRows(); return; }
+        var orders = _settings.ValueKind == JsonValueKind.Object && _settings.TryGetProperty("reminder_order", out var allOrders)
+            ? JsonSerializer.Deserialize<Dictionary<string, List<string>>>(allOrders.GetRawText()) ?? []
+            : [];
+        orders[listId] = order;
+        _settings = await _sync.CallAsync<JsonElement>("set_settings", new { reminder_order = orders });
+    }
+
+    private void ListDropTarget_DragOver(object sender, DragEventArgs e)
+    {
+        e.AcceptedOperation = e.DataView.Contains(StandardDataFormats.Text) ? DataPackageOperation.Move : DataPackageOperation.None;
+        e.Handled = true;
+    }
+
+    private async void ListDropTarget_Drop(object sender, DragEventArgs e)
+    {
+        var destination = sender switch
+        {
+            NavigationViewItem { Tag: string tag } when tag.StartsWith("list:", StringComparison.Ordinal) => tag[5..],
+            ListViewItem { Tag: NavEntry { Kind: NavKind.List } entry } => entry.Key,
+            _ => null
+        };
+        if (destination is null) return;
+        e.Handled = true;
+        try
+        {
+            var id = _draggedReminderId ?? await e.DataView.GetTextAsync();
+            var reminder = _reminders.FirstOrDefault(row => row.Id == id) ?? _demoRows.FirstOrDefault(row => row.Id == id);
+            if (reminder is null || reminder.ListId == destination) return;
+            _draggedToAnotherList = true;
+            if (_selected?.Id == id && _detailDirty && !await ConfirmLeaveDetailAsync()) return;
+            if (_demo) { MoveDemoFamily(reminder, destination); LoadDemoRows(); }
+            else await _sync.CallAsync("update_reminder", new { id, list_id = destination });
+            await RefreshAllAsync();
+        }
+        catch (Exception error) { ShowInfo(L10n.Get("CouldntSaveReminder"), L10n.Error(error), InfoBarSeverity.Error); }
+    }
 
     private void RestoreReminderSelection()
     {

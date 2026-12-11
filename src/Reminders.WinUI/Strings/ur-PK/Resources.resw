@@ -2091,15 +2091,15 @@
     <value>نیا کیا ہے</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Apple طرز کا زیادہ صاف ستھرا سائیڈ بار</value>
+    <value>آخری تاریخیں صاف کریں</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>مکمل شدہ کاموں کی تعداد اب دکھائی نہیں جاتی۔ فہرست کے ناموں کے لیے زیادہ جگہ ہے اور ٹول ٹِپ میں پورے نام نظر آتے ہیں۔</value>
+    <value>تاریخ ہٹانے کے لیے یاد دہانی کی تفصیلات میں آخری تاریخ صاف کریں استعمال کریں۔</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>اپنی جگہ برقرار رکھیں</value>
+    <value>یاد دہانیوں کو گھسیٹ کر چھوڑیں</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>پس منظر میں ریفریش اور سنک ہونے سے یاد دہانیوں کی فہرست اب واپس اوپر نہیں جاتی۔</value>
+    <value>دستی منظر میں کاموں کو گھسیٹ کر ترتیب دیں، یا منتقل کرنے کے لیے انہیں دوسری فہرست پر چھوڑیں۔ دستی ترتیب اس ڈیوائس پر محفوظ ہوتی ہے۔</value>
   </data>
 </root>

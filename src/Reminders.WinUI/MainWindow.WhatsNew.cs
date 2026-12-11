@@ -6,7 +6,7 @@ namespace Reminders.Windows;
 
 public sealed partial class MainWindow
 {
-    private const int WhatsNewRevision = 2;
+    private const int WhatsNewRevision = 3;
     private bool _whatsNewPending;
 
     private void PrepareWhatsNew()

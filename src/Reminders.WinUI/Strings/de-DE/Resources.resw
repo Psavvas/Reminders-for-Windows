@@ -2091,15 +2091,15 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
     <value>Was ist neu?</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>Übersichtlichere Seitenleiste im Apple-Stil</value>
+    <value>Fälligkeitsdaten entfernen</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Erledigt zeigt keine Aufgabenanzahl mehr an. Listennamen haben mehr Platz und werden beim Darüberfahren vollständig angezeigt.</value>
+    <value>Entfernen Sie ein Fälligkeitsdatum in den Erinnerungsdetails.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>Behalten Sie Ihre Position</value>
+    <value>Erinnerungen per Drag &amp; Drop</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>Aktualisierungen im Hintergrund und die Synchronisierung setzen die Erinnerungsliste nicht mehr an den Anfang zurück.</value>
+    <value>Ziehen Sie Aufgaben in der manuellen Ansicht, um sie neu anzuordnen, oder auf eine andere Liste, um sie zu verschieben. Die manuelle Reihenfolge wird auf diesem Gerät gespeichert.</value>
   </data>
 </root>

@@ -2091,15 +2091,15 @@
     <value>ما الجديد</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>شريط جانبي أوضح بنمط Apple</value>
+    <value>مسح تواريخ الاستحقاق</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>لم يعد قسم المهام المكتملة يعرض عدد المهام. تتوفر مساحة أكبر لأسماء القوائم، ويمكن عرض الاسم بالكامل عند تمرير المؤشر.</value>
+    <value>استخدم «مسح تاريخ الاستحقاق» في تفاصيل التذكير لإزالة التاريخ.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>احتفظ بموضعك</value>
+    <value>اسحب التذكيرات وأفلتها</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>لم تعد تحديثات الخلفية والمزامنة تعيد قائمة التذكيرات إلى الأعلى.</value>
+    <value>اسحب المهام لإعادة ترتيبها في العرض اليدوي، أو أفلت مهمة على قائمة أخرى لنقلها. يُحفظ الترتيب اليدوي على هذا الجهاز.</value>
   </data>
 </root>

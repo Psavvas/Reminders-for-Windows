@@ -74,6 +74,9 @@ public sealed partial class MainWindow
             _uiPreferences.Lists.TryGetValue(list.Id, out var appearance);
             var item = CreateNavigationItem(list.Title, appearance?.Glyph ?? "\uE8FD", $"list:{list.Id}");
             item.Icon.Foreground = ColorBrush(appearance?.Color ?? list.ColorHex);
+            item.AllowDrop = true;
+            item.DragOver += ListDropTarget_DragOver;
+            item.Drop += ListDropTarget_Drop;
             var menu = new MenuFlyout();
             var customize = new MenuFlyoutItem { Text = L10n.Get("ChangeIconAndColor") };
             customize.Click += async (_, _) => await CustomizeListAsync(list);
@@ -203,7 +206,13 @@ public sealed partial class MainWindow
         rows = rows.ToList();
         if (_view.Kind == NavKind.Tag || !string.IsNullOrWhiteSpace(SearchBox.Text))
             foreach (var row in rows) row.ContextOnly = false;
-        rows = _sort switch { "title" => rows.OrderBy(row => row.Title), "priority" => rows.OrderBy(row => row.Priority == 0 ? 10 : row.Priority), _ => rows.OrderBy(row => row.DueDate is null).ThenBy(row => row.DueDate) };
+        if (_sort == "manual" && _view.Kind == NavKind.List && _demoReminderOrder.TryGetValue(_view.Key, out var savedOrder))
+        {
+            var positions = savedOrder.Select((id, index) => (id, index)).ToDictionary(item => item.id, item => item.index);
+            rows = rows.OrderBy(row => positions.GetValueOrDefault(row.Id, int.MaxValue))
+                .ThenBy(row => row.DueDate is null).ThenBy(row => row.DueDate);
+        }
+        else rows = _sort switch { "title" => rows.OrderBy(row => row.Title), "priority" => rows.OrderBy(row => row.Priority == 0 ? 10 : row.Priority), _ => rows.OrderBy(row => row.DueDate is null).ThenBy(row => row.DueDate) };
         SetReminderRows(IncludeDemoFamily(rows.ToList()));
         SetBadge("smart:today", _demoRows.Count(row => !row.Completed && !row.Deleted && DateTimeOffset.TryParse(row.DueDate, out var due) && due.LocalDateTime.Date <= DateTime.Today));
         UpdateDemoAppleCounts();

@@ -43,6 +43,7 @@ public sealed partial class MainWindow : Window
     private bool _dialogOpen;
     private readonly HashSet<string> _completing = [];
     private readonly List<ReminderItem> _demoRows = [];
+    private readonly Dictionary<string, List<string>> _demoReminderOrder = [];
     private readonly HashSet<string> _collapsedSubtasks = [];
     private ReminderItem? _selected;
     private NavEntry _view = new(L10n.Get("Today"), "", NavKind.Smart, "today");
@@ -368,6 +369,8 @@ public sealed partial class MainWindow : Window
     }
     private void UpdateRows()
     {
+        ReminderList.CanReorderItems = _view.Kind == NavKind.List && _sort == "manual"
+            && string.IsNullOrWhiteSpace(SearchBox.Text) && !ShowCompleted.IsOn;
         RebuildReminderSections(force: true);
         EmptyState.Visibility = _reminders.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var searching = !string.IsNullOrWhiteSpace(SearchBox.Text);

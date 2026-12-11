@@ -46,6 +46,7 @@ internal static class ReminderListEditingChecks
                 check(unchanged.Text("title") == "Updated flight plan" && unchanged.Text("list_id") == "List/destination", "invalid moves cannot partially save other edits");
                 draftId = (await Call(service, "create_reminder", new { list_id = "List/source", title = "Offline draft" })).Required("id");
                 await Call(service, "update_reminder", new { id = draftId, list_id = "List/destination" });
+                await Call(service, "set_settings", new { reminder_order = new Dictionary<string, string[]> { ["List/destination"] = [draftId, "Reminder/task"] } });
             }
             await using (var reopened = new ReminderService(root, new MemorySecrets()))
                 check((await Call(reopened, "reminder", new { id = draftId })).Text("list_id") == "List/destination", "moving a never-synced draft survives restart");
@@ -88,6 +89,21 @@ internal static class ReminderListEditingChecks
             var sync = new SyncEngine(cache, client, new SemaphoreSlim(1), (_, _) => { });
             await sync.Sync(true, default);
             check(cache.Pending().Count == 0 && cache.Reminders(J.Node(new { list_id = "List/destination" })).Count == 2, "queued moves sync for existing tasks and newly mapped draft IDs");
+            var mappedDraftId = cache.ResolveId(draftId);
+            var manuallyOrdered = cache.Reminders(J.Node(new { list_id = "List/destination", sort = "manual" }));
+            check(manuallyOrdered[0]!.Required("id") == mappedDraftId && manuallyOrdered[1]!.Required("id") == "Reminder/task",
+                "manual reminder order is persisted and applied to list queries");
+            using (var reopenedCache = new Cache(Path.Combine(root, "cache.db")))
+            {
+                var reopenedOrder = reopenedCache.Reminders(J.Node(new { list_id = "List/destination", sort = "manual" }));
+                check(reopenedOrder[0]!.Required("id") == mappedDraftId, "manual reminder order survives a cache restart");
+            }
+            try
+            {
+                cache.SetSettings(new JsonObject { ["reminder_order"] = new JsonObject { ["List/destination"] = new JsonArray("Reminder/task", "Reminder/task") } });
+                check(false, "duplicate reminder order entries are rejected");
+            }
+            catch (CoreException error) { check(error.Code == "BAD_REQUEST", "invalid manual reminder orders are rejected"); }
             var saved = records["Reminder/task"];
             var map = J.Parse(CloudKit.Text(saved, "ResolutionTokenMap"))!["map"]!;
             check(map["list"].Number("counter") == 5 && map["notesDocument"].Number("counter") == 2, "list moves advance their resolution token and preserve unrelated tokens");

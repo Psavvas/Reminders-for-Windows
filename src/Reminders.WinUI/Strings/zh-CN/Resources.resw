@@ -2091,15 +2091,15 @@
     <value>新增功能</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>更简洁的 Apple 风格侧边栏</value>
+    <value>清除截止日期</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>“已完成”不再显示任务数量。列表名称有更多显示空间，悬停时可查看完整名称。</value>
+    <value>在提醒事项详情中使用“清除截止日期”即可移除截止日期。</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>保留浏览位置</value>
+    <value>拖放提醒事项</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>后台刷新和同步不再使提醒事项列表跳回顶部。</value>
+    <value>在“手动”视图中拖动任务即可重新排序，也可以将任务拖到其他列表中移动。手动顺序保存在此设备上。</value>
   </data>
 </root>

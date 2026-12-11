@@ -2091,15 +2091,15 @@ Accept any updated terms, then check that your lists appear.</value>
     <value>What's new</value>
   </data>
   <data name="WhatsNewSidebarTitle" xml:space="preserve">
-    <value>A cleaner Apple-style sidebar</value>
+    <value>Clear due dates</value>
   </data>
   <data name="WhatsNewSidebar" xml:space="preserve">
-    <value>Completed no longer shows a task count. List names have more space, with tooltips for full names.</value>
+    <value>Use Clear due date in reminder details to remove a due date.</value>
   </data>
   <data name="WhatsNewScrollTitle" xml:space="preserve">
-    <value>Keep your place</value>
+    <value>Drag and drop reminders</value>
   </data>
   <data name="WhatsNewScroll" xml:space="preserve">
-    <value>Background refreshes and sync no longer jump your reminder list back to the top.</value>
+    <value>Drag tasks to reorder them in Manual view, or drop one onto another list to move it. Manual order is saved on this device.</value>
   </data>
 </root>

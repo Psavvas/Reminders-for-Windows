@@ -281,6 +281,12 @@ public sealed partial class MainWindow
             grid.Children.Add(count);
         }
         var row = new ListViewItem { Content = grid, Tag = entry, Style = (Style)Root.Resources["AppleRowStyle"] };
+        if (entry.Kind == NavKind.List)
+        {
+            row.AllowDrop = true;
+            row.DragOver += ListDropTarget_DragOver;
+            row.Drop += ListDropTarget_Drop;
+        }
         var countLabel = L10n.Format(entry.Count == 1 ? "ReminderCountOne" : "ReminderCountMany", entry.Count);
         AutomationProperties.SetName(row, hideCount ? entry.Label : L10n.Format("SidebarListAccessibleName", entry.Label, countLabel));
         return row;
@@ -344,7 +350,7 @@ public sealed partial class MainWindow
 
     private void UpdateAppleDetailVisibility()
     {
-        AppleClearDue.Visibility = IsAppleStyle && DetailDate.Date is not null ? Visibility.Visible : Visibility.Collapsed;
+        AppleClearDue.Visibility = DetailDate.Date is not null ? Visibility.Visible : Visibility.Collapsed;
         AppleDetailStatus.Visibility = IsAppleStyle && !string.IsNullOrEmpty(AppleDetailStatus.Text) ? Visibility.Visible : Visibility.Collapsed;
     }
 
