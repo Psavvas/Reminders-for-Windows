@@ -11,6 +11,7 @@ public sealed partial class MainWindow
 {
     private bool _setupFirstRun;
     private int _setupStep;
+    private int _furthestSetupStep;
     private SignInFailure? _lastSignInFailure;
     private Control? _setupReturnFocus;
     private ICloudRegion SelectedICloudRegion => SignInRegionPicker.SelectedIndex == 1
@@ -38,6 +39,8 @@ public sealed partial class MainWindow
         if (_verificationBusy || _dialogOpen || AppTourActive) return;
         _setupFirstRun = firstRun;
         _setupStep = firstRun ? 0 : _lastSignInFailure?.GuideStep ?? 0;
+        _furthestSetupStep = _setupStep;
+        if (SetupSteps.Children.Count == 0) InitializeSetupSteps();
         SetupRegionPicker.SelectedIndex = SignInRegionPicker.SelectedIndex;
         _setupReturnFocus = Root.XamlRoot is { } root
             ? Microsoft.UI.Xaml.Input.FocusManager.GetFocusedElement(root) as Control : null;
@@ -47,6 +50,7 @@ public sealed partial class MainWindow
         SetupGuide.Visibility = Visibility.Visible;
         SetupGuideHeading.Text = firstRun ? L10n.Get("ICloudSetup") : L10n.Get("SetupAndHelp");
         SetupReturn.Visibility = firstRun ? Visibility.Collapsed : Visibility.Visible;
+        SetupSignIn.Content = L10n.Get("SignInToICloud");
         var returnLabel = AuthGate.Visibility == Visibility.Visible ? L10n.Get("ReturnToSignIn") : L10n.Get("ReturnToReminders");
         AutomationProperties.SetName(SetupReturn, returnLabel);
         ToolTipService.SetToolTip(SetupReturn, returnLabel);
@@ -61,13 +65,46 @@ public sealed partial class MainWindow
         RenderSetupStep();
     }
 
+    private void InitializeSetupSteps()
+    {
+        foreach (var step in ICloudSetupGuide.Steps)
+        {
+            var index = SetupSteps.Children.Count;
+            var button = new Button
+            {
+                Content = new FontIcon { Glyph = step.Glyph, FontSize = 16 },
+                MinHeight = 36,
+                Padding = new Thickness(0),
+                HorizontalAlignment = HorizontalAlignment.Stretch
+            };
+            AutomationProperties.SetName(button, step.Title);
+            ToolTipService.SetToolTip(button, step.Title);
+            button.Click += (_, _) =>
+            {
+                if (index == _setupStep) return;
+                _setupStep = index;
+                RenderSetupStep();
+            };
+            SetupSteps.ColumnDefinitions.Add(new());
+            Grid.SetColumn(button, index);
+            SetupSteps.Children.Add(button);
+        }
+    }
+
     private void RenderSetupStep()
     {
         UpdateSetupCardHeight();
         var step = ICloudSetupGuide.Steps[_setupStep];
         SetupStepCount.Text = L10n.Format("SetupStepCount", _setupStep + 1, ICloudSetupGuide.Steps.Count);
-        SetupProgress.Maximum = ICloudSetupGuide.Steps.Count;
-        SetupProgress.Value = _setupStep + 1;
+        _furthestSetupStep = Math.Max(_furthestSetupStep, _setupStep);
+        for (var i = 0; i < SetupSteps.Children.Count; i++)
+        {
+            var button = (Button)SetupSteps.Children[i];
+            button.IsEnabled = i <= _furthestSetupStep;
+            if (i == _setupStep) button.Style = (Style)Application.Current.Resources["AccentButtonStyle"];
+            else button.ClearValue(FrameworkElement.StyleProperty);
+            AutomationProperties.SetItemStatus(button, i == _setupStep ? SetupStepCount.Text : "");
+        }
         SetupStepIcon.Glyph = step.Glyph;
         SetupStepTitle.Text = step.Title;
         SetupRegionPicker.Visibility = _setupStep == 0 && (_setupFirstRun || LoginFields.Visibility == Visibility.Visible)
@@ -83,6 +120,7 @@ public sealed partial class MainWindow
         SetupBack.IsEnabled = _setupStep > 0;
         SetupBack.Visibility = _setupStep > 0 ? Visibility.Visible : Visibility.Collapsed;
         SetupDemo.Visibility = _setupFirstRun && _setupStep == 0 ? Visibility.Visible : Visibility.Collapsed;
+        SetupSignIn.Visibility = _setupFirstRun && _setupStep == 0 ? Visibility.Visible : Visibility.Collapsed;
         SetupNext.Content = _setupStep < ICloudSetupGuide.Steps.Count - 1 ? L10n.Get("Next") : _setupFirstRun ? L10n.Get("SignIn") : L10n.Get("Done");
         SetupGuideScroll.ChangeView(null, 0, null, true);
         SetupStepTitle.Focus(FocusState.Programmatic);
@@ -125,7 +163,11 @@ public sealed partial class MainWindow
         {
             if (AuthGate.Visibility == Visibility.Collapsed) SearchBox.Focus(FocusState.Programmatic);
             else if (CodeFields.Visibility == Visibility.Visible) CodeBox.Focus(FocusState.Programmatic);
-            else if (LoginFields.Visibility == Visibility.Visible) AppleIdBox.Focus(FocusState.Programmatic);
+            else if (LoginFields.Visibility == Visibility.Visible)
+            {
+                if (TextVerificationOptions.IsExpanded) AppleIdBox.Focus(FocusState.Programmatic);
+                else AppleDeviceSignIn.Focus(FocusState.Programmatic);
+            }
         }
         _setupReturnFocus = null;
         TryShowFirstAppTour();
@@ -146,9 +188,15 @@ public sealed partial class MainWindow
     private async void SetupNext_Click(object sender, RoutedEventArgs e)
     {
         if (_setupStep < ICloudSetupGuide.Steps.Count - 1) { _setupStep++; RenderSetupStep(); return; }
-        var firstRun = _setupFirstRun;
+        if (_setupFirstRun) await CompleteFirstRunSetupAsync();
+        else CloseSetupGuide();
+    }
+
+    private async void SetupSignIn_Click(object sender, RoutedEventArgs e) => await CompleteFirstRunSetupAsync();
+
+    private async Task CompleteFirstRunSetupAsync()
+    {
         CloseSetupGuide();
-        if (!firstRun) return;
         _uiPreferences.ICloudSetupCompleted = true;
         SaveUiPreferences();
         await StartAccountAsync();

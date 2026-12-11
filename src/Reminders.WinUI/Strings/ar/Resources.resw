@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>المتابعة في التطبيق</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>تابع في صفحة تسجيل الدخول إلى Apple.</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@
   <data name="Orange" xml:space="preserve">
     <value>البرتقالي</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>أو أدخل حسابك للتحقق من النص</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>متأخرة</value>
   </data>
@@ -1394,9 +1388,6 @@
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>غدًا</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>أيقونة Reminders for Windows</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>جارٍ معالجة التذكيرات...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>جارٍ حفظ تغييرات iCloud على هذا الكمبيوتر…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>جارٍ تحميل التغييرات الموجودة في قائمة الانتظار...</value>
   </data>
@@ -1923,6 +1917,9 @@
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>أرسل لي رمزًا</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>استخدام التحقق برسالة نصية</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>السمة</value>
@@ -2046,9 +2043,6 @@
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>أنت على اطلاع</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>تذكيرات iCloud الخاصة بك، في المنزل على نظام Windows.</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>مرحبًا بك في التذكيرات</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>تذكيرات iCloud الخاصة بك على نظام التشغيل Windows. أولاً، سنتحقق من إعدادات iCloud، ثم يمكنك تسجيل الدخول.</value></data>

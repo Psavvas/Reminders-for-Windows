@@ -51,7 +51,8 @@ public sealed partial class ReminderService : IAsyncDisposable
     }
     private void Emit(string name, JsonNode data)
     {
-        if (name == "sync_progress" && data.Text("message") is { } message) Diagnostic?.Invoke("sync: " + message);
+        if (name == "sync_progress" && data.Number("processed") == 0 && data.Text("message") is { } message)
+            Diagnostic?.Invoke("sync: " + message);
         if (name == "auth_changed" && data is JsonObject status) Volatile.Write(ref authSnapshot, (JsonObject)status.DeepClone());
         // Subscribers cannot abort a sync by throwing from a UI event handler.
         try { EventReceived?.Invoke(name, JsonSerializer.SerializeToElement(data)); } catch (Exception ex) { Diagnostic?.Invoke($"Event '{name}' failed: {ex.GetType().Name}"); }

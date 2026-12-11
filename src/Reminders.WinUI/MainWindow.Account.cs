@@ -34,7 +34,7 @@ public sealed partial class MainWindow
             await _sync.DisposeAsync();
             _demo = false;
             ClearAccountView();
-            ShowLogin(); GateStatus.Text = L10n.Get("YoureSignedOut");
+            ShowLogin(L10n.Get("YoureSignedOut"));
         }
         catch (Exception error)
         {
@@ -62,7 +62,7 @@ public sealed partial class MainWindow
         _appleSmartCounts.Clear();
         AppleConflicts.Visibility = ConflictItem.Visibility = Visibility.Collapsed;
         AppleSyncStatus.Text = L10n.Get("SidebarReadyToSync");
-        AppInfoBar.IsOpen = false; GateError.IsOpen = false;
+        FinishSyncProgress(); AppInfoBar.IsOpen = false; GateError.IsOpen = false;
         _uiPreferences = Services.UiPreferences.Load();
         SetPanePinned(_uiPreferences.NavigationPaneOpen, persist: false);
         RebuildListNavigation(); ApplyInterfaceStyle();

@@ -256,7 +256,13 @@ try
     var local = J.Node(new { id = "local/1", list_id = "List/1", title = "Homework 🛫", description = "Notes", priority = 0, all_day = false, flagged = false });
     cache.Upsert(local, true); cache.Enqueue("local/1", "create", local, null);
     cache.Edit("local/1", new() { ["title"] = "Newer homework" }); cache.Enqueue("local/1", "update", J.Node(new { title = "Newer homework" }), null);
-    var sync = new SyncEngine(cache, client, new SemaphoreSlim(1, 1), (name, _) => events.Add(name));
+    var saveProgress = new List<(long Processed, long Total)>();
+    var sync = new SyncEngine(cache, client, new SemaphoreSlim(1, 1), (name, data) =>
+    {
+        events.Add(name);
+        if (name == "sync_progress" && data.Number("total") > 0)
+            saveProgress.Add((data.Number("processed"), data.Number("total")));
+    });
     await sync.Sync(true, default);
     var id = serverRecord!.Required("recordName"); Equal("Newer homework", cache.Reminder(id).Text("title"), "full sync preserves queued edit after id mapping");
     Equal("List/1", cache.Reminder(id).Text("list_id"), "partial upload response preserves list");
@@ -264,10 +270,15 @@ try
     Equal(1, tagReads, "full sync reads tags through zone changes"); Equal(1, cache.Reminder(id)!.Array("tags").Count, "duplicate and deleted tags excluded");
     Equal("School", cache.Lists[0].Text("title"), "full sync lists"); Equal("cursor", cache.Meta("sync_cursor"), "cursor committed after full sync");
     Check(events.Contains("sync_started") && events.Contains("sync_finished"), "sync lifecycle events");
+    Check(saveProgress.SequenceEqual(Enumerable.Range(0, 7).Select(processed => ((long)processed, 6L))),
+        "the full sync reports measured progress from zero through the complete batch");
+    saveProgress.Clear();
     cache.Edit(id, new() { ["completed"] = true }); cache.Enqueue(id, "update", J.Node(new { completed = true }), cache.Reminder(id).Text("change_tag"));
     await sync.Sync(false, default); Check(cache.Reminder(id).Flag("completed"), "completion uploads"); Check(cache.Reminder(id).Text("completed_date") is not null, "completion date round trip");
+    Check(saveProgress.Count == 0, "an empty delta does not report a percentage");
     changedTags = true; await sync.Sync(false, default);
     Equal("engineering", cache.Reminder(id)!.Array("tags")[0]!.GetValue<string>(), "delta applies changed tags directly"); Equal(1, tagReads, "delta does not download tag history again");
+    Check(saveProgress.SequenceEqual(new[] { (0L, 1L), (1L, 1L) }), "a nonempty delta reports the same measured save progress");
     Equal("cursor", cache.Meta("sync_cursor"), "delta cursor committed after tag refresh"); changedTags = false;
     cache.Edit(id, new() { ["title"] = "My local version" }); cache.Enqueue(id, "update", J.Node(new { title = "My local version" }), cache.Reminder(id).Text("change_tag"));
     serverRecord!["recordChangeTag"] = "externally-changed"; serverRecord["fields"]!["TitleDocument"] = CloudKit.String(AppleDocument.Encode("Remote version"));

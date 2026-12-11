@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>ایپ میں جاری رکھیں</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Apple کے سائن ان صفحہ پر جاری رکھیں۔</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@
   <data name="Orange" xml:space="preserve">
     <value>کینو</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>یا ٹیکسٹ تصدیق کے لیے اپنا اکاؤنٹ درج کریں۔</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>تاخیر شدہ</value>
   </data>
@@ -1394,9 +1388,6 @@
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>آنے والا کل</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Reminders for Windows آئیکن</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>یاد دہانیوں پر کارروائی ہو رہی ہے...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>اس پی سی پر iCloud کی تبدیلیاں محفوظ کی جا رہی ہیں…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>قطار میں لگی تبدیلیاں اپ لوڈ ہو رہی ہیں...</value>
   </data>
@@ -1923,6 +1917,9 @@
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>مجھے ایک کوڈ بھیجیں۔</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>ٹیکسٹ پیغام سے تصدیق کریں</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>تھیم</value>
@@ -2046,9 +2043,6 @@
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>آپ اپ ٹو ڈیٹ ہیں۔</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>آپ کی iCloud یاد دہانیاں، Windows پر گھر پر۔</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>یاد دہانیوں میں خوش آمدید</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>ونڈوز پر آپ کی iCloud یاد دہانیاں۔ سب سے پہلے، ہم آپ کی iCloud ترتیبات چیک کریں گے، پھر آپ سائن ان کر سکتے ہیں۔</value></data>

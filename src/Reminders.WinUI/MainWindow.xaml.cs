@@ -3,6 +3,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Input;
@@ -54,6 +55,8 @@ public sealed partial class MainWindow : Window
     private string? _detailBaseline;
     private bool _demo;
     private DateTimeOffset _lastSyncRequest = DateTimeOffset.MinValue;
+    private (string Message, double? Fraction)? _syncProgress;
+    private Action? _settingsSyncProgressChanged;
     private bool _bootStarted;
     private bool _notificationsRegistered;
     private bool _panePinnedOpen;
@@ -176,7 +179,7 @@ public sealed partial class MainWindow : Window
             if (Environment.GetCommandLineArgs().Contains("--preview-new-reminder", StringComparer.OrdinalIgnoreCase))
                 DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, async () => await ShowNewReminderAsync());
             if (Environment.GetCommandLineArgs().Contains("--preview-banner", StringComparer.OrdinalIgnoreCase))
-                ShowInfo(L10n.Get("Syncing"), L10n.Get("SyncDownloadPreview"), InfoBarSeverity.Informational);
+                ShowSyncProgress(L10n.Get("SyncProgressSaving"), .45);
             return;
         }
         if (Environment.GetCommandLineArgs().Contains("--preview-settings", StringComparer.OrdinalIgnoreCase))
@@ -275,15 +278,22 @@ public sealed partial class MainWindow : Window
     private void SetGateState(string status, bool progress = true)
     {
         EndAppTour(remember: false);
-        AuthGate.Visibility = Visibility.Visible; GateStatus.Text = status; GateProgress.Visibility = progress ? Visibility.Visible : Visibility.Collapsed;
+        AuthGate.Visibility = Visibility.Visible; GateHeading.Text = L10n.Get("AppTitle");
+        GateStatus.Text = status; GateStatus.Visibility = Visibility.Visible;
+        GateProgress.Visibility = progress ? Visibility.Visible : Visibility.Collapsed;
         LoginFields.Visibility = Visibility.Collapsed; CodeFields.Visibility = Visibility.Collapsed; GateError.IsOpen = false;
         SetupHelpLink.IsEnabled = !progress;
     }
-    private void ShowLogin()
+    private void ShowLogin(string? status = null)
     {
         EndAppTour(remember: false);
-        AuthGate.Visibility = Visibility.Visible; GateProgress.Visibility = Visibility.Collapsed; GateStatus.Text = L10n.Get("SignInToICloud"); LoginFields.Visibility = Visibility.Visible; CodeFields.Visibility = Visibility.Collapsed;
-        if (string.IsNullOrWhiteSpace(AppleIdBox.Text)) AppleDeviceSignIn.Focus(FocusState.Programmatic);
+        AuthGate.Visibility = Visibility.Visible; GateProgress.Visibility = Visibility.Collapsed;
+        GateHeading.Text = L10n.Get("SignInToICloud");
+        GateStatus.Text = status ?? "";
+        GateStatus.Visibility = status is null ? Visibility.Collapsed : Visibility.Visible;
+        LoginFields.Visibility = Visibility.Visible; CodeFields.Visibility = Visibility.Collapsed;
+        TextVerificationOptions.IsExpanded = !string.IsNullOrWhiteSpace(AppleIdBox.Text);
+        if (!TextVerificationOptions.IsExpanded) AppleDeviceSignIn.Focus(FocusState.Programmatic);
         else AppleIdBox.Focus(FocusState.Programmatic);
         SetupHelpLink.IsEnabled = true;
     }
@@ -664,7 +674,9 @@ public sealed partial class MainWindow : Window
         GateProgress.Visibility = Visibility.Collapsed;
         LoginFields.Visibility = Visibility.Collapsed;
         CodeFields.Visibility = Visibility.Visible;
+        GateHeading.Text = L10n.Get("VerificationCode");
         GateStatus.Text = DeliveryMessage(twoFactor);
+        GateStatus.Visibility = Visibility.Visible;
         // Offered only while Apple has a number to text, and only as a choice --
         // a text nobody asked for retires the code already on their phone.
         TextCode.Visibility = twoFactor.Flag("can_sms") && twoFactor.Text("method", "") != "sms"
@@ -1114,7 +1126,49 @@ public sealed partial class MainWindow : Window
     {
         _sync.EventReceived += Sync_EventReceived;
     }
-    private void ShowInfo(string title, string message, InfoBarSeverity severity) { AppInfoBar.ActionButton = null; AppInfoBar.Title = title; AppInfoBar.Message = message; AppInfoBar.Severity = severity; AppInfoBar.IsOpen = true; }
+    private void ShowInfo(string title, string message, InfoBarSeverity severity)
+    {
+        AppSyncProgress.Visibility = Visibility.Collapsed;
+        AppSyncBar.IsIndeterminate = false;
+        AppInfoBar.ActionButton = null;
+        AppInfoBar.Title = title;
+        AppInfoBar.Message = message;
+        AppInfoBar.Severity = severity;
+        AppInfoBar.IsOpen = true;
+    }
+
+    private void ShowSyncProgress(string message, double? fraction = null)
+    {
+        _syncProgress = (message, fraction);
+        var showBanner = AppSyncProgress.Visibility == Visibility.Collapsed;
+        AppInfoBar.ActionButton = null;
+        AppInfoBar.Title = L10n.Get("Syncing");
+        AppInfoBar.Message = message;
+        AppInfoBar.Severity = InfoBarSeverity.Informational;
+        UpdateSyncMeter(AppSyncBar, AppSyncPercent, _syncProgress);
+        AppSyncProgress.Visibility = Visibility.Visible;
+        if (showBanner) AppInfoBar.IsOpen = true;
+        _settingsSyncProgressChanged?.Invoke();
+    }
+
+    private void FinishSyncProgress()
+    {
+        _syncProgress = null;
+        if (AppSyncProgress.Visibility == Visibility.Visible) AppInfoBar.IsOpen = false;
+        AppSyncProgress.Visibility = Visibility.Collapsed;
+        AppSyncBar.IsIndeterminate = false;
+        _settingsSyncProgressChanged?.Invoke();
+    }
+
+    private static void UpdateSyncMeter(ProgressBar bar, TextBlock percent, (string Message, double? Fraction)? progress)
+    {
+        var fraction = progress?.Fraction;
+        bar.IsIndeterminate = progress.HasValue && fraction is null;
+        bar.Value = (fraction ?? 0) * 100;
+        percent.Text = fraction?.ToString("P0", CultureInfo.CurrentCulture) ?? "";
+        percent.Visibility = fraction.HasValue ? Visibility.Visible : Visibility.Collapsed;
+        AutomationProperties.SetName(bar, progress?.Message ?? L10n.Get("Syncing"));
+    }
 
     private void Sync_EventReceived(object? sender, SyncEventArgs e) => DispatcherQueue.TryEnqueue(async () =>
     {
@@ -1134,21 +1188,30 @@ public sealed partial class MainWindow : Window
                     ShowInfo(L10n.Get("SignInToResumeSyncing"), L10n.Get("CachedRemindersAvailable"), InfoBarSeverity.Warning);
                 else ShowLogin();
                 break;
-            case "sync_started": _lastSyncRequest = DateTimeOffset.UtcNow; ShowInfo(L10n.Get("Syncing"), L10n.Get("CheckingICloudForChanges"), InfoBarSeverity.Informational); break;
+            case "sync_started":
+                _lastSyncRequest = DateTimeOffset.UtcNow;
+                ShowSyncProgress(L10n.Get("CheckingICloudForChanges"));
+                break;
             case "sync_progress":
                 var progressFallback = e.Data.Text("stage") is { Length: > 0 } stage
                     ? L10n.Format("SyncProgressFallback", stage) : L10n.Get("SyncProgressFallbackReminders");
-                ShowInfo(L10n.Get("Syncing"), L10n.EventMessage(e.Data, progressFallback), InfoBarSeverity.Informational);
+                var total = e.Data.Number("total");
+                var fraction = total > 0 ? (double?)Math.Clamp((double)e.Data.Number("processed") / total, 0, 1) : null;
+                ShowSyncProgress(L10n.EventMessage(e.Data, progressFallback), fraction);
                 break;
             case "sync_downloaded": await RefreshAllAsync(); break;
-            case "sync_finished": AppInfoBar.IsOpen = false; await RefreshAllAsync(); break;
+            case "sync_finished": FinishSyncProgress(); await RefreshAllAsync(); break;
             case "sync_warning":
+                FinishSyncProgress();
                 ShowInfo(L10n.Get("SomeChangesHaventSynced"), e.Data.Text("code", "") == "CONFLICT" ? L10n.Get("SyncWarningConflictDescription") : L10n.Get("SyncWarningRejectedChangeDescription"), InfoBarSeverity.Warning);
                 var recovery = new Button { Content = L10n.Get("ReviewSyncSettings") };
                 recovery.Click += async (_, _) => await ShowSettingsAsync(1);
                 AppInfoBar.ActionButton = recovery;
                 break;
-            case "sync_error": ShowInfo(L10n.Get("SyncFailed"), L10n.EventMessage(e.Data, L10n.Get("TryAgainShortly")), InfoBarSeverity.Error); break;
+            case "sync_error":
+                FinishSyncProgress();
+                ShowInfo(L10n.Get("SyncFailed"), L10n.EventMessage(e.Data, L10n.Get("TryAgainShortly")), InfoBarSeverity.Error);
+                break;
             case "push_failed": ShowInfo(L10n.Get("UploadFailed"), L10n.EventMessage(e.Data.Property("error"), L10n.Get("UploadRetryDescription")), InfoBarSeverity.Error); break;
             case "conflict": ShowInfo(L10n.Get("SyncConflict"), L10n.Get("SyncConflictDescription"), InfoBarSeverity.Warning); await RefreshStatusAsync(); break;
         }

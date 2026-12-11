@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>Συνέχεια στην εφαρμογή</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Συνεχίστε στη σελίδα σύνδεσης της Apple.</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@
   <data name="Orange" xml:space="preserve">
     <value>Πορτοκάλι</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>Ή εισαγάγετε τον λογαριασμό σας για επαλήθευση κειμένου</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>Εκπρόθεσμες</value>
   </data>
@@ -1394,9 +1388,6 @@
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>Αύριο</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>εικονίδιο Reminders for Windows</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>Επεξεργασία υπενθυμίσεων...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>Αποθήκευση αλλαγών iCloud σε αυτόν τον υπολογιστή…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>Μεταφόρτωση αλλαγών στην ουρά...</value>
   </data>
@@ -1923,6 +1917,9 @@
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>Στείλε μου έναν κωδικό</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>Χρήση επαλήθευσης μέσω SMS</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Θέμα</value>
@@ -2046,9 +2043,6 @@
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>Είσαι ενημερωμένος</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>Οι iCloud υπενθυμίσεις σας, στο σπίτι στα Windows.</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Καλώς ήρθατε στις Υπενθυμίσεις</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Οι iCloud υπενθυμίσεις σας στα Windows. Αρχικά, θα ελέγξουμε τις ρυθμίσεις iCloud σας και, στη συνέχεια, μπορείτε να συνδεθείτε.</value></data>

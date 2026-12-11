@@ -178,7 +178,7 @@ internal sealed partial class Cache : IDisposable
         }
     }
     public JsonArray Tags => Query("SELECT name,COUNT(*) AS n FROM tags t JOIN reminders r ON r.id=t.reminder_id WHERE r.deleted=0 AND r.completed=0 GROUP BY name ORDER BY name");
-    public void ApplyRecords(JsonArray records, bool full = false) => Transaction(() =>
+    public void ApplyRecords(JsonArray records, bool full = false, Action<int>? reportProcessed = null) => Transaction(() =>
     {
         if (full)
         {
@@ -187,8 +187,12 @@ internal sealed partial class Cache : IDisposable
             Execute("DELETE FROM tags WHERE reminder_id IN (SELECT id FROM reminders WHERE dirty=0)");
             Execute("UPDATE reminders SET deleted=1 WHERE dirty=0");
         }
-        foreach (var record in records.OfType<JsonObject>())
+        var progressInterval = Math.Max(1, (records.Count - 1) / 20 + 1);
+        for (var index = 0; index < records.Count; index++)
         {
+            if (reportProcessed is not null && index > 0 && index % progressInterval == 0)
+                reportProcessed(index);
+            if (records[index] is not JsonObject record) continue;
             if (record.Text("recordName") is not { Length: > 0 } id) continue;
             var type = record.Text("recordType") ?? id.Split('/')[0];
             var deleted = record.Flag("deleted") || record.Text("reason") == "deleted" || CloudKit.Int(record, "Deleted") != 0;

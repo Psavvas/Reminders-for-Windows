@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>Continua nell'app</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Continua sulla pagina di accesso di Apple.</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@ Verranno eliminate anche eventuali attività secondarie.</value>
   <data name="Orange" xml:space="preserve">
     <value>Arancia</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>Oppure inserisci il tuo account per la verifica del testo</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>Scaduti</value>
   </data>
@@ -1394,9 +1388,6 @@ Verranno eliminate anche eventuali attività secondarie.</value>
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>Domani</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>icona Reminders for Windows</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>Elaborazione dei promemoria...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>Salvataggio delle modifiche di iCloud su questo PC…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>Caricamento modifiche in coda...</value>
   </data>
@@ -1923,6 +1917,9 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>Mandami un codice tramite SMS</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>Usa la verifica tramite SMS</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
@@ -2046,9 +2043,6 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>Sei aggiornato</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>I tuoi promemoria iCloud, a casa su Windows.</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Benvenuto in Promemoria</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>I tuoi promemoria iCloud su Windows. Per prima cosa controlleremo le tue impostazioni iCloud, poi potrai accedere.</value></data>

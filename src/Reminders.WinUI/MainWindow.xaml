@@ -7,6 +7,7 @@
   <Grid.Resources>
    <ResourceDictionary>
     <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="AppleTheme.xaml"/></ResourceDictionary.MergedDictionaries>
+    <DataTemplate x:Key="WrappedButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate>
     <DataTemplate x:Key="AppleReminderTemplate" x:DataType="local:ReminderItem">
      <Grid Margin="{x:Bind HierarchyIndent, Mode=OneWay}">
       <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -222,7 +223,14 @@
      </Border>
      <Border x:Name="AppBannerSurface" Visibility="Collapsed" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" Translation="0,0,16">
       <Border.Shadow><ThemeShadow/></Border.Shadow>
-      <InfoBar x:Name="AppInfoBar" IsOpen="False" Visibility="Collapsed" IsClosable="True" CornerRadius="0" BorderThickness="0"/>
+      <StackPanel>
+       <InfoBar x:Name="AppInfoBar" IsOpen="False" Visibility="Collapsed" IsClosable="True" CornerRadius="0" BorderThickness="0"/>
+       <Grid x:Name="AppSyncProgress" Visibility="Collapsed" Margin="24,0,24,12" ColumnSpacing="12">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <ProgressBar x:Name="AppSyncBar" VerticalAlignment="Center" IsTabStop="False"/>
+        <TextBlock x:Name="AppSyncPercent" Grid.Column="1" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+       </Grid>
+      </StackPanel>
      </Border>
     </StackPanel>
    </Grid>
@@ -230,35 +238,55 @@
 
   <ContentControl x:Name="AuthGate" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
    <ScrollViewer Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
-   <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="28" MaxWidth="480" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+   <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16" Padding="24" MaxWidth="440" Margin="16" HorizontalAlignment="Stretch" VerticalAlignment="Center">
     <Border.Transitions><TransitionCollection><EntranceThemeTransition FromVerticalOffset="24"/></TransitionCollection></Border.Transitions>
     <StackPanel Spacing="12">
-     <Image x:Uid="RemindersForWindowsIconImage" Source="Assets/icon-v2.png" Width="64" Height="64" HorizontalAlignment="Center"/>
-     <TextBlock x:Uid="RemindersForWindowsTextBlock" Style="{ThemeResource TitleTextBlockStyle}" TextWrapping="Wrap" TextAlignment="Center"/>
-     <TextBlock x:Uid="YourICloudRemindersAtHomeOnTextBlock" TextWrapping="Wrap" TextAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,0,0,10"/>
-     <ProgressBar x:Name="GateProgress" IsIndeterminate="True"/>
-     <!-- Wrap rather than centre-and-overflow: these messages carry masked
-          phone numbers and Apple's own wording, so they routinely exceed the
-          card width. Unwrapped, the text is clipped on both sides and widens
-          the panel enough to clip the fields below it too. -->
-     <TextBlock x:Uid="GateStatus" x:Name="GateStatus" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Stretch" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-     <StackPanel x:Name="LoginFields" Spacing="12" Visibility="Collapsed">
-      <ComboBox x:Name="SignInRegionPicker" HorizontalAlignment="Stretch"/>
-      <Button x:Uid="AppleDeviceSignIn" x:Name="AppleDeviceSignIn" HorizontalAlignment="Stretch" Click="BrowserSignIn_Click"/>
-      <TextBlock x:Uid="ContinueOnAppleSSignInTextBlock" TextWrapping="Wrap" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-      <TextBlock x:Uid="OrEnterYourAccountForTextTextBlock" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-      <TextBox x:Uid="AppleIdBox" x:Name="AppleIdBox"/>
-      <PasswordBox x:Uid="PasswordBox" x:Name="PasswordBox"/>
-      <Button x:Uid="SignInWithTextVerificationButton" Style="{ThemeResource AccentButtonStyle}" HorizontalAlignment="Stretch" Click="SignIn_Click"/>
-      <TextBlock x:Uid="ThisPCRemembersYourTrustedSessionTextBlock" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+     <StackPanel Spacing="8" Margin="0,0,0,4">
+      <Image Source="Assets/icon-v2.png" Width="48" Height="48" HorizontalAlignment="Center" AutomationProperties.AccessibilityView="Raw"/>
+      <TextBlock x:Uid="RemindersForWindowsTextBlock" x:Name="GateHeading" FontSize="26" FontWeight="SemiBold"
+                 TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.HeadingLevel="Level1"/>
+      <TextBlock x:Uid="GateStatus" x:Name="GateStatus" TextWrapping="Wrap" TextAlignment="Center"
+                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
      </StackPanel>
-     <StackPanel x:Name="CodeFields" Spacing="12" Visibility="Collapsed"><TextBox x:Uid="CodeBox" x:Name="CodeBox" MaxLength="16"/><Button x:Uid="VerifyCode" x:Name="VerifyCode" Style="{ThemeResource AccentButtonStyle}" HorizontalAlignment="Stretch" Click="Verify_Click"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4"><HyperlinkButton x:Uid="ResendCode" x:Name="ResendCode" Click="ResendCode_Click"/><HyperlinkButton x:Uid="TextCode" x:Name="TextCode" Visibility="Collapsed" Click="TextCode_Click"/></StackPanel><HyperlinkButton x:Uid="UseAppleDeviceVerificationHyperlinkButton" HorizontalAlignment="Center" Click="BrowserSignIn_Click"/><HyperlinkButton x:Uid="RestartSignIn" x:Name="RestartSignIn" HorizontalAlignment="Center" Click="RestartSignIn_Click"/></StackPanel>
+     <ProgressBar x:Name="GateProgress" IsIndeterminate="True"/>
      <InfoBar x:Name="GateError" IsOpen="False" Severity="Error" IsClosable="False">
       <InfoBar.ActionButton><Button x:Uid="ReviewICloudSetupButton" Click="ReviewICloudSetup_Click"/></InfoBar.ActionButton>
      </InfoBar>
-     <HyperlinkButton x:Uid="SetupHelpLink" x:Name="SetupHelpLink" HorizontalAlignment="Center" Click="ReviewICloudSetup_Click"/>
-     <HyperlinkButton x:Uid="SettingsAndStorageHyperlinkButton" HorizontalAlignment="Center" Click="Settings_Click"/>
-     <HyperlinkButton x:Uid="PrivacyPolicyHyperlinkButton" HorizontalAlignment="Center" Click="PrivacyPolicy_Click"/>
+     <StackPanel x:Name="LoginFields" Spacing="12" Visibility="Collapsed">
+      <ComboBox x:Name="SignInRegionPicker" HorizontalAlignment="Stretch"/>
+      <Button x:Uid="AppleDeviceSignIn" x:Name="AppleDeviceSignIn" Style="{ThemeResource AccentButtonStyle}" MinHeight="40"
+              ContentTemplate="{StaticResource WrappedButtonLabel}" HorizontalAlignment="Stretch" Click="BrowserSignIn_Click"/>
+      <Expander x:Name="TextVerificationOptions" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+       <Expander.Header><TextBlock x:Uid="TextVerificationHeading" TextWrapping="Wrap"/></Expander.Header>
+       <StackPanel Spacing="12">
+        <TextBox x:Uid="AppleIdBox" x:Name="AppleIdBox"/>
+        <PasswordBox x:Uid="PasswordBox" x:Name="PasswordBox"/>
+        <Button x:Uid="SignInWithTextVerificationButton" ContentTemplate="{StaticResource WrappedButtonLabel}"
+                HorizontalAlignment="Stretch" MinHeight="40" Click="SignIn_Click"/>
+        <TextBlock x:Uid="ThisPCRemembersYourTrustedSessionTextBlock" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+       </StackPanel>
+      </Expander>
+     </StackPanel>
+     <StackPanel x:Name="CodeFields" Spacing="12" Visibility="Collapsed">
+      <TextBox x:Uid="CodeBox" x:Name="CodeBox" MaxLength="16"/>
+      <Button x:Uid="VerifyCode" x:Name="VerifyCode" Style="{ThemeResource AccentButtonStyle}" HorizontalAlignment="Stretch" MinHeight="40" Click="Verify_Click"/>
+      <Grid ColumnSpacing="8">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <HyperlinkButton x:Uid="ResendCode" x:Name="ResendCode" ContentTemplate="{StaticResource WrappedButtonLabel}" Click="ResendCode_Click"/>
+       <HyperlinkButton x:Uid="TextCode" x:Name="TextCode" Grid.Column="1" ContentTemplate="{StaticResource WrappedButtonLabel}" Visibility="Collapsed" Click="TextCode_Click"/>
+      </Grid>
+      <HyperlinkButton x:Uid="UseAppleDeviceVerificationHyperlinkButton" HorizontalAlignment="Center"
+                       ContentTemplate="{StaticResource WrappedButtonLabel}" Click="BrowserSignIn_Click"/>
+      <HyperlinkButton x:Uid="RestartSignIn" x:Name="RestartSignIn" HorizontalAlignment="Center"
+                       ContentTemplate="{StaticResource WrappedButtonLabel}" Click="RestartSignIn_Click"/>
+     </StackPanel>
+     <Border BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Margin="0,4,0,0" Padding="0,4,0,0">
+      <StackPanel>
+       <HyperlinkButton x:Uid="SetupHelpLink" x:Name="SetupHelpLink" HorizontalAlignment="Center" ContentTemplate="{StaticResource WrappedButtonLabel}" Click="ReviewICloudSetup_Click"/>
+       <HyperlinkButton x:Uid="SettingsAndStorageHyperlinkButton" HorizontalAlignment="Center" ContentTemplate="{StaticResource WrappedButtonLabel}" Click="Settings_Click"/>
+       <HyperlinkButton x:Uid="PrivacyPolicyHyperlinkButton" HorizontalAlignment="Center" ContentTemplate="{StaticResource WrappedButtonLabel}" Click="PrivacyPolicy_Click"/>
+      </StackPanel>
+     </Border>
     </StackPanel>
    </Border>
    </ScrollViewer>
@@ -270,13 +298,17 @@
     <Border.Transitions><TransitionCollection><EntranceThemeTransition FromVerticalOffset="16"/></TransitionCollection></Border.Transitions>
     <Grid>
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-     <StackPanel Spacing="12" Margin="0,0,0,24">
-      <Image Source="Assets/icon-v2.png" Width="64" Height="64" HorizontalAlignment="Left" AutomationProperties.AccessibilityView="Raw"/>
-      <TextBlock x:Uid="WelcomeHeading" x:Name="WelcomeHeading" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1"/>
+     <StackPanel Spacing="8" Margin="0,0,0,16">
+      <Grid ColumnSpacing="12">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Image Source="Assets/icon-v2.png" Width="48" Height="48" AutomationProperties.AccessibilityView="Raw"/>
+       <TextBlock x:Uid="WelcomeHeading" x:Name="WelcomeHeading" Grid.Column="1" VerticalAlignment="Center" FontSize="28"
+                  FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1"/>
+      </Grid>
       <TextBlock x:Uid="WelcomeSubtitle" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
      </StackPanel>
      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
-      <StackPanel Spacing="20">
+      <StackPanel Spacing="14">
        <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition/></Grid.ColumnDefinitions>
         <Border Width="42" Height="42" CornerRadius="12" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Top"><FontIcon Glyph="&#xE753;" FontSize="22" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/></Border>
         <StackPanel Grid.Column="1" Spacing="4"><TextBlock x:Uid="WelcomeSyncTitle" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Uid="WelcomeSyncDescription" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/></StackPanel>
@@ -291,10 +323,11 @@
        </Grid>
       </StackPanel>
      </ScrollViewer>
-     <Border Grid.Row="2" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Margin="0,24,0,0" Padding="0,20,0,0">
+     <Border Grid.Row="2" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Margin="0,16,0,0" Padding="0,12,0,0">
       <StackPanel Spacing="8">
-       <Button x:Uid="WelcomeContinue" x:Name="WelcomeContinue" Click="WelcomeContinue_Click" HorizontalAlignment="Stretch" MinHeight="40" Style="{ThemeResource AccentButtonStyle}"/>
-       <HyperlinkButton x:Uid="WelcomeDemo" Click="WelcomeDemo_Click" HorizontalAlignment="Center"/>
+       <Button x:Uid="WelcomeContinue" x:Name="WelcomeContinue" Click="WelcomeContinue_Click" HorizontalAlignment="Stretch" MinHeight="40"
+               ContentTemplate="{StaticResource WrappedButtonLabel}" Style="{ThemeResource AccentButtonStyle}"/>
+       <Button x:Uid="WelcomeDemo" Click="WelcomeDemo_Click" HorizontalAlignment="Stretch" MinHeight="40" ContentTemplate="{StaticResource WrappedButtonLabel}"/>
        <HyperlinkButton x:Uid="WelcomePrivacy" Click="PrivacyPolicy_Click" HorizontalAlignment="Center" FontSize="12"/>
       </StackPanel>
      </Border>
@@ -302,21 +335,20 @@
    </Border>
   </Grid>
 
-  <Grid x:Name="SetupGuide" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+  <Grid x:Name="SetupGuide" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" TabFocusNavigation="Cycle">
     <Border x:Name="SetupCard" MaxWidth="560" Margin="24" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center"
             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="16">
      <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-     <StackPanel Spacing="12" Margin="0,0,0,24">
+     <StackPanel Spacing="10" Margin="0,0,0,16">
       <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
        <TextBlock x:Uid="SetupGuideHeading" x:Name="SetupGuideHeading" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap"/>
        <TextBlock x:Name="SetupStepCount" Grid.Column="1" FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
        <Button x:Uid="SetupReturn" x:Name="SetupReturn" Grid.Column="2" Width="32" Height="32" Padding="0" Visibility="Collapsed" Click="SetupReturn_Click"><FontIcon Glyph="&#xE8BB;" FontSize="12"/></Button>
       </Grid>
-      <ProgressBar x:Name="SetupProgress" Height="4" Minimum="0" Maximum="5" IsTabStop="False"/>
+      <Grid x:Name="SetupSteps" ColumnSpacing="6"/>
      </StackPanel>
      <ScrollViewer x:Name="SetupGuideScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Top">
      <StackPanel Spacing="16">
-      <ComboBox x:Name="SetupRegionPicker" HorizontalAlignment="Stretch" Visibility="Collapsed"/>
       <InfoBar x:Name="SetupFailure" IsOpen="False" Severity="Warning" IsClosable="False"/>
       <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
        <Border Width="42" Height="42" CornerRadius="12" Background="{ThemeResource SubtleFillColorSecondaryBrush}" VerticalAlignment="Top">
@@ -325,11 +357,14 @@
        <TextBlock x:Name="SetupStepTitle" Grid.Column="1" FontSize="26" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" IsTabStop="True" AutomationProperties.HeadingLevel="Level1"/>
       </Grid>
       <TextBlock x:Name="SetupStepSummary" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+      <ComboBox x:Name="SetupRegionPicker" HorizontalAlignment="Stretch" Visibility="Collapsed"/>
+      <HyperlinkButton x:Name="SetupSignIn" HorizontalAlignment="Left" Padding="0" ContentTemplate="{StaticResource WrappedButtonLabel}"
+                       Visibility="Collapsed" Click="SetupSignIn_Click"/>
       <Border Background="{ThemeResource ControlFillColorSecondaryBrush}" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
        <TextBlock x:Name="SetupStepInstructions" TextWrapping="Wrap" LineHeight="22" IsTextSelectionEnabled="True"/>
       </Border>
       <InfoBar x:Uid="SetupImportantNote" x:Name="SetupImportantNote" IsOpen="False" IsClosable="False" Severity="Warning"/>
-      <HyperlinkButton x:Name="SetupStepLink" HorizontalAlignment="Left" Padding="0" Click="SetupStepLink_Click"/>
+      <Button x:Name="SetupStepLink" HorizontalAlignment="Left" ContentTemplate="{StaticResource WrappedButtonLabel}" Click="SetupStepLink_Click"/>
       <Expander x:Name="SetupDetails" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
        <Expander.Header><TextBlock x:Name="SetupDetailsHeading" TextWrapping="Wrap"/></Expander.Header>
        <StackPanel Spacing="12">
@@ -347,10 +382,11 @@
       </Expander>
      </StackPanel>
      </ScrollViewer>
-     <Border Grid.Row="2" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Margin="0,24,0,0" Padding="0,20,0,0">
+     <Border Grid.Row="2" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Margin="0,16,0,0" Padding="0,12,0,0">
       <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
        <Button x:Uid="SetupBack" x:Name="SetupBack" Click="SetupBack_Click" HorizontalAlignment="Left"/>
-       <HyperlinkButton x:Uid="SetupDemo" x:Name="SetupDemo" Padding="0" HorizontalAlignment="Left" VerticalAlignment="Center" Click="SetupDemo_Click"/>
+       <HyperlinkButton x:Uid="SetupDemo" x:Name="SetupDemo" Padding="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                        ContentTemplate="{StaticResource WrappedButtonLabel}" Click="SetupDemo_Click"/>
        <Button x:Uid="SetupNext" x:Name="SetupNext" Grid.Column="1" MinWidth="96" Style="{ThemeResource AccentButtonStyle}" Click="SetupNext_Click"/>
       </Grid>
      </Border>

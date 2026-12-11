@@ -22,26 +22,41 @@ public sealed partial class MainWindow
 
     private static Border SettingsCard(string title, params UIElement[] content)
     {
-        var panel = new StackPanel { Spacing = 16 };
-        panel.Children.Add(new TextBlock { Text = title, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, FontSize = 16, TextWrapping = TextWrapping.Wrap });
-        foreach (var child in content) panel.Children.Add(child);
+        var panel = new StackPanel { Spacing = 12 };
+        var heading = new TextBlock { Text = title, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, FontSize = 16, TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetHeadingLevel(heading, AutomationHeadingLevel.Level2);
+        panel.Children.Add(heading);
+        var divider = (Style)Application.Current.Resources["SettingsDividerStyle"];
+        for (var i = 0; i < content.Length; i++)
+        {
+            if (i > 0 && content[i - 1] is Grid && content[i] is Grid)
+                panel.Children.Add(new Border { Style = divider });
+            panel.Children.Add(content[i]);
+        }
         return new Border { Style = (Style)Application.Current.Resources["SettingsCardStyle"], Child = panel };
     }
 
     private static Grid SettingsRow(string title, string? description, FrameworkElement control, double controlWidth = 208)
     {
         AutomationProperties.SetName(control, title);
-        var row = new Grid { ColumnSpacing = 20, RowSpacing = 8 };
+        var row = new Grid { ColumnSpacing = 16 };
         row.ColumnDefinitions.Add(new() { Width = new GridLength(1, GridUnitType.Star) });
         row.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
-        row.RowDefinitions.Add(new() { Height = GridLength.Auto }); row.RowDefinitions.Add(new() { Height = GridLength.Auto });
+        row.RowDefinitions.Add(new() { Height = GridLength.Auto });
+        row.RowDefinitions.Add(new() { Height = new GridLength(0) });
         var text = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Center };
         text.Children.Add(new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap });
         if (description is not null) text.Children.Add(SettingsDescription(description));
-        row.Children.Add(text); row.Children.Add(control); control.VerticalAlignment = VerticalAlignment.Center;
+        Grid.SetColumn(control, 1);
+        control.Width = controlWidth;
+        control.VerticalAlignment = VerticalAlignment.Center;
+        row.Children.Add(text);
+        row.Children.Add(control);
         row.SizeChanged += (_, _) =>
         {
             var compact = row.ActualWidth < 480;
+            row.RowSpacing = compact ? 6 : 0;
+            row.RowDefinitions[1].Height = compact ? GridLength.Auto : new GridLength(0);
             Grid.SetColumn(control, compact ? 0 : 1); Grid.SetRow(control, compact ? 1 : 0);
             Grid.SetColumnSpan(text, compact ? 2 : 1); Grid.SetColumnSpan(control, compact ? 2 : 1);
             var stretch = compact && control is ComboBox;
@@ -53,9 +68,13 @@ public sealed partial class MainWindow
 
     private static StackPanel SettingsPage(string title, string description)
     {
-        var panel = new StackPanel { Spacing = 16 };
-        panel.Children.Add(new TextBlock { Text = title, FontSize = 24, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        panel.Children.Add(SettingsDescription(description));
+        var heading = new TextBlock { Text = title, FontSize = 24, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap };
+        AutomationProperties.SetHeadingLevel(heading, AutomationHeadingLevel.Level1);
+        var header = new StackPanel { Spacing = 4, Margin = new Thickness(0, 0, 0, 4) };
+        header.Children.Add(heading);
+        header.Children.Add(SettingsDescription(description));
+        var panel = new StackPanel { Spacing = 12 };
+        panel.Children.Add(header);
         return panel;
     }
 
@@ -124,21 +143,60 @@ public sealed partial class MainWindow
             general.Children.Add(SettingsCard(L10n.Get("Reminders"), SettingsRow(L10n.Get("DefaultList"), null, defaultList), SettingsRow(L10n.Get("DueDateNotifications"), null, notifications, 60)));
 
             var syncPage = SettingsPage(L10n.Get("SyncStorage"), L10n.Get("SyncSettingsDescription"));
-            var syncNow = SettingsAction(L10n.Get("SyncNow")); syncNow.IsEnabled = !local && auth.Flag("authenticated");
+            var syncNow = SettingsAction(L10n.Get("SyncNow"));
             var syncNotice = new InfoBar { IsOpen = false, IsClosable = true };
-            var syncContent = new StackPanel { Spacing = 16 };
+            var syncContent = new StackPanel { Spacing = 12 };
             var lastSync = DateTimeOffset.TryParse(syncStatus.Text("last_sync"), out var time) ? L10n.Format("LastSyncedAt", time.ToLocalTime()) : L10n.Get("NeverSynced");
             syncContent.Children.Add(SettingsDescription(local ? L10n.Get("LocalAccountSyncDisabled") : lastSync));
             if (!local) syncContent.Children.Add(SettingsRow(L10n.Get("SyncInterval"), L10n.Get("MinutesBetweenAutomaticSyncs"), sync, 128));
             if (!local) syncContent.Children.Add(syncNow);
+            var syncProgressMessage = SettingsDescription("");
+            AutomationProperties.SetLiveSetting(syncProgressMessage, AutomationLiveSetting.Polite);
+            var syncProgressBar = new ProgressBar { VerticalAlignment = VerticalAlignment.Center, IsTabStop = false };
+            var syncPercent = SettingsDescription("");
+            var syncMeter = new Grid { ColumnSpacing = 12 };
+            syncMeter.ColumnDefinitions.Add(new());
+            syncMeter.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+            Grid.SetColumn(syncPercent, 1);
+            syncMeter.Children.Add(syncProgressBar);
+            syncMeter.Children.Add(syncPercent);
+            var syncProgressPanel = new StackPanel { Spacing = 6 };
+            syncProgressPanel.Children.Add(syncProgressMessage);
+            syncProgressPanel.Children.Add(syncMeter);
+            syncContent.Children.Add(syncProgressPanel);
             syncContent.Children.Add(syncNotice);
             syncPage.Children.Add(SettingsCard(local ? L10n.Get("LocalStorage") : L10n.Get("ICloudSync"), syncContent));
+            var requestingSync = false;
+            void UpdateSettingsSyncProgress()
+            {
+                var progress = local ? null : _syncProgress;
+                syncNow.IsEnabled = !local && auth.Flag("authenticated") && !requestingSync && progress is null;
+                syncProgressPanel.Visibility = progress.HasValue ? Visibility.Visible : Visibility.Collapsed;
+                syncProgressMessage.Text = progress?.Message ?? "";
+                UpdateSyncMeter(syncProgressBar, syncPercent, progress);
+                if (progress.HasValue && syncNotice.Severity == InfoBarSeverity.Informational) syncNotice.IsOpen = false;
+            }
+            _settingsSyncProgressChanged = UpdateSettingsSyncProgress;
+            UpdateSettingsSyncProgress();
             syncNow.Click += async (_, _) =>
             {
-                syncNow.IsEnabled = false;
-                try { await _sync.CallAsync("sync", new { }); syncNotice.Severity = InfoBarSeverity.Informational; syncNotice.Message = L10n.Get("SyncRequestedNotice"); }
-                catch (Exception error) { syncNotice.Severity = InfoBarSeverity.Error; syncNotice.Message = L10n.Error(error); }
-                finally { syncNotice.IsOpen = true; syncNow.IsEnabled = true; }
+                requestingSync = true;
+                syncNotice.IsOpen = false;
+                UpdateSettingsSyncProgress();
+                try
+                {
+                    await _sync.CallAsync("sync", new { });
+                    syncNotice.Severity = InfoBarSeverity.Informational;
+                    syncNotice.Message = L10n.Get("SyncRequestedNotice");
+                    syncNotice.IsOpen = _syncProgress is null;
+                }
+                catch (Exception error)
+                {
+                    syncNotice.Severity = InfoBarSeverity.Error;
+                    syncNotice.Message = L10n.Error(error);
+                    syncNotice.IsOpen = true;
+                }
+                finally { requestingSync = false; UpdateSettingsSyncProgress(); }
             };
             var discardUnsynced = SettingsAction(L10n.Get("DiscardUnsyncedChanges"));
             var unsyncedStatus = SettingsDescription("");
@@ -230,11 +288,12 @@ public sealed partial class MainWindow
                 AutomationProperties.SetName(item, names[i]); nav.Items.Add(item);
             }
             AutomationProperties.SetName(nav, L10n.Get("SettingsCategories"));
-            var compactNav = new ComboBox { Style = choiceStyle, ItemsSource = names, Margin = new Thickness(0, 0, 0, 16) };
+            var compactNav = new ComboBox { Style = choiceStyle, ItemsSource = names, Margin = new Thickness(0, 0, 0, 12) };
             AutomationProperties.SetName(compactNav, L10n.Get("SettingsCategory"));
             var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, HorizontalContentAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0, 0, 8, 0) };
-            var layout = new Grid { ColumnSpacing = 24 };
-            layout.ColumnDefinitions.Add(new() { Width = new GridLength(200) }); layout.ColumnDefinitions.Add(new());
+            const double sidebarWidth = 176;
+            var layout = new Grid { ColumnSpacing = 16 };
+            layout.ColumnDefinitions.Add(new() { Width = new GridLength(sidebarWidth) }); layout.ColumnDefinitions.Add(new());
             layout.RowDefinitions.Add(new() { Height = GridLength.Auto }); layout.RowDefinitions.Add(new());
             Grid.SetColumnSpan(compactNav, 2); Grid.SetRow(nav, 1); Grid.SetRow(scroll, 1); Grid.SetColumn(scroll, 1);
             layout.Children.Add(compactNav); layout.Children.Add(nav); layout.Children.Add(scroll);
@@ -253,10 +312,11 @@ public sealed partial class MainWindow
             compactNav.SelectionChanged += (_, _) => SelectCategory(compactNav.SelectedIndex);
             void Resize()
             {
-                layout.Width = Math.Clamp(Root.ActualWidth - 100, 280, 900); layout.Height = Math.Clamp(Root.ActualHeight - 230, 200, 580);
-                var compact = layout.Width < 720;
+                layout.Width = Math.Clamp(Root.ActualWidth - 72, 0, 900);
+                layout.Height = Math.Clamp(Root.ActualHeight - 196, 96, 580);
+                var compact = layout.Width < 680;
                 compactNav.Visibility = compact ? Visibility.Visible : Visibility.Collapsed; nav.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
-                layout.ColumnDefinitions[0].Width = new GridLength(compact ? 0 : 200); layout.ColumnSpacing = compact ? 0 : 24;
+                layout.ColumnDefinitions[0].Width = new GridLength(compact ? 0 : sidebarWidth); layout.ColumnSpacing = compact ? 0 : 16;
                 if (recoveryReview is not null) { recoveryReview.View.Width = layout.Width; recoveryReview.View.Height = layout.Height; }
             }
             resize = (_, _) => Resize(); Root.SizeChanged += resize; Resize(); SelectCategory(Math.Clamp(initialCategory, 0, pages.Length - 1));
@@ -418,6 +478,7 @@ public sealed partial class MainWindow
         }
         finally
         {
+            _settingsSyncProgressChanged = null;
             updateCancellation.Cancel();
             await updateCheck;
             await recoveryWork;

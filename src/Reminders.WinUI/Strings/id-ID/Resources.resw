@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>Lanjutkan di aplikasi</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Lanjutkan di halaman masuk Apple.</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@ Subtugas apa pun juga akan dihapus.</value>
   <data name="Orange" xml:space="preserve">
     <value>Oranye</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>Atau masukkan akun Anda untuk verifikasi teks</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>Terlambat</value>
   </data>
@@ -1394,9 +1388,6 @@ Subtugas apa pun juga akan dihapus.</value>
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>Besok</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>ikon Reminders for Windows</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>Memproses pengingat...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>Menyimpan perubahan iCloud di PC ini…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>Mengunggah perubahan dalam antrean...</value>
   </data>
@@ -1923,6 +1917,9 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>Kirimi saya kode</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>Gunakan verifikasi SMS</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
@@ -2046,9 +2043,6 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>Anda terkini</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>Pengingat iCloud Anda, di rumah di Windows.</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Selamat datang di Pengingat</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Pengingat iCloud Anda di Windows. Pertama, kami akan memeriksa pengaturan iCloud Anda, lalu Anda dapat masuk.</value></data>

@@ -333,9 +333,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>Continuar en la aplicación</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Continúe en la página de inicio de sesión de Apple.</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1247,9 +1244,6 @@ También se eliminarán todas las subtareas.</value>
   <data name="Orange" xml:space="preserve">
     <value>Naranja</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>O ingrese su cuenta para verificación de texto</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>Atrasado</value>
   </data>
@@ -1393,9 +1387,6 @@ También se eliminarán todas las subtareas.</value>
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>Mañana</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Icono Reminders for Windows</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1872,6 +1863,9 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>Procesando recordatorios...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>Guardando los cambios de iCloud en este PC…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>Subiendo cambios en cola...</value>
   </data>
@@ -1922,6 +1916,9 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>Envíame un código</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>Usar la verificación por SMS</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Tema</value>
@@ -2045,9 +2042,6 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>Estás al día</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>Tus recordatorios iCloud, en casa en Windows.</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Bienvenido a Recordatorios</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Tus recordatorios iCloud en Windows. Primero, verificaremos su configuración de iCloud y luego podrá iniciar sesión.</value></data>

@@ -14,8 +14,8 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
     {
         await clientGate.WaitAsync(token); try { return await action(); } finally { clientGate.Release(); }
     }
-    private void Progress(string key, string message) =>
-        emit("sync_progress", J.Node(new { message, presentation = new PresentationMessage(key) }));
+    private void Progress(string key, string message, int processed = 0, int total = 0) =>
+        emit("sync_progress", J.Node(new { message, processed, total, presentation = new PresentationMessage(key) }));
     public async Task<JsonNode> Sync(bool full, CancellationToken token)
     {
         if (full) Interlocked.Exchange(ref fullRequested, 1); var ticket = Interlocked.Increment(ref requested);
@@ -34,7 +34,7 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
                     Progress("SyncProgressUploading", "Uploading queued changes...");
                     var push = await Recover(() => Push(deadline.Token), deadline.Token);
                     var needsFull = force || cache.Meta("sync_cursor") is null || cache.Meta("cloudkit_read_protocol") != ReadProtocolVersion;
-                    var pull = await Recover(() => needsFull ? Full(deadline.Token) : Delta(deadline.Token), deadline.Token);
+                    var pull = await Recover(() => Pull(needsFull, deadline.Token), deadline.Token);
                     Interlocked.Exchange(ref completed, generation);
                     if (push.Number("failed") > 0)
                     {
@@ -74,28 +74,27 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
             if (!restored) throw new CoreException("AUTH_REQUIRED", "Your iCloud session expired. Please sign in again.").WithPresentation("ErrorICloudSessionExpiredSignIn"); return await operation();
         }
     }
-    private async Task<JsonNode> Full(CancellationToken token)
+    private async Task<JsonNode> Pull(bool full, CancellationToken token)
     {
-        emit("sync_started", J.Node(new { mode = "full", determinate = false }));
-        Progress("SyncProgressDownloadingAll", "Downloading reminders, lists, tags and repeat schedules...");
+        var mode = full ? "full" : "delta";
+        emit("sync_started", J.Node(new { mode, determinate = false }));
+        if (full) Progress("SyncProgressDownloadingAll", "Downloading reminders, lists, tags and repeat schedules...");
+        else Progress("SyncProgressDownloadingChanges", "Downloading changed reminders...");
         // One paginated zone stream replaces N list queries and separate tag
         // history reads. Its cursor describes exactly the snapshot we apply.
-        var (records, cursor) = await WithClient(() => client.Changes(null, token), token);
-        cache.ApplyRecords(records, full: true);
+        var (records, cursor) = await WithClient(() => client.Changes(full ? null : cache.Meta("sync_cursor"), token), token);
+        void ReportSavedRecords(int count) => Progress("SyncProgressSaving", "Saving iCloud changes on this PC...", count, records.Count);
+        if (records.Count > 0) ReportSavedRecords(0);
+        cache.ApplyRecords(records, full, ReportSavedRecords);
         if (cursor is not null) cache.SetMeta("sync_cursor", cursor);
-        cache.SetMeta("last_full_sync", TimeUtil.Now); cache.SetMeta("last_sync", TimeUtil.Now); cache.SetMeta("cloudkit_read_protocol", ReadProtocolVersion);
+        if (full) cache.SetMeta("last_full_sync", TimeUtil.Now);
+        cache.SetMeta("last_sync", TimeUtil.Now);
+        if (full) cache.SetMeta("cloudkit_read_protocol", ReadProtocolVersion);
         await WithClient(() => { client.Persist(); return Task.FromResult(true); }, token);
-        var result = J.Node(new { mode = "full", records = records.Count }); emit("sync_downloaded", result.DeepClone()); return result;
-    }
-    private async Task<JsonNode> Delta(CancellationToken token)
-    {
-        emit("sync_started", J.Node(new { mode = "delta", determinate = false }));
-        Progress("SyncProgressDownloadingChanges", "Downloading changed reminders...");
-        var (records, cursor) = await WithClient(() => client.Changes(cache.Meta("sync_cursor"), token), token);
-        cache.ApplyRecords(records);
-        if (cursor is not null) cache.SetMeta("sync_cursor", cursor); cache.SetMeta("last_sync", TimeUtil.Now);
-        await WithClient(() => { client.Persist(); return Task.FromResult(true); }, token);
-        var result = J.Node(new { mode = "delta", updated = records.Count }); emit("sync_downloaded", result.DeepClone()); return result;
+        if (records.Count > 0) ReportSavedRecords(records.Count);
+        var result = full ? J.Node(new { mode, records = records.Count }) : J.Node(new { mode, updated = records.Count });
+        emit("sync_downloaded", result.DeepClone());
+        return result;
     }
     private async Task<JsonNode> Push(CancellationToken token)
     {

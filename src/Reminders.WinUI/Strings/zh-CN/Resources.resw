@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>在应用中继续</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>继续访问 Apple 的登录页面。</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@
   <data name="Orange" xml:space="preserve">
     <value>橙子</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>或输入您的账号进行短信验证</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>已过期</value>
   </data>
@@ -1394,9 +1388,6 @@
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>明天</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Reminders for Windows 图标</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>处理提醒...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>正在将 iCloud 更改保存到此电脑…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>正在上传排队的更改...</value>
   </data>
@@ -1923,6 +1917,9 @@
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>发短信给我一个代码</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>使用短信验证</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>主题</value>
@@ -2046,9 +2043,6 @@
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>你是最新的</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>您在家中通过 Windows 进行 iCloud 提醒。</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>欢迎使用提醒事项</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>您在 Windows 上的 iCloud 提醒。首先，我们将检查您的 iCloud 设置，然后您就可以登录。</value></data>

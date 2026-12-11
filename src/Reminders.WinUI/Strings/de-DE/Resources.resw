@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>Weiter in der App</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Fahren Sie auf der Anmeldeseite von Apple fort.</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   <data name="Orange" xml:space="preserve">
     <value>Orange</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>Oder geben Sie Ihr Konto zur Textbestätigung ein</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>Überfällig</value>
   </data>
@@ -1394,9 +1388,6 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>Morgen</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Reminders for Windows-Symbol</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>Mahnungen werden bearbeitet...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>iCloud-Änderungen werden auf diesem PC gespeichert…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>Änderungen in der Warteschlange werden hochgeladen...</value>
   </data>
@@ -1923,6 +1917,9 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>Schicken Sie mir einen Code</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>Bestätigung per SMS verwenden</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Design</value>
@@ -2046,9 +2043,6 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>Du bist auf dem Laufenden</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>Ihre iCloud-Erinnerungen, zu Hause unter Windows.</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Willkommen bei Erinnerungen</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Ihre iCloud-Erinnerungen unter Windows. Zuerst überprüfen wir Ihre iCloud-Einstellungen, dann können Sie sich anmelden.</value></data>

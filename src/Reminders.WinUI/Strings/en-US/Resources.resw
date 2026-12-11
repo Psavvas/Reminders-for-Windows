@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>Continue in app</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Continue on Apple's sign-in page.</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@ Any subtasks will also be deleted.</value>
   <data name="Orange" xml:space="preserve">
     <value>Orange</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>Or enter your account for text verification</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>Overdue</value>
   </data>
@@ -1394,9 +1388,6 @@ Any subtasks will also be deleted.</value>
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>Tomorrow</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Reminders for Windows icon</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>Processing reminders...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>Saving iCloud changes on this PC…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>Uploading queued changes...</value>
   </data>
@@ -1923,6 +1917,9 @@ Accept any updated terms, then check that your lists appear.</value>
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>Text me a code</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>Use text verification</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>
@@ -2046,9 +2043,6 @@ Accept any updated terms, then check that your lists appear.</value>
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>You're up to date</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>Your iCloud reminders, at home on Windows.</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>Welcome to Reminders</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>Your iCloud reminders on Windows. First, we'll check your iCloud settings, then you can sign in.</value></data>

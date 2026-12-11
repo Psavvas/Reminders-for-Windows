@@ -334,9 +334,6 @@
   <data name="ContinueInApp" xml:space="preserve">
     <value>ऐप में जारी रखें</value>
   </data>
-  <data name="ContinueOnAppleSSignInTextBlock.Text" xml:space="preserve">
-    <value>Apple के साइन-इन पेज पर जारी रखें।</value>
-  </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
 {1}
@@ -1248,9 +1245,6 @@
   <data name="Orange" xml:space="preserve">
     <value>नारंगी</value>
   </data>
-  <data name="OrEnterYourAccountForTextTextBlock.Text" xml:space="preserve">
-    <value>या टेक्स्ट सत्यापन के लिए अपना खाता दर्ज करें</value>
-  </data>
   <data name="Overdue" xml:space="preserve">
     <value>समय सीमा पार</value>
   </data>
@@ -1394,9 +1388,6 @@
   </data>
   <data name="ReminderSectionTomorrow" xml:space="preserve">
     <value>कल</value>
-  </data>
-  <data name="RemindersForWindowsIconImage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Reminders for Windows आइकन</value>
   </data>
   <data name="RemindersForWindowsTextBlock.Text" xml:space="preserve">
     <value>Reminders for Windows</value>
@@ -1873,6 +1864,9 @@
   <data name="SyncProgressFallbackReminders" xml:space="preserve">
     <value>अनुस्मारक संसाधित हो रहे हैं...</value>
   </data>
+  <data name="SyncProgressSaving" xml:space="preserve">
+    <value>इस पीसी पर iCloud के बदलाव सहेजे जा रहे हैं…</value>
+  </data>
   <data name="SyncProgressUploading" xml:space="preserve">
     <value>कतारबद्ध परिवर्तन अपलोड हो रहे हैं...</value>
   </data>
@@ -1923,6 +1917,9 @@
   </data>
   <data name="TextCode.Content" xml:space="preserve">
     <value>मुझे एक कोड टेक्स्ट करें</value>
+  </data>
+  <data name="TextVerificationHeading.Text" xml:space="preserve">
+    <value>SMS से सत्यापन करें</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>थीम</value>
@@ -2046,9 +2043,6 @@
   </data>
   <data name="YoureUpToDate" xml:space="preserve">
     <value>आप अप टू डेट हैं</value>
-  </data>
-  <data name="YourICloudRemindersAtHomeOnTextBlock.Text" xml:space="preserve">
-    <value>आपके iCloud अनुस्मारक, विंडोज़ पर घर पर।</value>
   </data>
   <data name="WelcomeHeading.Text" xml:space="preserve"><value>रिमाइंडर में आपका स्वागत है</value></data>
   <data name="WelcomeSubtitle.Text" xml:space="preserve"><value>विंडोज़ पर आपका iCloud अनुस्मारक। सबसे पहले, हम आपकी iCloud सेटिंग जांचेंगे, फिर आप साइन इन कर सकते हैं।</value></data>
