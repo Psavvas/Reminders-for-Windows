@@ -103,6 +103,29 @@ internal static class RecurrenceAndSyncChecks
             ["fields"] = new JsonObject { ["Frequency"] = CloudKit.Number(1), ["Interval"] = CloudKit.Number(1), ["Reminder"] = CloudKit.Reference("Reminder/apple-weekly") } };
         var appleAdvanced = await client.Update("Reminder/apple-weekly", J.Node(new { completed = true, completion_id = "Reminder/apple-weekly-history" }).AsObject(), "apple", default);
         check(Math.Abs((TimeUtil.Parse(appleAdvanced.Required("due_date")) - appleDue.AddDays(7)).TotalMilliseconds) < 1, "completing an Apple-created weekly reminder preserves its seven-day schedule");
+        foreach (var (hour, days) in new[] { (18, 7), (20, 2) })
+        {
+            var id = $"Reminder/floating-{hour}";
+            var historyId = id + "-history";
+            var ruleId = $"floating-{hour}";
+            var due = TimeUtil.CloudDate(DateTime.Today.AddDays(-1)).AddHours(hour);
+            var next = due.AddDays(days);
+            records[id] = J.Node(new { recordName = id, recordType = "Reminder", recordChangeTag = "native", fields = new
+            {
+                List = CloudKit.Reference("List/test"), AllDay = CloudKit.Number(0), DueDate = CloudKit.Timestamp(due.ToUnixTimeMilliseconds()),
+                RecurrenceRuleIDs = new { type = "STRING_LIST", value = new[] { ruleId } }
+            } }).AsObject();
+            records["RecurrenceRule/" + ruleId] = J.Node(new { recordName = "RecurrenceRule/" + ruleId, recordType = "RecurrenceRule", fields = new
+            {
+                Frequency = CloudKit.Number(days == 7 ? 1 : 0), Interval = CloudKit.Number(days == 7 ? 1 : 2),
+                EndDate = CloudKit.Timestamp(next.ToUnixTimeMilliseconds()), Reminder = CloudKit.Reference(id)
+            } }).AsObject();
+            var advanced = await client.Update(id, new() { ["completed"] = true, ["completion_id"] = historyId }, "native", default);
+            check(TimeUtil.Parse(advanced.Required("due_date")).LocalDateTime == next.DateTime, "floating repeat keeps the next local evening time");
+            check(CloudKit.Int(records[id], "DueDate") == next.ToUnixTimeMilliseconds(), "next floating occurrence retains the cloud clock time");
+            check(CloudKit.Int(records[historyId], "DueDate") == due.ToUnixTimeMilliseconds(), "floating history keeps the original clock time");
+            check(TimeUtil.Parse(advanced["completed_occurrence"]!.Required("due_date")).LocalDateTime == due.DateTime, "floating history displays at the original local time");
+        }
         var allDayDue = new DateTimeOffset(DateTime.SpecifyKind(DateTime.Today.AddDays(-1), DateTimeKind.Utc));
         var allDayFields = records["Reminder/apple-weekly"]["fields"]!.AsObject();
         allDayFields["AllDay"] = CloudKit.Number(1);

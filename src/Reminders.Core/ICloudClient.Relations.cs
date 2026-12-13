@@ -52,11 +52,14 @@ internal sealed partial class ICloudClient
         var rule = (await Cloud.Lookup(ruleId, token)).FirstOrDefault() ?? throw CoreException.Bad("iCloud did not return this reminder's repeat rule.").WithPresentation("ErrorRepeatRuleMissing");
         var due = ReadTimestamp(original, "DueDate") ?? throw CoreException.Bad("Set a due date before completing this repeating reminder.").WithPresentation("ErrorRepeatCompletionNeedsDueDate");
         var dateOnly = HasDateOnlyDue(original, due);
+        var timeZone = CloudKit.Text(original, "TimeZone");
+        var floating = CloudKit.Int(original, "AllDay") == 0 && IsFloatingZone(timeZone);
         var now = DateTimeOffset.UtcNow;
-        // Compare date-only occurrences against the local calendar in the same
-        // encoding as the stored date and the repeat rule's end timestamp.
-        var cutoff = dateOnly ? TimeUtil.CloudDate(now.LocalDateTime) : now;
-        var next = Recurrence.Next(rule, TimeUtil.Iso(due), dateOnly ? "UTC" : CloudKit.Text(original, "TimeZone"), cutoff, out var consumed);
+        // Compare local calendar values in the same representation as the
+        // stored due date, including when today's occurrence is still ahead.
+        var cutoff = dateOnly ? TimeUtil.CloudDate(now.LocalDateTime)
+            : floating ? TimeUtil.CloudWallTime(now, TimeUtil.Zone()) : now;
+        var next = Recurrence.Next(rule, TimeUtil.Iso(due), dateOnly || floating ? "UTC" : timeZone, cutoff, out var consumed);
         if (next is null)
         {
             var last = UpdateFields(original, patch);
@@ -65,8 +68,10 @@ internal sealed partial class ICloudClient
             return MergeResult(final, reply);
         }
         var activePatch = (JsonObject)patch.DeepClone(); activePatch["completed"] = false;
-        activePatch["due_date"] = dateOnly ? TimeUtil.Iso(TimeUtil.Anchor(TimeUtil.Parse(next).Date, TimeUtil.Zone())) : next;
-        var active = UpdateFields(original, activePatch);
+        // Calendar arithmetic above already produced the stored clock fields.
+        // Keep them intact even if that hour is skipped on the next DST change.
+        activePatch["due_date"] = next;
+        var active = UpdateFields(original, activePatch, dateOnly || floating ? TimeZoneInfo.Utc : null);
         if (CloudKit.Field(original, "StartDate") is JsonValue start && start.TryGetValue<long>(out var startMs))
         {
             var shift = CloudKit.Field(new JsonObject { ["fields"] = active.DeepClone() }, "DueDate")!.GetValue<long>() - CloudKit.Field(original, "DueDate")!.GetValue<long>();
@@ -84,12 +89,13 @@ internal sealed partial class ICloudClient
         var context = new JsonObject { ["fields"] = new JsonObject
         {
             ["AllDay"] = original["fields"]?["AllDay"]?.DeepClone(),
+            ["TimeZone"] = original["fields"]?["TimeZone"]?.DeepClone(),
             ["DueDate"] = original["fields"]?["DueDate"]?.DeepClone()
         } };
         var past = UpdateFields(context, historyPatch);
         past["List"] = CloudKit.Reference(CloudKit.Field(original, "List").Text("recordName") ?? throw CoreException.Bad("Refresh this reminder before completing its repeat.").WithPresentation("ErrorRepeatCompletionRefreshRequired"));
         past["Deleted"] = CloudKit.Number(0);
-        if (CloudKit.Text(original, "TimeZone") is { } zone) past["TimeZone"] = CloudKit.String(zone);
+        if (timeZone is not null) past["TimeZone"] = CloudKit.String(timeZone);
         if (CloudKit.Field(original, "StartDate") is JsonValue pastStart && pastStart.TryGetValue<long>(out var pastStartMs))
             past["StartDate"] = CloudKit.Timestamp(pastStartMs);
         past["RecurrenceRuleIDs"] = J.Node(new { type = "STRING_LIST", value = Array.Empty<string>() });

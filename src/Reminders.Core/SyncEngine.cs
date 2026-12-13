@@ -4,8 +4,8 @@ namespace Reminders.Core;
 
 internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim clientGate, Action<string, JsonNode> emit)
 {
-    // Rebuild cached due dates using the date-only CloudKit conversion.
-    private const string ReadProtocolVersion = "5";
+    // Refresh existing reminders whose floating due times were read as instants.
+    private const string ReadProtocolVersion = "6";
     private readonly SemaphoreSlim serial = new(1, 1);
     private long requested, completed;
     private int fullRequested;

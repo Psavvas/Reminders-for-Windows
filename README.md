@@ -213,9 +213,10 @@ Reminders.Package (Visual Studio MSIX project)
 Cache and account operations execute off the UI dispatcher. Local reads remain
 available during network requests. Edits and outbox entries commit together;
 upload acknowledgments preserve and rebase newer queued edits. Sync has bounded
-responses, pagination and a ten-minute deadline. Due dates preserve Apple's
-absolute timestamps, while recurrence calculations retain their timezone-aware
-wall-clock behavior across daylight-saving changes.
+responses, pagination and a ten-minute deadline. Timed reminders without a
+time zone use the local clock. Reminders with an explicit time zone retain
+their absolute timestamps. Repeats keep their scheduled clock time across
+daylight saving changes.
 
 Unpackaged data is under `%LOCALAPPDATA%\RemindersSync`; Windows may virtualize
 LocalAppData for packaged installations. Passwords and session tokens remain in

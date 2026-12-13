@@ -33,6 +33,24 @@ Equal<string?>(null, AppleDocument.Decode("not base64!"), "malformed document");
 Equal("Hello", AppleDocument.Decode("EgkaBxIFSGVsbG8="), "uncompressed protobuf fixture");
 AppleDocumentEditingChecks.Run(Check);
 var ny = TimeUtil.Zone("America/New_York");
+foreach (var (stored, expected) in new[]
+{
+    ("2026-12-13T18:00:00Z", "2026-12-13T23:00:00Z"),
+    ("2026-12-13T20:00:00Z", "2026-12-14T01:00:00Z"),
+    ("2026-07-13T20:00:00Z", "2026-07-14T00:00:00Z"),
+    ("2026-12-13T00:00:00Z", "2026-12-13T05:00:00Z")
+})
+{
+    var raw = TimeUtil.Parse(stored).ToUnixTimeMilliseconds();
+    var record = J.Node(new { recordName = "Reminder/floating", fields = new { DueDate = CloudKit.Timestamp(raw), AllDay = CloudKit.Number(0) } });
+    var reminder = ICloudClient.ToReminder(record, ny)!;
+    Equal(TimeUtil.Parse(expected), TimeUtil.Parse(reminder.Required("due_date")), $"floating due time in Eastern time for {stored}");
+    Equal(TimeUtil.Parse(expected), TimeUtil.NotifyAt(reminder.Required("due_date"), false), "floating notification uses the local due time");
+    var upload = ICloudClient.UpdateFields(record, new() { ["due_date"] = expected }, ny);
+    Equal(raw, upload["DueDate"].Number("value"), "floating times round-trip through the editor without shifting");
+    record["fields"]!["TimeZone"] = CloudKit.String("America/New_York");
+    Equal(TimeUtil.Parse(stored), TimeUtil.Parse(ICloudClient.ToReminder(record, ny)!.Required("due_date")), "explicit Eastern timestamps stay absolute");
+}
 Equal(TimeUtil.Parse("2026-11-01T05:30:00Z"), TimeUtil.Anchor(new DateTime(2026, 11, 1, 1, 30, 0), ny), "DST overlap chooses first instant");
 Equal(TimeUtil.Parse("2026-03-08T07:00:00Z"), TimeUtil.Anchor(new DateTime(2026, 3, 8, 2, 30, 0), ny), "DST gap advances");
 var romeDue = TimeUtil.Parse("2026-12-30T11:00:00Z");
