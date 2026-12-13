@@ -205,12 +205,38 @@ using (var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = 
     try { await new CloudKit(auth).Query("Hashtag", new(), default); throw new Exception("expected query rejection"); }
     catch (CoreException ex) { Equal("ERROR", ex.Code, "HTTP 400 is a request rejection"); Check(ex.Message.Contains("HTTP 400") && ex.Detail.Contains("not queryable"), "request rejection exposes useful reason"); }
 }
+foreach (var (status, code, attempts) in new[]
+{
+    (HttpStatusCode.ServiceUnavailable, "NETWORK", 3),
+    (HttpStatusCode.TooManyRequests, "NETWORK", 1),
+    (HttpStatusCode.Unauthorized, "AUTH_REQUIRED", 1),
+    (HttpStatusCode.BadRequest, "ERROR", 1)
+})
+{
+    var requests = 0;
+    using var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = "https://p01.icloud.com" } }).AsObject(),
+        () => new ResponseHandler(() => { requests++; return new HttpResponseMessage(status); }));
+    await Error(() => new CloudKit(auth).Changes("saved", ["Reminder"], default).WaitAsync(TimeSpan.FromSeconds(15)), code, $"failed delta read: {status}");
+    Equal(attempts, requests, $"bounded delta attempts for {status}");
+}
+using (var cancel = new CancellationTokenSource())
+{
+    var requests = 0;
+    using var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = "https://p01.icloud.com" } }).AsObject(),
+        () => new ResponseHandler(() => { requests++; throw new TaskCanceledException("Request timed out"); }));
+    var download = new CloudKit(auth).Changes("saved", ["Reminder"], cancel.Token);
+    Check(!download.IsCompleted && requests == 1, "a request timeout waits before retrying");
+    cancel.Cancel();
+    try { await download.WaitAsync(TimeSpan.FromSeconds(1)); Check(false, "cancelled download should stop"); }
+    catch (OperationCanceledException) { Equal(1, requests, "cancelling the retry delay stops further requests"); }
+}
 var syncRoot = Path.Combine(Path.GetTempPath(), "reminders-sync-tests-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(syncRoot);
 try
 {
     var syncVault = new MemorySecrets(); var syncSecrets = new SecretStore(syncVault);
     syncSecrets.Session("test@example.com", J.Node(new { session_token = "saved", client_id = "test" }).ToJsonString());
     JsonObject? serverRecord = null; var changeTag = 0; var events = new List<string>(); var tagReads = 0; var changedTags = false;
+    var secondPageRequests = 0;
     using var cache = new Cache(Path.Combine(syncRoot, "cache.db"));
     using var client = new ICloudClient("test@example.com", syncSecrets, () => new ScriptHandler(async request =>
     {
@@ -233,7 +259,9 @@ try
         else if (path.EndsWith("records/query")) response = new JsonObject { ["records"] = new JsonArray(serverRecord!.DeepClone()) };
         else if (path.EndsWith("changes/zone"))
         {
-            var types = body.Array("zones")[0]!.Array("desiredRecordTypes");
+            var zone = body.Array("zones")[0]!;
+            var types = zone.Array("desiredRecordTypes");
+            var cursor = zone.Text("syncToken");
             JsonObject Tag(string tagId, string name) => new() { ["recordName"] = tagId, ["recordType"] = "Hashtag", ["fields"] = new JsonObject { ["Name"] = CloudKit.String(name), ["Reminder"] = CloudKit.Reference(serverRecord!.Required("recordName")) } };
             JsonArray records;
             if (types.Count == 1 && types[0]!.GetValue<string>() == "Hashtag")
@@ -241,14 +269,20 @@ try
                 tagReads++; records = new JsonArray(Tag("Hashtag/1", "old"), Tag("Hashtag/1", changedTags ? "engineering" : "school"), Tag("Hashtag/removed", "removed"), new JsonObject { ["recordName"] = "Hashtag/removed", ["deleted"] = true }, new JsonObject { ["recordName"] = "Hashtag/tombstone", ["recordType"] = "Hashtag", ["reason"] = "deleted" });
             }
             else if (types.Count == 1) records = new JsonArray(new JsonObject { ["recordName"] = "List/1", ["recordType"] = "List", ["fields"] = new JsonObject { ["Name"] = CloudKit.String("School"), ["Count"] = CloudKit.Number(1) } });
-            else if (body.Array("zones")[0]!.Text("syncToken") is null)
+            else if (cursor is null)
             {
                 tagReads++;
                 records = new JsonArray(serverRecord!.DeepClone(), new JsonObject { ["recordName"] = "List/1", ["recordType"] = "List", ["fields"] = new JsonObject { ["Name"] = CloudKit.String("School"), ["Count"] = CloudKit.Number(1) } },
                     Tag("Hashtag/1", "old"), Tag("Hashtag/1", "school"), Tag("Hashtag/removed", "removed"), new JsonObject { ["recordName"] = "Hashtag/removed", ["deleted"] = true });
             }
+            else if (cursor == "page-two")
+            {
+                if (++secondPageRequests == 1) throw new HttpRequestException("Connection lost between pages");
+                records = new JsonArray();
+            }
             else records = changedTags ? new JsonArray(Tag("Hashtag/1", "engineering")) : new JsonArray();
-            response = new JsonObject { ["zones"] = new JsonArray(new JsonObject { ["syncToken"] = "cursor", ["moreComing"] = false, ["records"] = records }) };
+            var more = cursor is null;
+            response = new JsonObject { ["zones"] = new JsonArray(new JsonObject { ["syncToken"] = more ? "page-two" : "cursor", ["moreComing"] = more, ["records"] = records }) };
         }
         else throw new Exception("unexpected request " + path);
         return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(response.ToJsonString()) };
@@ -264,6 +298,7 @@ try
             saveProgress.Add((data.Number("processed"), data.Number("total")));
     });
     await sync.Sync(true, default);
+    Check(secondPageRequests == 2 && tagReads == 1 && changeTag == 2, "an interrupted download retries only the failed page without repeating uploads");
     var id = serverRecord!.Required("recordName"); Equal("Newer homework", cache.Reminder(id).Text("title"), "full sync preserves queued edit after id mapping");
     Equal("List/1", cache.Reminder(id).Text("list_id"), "partial upload response preserves list");
     Equal(0, cache.Pending().Count, "outbox drained"); Equal("school", cache.Reminder(id)!.Array("tags")[0]!.GetValue<string>(), "tags refreshed");

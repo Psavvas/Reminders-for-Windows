@@ -9,7 +9,7 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
     private readonly SemaphoreSlim serial = new(1, 1);
     private long requested, completed;
     private int fullRequested;
-    public bool Running { get; private set; }
+    public bool Running => serial.CurrentCount == 0;
     private async Task<T> WithClient<T>(Func<Task<T>> action, CancellationToken token)
     {
         await clientGate.WaitAsync(token); try { return await action(); } finally { clientGate.Release(); }
@@ -23,7 +23,6 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
         try
         {
             if (Interlocked.Read(ref completed) >= ticket) return J.Node(new { coalesced = true });
-            Running = true;
             cache.RetireTagWrites();
             while (true)
             {
@@ -57,7 +56,7 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
                 catch { if (force) Interlocked.Exchange(ref fullRequested, 1); throw; }
             }
         }
-        finally { Running = false; serial.Release(); }
+        finally { serial.Release(); }
     }
     private async Task<JsonNode> Recover(Func<Task<JsonNode>> operation, CancellationToken token)
     {

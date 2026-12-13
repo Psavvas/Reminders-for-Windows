@@ -91,8 +91,12 @@ internal sealed class AppleAuth : IDisposable
                 Diagnostic?.Invoke($"icloud: {request.Method} {request.RequestUri!.AbsolutePath} HTTP {(int)response.StatusCode} bytes={output.Length} elapsed_ms={started.ElapsedMilliseconds}");
                 return ((int)response.StatusCode, Encoding.UTF8.GetString(output.GetBuffer(), 0, (int)output.Length), issuedToken);
             }
-            catch (HttpRequestException) { throw new CoreException("NETWORK", "Could not reach iCloud", "connection failed").WithPresentation("ErrorCouldNotReachICloud"); }
-            catch (OperationCanceledException) when (!token.IsCancellationRequested) { throw new CoreException("NETWORK", "Could not reach iCloud", "request timed out").WithPresentation("ErrorCouldNotReachICloud"); }
+            catch (Exception error) when (error is HttpRequestException or IOException)
+            {
+                token.ThrowIfCancellationRequested();
+                throw CoreException.Unreachable("connection failed", canRetryRead: true);
+            }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested) { throw CoreException.Unreachable("request timed out", canRetryRead: true); }
         }
     }
     private Task<(int Status, string Text, bool Token)> Auth(HttpMethod method, string suffix, JsonNode? body, CancellationToken token, string accept = "application/json, text/javascript") => SendAsync(Request(method, AuthEndpoint + suffix, body, true, accept), 2 * 1024 * 1024, token);

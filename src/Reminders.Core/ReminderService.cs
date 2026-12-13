@@ -45,9 +45,14 @@ public sealed partial class ReminderService : IAsyncDisposable
         DemoAccount.ValidatePassword(password);
         return new ReminderService(new Cache(Path.Combine(dataDirectory, "demo", "cache.db")));
     }
-    private void QueueSync(bool full = false)
+    private bool QueueSync(bool full = false, bool automatic = false)
     {
-        if (sync is not null && cache.Meta("signed_out") != "1") Queue(ct => sync.Sync(full, ct));
+        if (sync is null || cache.Meta("signed_out") == "1") return false;
+        // Timer and activation requests can arrive while a slow download is
+        // retrying. Manual requests and queued edits still get their own turn.
+        if (automatic && !full && sync.Running) return false;
+        Queue(ct => sync.Sync(full, ct));
+        return true;
     }
     private void Emit(string name, JsonNode data)
     {
@@ -256,7 +261,7 @@ public sealed partial class ReminderService : IAsyncDisposable
             case "update_reminder": return LocalChange(p, "update");
             case "delete_reminder": return LocalChange(p, "delete");
             case "restore_reminder": return LocalChange(p, "restore");
-            case "sync": QueueSync(p.Flag("full")); return J.Node(new { queued = !IsLocalDemo && cache.Meta("signed_out") != "1", local_only = IsLocalDemo });
+            case "sync": return J.Node(new { queued = QueueSync(p.Flag("full"), p.Flag("automatic")), local_only = IsLocalDemo });
             case "sync_status": return J.Node(new { running = sync?.Running ?? false, local_only = IsLocalDemo, last_sync = cache.Meta("last_sync"), has_cursor = cache.Meta("sync_cursor") is not null, pending_pushes = cache.PendingCount, conflicts = cache.Conflicts.Count, sync_minutes = cache.Settings.Number("sync_minutes", 1) });
             case "conflicts": return cache.Conflicts;
             case "resolve_conflict":

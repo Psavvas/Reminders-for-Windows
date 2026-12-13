@@ -82,6 +82,8 @@ internal static class CacheRecoveryChecks
             {
                 active.EventReceived += (name, _) => { if (name == "sync_finished") refreshed.TrySetResult(); };
                 await active.StartAsync(); await blocked.Task.WaitAsync(TimeSpan.FromSeconds(5));
+                check(!(await Call(active, "sync", new { automatic = true })).Flag("queued"), "automatic polls do not pile up during a slow download");
+                check((await Call(active, "sync")).Flag("queued"), "manual sync can still request a fresh pass");
                 await Call(active, "clear_cache").WaitAsync(TimeSpan.FromSeconds(5));
                 await refreshed.Task.WaitAsync(TimeSpan.FromSeconds(5));
                 check((await Call(active, "auth_status")).Flag("authenticated") && writes == 0, "reset cancels an active download, keeps sign-in, and never deletes cloud records");
