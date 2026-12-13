@@ -40,7 +40,9 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
                         emit("sync_warning", push["error"]!.DeepClone());
                         return new JsonObject { ["push"] = push, ["pull"] = pull };
                     }
-                    if (push.Number("pushed") == 0 && cache.PendingCount > 0)
+                    // An edit can arrive while the download is retrying. Let the
+                    // next pass upload it unless the queue is actually blocked.
+                    if (push.Number("pushed") == 0 && cache.PendingCount > 0 && cache.NextUpload(0) is null)
                     {
                         emit("sync_warning", new CoreException("DEPENDENCY_PENDING", "Some subtasks are waiting for their parent tasks to sync. Review unsynced changes in Settings.").WithPresentation("ErrorSubtaskUploadAwaitingParent").Body);
                         return new JsonObject { ["push"] = push, ["pull"] = pull };

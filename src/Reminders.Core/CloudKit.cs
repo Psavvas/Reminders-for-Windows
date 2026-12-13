@@ -61,7 +61,7 @@ internal sealed class CloudKit(AppleAuth auth)
             if (response.Status is >= 400 and < 500 && response.Status != 429)
                 throw new CoreException("ERROR", $"iCloud rejected the sync request (HTTP {response.Status}).", AppleAuth.Detail(J.Parse(response.Text))).WithPresentation("ErrorSyncRequestRejected", response.Status);
             throw CoreException.Unreachable($"HTTP {response.Status}: {AppleAuth.Detail(J.Parse(response.Text))}",
-                canRetryRead: response.Status is 500 or 502 or 503 or 504);
+                canRetryRead: !response.HasRetryAfter && response.Status is 500 or 502 or 503 or 504);
         }
         var result = JsonNode.Parse(response.Text) ?? throw new CoreException("ERROR", "Invalid CloudKit response").WithPresentation("ErrorInvalidCloudKitResponse");
         // HTTP 200 can still carry a per-record CloudKit failure. Log only the

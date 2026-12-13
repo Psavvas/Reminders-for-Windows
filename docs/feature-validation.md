@@ -29,9 +29,10 @@ overwriting other saved intervals.
 
 If a connection drops, a request times out, or iCloud returns HTTP 500, 502,
 503 or 504 during a download, sync retries the interrupted page after 2 seconds
-and then 5 seconds. The two retries are shared across the download. Automatic
-polls skip an active sync. A successful sync clears the network error banner
-if it is still showing.
+and then 5 seconds. The two retries are shared across the download. A server
+`Retry-After` header disables these short retries. Automatic polls skip an
+active sync without resetting the timer. A successful sync clears the network
+error banner if it is still showing.
 
 Known rejected writes stay queued, while independent tasks can upload and current
 cloud data can download. Later edits to a rejected task cannot overtake its earlier

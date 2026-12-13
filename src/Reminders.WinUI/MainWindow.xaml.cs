@@ -618,9 +618,15 @@ public sealed partial class MainWindow : Window
 
     private async Task RequestSyncAsync(bool automatic)
     {
-        if (_demo || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || !_sync.IsRunning) return;
-        _lastSyncRequest = DateTimeOffset.UtcNow;
-        try { await _sync.CallAsync("sync", new { automatic }); }
+        if (_demo || _sync.IsLocalDemo || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || !_sync.IsRunning) return;
+        var previous = _lastSyncRequest;
+        var requested = _lastSyncRequest = DateTimeOffset.UtcNow;
+        try
+        {
+            var result = await _sync.CallAsync("sync", new { automatic });
+            // A skipped poll shouldn't postpone the next attempt or overwrite a newer sync.
+            if (!result.Flag("queued") && _lastSyncRequest == requested) _lastSyncRequest = previous;
+        }
         catch (Exception error) { ShowInfo(L10n.Get("SyncFailed"), L10n.Error(error), InfoBarSeverity.Error); }
     }
 

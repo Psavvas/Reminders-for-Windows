@@ -219,6 +219,19 @@ foreach (var (status, code, attempts) in new[]
     await Error(() => new CloudKit(auth).Changes("saved", ["Reminder"], default).WaitAsync(TimeSpan.FromSeconds(15)), code, $"failed delta read: {status}");
     Equal(attempts, requests, $"bounded delta attempts for {status}");
 }
+{
+    var requests = 0;
+    using var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = "https://p01.icloud.com" } }).AsObject(),
+        () => new ResponseHandler(() =>
+        {
+            requests++;
+            var response = new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+            response.Headers.RetryAfter = new(TimeSpan.FromMinutes(1));
+            return response;
+        }));
+    await Error(() => new CloudKit(auth).Changes("saved", ["Reminder"], default), "NETWORK", "server backoff");
+    Equal(1, requests, "a server Retry-After instruction disables short retries");
+}
 using (var cancel = new CancellationTokenSource())
 {
     var requests = 0;
@@ -237,6 +250,7 @@ try
     syncSecrets.Session("test@example.com", J.Node(new { session_token = "saved", client_id = "test" }).ToJsonString());
     JsonObject? serverRecord = null; var changeTag = 0; var events = new List<string>(); var tagReads = 0; var changedTags = false;
     var secondPageRequests = 0;
+    Action? duringDownload = null;
     using var cache = new Cache(Path.Combine(syncRoot, "cache.db"));
     using var client = new ICloudClient("test@example.com", syncSecrets, () => new ScriptHandler(async request =>
     {
@@ -259,6 +273,7 @@ try
         else if (path.EndsWith("records/query")) response = new JsonObject { ["records"] = new JsonArray(serverRecord!.DeepClone()) };
         else if (path.EndsWith("changes/zone"))
         {
+            duringDownload?.Invoke();
             var zone = body.Array("zones")[0]!;
             var types = zone.Array("desiredRecordTypes");
             var cursor = zone.Text("syncToken");
@@ -315,6 +330,17 @@ try
     Equal("engineering", cache.Reminder(id)!.Array("tags")[0]!.GetValue<string>(), "delta applies changed tags directly"); Equal(1, tagReads, "delta does not download tag history again");
     Check(saveProgress.SequenceEqual(new[] { (0L, 1L), (1L, 1L) }), "a nonempty delta reports the same measured save progress");
     Equal("cursor", cache.Meta("sync_cursor"), "delta cursor committed after tag refresh"); changedTags = false;
+    var beforeEdit = changeTag;
+    duringDownload = () =>
+    {
+        duringDownload = null;
+        cache.Edit(id, new() { ["flagged"] = true });
+        cache.Enqueue(id, "update", J.Node(new { flagged = true }), cache.Reminder(id).Text("change_tag"));
+    };
+    events.Clear();
+    await sync.Sync(false, default).WaitAsync(TimeSpan.FromSeconds(5));
+    Check(!events.Contains("sync_warning") && events.Last() == "sync_finished", "an edit arriving during download is not a blocked subtask");
+    Check(changeTag == beforeEdit + 1 && cache.PendingCount == 0 && cache.Reminder(id).Flag("flagged"), "a concurrent edit uploads once");
     cache.Edit(id, new() { ["title"] = "My local version" }); cache.Enqueue(id, "update", J.Node(new { title = "My local version" }), cache.Reminder(id).Text("change_tag"));
     serverRecord!["recordChangeTag"] = "externally-changed"; serverRecord["fields"]!["TitleDocument"] = CloudKit.String(AppleDocument.Encode("Remote version"));
     await sync.Sync(false, default); Equal(1, cache.Conflicts.Count, "remote change becomes conflict");
