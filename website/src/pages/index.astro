@@ -1,0 +1,87 @@
+---
+import { ArrowUpRight, ChevronDown, ChevronRight } from '@lucide/astro';
+import Features from '../components/Features.astro';
+import Base from '../layouts/Base.astro';
+import { setGitHubContentCache } from '../lib/cache';
+import Downloads from '../components/Downloads.astro';
+import ReminderPreview from '../components/ReminderPreview.astro';
+import { appName, docsUrl, issuesUrl, legalUrl, setupUrl, storeUrl } from '../lib/project';
+import { getLatestRelease } from '../lib/releases';
+
+const release = await getLatestRelease();
+setGitHubContentCache(Astro.response.headers, release !== null);
+---
+
+<Base title={`${appName} — Your iCloud reminders on Windows`} description="A native, open-source Windows app for iCloud Reminders. Download the latest release, see what’s new, and get help with setup.">
+  <section class="container hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <a class="release-link" href="/changelog/">
+        {release ? `What’s new in ${release.tag}` : 'What’s new'}
+        <ChevronRight size={15} aria-hidden="true" />
+      </a>
+      <h1 id="hero-heading">Your iCloud reminders. <span>On Windows.</span></h1>
+      <p>Sync your lists, notes, and due dates in a native Windows app.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#download">
+          <svg width="19" height="19" viewBox="0 0 19 19" fill="currentColor" aria-hidden="true">
+            <path d="M0 0h9v9H0zm10 0h9v9h-9zM0 10h9v9H0zm10 0h9v9h-9z" />
+          </svg>
+          Download for Windows
+        </a>
+        <a class="store-badge" href={storeUrl}>
+          <img src="/microsoft-store-badge.png" alt="Download from the Microsoft Store" width="400" height="109" />
+        </a>
+      </div>
+    </div>
+    <ReminderPreview />
+  </section>
+
+  <Features />
+
+  <Downloads release={release} />
+
+  <section class="container help-section" id="help" aria-labelledby="help-heading">
+    <div class="help-intro" data-reveal>
+      <span class="eyebrow">FAQ</span>
+      <h2 id="help-heading">Getting started</h2>
+      <p>Find help with sign-in, installation, and syncing.</p>
+      <a class="text-link" href={docsUrl}>Read the documentation <ArrowUpRight size={16} aria-hidden="true" /></a>
+      <a class="text-link" href={issuesUrl}>Get help on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+    </div>
+    <div class="faq" data-reveal>
+      <details>
+        <summary>What do I need to sign in? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Your Apple Account needs iCloud Reminders, two-factor authentication, and web access to iCloud data enabled. Sign-in requires Advanced Data Protection to be off. Turning it off changes the encryption protection for your whole iCloud account. Read the <a href={setupUrl}>iCloud setup guide</a> before changing account settings.</p>
+      </details>
+      <details>
+        <summary>Can I try it without signing in? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Yes. The welcome screen lets you explore sample reminders without connecting an Apple Account.</p>
+      </details>
+      <details>
+        <summary>How do I manage lists and tags? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Use Apple Reminders to create or rename lists and to manage tags. On Windows, you can open your iCloud lists, edit reminders, and filter by existing tags.</p>
+      </details>
+      <details>
+        <summary>How do app updates work? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Installer builds check GitHub for stable updates. You can also open <strong>Settings → About → Check for updates</strong>. Microsoft Store installations update through the Store. If you use a portable build, download and extract the new ZIP.</p>
+      </details>
+      <details>
+        <summary>Is this an official Apple app? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Reminders for Windows is an independent project. It connects to iCloud using undocumented interfaces that Apple can change. See the <a href={legalUrl}>project’s service notice</a> for details.</p>
+      </details>
+    </div>
+  </section>
+
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }, { rootMargin: '0px 0px 48px' });
+      document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    }
+  </script>
+</Base>

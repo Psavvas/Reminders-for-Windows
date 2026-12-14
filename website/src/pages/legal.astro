@@ -1,0 +1,13 @@
+---
+import PolicyPage from '../components/PolicyPage.astro';
+import markdown from '../../../LEGAL.md?raw';
+
+export const prerender = true;
+---
+
+<PolicyPage
+  name="legal"
+  title="Legal and service notice"
+  description="The independence, iCloud service access, and licensing notice for Reminders for Windows."
+  markdown={markdown}
+/>

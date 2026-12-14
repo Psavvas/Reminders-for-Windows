@@ -1,0 +1,10 @@
+export const appName = 'Reminders for Windows';
+export const appRepo = 'Psavvas/Reminders-for-Windows';
+export const githubUrl = `https://github.com/${appRepo}`;
+export const releasesUrl = `${githubUrl}/releases`;
+export const storeUrl = 'https://apps.microsoft.com/detail/9PH6GW0M6G86';
+export const issuesUrl = `${githubUrl}/issues`;
+export const setupUrl = `${githubUrl}#before-signing-in`;
+export const docsUrl = `${githubUrl}/blob/main/docs/README.md`;
+export const privacyUrl = '/privacy/';
+export const legalUrl = '/legal/';

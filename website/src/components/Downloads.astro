@@ -1,0 +1,75 @@
+---
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, ChevronDown, Monitor } from '@lucide/astro';
+import { releasesUrl, storeUrl } from '../lib/project';
+import { formatReleaseDate, type Release } from '../lib/releases';
+
+interface Props {
+  release: Release | null;
+}
+const { release } = Astro.props;
+const installers = release?.downloads.filter((item) => item.installer) ?? [];
+const portable = release?.downloads.filter((item) => item.portable) ?? [];
+---
+
+<section class="download-section" id="download" aria-labelledby="download-heading">
+  <div class="container download-layout">
+    <div class="download-intro" data-reveal>
+      <span class="eyebrow">Free and open source</span>
+      <h2 id="download-heading">Download for Windows</h2>
+      <p>For Windows 11 and Windows 10 version 1809 or later. Find your PC’s system type under <strong>Settings → System → About</strong>.</p>
+      <a class="store-badge" href={storeUrl}>
+        <img src="/microsoft-store-badge.png" alt="Download from the Microsoft Store" width="400" height="109" />
+      </a>
+      <p class="store-note">The Store version updates after Microsoft certification.</p>
+    </div>
+
+    <div class="download-panel" data-reveal>
+      <div class="download-panel-header">
+        <div>
+          <h3>Latest release</h3>
+          {release?.publishedAt && <time datetime={release.publishedAt}>{formatReleaseDate(release.publishedAt)}</time>}
+        </div>
+        {release && <a class="release-version" href={release.url} aria-label={`${release.tag} on GitHub`}>{release.tag}</a>}
+      </div>
+      {installers.length > 0 ? (
+        <ul class="download-list">
+          {installers.map(({ id, label, description, installer }) => installer && (
+            <li>
+              <Monitor size={21} class="download-device" aria-hidden="true" />
+              <div class="download-platform">
+                <strong>{label} ({id})</strong>
+                <span>{description} · {installer.size}</span>
+              </div>
+              <a class="button button-primary button-small" href={installer.url} aria-label={`Download the ${id} installer`}>
+                <ArrowDownToLine size={16} aria-hidden="true" /> Download
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="download-fallback">
+          <p>Check GitHub for the latest installers and portable builds.</p>
+          <a class="button button-primary button-small" href={`${releasesUrl}/latest`}>
+            Latest release on GitHub <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      )}
+      {portable.length > 0 && (
+        <details class="portable">
+          <summary>
+            Portable downloads <ChevronDown size={16} aria-hidden="true" />
+          </summary>
+          <div class="portable-content">
+            <p>Extract the entire ZIP and run <code>Reminders.exe</code>.</p>
+            <ul>
+              {portable.map(({ id, portable: asset }) => asset && (
+                <li><a class="text-link" href={asset.url}>{id} ZIP <span>({asset.size})</span><ArrowDownToLine size={14} aria-hidden="true" /></a></li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      )}
+      <a class="text-link" href="/changelog/">View changelog <ArrowRight size={16} aria-hidden="true" /></a>
+    </div>
+  </div>
+</section>
