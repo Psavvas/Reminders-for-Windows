@@ -140,12 +140,17 @@ internal sealed partial class ICloudClient : IDisposable
     private static bool HasDateOnlyDue(JsonNode record, DateTimeOffset? due) =>
         CloudKit.Int(record, "AllDay") != 0 && due?.TimeOfDay == TimeSpan.Zero;
 
+    private static bool IsFloatingZone(string? zone) =>
+        string.IsNullOrWhiteSpace(zone) || string.Equals(zone, "floating", StringComparison.OrdinalIgnoreCase);
+
     internal static JsonObject? ToReminder(JsonNode r, TimeZoneInfo? localZone = null)
     {
         if (r.Text("recordName") is not { Length: > 0 } id) return null;
         var zone = CloudKit.Text(r, "TimeZone");
         var due = ReadTimestamp(r, "DueDate");
-        if (due is { } date && HasDateOnlyDue(r, date)) due = TimeUtil.Anchor(date.Date, localZone ?? TimeUtil.Zone());
+        var floating = CloudKit.Int(r, "AllDay") == 0 && IsFloatingZone(zone);
+        if (due is { } date && (floating || HasDateOnlyDue(r, date)))
+            due = TimeUtil.Anchor(date.UtcDateTime, localZone ?? TimeUtil.Zone());
         string? Timestamp(string name) => ReadTimestamp(r, name) is { } value ? TimeUtil.Iso(value) : null;
         return new JsonObject
         {
@@ -154,7 +159,7 @@ internal sealed partial class ICloudClient : IDisposable
             ["priority"] = CloudKit.Int(r, "Priority"), ["completed"] = CloudKit.Int(r, "Completed") != 0, ["completed_date"] = Timestamp("CompletionDate"), ["flagged"] = CloudKit.Int(r, "Flagged") != 0, ["all_day"] = CloudKit.Int(r, "AllDay") != 0, ["deleted"] = CloudKit.Int(r, "Deleted") != 0, ["created"] = Timestamp("CreationDate"), ["modified"] = Timestamp("LastModifiedDate"), ["change_tag"] = r.Text("recordChangeTag"), ["tags"] = new JsonArray(), ["hashtag_ids"] = new JsonArray(), ["dirty"] = 0, ["notified"] = 0
         };
     }
-    internal static JsonObject UpdateFields(JsonNode record, JsonObject patch)
+    internal static JsonObject UpdateFields(JsonNode record, JsonObject patch, TimeZoneInfo? localZone = null)
     {
         var fields = new JsonObject(); var tokens = new List<string>();
         if (patch.ContainsKey("list_id")) { fields["List"] = CloudKit.Reference(patch.Required("list_id")); tokens.Add("list"); }
@@ -176,9 +181,14 @@ internal sealed partial class ICloudClient : IDisposable
         if (patch.ContainsKey("due_date"))
         {
             DateTimeOffset? due = patch.Text("due_date") is { } value ? TimeUtil.Parse(value) : null;
-            var staysAllDay = !patch.ContainsKey("all_day") || patch.Flag("all_day");
-            if (due is { } date && staysAllDay && HasDateOnlyDue(record, ReadTimestamp(record, "DueDate")))
-                due = TimeUtil.CloudDate(date.LocalDateTime);
+            var allDay = patch.ContainsKey("all_day") ? patch.Flag("all_day") : CloudKit.Int(record, "AllDay") != 0;
+            if (due is { } date)
+            {
+                if (allDay && HasDateOnlyDue(record, ReadTimestamp(record, "DueDate")))
+                    due = TimeUtil.CloudDate(TimeZoneInfo.ConvertTime(date, localZone ?? TimeUtil.Zone()).Date);
+                else if (!allDay && IsFloatingZone(CloudKit.Text(record, "TimeZone")))
+                    due = TimeUtil.CloudWallTime(date, localZone ?? TimeUtil.Zone());
+            }
             fields["DueDate"] = CloudKit.Timestamp(due is { } instant ? TimeUtil.ToCloudTimestamp(instant) : null);
             tokens.Add("dueDate");
         }

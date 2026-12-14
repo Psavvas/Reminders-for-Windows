@@ -74,7 +74,8 @@ internal sealed class AppleAuth : IDisposable
         else { Add("x-apple-webauth-token", State.Text("session_token")); Add("x-apple-id-account-country", State.Text("account_country")); }
         Add("x-apple-id-session-id", State.Text("session_id")); Add("scnt", State.Text("scnt")); return request;
     }
-    internal async Task<(int Status, string Text, bool Token)> SendAsync(HttpRequestMessage request, int maxBytes, CancellationToken token)
+    internal readonly record struct Response(int Status, string Text, bool Token, bool HasRetryAfter);
+    internal async Task<Response> SendAsync(HttpRequestMessage request, int maxBytes, CancellationToken token)
     {
         using (request)
         {
@@ -89,13 +90,17 @@ internal sealed class AppleAuth : IDisposable
                 using var stream = await response.Content.ReadAsStreamAsync(token); using var output = new MemoryStream(); var buffer = new byte[8192];
                 while (true) { var count = await stream.ReadAsync(buffer, token); if (count == 0) break; if (output.Length + count > maxBytes) throw new CoreException("NETWORK", "iCloud returned an unexpectedly large response").WithPresentation("ErrorICloudResponseTooLarge"); output.Write(buffer, 0, count); }
                 Diagnostic?.Invoke($"icloud: {request.Method} {request.RequestUri!.AbsolutePath} HTTP {(int)response.StatusCode} bytes={output.Length} elapsed_ms={started.ElapsedMilliseconds}");
-                return ((int)response.StatusCode, Encoding.UTF8.GetString(output.GetBuffer(), 0, (int)output.Length), issuedToken);
+                return new((int)response.StatusCode, Encoding.UTF8.GetString(output.GetBuffer(), 0, (int)output.Length), issuedToken, response.Headers.RetryAfter is not null);
             }
-            catch (HttpRequestException) { throw new CoreException("NETWORK", "Could not reach iCloud", "connection failed").WithPresentation("ErrorCouldNotReachICloud"); }
-            catch (OperationCanceledException) when (!token.IsCancellationRequested) { throw new CoreException("NETWORK", "Could not reach iCloud", "request timed out").WithPresentation("ErrorCouldNotReachICloud"); }
+            catch (Exception error) when (error is HttpRequestException or IOException)
+            {
+                token.ThrowIfCancellationRequested();
+                throw CoreException.Unreachable("connection failed", canRetryRead: true);
+            }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested) { throw CoreException.Unreachable("request timed out", canRetryRead: true); }
         }
     }
-    private Task<(int Status, string Text, bool Token)> Auth(HttpMethod method, string suffix, JsonNode? body, CancellationToken token, string accept = "application/json, text/javascript") => SendAsync(Request(method, AuthEndpoint + suffix, body, true, accept), 2 * 1024 * 1024, token);
+    private Task<Response> Auth(HttpMethod method, string suffix, JsonNode? body, CancellationToken token, string accept = "application/json, text/javascript") => SendAsync(Request(method, AuthEndpoint + suffix, body, true, accept), 2 * 1024 * 1024, token);
     internal static string Detail(JsonNode? v)
     {
         var message = v.Text("errorMessage") ?? v.Text("reason") ?? v.Array("serviceErrors").FirstOrDefault().Text("message") ?? v.Array("serviceErrors").FirstOrDefault().Text("code") ?? "Apple returned an error without a public reason";
@@ -212,7 +217,7 @@ internal sealed class AppleAuth : IDisposable
     public async Task<JsonNode> RequestCode(bool sms, CancellationToken token)
     {
         if (!optionsLoaded) await LoadOptions(token);
-        (int Status, string Text, bool Token) result;
+        Response result;
         if (phones.Count > 0)
         {
             // Verification must echo the mode we request, rather than the

@@ -2087,28 +2087,16 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Yang baru</value>
   </data>
+  <data name="WhatsNewDueTimeTitle" xml:space="preserve">
+    <value>Waktu lokal yang tepat</value>
+  </data>
+  <data name="WhatsNewDueTime" xml:space="preserve">
+    <value>Pengingat tanpa zona waktu tetap kini mempertahankan waktu lokalnya, termasuk saat berulang.</value>
+  </data>
   <data name="WhatsNewSyncTitle" xml:space="preserve">
-    <value>Sekilas status sinkronisasi</value>
+    <value>Sinkronisasi iCloud lebih andal</value>
   </data>
   <data name="WhatsNewSync" xml:space="preserve">
-    <value>Lihat waktu sinkronisasi terakhir dan pantau kemajuannya di bilah sisi.</value>
-  </data>
-  <data name="WhatsNewDragDropTitle" xml:space="preserve">
-    <value>Seret dan lepas pengingat</value>
-  </data>
-  <data name="WhatsNewDragDrop" xml:space="preserve">
-    <value>Seret tugas untuk mengurutkannya dalam tampilan Manual, atau lepaskan ke daftar lain untuk memindahkannya. Urutan manual disimpan di perangkat ini.</value>
-  </data>
-  <data name="WhatsNewDueDateTitle" xml:space="preserve">
-    <value>Hapus tanggal jatuh tempo</value>
-  </data>
-  <data name="WhatsNewDueDate" xml:space="preserve">
-    <value>Gunakan Hapus tanggal jatuh tempo di detail pengingat untuk menghapus tanggal.</value>
-  </data>
-  <data name="WhatsNewSetupTitle" xml:space="preserve">
-    <value>Pengaturan lebih mudah</value>
-  </data>
-  <data name="WhatsNewSetup" xml:space="preserve">
-    <value>Ikuti panduan pengaturan iCloud dan lihat pratinjau kedua tata letak di Pengaturan.</value>
+    <value>Aplikasi mencoba lagi unduhan yang terputus dan menghilangkan peringatan koneksi setelah sinkronisasi berhasil.</value>
   </data>
 </root>

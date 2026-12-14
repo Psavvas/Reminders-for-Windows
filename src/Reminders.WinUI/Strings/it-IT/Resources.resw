@@ -2087,28 +2087,16 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Novità</value>
   </data>
+  <data name="WhatsNewDueTimeTitle" xml:space="preserve">
+    <value>Ora locale corretta</value>
+  </data>
+  <data name="WhatsNewDueTime" xml:space="preserve">
+    <value>I promemoria senza fuso orario fisso ora mantengono l’ora locale anche quando si ripetono.</value>
+  </data>
   <data name="WhatsNewSyncTitle" xml:space="preserve">
-    <value>Sincronizzazione a colpo d’occhio</value>
+    <value>Sincronizzazione iCloud più affidabile</value>
   </data>
   <data name="WhatsNewSync" xml:space="preserve">
-    <value>Nella barra laterale puoi vedere l’ora dell’ultima sincronizzazione e seguire quella in corso.</value>
-  </data>
-  <data name="WhatsNewDragDropTitle" xml:space="preserve">
-    <value>Trascina e rilascia i promemoria</value>
-  </data>
-  <data name="WhatsNewDragDrop" xml:space="preserve">
-    <value>Trascina le attività per riordinarle nella vista Manuale oppure rilasciane una su un altro elenco per spostarla. L’ordine manuale viene salvato su questo dispositivo.</value>
-  </data>
-  <data name="WhatsNewDueDateTitle" xml:space="preserve">
-    <value>Rimuovi le date di scadenza</value>
-  </data>
-  <data name="WhatsNewDueDate" xml:space="preserve">
-    <value>Usa Rimuovi data di scadenza nei dettagli del promemoria per eliminare una data.</value>
-  </data>
-  <data name="WhatsNewSetupTitle" xml:space="preserve">
-    <value>Configurazione più semplice</value>
-  </data>
-  <data name="WhatsNewSetup" xml:space="preserve">
-    <value>Segui la guida alla configurazione di iCloud e visualizza l’anteprima di entrambi i layout nelle Impostazioni.</value>
+    <value>L’app riprova a scaricare i dati in caso di interruzione. L’avviso di connessione scompare quando la sincronizzazione va a buon fine.</value>
   </data>
 </root>

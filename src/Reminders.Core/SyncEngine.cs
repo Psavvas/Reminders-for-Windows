@@ -4,12 +4,12 @@ namespace Reminders.Core;
 
 internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim clientGate, Action<string, JsonNode> emit)
 {
-    // Rebuild cached due dates using the date-only CloudKit conversion.
-    private const string ReadProtocolVersion = "5";
+    // Refresh existing reminders whose floating due times were read as instants.
+    private const string ReadProtocolVersion = "6";
     private readonly SemaphoreSlim serial = new(1, 1);
     private long requested, completed;
     private int fullRequested;
-    public bool Running { get; private set; }
+    public bool Running => serial.CurrentCount == 0;
     private async Task<T> WithClient<T>(Func<Task<T>> action, CancellationToken token)
     {
         await clientGate.WaitAsync(token); try { return await action(); } finally { clientGate.Release(); }
@@ -23,7 +23,6 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
         try
         {
             if (Interlocked.Read(ref completed) >= ticket) return J.Node(new { coalesced = true });
-            Running = true;
             cache.RetireTagWrites();
             while (true)
             {
@@ -41,7 +40,9 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
                         emit("sync_warning", push["error"]!.DeepClone());
                         return new JsonObject { ["push"] = push, ["pull"] = pull };
                     }
-                    if (push.Number("pushed") == 0 && cache.PendingCount > 0)
+                    // An edit can arrive while the download is retrying. Let the
+                    // next pass upload it unless the queue is actually blocked.
+                    if (push.Number("pushed") == 0 && cache.PendingCount > 0 && cache.NextUpload(0) is null)
                     {
                         emit("sync_warning", new CoreException("DEPENDENCY_PENDING", "Some subtasks are waiting for their parent tasks to sync. Review unsynced changes in Settings.").WithPresentation("ErrorSubtaskUploadAwaitingParent").Body);
                         return new JsonObject { ["push"] = push, ["pull"] = pull };
@@ -57,7 +58,7 @@ internal sealed class SyncEngine(Cache cache, ICloudClient client, SemaphoreSlim
                 catch { if (force) Interlocked.Exchange(ref fullRequested, 1); throw; }
             }
         }
-        finally { Running = false; serial.Release(); }
+        finally { serial.Release(); }
     }
     private async Task<JsonNode> Recover(Func<Task<JsonNode>> operation, CancellationToken token)
     {

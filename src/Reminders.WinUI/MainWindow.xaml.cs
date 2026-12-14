@@ -55,6 +55,7 @@ public sealed partial class MainWindow : Window
     private string? _detailBaseline;
     private bool _demo;
     private DateTimeOffset _lastSyncRequest = DateTimeOffset.MinValue;
+    private bool _showingSyncNetworkError;
     private string _idleSyncStatus = L10n.Get("SidebarReadyToSync");
     private (string Message, double? Fraction)? _syncProgress;
     private Action? _settingsSyncProgressChanged;
@@ -151,7 +152,7 @@ public sealed partial class MainWindow : Window
         {
             if (SetupGuide.Visibility == Visibility.Visible || WelcomeScreen.Visibility == Visibility.Visible) return;
             if (AuthGate.Visibility == Visibility.Collapsed && DateTimeOffset.UtcNow - _lastSyncRequest >= TimeSpan.FromSeconds(30))
-                await RequestAutoSyncAsync();
+                await RequestSyncAsync(automatic: true);
             return;
         }
         _bootStarted = true;
@@ -263,7 +264,7 @@ public sealed partial class MainWindow : Window
                 await RefreshAllAsync();
                 if (_accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
                 _statusTimer.Start(); _notificationTimer.Start(); _syncTimer.Start();
-                if (status.Flag("authenticated")) await RequestAutoSyncAsync();
+                if (status.Flag("authenticated")) await RequestSyncAsync(automatic: true);
                 if (!status.Flag("authenticated") && !status.Flag("restoring")) ShowInfo(L10n.Get("SignInToResumeSyncing"), L10n.Get("CachedRemindersAvailable"), InfoBarSeverity.Warning);
                 OfferFirstAppTour(status.Flag("authenticated"));
                 return;
@@ -612,14 +613,20 @@ public sealed partial class MainWindow : Window
     {
         var minutes = _settings.TryGetProperty("sync_minutes", out var setting) && setting.TryGetInt32(out var value) ? Math.Clamp(value, 1, 60) : 1;
         if (DateTimeOffset.UtcNow - _lastSyncRequest < TimeSpan.FromMinutes(minutes)) return;
-        await RequestAutoSyncAsync();
+        await RequestSyncAsync(automatic: true);
     }
 
-    private async Task RequestAutoSyncAsync()
+    private async Task RequestSyncAsync(bool automatic)
     {
-        if (_demo || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || !_sync.IsRunning) return;
-        _lastSyncRequest = DateTimeOffset.UtcNow;
-        try { await _sync.CallAsync("sync", new { }); }
+        if (_demo || _sync.IsLocalDemo || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || !_sync.IsRunning) return;
+        var previous = _lastSyncRequest;
+        var requested = _lastSyncRequest = DateTimeOffset.UtcNow;
+        try
+        {
+            var result = await _sync.CallAsync("sync", new { automatic });
+            // A skipped poll shouldn't postpone the next attempt or overwrite a newer sync.
+            if (!result.Flag("queued") && _lastSyncRequest == requested) _lastSyncRequest = previous;
+        }
         catch (Exception error) { ShowInfo(L10n.Get("SyncFailed"), L10n.Error(error), InfoBarSeverity.Error); }
     }
 
@@ -1188,8 +1195,9 @@ public sealed partial class MainWindow : Window
     {
         _sync.EventReceived += Sync_EventReceived;
     }
-    private void ShowInfo(string title, string message, InfoBarSeverity severity)
+    private void ShowInfo(string title, string message, InfoBarSeverity severity, bool syncNetworkError = false)
     {
+        _showingSyncNetworkError = syncNetworkError;
         AppInfoBar.ActionButton = null;
         AppInfoBar.Title = title;
         AppInfoBar.Message = message;
@@ -1269,7 +1277,16 @@ public sealed partial class MainWindow : Window
                 ShowSyncProgress(L10n.EventMessage(e.Data, progressFallback), fraction);
                 break;
             case "sync_downloaded": await RefreshAllAsync(); break;
-            case "sync_finished": FinishSyncProgress(); await RefreshAllAsync(); break;
+            case "sync_finished":
+                FinishSyncProgress();
+                // Leave any newer notice in the shared info bar alone.
+                if (_showingSyncNetworkError)
+                {
+                    _showingSyncNetworkError = false;
+                    AppInfoBar.IsOpen = false;
+                }
+                await RefreshAllAsync();
+                break;
             case "sync_warning":
                 FinishSyncProgress();
                 ShowInfo(L10n.Get("SomeChangesHaventSynced"), e.Data.Text("code", "") == "CONFLICT" ? L10n.Get("SyncWarningConflictDescription") : L10n.Get("SyncWarningRejectedChangeDescription"), InfoBarSeverity.Warning);
@@ -1280,10 +1297,16 @@ public sealed partial class MainWindow : Window
                 break;
             case "sync_error":
                 FinishSyncProgress();
-                ShowInfo(L10n.Get("SyncFailed"), L10n.EventMessage(e.Data, L10n.Get("TryAgainShortly")), InfoBarSeverity.Error);
+                ShowInfo(L10n.Get("SyncFailed"), L10n.EventMessage(e.Data, L10n.Get("TryAgainShortly")), InfoBarSeverity.Error,
+                    syncNetworkError: e.Data.Text("code") == "NETWORK");
                 await RefreshStatusAsync();
                 break;
-            case "push_failed": ShowInfo(L10n.Get("UploadFailed"), L10n.EventMessage(e.Data.Property("error"), L10n.Get("UploadRetryDescription")), InfoBarSeverity.Error); break;
+            case "push_failed":
+                var error = e.Data.Property("error");
+                // A transport failure aborts the sync and is reported once by sync_error.
+                if (error.Text("code") != "NETWORK")
+                    ShowInfo(L10n.Get("UploadFailed"), L10n.EventMessage(error, L10n.Get("UploadRetryDescription")), InfoBarSeverity.Error);
+                break;
             case "conflict": ShowInfo(L10n.Get("SyncConflict"), L10n.Get("SyncConflictDescription"), InfoBarSeverity.Warning); await RefreshStatusAsync(); break;
         }
     });

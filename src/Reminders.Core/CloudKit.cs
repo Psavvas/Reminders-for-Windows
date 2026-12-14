@@ -5,6 +5,7 @@ namespace Reminders.Core;
 
 internal sealed class CloudKit(AppleAuth auth)
 {
+    private static readonly TimeSpan[] ChangeRetryDelays = [TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(5)];
     internal static JsonNode Zone => J.Node(new { zoneName = "Reminders", ownerRecordName = "_defaultOwner", zoneType = "REGULAR_CUSTOM_ZONE" });
     internal static JsonNode? Field(JsonNode r, string name) => r["fields"]?[name]?["value"];
     internal static string? Text(JsonNode r, string name)
@@ -59,7 +60,8 @@ internal sealed class CloudKit(AppleAuth auth)
             if (response.Status == 409) throw new CoreException("CONFLICT", "This reminder changed on another device while you were editing it.", response.Text).WithPresentation("ErrorReminderEditConflict");
             if (response.Status is >= 400 and < 500 && response.Status != 429)
                 throw new CoreException("ERROR", $"iCloud rejected the sync request (HTTP {response.Status}).", AppleAuth.Detail(J.Parse(response.Text))).WithPresentation("ErrorSyncRequestRejected", response.Status);
-            throw new CoreException("NETWORK", "Could not reach iCloud", $"HTTP {response.Status}: {AppleAuth.Detail(J.Parse(response.Text))}").WithPresentation("ErrorCouldNotReachICloud");
+            throw CoreException.Unreachable($"HTTP {response.Status}: {AppleAuth.Detail(J.Parse(response.Text))}",
+                canRetryRead: !response.HasRetryAfter && response.Status is 500 or 502 or 503 or 504);
         }
         var result = JsonNode.Parse(response.Text) ?? throw new CoreException("ERROR", "Invalid CloudKit response").WithPresentation("ErrorInvalidCloudKitResponse");
         // HTTP 200 can still carry a per-record CloudKit failure. Log only the
@@ -90,11 +92,20 @@ internal sealed class CloudKit(AppleAuth auth)
     public async Task<(JsonArray Records, string? Cursor)> Changes(string? cursor, string[] types, CancellationToken token)
     {
         var records = new JsonArray(); var marker = cursor; var seen = new HashSet<string>(); if (cursor is not null) seen.Add(cursor);
+        var retries = 0;
         while (true)
         {
             var zone = new JsonObject { ["zoneID"] = Zone, ["desiredRecordTypes"] = new JsonArray(types.Select(t => JsonValue.Create(t)).ToArray()) };
             if (types.Length == 0) zone["desiredKeys"] = new JsonArray(); if (marker is not null) zone["syncToken"] = marker;
-            var response = await Post("changes/zone", new JsonObject { ["zones"] = new JsonArray(zone), ["resultsLimit"] = 200 }, token);
+            JsonNode response;
+            try { response = await Post("changes/zone", new JsonObject { ["zones"] = new JsonArray(zone), ["resultsLimit"] = 200 }, token); }
+            catch (CoreException error) when (error.CanRetryRead && retries < ChangeRetryDelays.Length)
+            {
+                // The network can still be coming back after sleep. Retry the same
+                // read with one retry budget across all pages, never replay a write.
+                await Task.Delay(ChangeRetryDelays[retries++], token);
+                continue;
+            }
             var page = response.Array("zones").FirstOrDefault() ?? response; Reject([page]); var items = page["records"] as JsonArray ?? page.Array("changes"); Reject(items);
             foreach (var r in items) records.Add(r?.DeepClone());
             var next = page.Text("syncToken") ?? page.Text("continuationMarker"); if (page.Flag("moreComing")) Advance(seen, next); marker = next ?? marker;

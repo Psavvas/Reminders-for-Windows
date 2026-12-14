@@ -33,6 +33,24 @@ Equal<string?>(null, AppleDocument.Decode("not base64!"), "malformed document");
 Equal("Hello", AppleDocument.Decode("EgkaBxIFSGVsbG8="), "uncompressed protobuf fixture");
 AppleDocumentEditingChecks.Run(Check);
 var ny = TimeUtil.Zone("America/New_York");
+foreach (var (stored, expected) in new[]
+{
+    ("2026-12-13T18:00:00Z", "2026-12-13T23:00:00Z"),
+    ("2026-12-13T20:00:00Z", "2026-12-14T01:00:00Z"),
+    ("2026-07-13T20:00:00Z", "2026-07-14T00:00:00Z"),
+    ("2026-12-13T00:00:00Z", "2026-12-13T05:00:00Z")
+})
+{
+    var raw = TimeUtil.Parse(stored).ToUnixTimeMilliseconds();
+    var record = J.Node(new { recordName = "Reminder/floating", fields = new { DueDate = CloudKit.Timestamp(raw), AllDay = CloudKit.Number(0) } });
+    var reminder = ICloudClient.ToReminder(record, ny)!;
+    Equal(TimeUtil.Parse(expected), TimeUtil.Parse(reminder.Required("due_date")), $"floating due time in Eastern time for {stored}");
+    Equal(TimeUtil.Parse(expected), TimeUtil.NotifyAt(reminder.Required("due_date"), false), "floating notification uses the local due time");
+    var upload = ICloudClient.UpdateFields(record, new() { ["due_date"] = expected }, ny);
+    Equal(raw, upload["DueDate"].Number("value"), "floating times round-trip through the editor without shifting");
+    record["fields"]!["TimeZone"] = CloudKit.String("America/New_York");
+    Equal(TimeUtil.Parse(stored), TimeUtil.Parse(ICloudClient.ToReminder(record, ny)!.Required("due_date")), "explicit Eastern timestamps stay absolute");
+}
 Equal(TimeUtil.Parse("2026-11-01T05:30:00Z"), TimeUtil.Anchor(new DateTime(2026, 11, 1, 1, 30, 0), ny), "DST overlap chooses first instant");
 Equal(TimeUtil.Parse("2026-03-08T07:00:00Z"), TimeUtil.Anchor(new DateTime(2026, 3, 8, 2, 30, 0), ny), "DST gap advances");
 var romeDue = TimeUtil.Parse("2026-12-30T11:00:00Z");
@@ -205,12 +223,52 @@ using (var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = 
     try { await new CloudKit(auth).Query("Hashtag", new(), default); throw new Exception("expected query rejection"); }
     catch (CoreException ex) { Equal("ERROR", ex.Code, "HTTP 400 is a request rejection"); Check(ex.Message.Contains("HTTP 400") && ex.Detail.Contains("not queryable"), "request rejection exposes useful reason"); }
 }
+foreach (var (status, code, attempts) in new[]
+{
+    (HttpStatusCode.ServiceUnavailable, "NETWORK", 3),
+    (HttpStatusCode.TooManyRequests, "NETWORK", 1),
+    (HttpStatusCode.Unauthorized, "AUTH_REQUIRED", 1),
+    (HttpStatusCode.BadRequest, "ERROR", 1)
+})
+{
+    var requests = 0;
+    using var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = "https://p01.icloud.com" } }).AsObject(),
+        () => new ResponseHandler(() => { requests++; return new HttpResponseMessage(status); }));
+    await Error(() => new CloudKit(auth).Changes("saved", ["Reminder"], default).WaitAsync(TimeSpan.FromSeconds(15)), code, $"failed delta read: {status}");
+    Equal(attempts, requests, $"bounded delta attempts for {status}");
+}
+{
+    var requests = 0;
+    using var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = "https://p01.icloud.com" } }).AsObject(),
+        () => new ResponseHandler(() =>
+        {
+            requests++;
+            var response = new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+            response.Headers.RetryAfter = new(TimeSpan.FromMinutes(1));
+            return response;
+        }));
+    await Error(() => new CloudKit(auth).Changes("saved", ["Reminder"], default), "NETWORK", "server backoff");
+    Equal(1, requests, "a server Retry-After instruction disables short retries");
+}
+using (var cancel = new CancellationTokenSource())
+{
+    var requests = 0;
+    using var auth = new AppleAuth(J.Node(new { webservices = new { ckdatabasews = "https://p01.icloud.com" } }).AsObject(),
+        () => new ResponseHandler(() => { requests++; throw new TaskCanceledException("Request timed out"); }));
+    var download = new CloudKit(auth).Changes("saved", ["Reminder"], cancel.Token);
+    Check(!download.IsCompleted && requests == 1, "a request timeout waits before retrying");
+    cancel.Cancel();
+    try { await download.WaitAsync(TimeSpan.FromSeconds(1)); Check(false, "cancelled download should stop"); }
+    catch (OperationCanceledException) { Equal(1, requests, "cancelling the retry delay stops further requests"); }
+}
 var syncRoot = Path.Combine(Path.GetTempPath(), "reminders-sync-tests-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(syncRoot);
 try
 {
     var syncVault = new MemorySecrets(); var syncSecrets = new SecretStore(syncVault);
     syncSecrets.Session("test@example.com", J.Node(new { session_token = "saved", client_id = "test" }).ToJsonString());
     JsonObject? serverRecord = null; var changeTag = 0; var events = new List<string>(); var tagReads = 0; var changedTags = false;
+    var secondPageRequests = 0;
+    Action? duringDownload = null;
     using var cache = new Cache(Path.Combine(syncRoot, "cache.db"));
     using var client = new ICloudClient("test@example.com", syncSecrets, () => new ScriptHandler(async request =>
     {
@@ -233,7 +291,10 @@ try
         else if (path.EndsWith("records/query")) response = new JsonObject { ["records"] = new JsonArray(serverRecord!.DeepClone()) };
         else if (path.EndsWith("changes/zone"))
         {
-            var types = body.Array("zones")[0]!.Array("desiredRecordTypes");
+            duringDownload?.Invoke();
+            var zone = body.Array("zones")[0]!;
+            var types = zone.Array("desiredRecordTypes");
+            var cursor = zone.Text("syncToken");
             JsonObject Tag(string tagId, string name) => new() { ["recordName"] = tagId, ["recordType"] = "Hashtag", ["fields"] = new JsonObject { ["Name"] = CloudKit.String(name), ["Reminder"] = CloudKit.Reference(serverRecord!.Required("recordName")) } };
             JsonArray records;
             if (types.Count == 1 && types[0]!.GetValue<string>() == "Hashtag")
@@ -241,14 +302,20 @@ try
                 tagReads++; records = new JsonArray(Tag("Hashtag/1", "old"), Tag("Hashtag/1", changedTags ? "engineering" : "school"), Tag("Hashtag/removed", "removed"), new JsonObject { ["recordName"] = "Hashtag/removed", ["deleted"] = true }, new JsonObject { ["recordName"] = "Hashtag/tombstone", ["recordType"] = "Hashtag", ["reason"] = "deleted" });
             }
             else if (types.Count == 1) records = new JsonArray(new JsonObject { ["recordName"] = "List/1", ["recordType"] = "List", ["fields"] = new JsonObject { ["Name"] = CloudKit.String("School"), ["Count"] = CloudKit.Number(1) } });
-            else if (body.Array("zones")[0]!.Text("syncToken") is null)
+            else if (cursor is null)
             {
                 tagReads++;
                 records = new JsonArray(serverRecord!.DeepClone(), new JsonObject { ["recordName"] = "List/1", ["recordType"] = "List", ["fields"] = new JsonObject { ["Name"] = CloudKit.String("School"), ["Count"] = CloudKit.Number(1) } },
                     Tag("Hashtag/1", "old"), Tag("Hashtag/1", "school"), Tag("Hashtag/removed", "removed"), new JsonObject { ["recordName"] = "Hashtag/removed", ["deleted"] = true });
             }
+            else if (cursor == "page-two")
+            {
+                if (++secondPageRequests == 1) throw new HttpRequestException("Connection lost between pages");
+                records = new JsonArray();
+            }
             else records = changedTags ? new JsonArray(Tag("Hashtag/1", "engineering")) : new JsonArray();
-            response = new JsonObject { ["zones"] = new JsonArray(new JsonObject { ["syncToken"] = "cursor", ["moreComing"] = false, ["records"] = records }) };
+            var more = cursor is null;
+            response = new JsonObject { ["zones"] = new JsonArray(new JsonObject { ["syncToken"] = more ? "page-two" : "cursor", ["moreComing"] = more, ["records"] = records }) };
         }
         else throw new Exception("unexpected request " + path);
         return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(response.ToJsonString()) };
@@ -264,6 +331,7 @@ try
             saveProgress.Add((data.Number("processed"), data.Number("total")));
     });
     await sync.Sync(true, default);
+    Check(secondPageRequests == 2 && tagReads == 1 && changeTag == 2, "an interrupted download retries only the failed page without repeating uploads");
     var id = serverRecord!.Required("recordName"); Equal("Newer homework", cache.Reminder(id).Text("title"), "full sync preserves queued edit after id mapping");
     Equal("List/1", cache.Reminder(id).Text("list_id"), "partial upload response preserves list");
     Equal(0, cache.Pending().Count, "outbox drained"); Equal("school", cache.Reminder(id)!.Array("tags")[0]!.GetValue<string>(), "tags refreshed");
@@ -280,6 +348,17 @@ try
     Equal("engineering", cache.Reminder(id)!.Array("tags")[0]!.GetValue<string>(), "delta applies changed tags directly"); Equal(1, tagReads, "delta does not download tag history again");
     Check(saveProgress.SequenceEqual(new[] { (0L, 1L), (1L, 1L) }), "a nonempty delta reports the same measured save progress");
     Equal("cursor", cache.Meta("sync_cursor"), "delta cursor committed after tag refresh"); changedTags = false;
+    var beforeEdit = changeTag;
+    duringDownload = () =>
+    {
+        duringDownload = null;
+        cache.Edit(id, new() { ["flagged"] = true });
+        cache.Enqueue(id, "update", J.Node(new { flagged = true }), cache.Reminder(id).Text("change_tag"));
+    };
+    events.Clear();
+    await sync.Sync(false, default).WaitAsync(TimeSpan.FromSeconds(5));
+    Check(!events.Contains("sync_warning") && events.Last() == "sync_finished", "an edit arriving during download is not a blocked subtask");
+    Check(changeTag == beforeEdit + 1 && cache.PendingCount == 0 && cache.Reminder(id).Flag("flagged"), "a concurrent edit uploads once");
     cache.Edit(id, new() { ["title"] = "My local version" }); cache.Enqueue(id, "update", J.Node(new { title = "My local version" }), cache.Reminder(id).Text("change_tag"));
     serverRecord!["recordChangeTag"] = "externally-changed"; serverRecord["fields"]!["TitleDocument"] = CloudKit.String(AppleDocument.Encode("Remote version"));
     await sync.Sync(false, default); Equal(1, cache.Conflicts.Count, "remote change becomes conflict");

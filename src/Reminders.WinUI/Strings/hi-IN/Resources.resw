@@ -2087,28 +2087,16 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>नया क्या है</value>
   </data>
+  <data name="WhatsNewDueTimeTitle" xml:space="preserve">
+    <value>सही स्थानीय समय</value>
+  </data>
+  <data name="WhatsNewDueTime" xml:space="preserve">
+    <value>जिन रिमाइंडर के लिए समय क्षेत्र तय नहीं है, वे अब दोहराए जाने पर भी उसी स्थानीय समय पर दिखते हैं।</value>
+  </data>
   <data name="WhatsNewSyncTitle" xml:space="preserve">
-    <value>एक नज़र में सिंक की स्थिति</value>
+    <value>ज़्यादा भरोसेमंद iCloud सिंक</value>
   </data>
   <data name="WhatsNewSync" xml:space="preserve">
-    <value>साइडबार में पिछले सिंक का समय और मौजूदा सिंक की प्रगति देखें।</value>
-  </data>
-  <data name="WhatsNewDragDropTitle" xml:space="preserve">
-    <value>रिमाइंडर खींचकर छोड़ें</value>
-  </data>
-  <data name="WhatsNewDragDrop" xml:space="preserve">
-    <value>मैन्युअल दृश्य में कार्यों को खींचकर क्रम बदलें, या उन्हें दूसरी सूची में छोड़कर स्थानांतरित करें। मैन्युअल क्रम इस डिवाइस पर सहेजा जाता है।</value>
-  </data>
-  <data name="WhatsNewDueDateTitle" xml:space="preserve">
-    <value>नियत तारीख़ें हटाएँ</value>
-  </data>
-  <data name="WhatsNewDueDate" xml:space="preserve">
-    <value>तारीख़ हटाने के लिए रिमाइंडर विवरण में नियत तारीख़ हटाएँ का उपयोग करें।</value>
-  </data>
-  <data name="WhatsNewSetupTitle" xml:space="preserve">
-    <value>आसान सेटअप</value>
-  </data>
-  <data name="WhatsNewSetup" xml:space="preserve">
-    <value>iCloud सेटअप गाइड के निर्देशों का पालन करें और सेटिंग्स में दोनों लेआउट का पूर्वावलोकन देखें।</value>
+    <value>डाउनलोड रुकने पर ऐप फिर से कोशिश करता है। सिंक सफल होने पर कनेक्शन की चेतावनी हट जाती है।</value>
   </data>
 </root>

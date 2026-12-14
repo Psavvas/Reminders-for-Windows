@@ -59,7 +59,7 @@ internal static class CacheRecoveryChecks
             var liveVault = new MemorySecrets(); new SecretStore(liveVault).Session("test@example.com", J.Node(new { session_token = "test-token" }).ToJsonString());
             using (var cache = new Cache(Path.Combine(liveRoot, "cache.db")))
             {
-                cache.SetMeta("apple_id", "test@example.com"); cache.SetMeta("sync_cursor", "old-cursor"); cache.SetMeta("cloudkit_read_protocol", "4");
+                cache.SetMeta("apple_id", "test@example.com"); cache.SetMeta("sync_cursor", "old-cursor"); cache.SetMeta("cloudkit_read_protocol", "5");
                 cache.ReplaceLists(new JsonArray(J.Node(new { id = "stale", title = "Stale list" })));
             }
             var blocked = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -77,16 +77,24 @@ internal static class CacheRecoveryChecks
                     blocked.TrySetResult(); await Task.Delay(Timeout.Infinite, token);
                 }
                 check(body.Array("zones")[0].Text("syncToken") is null, "reset starts a full download without the stale cursor");
-                return Reply(J.Node(new { zones = new[] { new { records = new[] { RemoteList, RemoteReminder }, syncToken = "fresh-cursor" } } }));
+                var evening = RemoteReminder;
+                evening["fields"]!["DueDate"] = CloudKit.Timestamp(TimeUtil.Parse("2026-12-13T20:00:00Z").ToUnixTimeMilliseconds());
+                return Reply(J.Node(new { zones = new[] { new { records = new[] { RemoteList, evening }, syncToken = "fresh-cursor" } } }));
             })))
             {
                 active.EventReceived += (name, _) => { if (name == "sync_finished") refreshed.TrySetResult(); };
                 await active.StartAsync(); await blocked.Task.WaitAsync(TimeSpan.FromSeconds(5));
+                check(!(await Call(active, "sync", new { automatic = true })).Flag("queued"), "automatic polls do not pile up during a slow download");
+                check((await Call(active, "sync")).Flag("queued"), "manual sync can still request a fresh pass");
                 await Call(active, "clear_cache").WaitAsync(TimeSpan.FromSeconds(5));
                 await refreshed.Task.WaitAsync(TimeSpan.FromSeconds(5));
                 check((await Call(active, "auth_status")).Flag("authenticated") && writes == 0, "reset cancels an active download, keeps sign-in, and never deletes cloud records");
                 var lists = (await Call(active, "lists")).AsArray();
                 check(lists.Count == 1 && lists[0].Text("title") == "Fresh list", "only the fresh snapshot repopulates the cache after reset");
+                var reminder = await Call(active, "reminder", new { id = "fresh" });
+                check(TimeUtil.Parse(reminder.Required("due_date")).LocalDateTime == new DateTime(2026, 12, 13, 20, 0, 0), "downloaded floating reminder is due at 20:00 local");
+                check((await Call(active, "due_notifications", new { now = "2026-12-13T19:59:00" })).Array("toasts").Count == 0, "no premature alert for a floating reminder");
+                check((await Call(active, "due_notifications", new { now = "2026-12-13T20:00:00" })).Array("toasts").Count == 1, "floating reminder alerts at the displayed local time");
             }
 
             using var pushCache = new Cache(Path.Combine(root, "rejected.db"));

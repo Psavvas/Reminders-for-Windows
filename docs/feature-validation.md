@@ -27,6 +27,13 @@ unchanged incremental sync needs one request. The default interval is one minute
 configurable from 1 to 60; the former ten-minute default migrates once without
 overwriting other saved intervals.
 
+If a connection drops, a request times out, or iCloud returns HTTP 500, 502,
+503 or 504 during a download, sync retries the interrupted page after 2 seconds
+and then 5 seconds. The two retries are shared across the download. A server
+`Retry-After` header disables these short retries. Automatic polls skip an
+active sync without resetting the timer. A successful sync clears the network
+error banner if it is still showing.
+
 Known rejected writes stay queued, while independent tasks can upload and current
 cloud data can download. Later edits to a rejected task cannot overtake its earlier
 edits. Authentication/network failures stop or restore the session. The UI reports
@@ -170,3 +177,6 @@ Use disposable reminders/accounts where mutation or data loss is possible:
    tasks and cloud records remain intact; inspect the full-cache confirmation.
 6. Check light/dark themes, keyboard navigation, display scales, compact Settings,
    split endpoints and update results. Verify signed Store upgrades separately.
+7. Disconnect during a background sync, then reconnect and return to the app.
+   Check that a successful automatic or manual sync clears the network error
+   and leaves unrelated notices visible.

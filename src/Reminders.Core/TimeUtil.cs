@@ -30,6 +30,9 @@ internal static class TimeUtil
     public static DateTimeOffset FromCloudTimestamp(long ms) => DateTimeOffset.FromUnixTimeMilliseconds(ms);
     public static long ToCloudTimestamp(DateTimeOffset instant) => instant.ToUnixTimeMilliseconds();
     public static DateTimeOffset CloudDate(DateTime date) => new(date.Year, date.Month, date.Day, 0, 0, 0, TimeSpan.Zero);
+    // Floating due times store local clock components in a UTC timestamp.
+    public static DateTimeOffset CloudWallTime(DateTimeOffset instant, TimeZoneInfo zone) =>
+        new(TimeZoneInfo.ConvertTime(instant, zone).DateTime, TimeSpan.Zero);
     public static string? Normalize(JsonNode? value, bool allDay)
     {
         if (value is null || value.ToString() == "") return null;

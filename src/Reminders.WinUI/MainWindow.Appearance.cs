@@ -367,7 +367,7 @@ public sealed partial class MainWindow
     {
         if (_demo || _sync.IsLocalDemo)
             ShowInfo(L10n.Get("LocalStorage"), L10n.Get(_demo ? "DemoModeDescription" : "LocalAccountSyncDisabled"), InfoBarSeverity.Informational);
-        else await RequestAutoSyncAsync();
+        else await RequestSyncAsync(automatic: false);
     }
 
     private async void AppleConflicts_Click(object sender, RoutedEventArgs e)

@@ -7,7 +7,13 @@ details of private Apple interfaces, not a supported Apple service contract.
 
 - Reminders use the private `com.apple.reminders` CloudKit container. Titles and
   notes use Apple's document encoding. Timed due dates and repeat end dates are
-  CloudKit timestamps. When an all-day due date arrives at midnight UTC, the UTC
+  CloudKit timestamps. For timed reminders with a missing, blank or `floating`
+  `TimeZone`, the client interprets the UTC calendar fields of `DueDate` as
+  local wall time and reverses that conversion on upload. A timed reminder
+  with an explicit zone retains its absolute instant. The floating-time
+  interpretation matches the offset reported in [#56](https://github.com/Psavvas/Reminders-for-Windows/issues/56)
+  in simulated records and still needs confirmation on a live device.
+  When an all-day due date arrives at midnight UTC, the UTC
   date is the calendar date, which Windows displays and schedules at local
   midnight. All-day due timestamps outside midnight UTC retain their original
   instant for compatibility with older Windows writes. Timed repeats use the

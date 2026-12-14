@@ -2087,28 +2087,16 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>What's new</value>
   </data>
+  <data name="WhatsNewDueTimeTitle" xml:space="preserve">
+    <value>Correct local due times</value>
+  </data>
+  <data name="WhatsNewDueTime" xml:space="preserve">
+    <value>Reminders without a fixed time zone now keep their local time, even when they repeat.</value>
+  </data>
   <data name="WhatsNewSyncTitle" xml:space="preserve">
-    <value>Sync status at a glance</value>
+    <value>More reliable iCloud sync</value>
   </data>
   <data name="WhatsNewSync" xml:space="preserve">
-    <value>See the last sync time and follow sync progress in the sidebar.</value>
-  </data>
-  <data name="WhatsNewDragDropTitle" xml:space="preserve">
-    <value>Drag and drop reminders</value>
-  </data>
-  <data name="WhatsNewDragDrop" xml:space="preserve">
-    <value>Drag reminders between lists or reorder them in Manual view. Your order stays on this device.</value>
-  </data>
-  <data name="WhatsNewDueDateTitle" xml:space="preserve">
-    <value>Clear a due date</value>
-  </data>
-  <data name="WhatsNewDueDate" xml:space="preserve">
-    <value>Choose Clear due date in reminder details to keep the reminder without a deadline.</value>
-  </data>
-  <data name="WhatsNewSetupTitle" xml:space="preserve">
-    <value>Simpler setup</value>
-  </data>
-  <data name="WhatsNewSetup" xml:space="preserve">
-    <value>Follow the iCloud setup guide and preview both layouts in Settings.</value>
+    <value>The app retries interrupted downloads and clears the connection warning when sync succeeds.</value>
   </data>
 </root>
