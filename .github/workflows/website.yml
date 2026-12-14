@@ -1,0 +1,47 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'LEGAL.md'
+      - 'PRIVACY.md'
+      - 'src/Reminders.WinUI/Assets/icon-v2.png'
+      - '.github/workflows/website.yml'
+  pull_request:
+    paths:
+      - 'website/**'
+      - 'LEGAL.md'
+      - 'PRIVACY.md'
+      - 'src/Reminders.WinUI/Assets/icon-v2.png'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+cache-mode: none
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: website/package.json
+          no-cache: true
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run build
+      - name: Verify shared policy pages and app icon
+        run: |
+          test -s .vercel/output/static/privacy/index.html
+          test -s .vercel/output/static/legal/index.html
+          cmp ../src/Reminders.WinUI/Assets/icon-v2.png .vercel/output/static/reminders-icon.png

@@ -1,0 +1,305 @@
+---
+import { Bell, CalendarDays, Check, Cloud, Monitor, Pencil, Smartphone, WifiOff } from '@lucide/astro';
+---
+
+<section class="container features" id="features" aria-labelledby="features-heading">
+  <div class="section-heading" data-reveal>
+    <span class="eyebrow">Features</span>
+    <h2 id="features-heading">Everything on your list.</h2>
+  </div>
+  <div class="feature-grid">
+    <article data-reveal>
+      <div class="art sync" aria-hidden="true">
+        <span><Smartphone size={27} /></span>
+        <Cloud class="cloud" size={82} stroke-width={1} fill="currentColor" />
+        <span><Monitor size={27} /></span>
+      </div>
+      <h3>iCloud sync</h3>
+      <p>Add a reminder on your phone and pick it up on your PC. Edits sync back to your Apple devices.</p>
+    </article>
+    <article data-reveal>
+      <div class="art alerts" aria-hidden="true">
+        <div class="notification">
+          <img src="/reminders-icon.png" width="37" height="37" alt="" />
+          <div>Return the library book<small>Today, 4:00 PM</small></div>
+          <span><Bell size={21} fill="currentColor" /></span>
+        </div>
+      </div>
+      <h3>Windows notifications</h3>
+      <p>Get a notification when a task is due. Set reminders to repeat daily, weekly, monthly, or yearly.</p>
+    </article>
+    <article data-reveal>
+      <div class="art tasks" aria-hidden="true">
+        <div class="list">
+          <div><span><Check size={14} stroke-width={3} /></span>Plan the trip</div>
+          <div><span><Check size={14} stroke-width={3} /></span>Book the train</div>
+          <div><span></span>Pack a bag</div>
+        </div>
+      </div>
+      <h3>Lists and subtasks</h3>
+      <p>Break a project into smaller steps. Drag reminders between lists and bring their subtasks along.</p>
+    </article>
+    <article data-reveal>
+      <div class="art offline" aria-hidden="true">
+        <div class="memo">
+          <div><WifiOff size={16} /> Offline</div>
+          <strong>Shopping list</strong>
+          <small>Apples, bread, milk<span></span></small>
+          <Pencil class="pencil" size={48} stroke-width={1.6} />
+        </div>
+      </div>
+      <h3>Offline editing</h3>
+      <p>Keep working on cached reminders. Changes sync when you reconnect.</p>
+    </article>
+    <article data-reveal>
+      <div class="art smart" aria-hidden="true">
+        <div class="smart-list">
+          <div><span><CalendarDays size={16} /></span>Today<strong>3</strong></div>
+          <div class="tags"><span>#errands</span><span>#work</span></div>
+        </div>
+      </div>
+      <h3>Smart lists and tags</h3>
+      <p>See what’s due today, search by name, or filter by your existing iCloud tags.</p>
+    </article>
+    <article data-reveal>
+      <div class="art layouts" aria-hidden="true">
+        {['light', 'dark'].map((theme) => (
+          <div class:list={['window', theme]}>
+            <div></div>
+            <span></span><span></span><span></span>
+          </div>
+        ))}
+      </div>
+      <h3>Your preferred layout</h3>
+      <p>Choose Windows or Apple-style controls, then switch between light, dark, or system themes.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .features { padding-block: var(--section-space); }
+  .section-heading { text-align: center; }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem clamp(1.25rem, 3vw, 2.75rem);
+    margin-top: 3rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+  article p { font-size: 0.97rem; }
+  .art {
+    height: 12rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .sync {
+    background: radial-gradient(circle at center, #f6fbff 25%, #daedff);
+    color: #2188f9;
+  }
+  .sync span, .notification, .list, .memo, .smart-list, .window {
+    background: white;
+    box-shadow: 0 12px 20px -6px #16334b20, 0 1px 5px #16334b0a;
+  }
+  .sync span, .notification span {
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 1.1rem;
+    color: #185ebb;
+  }
+  .sync span:first-child { transform: translateY(1.5rem) rotate(-9deg); }
+  .sync span:last-child { transform: translateY(-1.5rem) rotate(9deg); }
+  .cloud {
+    margin-inline: 1rem;
+    filter: drop-shadow(0 8px 10px #298eff36);
+  }
+  .alerts { background: linear-gradient(140deg, #ffefd6, #fff7ec); }
+  .notification {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1rem 1.25rem 1rem 0.85rem;
+    border-radius: 1rem;
+    position: relative;
+  }
+  small { display: block; font-size: 0.73rem; color: var(--muted); margin-top: 0.18rem; font-weight: 450; }
+  .notification span {
+    border-radius: 50%;
+    position: absolute;
+    top: -1.55rem;
+    right: -0.6rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    color: white;
+    background: #ff9027;
+    box-shadow: 0 4px 10px #ff902733;
+    transform: rotate(12deg);
+  }
+  .tasks { background: linear-gradient(140deg, #d9f5ee, #e9f9f2); }
+  .list { width: 13rem; border-radius: 1rem; padding: 0.65rem 1rem; }
+  .list div {
+    display: flex;
+    align-items: center;
+    height: 2.1rem;
+    gap: 0.55rem;
+  }
+  .list div + div { margin-left: 1.25rem; border-top: 1px solid #eee; font-weight: 450; }
+  .list span {
+    color: white;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1.5px solid #b2c2cf;
+  }
+  .list div:nth-child(2) span { background: #16b67c; border-color: #16b67c; }
+  .offline { background: linear-gradient(140deg, #ffebde, #fff5ed); }
+  .memo {
+    position: relative;
+    padding: 0.85rem 1.25rem 1.1rem;
+    border-radius: 1rem;
+    width: 11.5rem;
+    transform: rotate(-5deg);
+  }
+  .memo div {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.65rem;
+    color: #a7520d;
+    font-size: 0.72rem;
+  }
+  .memo strong { font-weight: 650; }
+  .memo small span {
+    display: inline-block;
+    vertical-align: middle;
+    height: 1.1em;
+    margin-left: 2px;
+    border-right: 1px solid var(--accent);
+  }
+  .pencil {
+    position: absolute;
+    right: -0.4rem;
+    bottom: 1rem;
+    color: #e77b22;
+    fill: #ffcf70;
+    transform: rotate(-9deg);
+    filter: drop-shadow(0 4px 3px #9b450c28);
+  }
+  .smart { background: linear-gradient(140deg, #def5f9, #eefafa); }
+  .smart-list { width: 13rem; border-radius: 1rem; padding: 0.9rem 1rem; }
+  .smart-list div { display: flex; align-items: center; gap: 0.5rem; }
+  .smart-list div:first-child span {
+    display: grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    background: #1e84ec;
+    color: white;
+    border-radius: 50%;
+  }
+  .smart-list strong { margin-left: auto; color: var(--muted); font-weight: 500; }
+  .tags {
+    margin-top: 0.65rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e7ebf0;
+    font-size: 0.77rem;
+    font-weight: 540;
+  }
+  .tags span { padding: 0.28rem 0.6rem; color: #0563b5; background: #e6f2ff; border-radius: 0.4rem; }
+  .tags span + span { color: #087358; background: #dcf8ed; }
+  .layouts { background: linear-gradient(140deg, #e0edff, #f0f7ff); }
+  .window {
+    position: relative;
+    width: 9rem;
+    height: 6.2rem;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    color: #ccd7e6;
+  }
+  .window div {
+    position: absolute;
+    inset: 0 70% 0 0;
+    background: #eff4fa;
+  }
+  .window span {
+    display: block;
+    position: relative;
+    height: 5px;
+    margin: 0.7rem 0 0 45%;
+    width: 42%;
+    border-radius: 4px;
+    background: currentColor;
+  }
+  .window span:first-of-type {
+    height: 7px;
+    margin-top: 1.15rem;
+    margin-left: 37%;
+    width: 30%;
+    background: #338dfe;
+  }
+  .window span + span::before {
+    content: '';
+    position: absolute;
+    left: -0.8rem;
+    top: -2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+  .window span:last-child { width: 28%; }
+  .light { transform: translateY(-1rem); }
+  .dark {
+    margin-left: -4.5rem;
+    transform: translateY(1rem);
+    color: #8796aa;
+    background: #233045;
+  }
+  .dark div { background: #33435a; }
+  .dark span:first-of-type { background: #62b4ff; border-radius: 0; }
+  .dark span + span::before { border-radius: 50%; }
+  @media (min-width: 48.01rem) and (max-width: 56rem) {
+    .art > * { zoom: 0.85; }
+  }
+  @media (max-width: 48rem) {
+    .features { max-width: 28rem; }
+    .feature-grid { grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
+    h3 { margin-top: 1rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-visible .cloud, article:hover .cloud { animation: sync 850ms ease; }
+    .is-visible .notification span, article:hover .notification span { animation: ring 700ms 200ms ease; }
+    .is-visible .list div:nth-child(2) span, article:hover .list div:nth-child(2) span { animation: complete 800ms ease; }
+    .is-visible .pencil { animation: write 850ms ease; }
+    .is-visible .tags span { animation: tag-in 400ms var(--ease) backwards; }
+    .is-visible .tags span + span { animation-delay: 130ms; }
+    .is-visible .dark { animation: slide-in 550ms var(--ease); }
+    @keyframes write {
+      25%, 75% { transform: translate(-5px, 4px) rotate(-17deg); }
+      50% { transform: translate(-3px, 2px) rotate(-5deg); }
+    }
+    @keyframes tag-in { from { opacity: 0; transform: translateY(5px); } }
+    @keyframes slide-in { from { transform: translate(-18px, 1rem); } }
+    @keyframes sync { 50% { transform: translateY(-9px); } }
+    @keyframes ring {
+      25%, 75% { transform: rotate(-16deg); }
+      50% { transform: rotate(28deg); }
+    }
+    @keyframes complete {
+      0%, 35% { transform: scale(0.7); background: white; }
+      70% { transform: scale(1.24); }
+    }
+  }
+</style>

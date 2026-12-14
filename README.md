@@ -5,6 +5,8 @@
 
 **A native WinUI 3 client for iCloud Reminders, written in C#/.NET.**
 
+[Website](https://remindersforwindows.paulsavvas.com/) · [Downloads](https://remindersforwindows.paulsavvas.com/#download) · [Changelog](https://remindersforwindows.paulsavvas.com/changelog/)
+
 <a href="https://apps.microsoft.com/detail/9PH6GW0M6G86">
   <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get Reminders for Windows from the Microsoft Store">
 </a>
@@ -41,6 +43,7 @@ Credential Manager entries retain their formats and names.
 - `tests/`: account-free backend, layout, and updater checks.
 - `scripts/`: development, build, packaging, and CI verification tools.
 - `docs/`: setup, architecture, protocol findings, research, and release notes.
+- [`website/`](website/README.md) contains the Astro website, screenshots, and Vercel configuration.
 
 See the [documentation index](docs/README.md) for user guides, developer notes,
 validation and protocol research.

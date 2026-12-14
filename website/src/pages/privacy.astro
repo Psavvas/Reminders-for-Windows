@@ -1,0 +1,13 @@
+---
+import PolicyPage from '../components/PolicyPage.astro';
+import markdown from '../../../PRIVACY.md?raw';
+
+export const prerender = true;
+---
+
+<PolicyPage
+  name="privacy"
+  title="Privacy policy"
+  description="How Reminders for Windows handles Apple Account information, reminders, and local storage."
+  markdown={markdown}
+/>

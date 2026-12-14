@@ -21,6 +21,9 @@ details in a public issue.
 
 ## Development setup
 
+For website changes, follow the [website setup and checks](website/README.md).
+The site runs locally with Bun on Windows, macOS, or Linux.
+
 The app uses C#/.NET 8 and native WinUI 3. To build and run the UI, use Windows
 with the .NET 8 SDK or newer. Visual Studio 2022 or newer with .NET desktop
 development and Windows Application Packaging Project tools supports packaged
@@ -52,6 +55,7 @@ requires Windows; the account-free .NET test projects can also run on Linux.
 | `tests/` | Account-free backend, layout, and updater checks |
 | `scripts/` | Build, packaging, and CI tools |
 | `docs/` | User guides, architecture, validation, and protocol findings |
+| [`website/`](website/README.md) | Astro pages, download links, changelog, and demo screenshots |
 
 ## Making changes
 

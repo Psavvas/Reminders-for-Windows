@@ -1,0 +1,322 @@
+---
+import { ChevronLeft, ChevronRight, Maximize2, X } from '@lucide/astro';
+
+const views = [
+  { id: 'today', title: 'Today', description: 'Windows layout with today’s reminders grouped by time and two subtasks under Review the project plan.' },
+  { id: 'upcoming', title: 'Upcoming', description: 'Upcoming reminders organized into Overdue, Today, and Tomorrow.' },
+  { id: 'all', title: 'Apple themed', description: 'The Apple-style All view with reminders from Inbox, Work, and Personal.' },
+  { id: 'details', title: 'Task details', description: 'The project plan’s notes, Inbox list and due date in the Windows details pane.' },
+  { id: 'new', title: 'New reminder', description: 'A new reminder to check in for a flight, with a note to save the boarding pass.' },
+];
+---
+
+<div class="gallery" aria-label="App screenshots" role="region">
+  <div class="preview" aria-live="polite">
+    {views.map(({ id, title, description }, index) => (
+      <a class="capture" href={`/previews/${id}.png`} hidden={index !== 0}
+        data-title={title} aria-label={`Enlarge ${title} screenshot`}>
+        <picture>
+          <source media="(max-width: 37.5rem)" srcset={`/previews/${id}-compact.png`} width="536" height="678" />
+          <img src={`/previews/${id}.png`} alt={description} width="1406" height="813"
+            fetchpriority={index === 0 ? 'high' : 'low'} decoding="async" />
+        </picture>
+        <span class="expand"><Maximize2 size={18} aria-hidden="true" /></span>
+      </a>
+    ))}
+  </div>
+  <div class="gallery-controls">
+    <button class="previous" aria-label="Previous screenshot" hidden><ChevronLeft aria-hidden="true" /></button>
+    <div class="views">
+      {views.map(({ id, title }, index) => (
+        <a href={`/previews/${id}.png`} aria-current={index === 0 ? 'true' : undefined}>{title}</a>
+      ))}
+    </div>
+    <button class="next" aria-label="Next screenshot" hidden><ChevronRight aria-hidden="true" /></button>
+  </div>
+  <dialog aria-label="Enlarged app screenshots">
+    <div class="zoom-controls">
+      <button class="previous" aria-label="Previous screenshot"><ChevronLeft aria-hidden="true" /></button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="Next screenshot"><ChevronRight aria-hidden="true" /></button>
+      <button class="close" aria-label="Close preview" autofocus><X aria-hidden="true" /></button>
+    </div>
+    <div class="zoom-image" tabindex="0" role="group" aria-label="Screenshot"><img alt="" width="1406" height="813" /></div>
+  </dialog>
+</div>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const views = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('.views a'));
+  const captures = gallery.querySelectorAll<HTMLAnchorElement>('.capture');
+  const dialog = gallery.querySelector('dialog')!;
+  const frame = dialog.querySelector<HTMLElement>('.zoom-image')!;
+  const enlarged = frame.querySelector('img')!;
+  let current = 0;
+
+  function updateZoom() {
+    const capture = captures[current];
+    const image = capture.querySelector('img')!;
+    enlarged.src = image.currentSrc || image.src;
+    enlarged.alt = image.alt;
+    enlarged.width = image.naturalWidth;
+    enlarged.height = image.naturalHeight;
+    dialog.querySelector('span')!.textContent = capture.dataset.title!;
+    // On small screens the full-size capture can be panned in either direction.
+    frame.scrollTo((frame.scrollWidth - frame.clientWidth) / 2, 0);
+  }
+
+  function show(index: number) {
+    current = (index + views.length) % views.length;
+    views.forEach((view, i) => {
+      captures[i].hidden = i !== current;
+      if (i === current) view.setAttribute('aria-current', 'true');
+      else view.removeAttribute('aria-current');
+    });
+    if (dialog.open) updateZoom();
+  }
+
+  function openZoom() {
+    dialog.showModal();
+    updateZoom();
+  }
+
+  views.forEach((view, i) => {
+    view.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (i === current) openZoom();
+      else show(i);
+    });
+    captures[i].addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      openZoom();
+    });
+  });
+  gallery.querySelectorAll('button.previous, button.next').forEach((button) => {
+    button.removeAttribute('hidden');
+    button.addEventListener('click', () => show(current + (button.matches('.next') ? 1 : -1)));
+  });
+  const preview = gallery.querySelector<HTMLElement>('.preview')!;
+  let start: Touch | undefined;
+  let startedAt = 0;
+  preview.addEventListener('touchstart', (event) => {
+    start = event.touches.length === 1 ? event.touches[0] : undefined;
+    startedAt = event.timeStamp;
+  }, { passive: true });
+  preview.addEventListener('touchend', (event) => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      if (event.cancelable) event.preventDefault();
+      show(current + (dx < 0 ? 1 : -1));
+    } else if (event.cancelable && Math.hypot(dx, dy) < 8 && event.timeStamp - startedAt < 450) {
+      // A browser can suppress the synthetic click after a swipe. Handle quick taps once.
+      event.preventDefault();
+      openZoom();
+    }
+  });
+
+  gallery.addEventListener('keydown', (event) => {
+    if (event.target === frame && frame.scrollWidth > frame.clientWidth) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    if (event.target instanceof HTMLAnchorElement) {
+      const group = event.target.matches('.capture') ? captures : views;
+      group[current].focus({ preventScroll: true });
+    }
+  });
+  dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => captures[current].focus({ preventScroll: true }));
+</script>
+
+<style>
+  .gallery {
+    position: relative;
+    max-width: 67rem;
+    margin: clamp(2.25rem, 5.25vh, 3.5rem) auto 0;
+  }
+
+  .preview {
+    touch-action: pan-y pinch-zoom;
+    border-radius: 0.55rem;
+    background: #f3f3f3;
+    box-shadow: 0 18px 54px -12px #19467336, 0 3px 10px #19467313;
+  }
+
+  .capture:not([hidden]) {
+    display: block;
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: inherit;
+    box-shadow: 0 0 0 1px #18314d29;
+  }
+
+  /* Trim the one-pixel desktop border from each capture. */
+  .capture img {
+    width: calc(100% + 2px);
+    margin: -1px;
+    height: auto;
+  }
+
+  .expand, button {
+    border-radius: 0.4rem;
+    background-color: #ffffffc9;
+    color: #243d59;
+    box-shadow: inset 0 0 0 1px #203c591c;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: none;
+    cursor: pointer;
+  }
+
+  .expand, button:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  .expand {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background-color: white;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .capture:is(:hover, :focus-visible) .expand {
+    opacity: 1;
+  }
+
+  .gallery-controls, .views, .zoom-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-controls { margin-top: 1.65rem; }
+  .zoom-image:focus-visible { outline-offset: -4px; }
+  .gallery-controls button { position: absolute; top: calc(50% - 3.75rem); }
+  .gallery-controls .previous { left: -4.5rem; }
+  .gallery-controls .next { right: -4.5rem; }
+
+  .views {
+    flex-wrap: wrap;
+    padding: 3px;
+    border-radius: 0.8rem;
+    background: #ebebef;
+    font-size: 0.875rem;
+    font-weight: 520;
+    letter-spacing: -0.015em;
+  }
+
+  .views a {
+    flex: 1 0 auto;
+    padding: 0.65rem clamp(0.75rem, 1.7vw, 1.35rem);
+    position: relative;
+    border-radius: 0.61rem;
+    color: #424249;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .views a:not([aria-current]) + a:not([aria-current])::before {
+    content: '';
+    position: absolute;
+    inset: 27% auto 27% 0;
+    width: 1px;
+    background: #cdced3;
+  }
+
+  button:hover { background-color: white; color: var(--accent); }
+  .views a:hover { color: #000; background-color: #ffffff5c; }
+  .views a[aria-current] {
+    color: #1d1d1f;
+    background-color: white;
+    box-shadow: 0 0 0 1px #00000008, 0 1px 3px #00000021;
+    cursor: zoom-in;
+  }
+  .views a:focus-visible {
+    z-index: 1;
+    outline: 2px solid #0071e3;
+    outline-offset: 1px;
+  }
+  @media (forced-colors: active) {
+    .views a[aria-current] { text-decoration: underline; }
+  }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: white;
+    width: fit-content;
+    max-width: 96vw;
+    max-height: 96dvh;
+  }
+  dialog::backdrop {
+    background: #05162dda;
+    backdrop-filter: blur(10px);
+  }
+  .zoom-image {
+    overflow: auto;
+    max-height: calc(96dvh - 4rem);
+    border-radius: 0.7rem;
+  }
+  .zoom-image img {
+    width: min(90rem, 96vw, calc((96dvh - 4rem) * 1406 / 813));
+    min-width: min(clamp(68rem, 155vw, 1406px), 145vh);
+    height: auto;
+  }
+  .zoom-image img[src$="-compact.png"] {
+    width: 536px;
+    min-width: 0;
+  }
+  .zoom-controls {
+    position: relative;
+    height: 4rem;
+  }
+  .zoom-controls span {
+    width: 8rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  .zoom-controls button { background: #ffffff1c; color: white; }
+  .zoom-controls button:hover { background: #ffffff3d; }
+  .close { position: absolute; right: 0.25rem; }
+
+  @media (max-width: 79rem) {
+    .gallery-controls { gap: 0.6rem; }
+    .gallery-controls button:hover { background-color: var(--blue-tint); }
+    .gallery-controls button { position: static; }
+  }
+  @media (max-width: 47rem) {
+    .gallery-controls { margin-top: 1.25rem; }
+    .views:has(+ button:not([hidden])) { width: 9rem; }
+    .views:has(+ button:not([hidden])) a:not([aria-current]) { display: none; }
+    .preview { border-radius: 0.45rem; }
+    .gallery-controls button { flex: none; }
+    .expand { opacity: 1; bottom: 0.4rem; right: 0.4rem; width: 2rem; height: 2rem; }
+    .zoom-controls { padding-right: 2rem; }
+  }
+  @media (max-width: 37.5rem) {
+    .gallery { max-width: 534px; }
+    .gallery-controls { margin-top: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .capture:not([hidden]), dialog[open] { animation: appear 200ms var(--ease); }
+    .expand { transition: opacity 140ms; }
+    button { transition: background-color 140ms, color 140ms; }
+    @keyframes appear {
+      from { opacity: 0.75; }
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import { ArrowLeft, ArrowUpRight, ChevronDown } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import { setGitHubContentCache } from '../lib/cache';
+import { appName, releasesUrl } from '../lib/project';
+import { formatReleaseDate, getReleaseHistory } from '../lib/releases';
+import { renderReleaseNotes } from '../lib/release-notes';
+
+const releases = await getReleaseHistory();
+setGitHubContentCache(Astro.response.headers, releases.length > 0);
+---
+
+<Base title={`Changelog · ${appName}`} description="Read the latest stable release notes for Reminders for Windows, including new features and fixes." active="changelog">
+  <div class="container changelog">
+    <div class="changelog-intro">
+      <a class="text-link" href="/#download"><ArrowLeft size={16} aria-hidden="true" /> Back to downloads</a>
+      <h1>Changelog</h1>
+      <p>Features, improvements, and fixes from recent stable releases.</p>
+    </div>
+
+    {releases.length > 0 ? (
+      <div class="release-history">
+        {releases.map((release, index) => (
+          <details class="release-entry" open={index === 0}>
+            <summary>
+              <span class="release-title">{release.name}</span>
+              {release.publishedAt && <time datetime={release.publishedAt}>{formatReleaseDate(release.publishedAt)}</time>}
+              <ChevronDown class="release-chevron" size={19} aria-hidden="true" />
+            </summary>
+            <div class="release-content">
+              {release.notes.trim() ? (
+                <div class="release-markdown" set:html={renderReleaseNotes(release.notes, release.tag)}></div>
+              ) : <p>This release has no written notes.</p>}
+              <a class="text-link" href={release.url}>View {release.tag} on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
+          </details>
+        ))}
+      </div>
+    ) : (
+      <p class="changelog-fallback">Release notes are available on GitHub. <a href={releasesUrl}>Browse releases</a>.</p>
+    )}
+    {releases.length > 0 && (
+      <a class="button button-quiet changelog-all" href={releasesUrl}>See all releases on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+    )}
+  </div>
+</Base>

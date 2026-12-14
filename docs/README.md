@@ -28,6 +28,7 @@ schedules. Selective unsynced-change recovery is under Settings → Sync & stora
 | [Code of Conduct](../CODE_OF_CONDUCT.md) | Community standards and private reporting |
 | [Native Windows frontend](native-windows-frontend.md) | Current controls, pane behavior, demo previews and manual UI checks |
 | [Continuous integration](ci.md) | Tests, packaging, release tags and artifact boundaries |
+| [Website](../website/README.md) | Local development, shared policies and icon, release data, and Vercel setup |
 | [Microsoft Store distribution](microsoft-store.md) | Package identity, signing, Store submission and packaged launch |
 | [Feature validation](feature-validation.md) | Current automated evidence and remaining live checks |
 | [Security verification](../SECURITY_AUDIT.md) | Commands and areas needing independent/live review |
