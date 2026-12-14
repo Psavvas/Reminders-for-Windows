@@ -2087,28 +2087,16 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>Novidades</value>
   </data>
+  <data name="WhatsNewDueTimeTitle" xml:space="preserve">
+    <value>Horário local correto</value>
+  </data>
+  <data name="WhatsNewDueTime" xml:space="preserve">
+    <value>Os lembretes sem fuso horário fixo agora mantêm o horário local, mesmo quando se repetem.</value>
+  </data>
   <data name="WhatsNewSyncTitle" xml:space="preserve">
-    <value>Sincronização em um relance</value>
+    <value>Sincronização mais confiável com o iCloud</value>
   </data>
   <data name="WhatsNewSync" xml:space="preserve">
-    <value>Veja o horário da última sincronização e acompanhe o progresso atual na barra lateral.</value>
-  </data>
-  <data name="WhatsNewDragDropTitle" xml:space="preserve">
-    <value>Arraste e solte lembretes</value>
-  </data>
-  <data name="WhatsNewDragDrop" xml:space="preserve">
-    <value>Arraste tarefas para reordená-las na exibição Manual ou solte uma em outra lista para movê-la. A ordem manual é salva neste dispositivo.</value>
-  </data>
-  <data name="WhatsNewDueDateTitle" xml:space="preserve">
-    <value>Remova datas de vencimento</value>
-  </data>
-  <data name="WhatsNewDueDate" xml:space="preserve">
-    <value>Use Remover data de vencimento nos detalhes do lembrete para apagar uma data.</value>
-  </data>
-  <data name="WhatsNewSetupTitle" xml:space="preserve">
-    <value>Configuração mais simples</value>
-  </data>
-  <data name="WhatsNewSetup" xml:space="preserve">
-    <value>Siga o guia de configuração do iCloud e visualize os dois layouts em Configurações.</value>
+    <value>O aplicativo tenta baixar de novo os dados se houver uma interrupção. O aviso de conexão desaparece após a sincronização bem-sucedida.</value>
   </data>
 </root>

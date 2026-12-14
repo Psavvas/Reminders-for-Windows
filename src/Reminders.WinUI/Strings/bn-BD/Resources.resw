@@ -2087,28 +2087,16 @@
   <data name="WhatsNewTitle" xml:space="preserve">
     <value>নতুন কী</value>
   </data>
+  <data name="WhatsNewDueTimeTitle" xml:space="preserve">
+    <value>সঠিক স্থানীয় সময়</value>
+  </data>
+  <data name="WhatsNewDueTime" xml:space="preserve">
+    <value>নির্দিষ্ট সময় অঞ্চল ছাড়া সেট করা রিমাইন্ডার এখন প্রতিবার একই স্থানীয় সময়ে দেখায়।</value>
+  </data>
   <data name="WhatsNewSyncTitle" xml:space="preserve">
-    <value>এক নজরে সিঙ্কের অবস্থা</value>
+    <value>আরও নির্ভরযোগ্য iCloud সিঙ্ক</value>
   </data>
   <data name="WhatsNewSync" xml:space="preserve">
-    <value>সাইডবারে শেষ সিঙ্কের সময় ও চলতি সিঙ্কের অগ্রগতি দেখুন।</value>
-  </data>
-  <data name="WhatsNewDragDropTitle" xml:space="preserve">
-    <value>রিমাইন্ডার টেনে এনে ছাড়ুন</value>
-  </data>
-  <data name="WhatsNewDragDrop" xml:space="preserve">
-    <value>ম্যানুয়াল দৃশ্যে কাজ টেনে এনে সাজান, অথবা অন্য তালিকায় ছেড়ে দিয়ে সরান। ম্যানুয়াল ক্রম এই ডিভাইসে সংরক্ষিত হয়।</value>
-  </data>
-  <data name="WhatsNewDueDateTitle" xml:space="preserve">
-    <value>নির্ধারিত তারিখ মুছুন</value>
-  </data>
-  <data name="WhatsNewDueDate" xml:space="preserve">
-    <value>তারিখ সরাতে রিমাইন্ডারের বিবরণে নির্ধারিত তারিখ মুছুন ব্যবহার করুন।</value>
-  </data>
-  <data name="WhatsNewSetupTitle" xml:space="preserve">
-    <value>আরও সহজ সেটআপ</value>
-  </data>
-  <data name="WhatsNewSetup" xml:space="preserve">
-    <value>iCloud সেটআপের নির্দেশনা অনুসরণ করুন এবং সেটিংসে দুটি লেআউটই দেখে নিন।</value>
+    <value>ডাউনলোডে বাধা এলে অ্যাপটি আবার চেষ্টা করে। সিঙ্ক সফল হলে সংযোগের সতর্কবার্তা চলে যায়।</value>
   </data>
 </root>
