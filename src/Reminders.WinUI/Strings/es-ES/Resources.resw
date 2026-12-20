@@ -2098,4 +2098,24 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="WhatsNewSync" xml:space="preserve">
     <value>La aplicación reintenta las descargas interrumpidas y quita el aviso de conexión cuando la sincronización se completa correctamente.</value>
   </data>
+  <data name="ExitApp" xml:space="preserve"><value>Salir de Recordatorios</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Revisa las aplicaciones de inicio en la configuración de Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Completar</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Posponer 10 min</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Hora de aviso de todo el día</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Sonido de notificación</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Predeterminado de Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Seguir en la bandeja del sistema al cerrar</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Añadir desde cualquier aplicación</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Vencidos en la barra de tareas</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Iniciar con Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Mostrar títulos en el widget Hoy</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Integración con Windows</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>No se pudo activar el icono o el atajo. Otra aplicación podría usar Ctrl+Alt+R.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Editar varios recordatorios</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Deshacer finalización o eliminación</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Quitar marca</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantén los avisos en la bandeja del sistema y usa Ctrl+Alt+R para añadir recordatorios desde cualquier aplicación.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú … para ver fechas, editar varios recordatorios o deshacer una finalización o eliminación.</value></data>
 </root>

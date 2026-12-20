@@ -2099,4 +2099,24 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>ডাউনলোডে বাধা এলে অ্যাপটি আবার চেষ্টা করে। সিঙ্ক সফল হলে সংযোগের সতর্কবার্তা চলে যায়।</value>
   </data>
+  <data name="ExitApp" xml:space="preserve"><value>রিমাইন্ডার থেকে বের হন</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Windows সেটিংসে স্টার্টআপ অ্যাপ দেখুন।</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>সম্পন্ন করুন</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>১০ মিনিট পিছিয়ে দিন</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>সারাদিনের সতর্কতার সময়</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>বিজ্ঞপ্তির শব্দ</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Windows ডিফল্ট</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>বন্ধ করার পর সিস্টেম ট্রেতে চালু রাখুন</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>যেকোনো অ্যাপ থেকে দ্রুত যোগ করুন</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>টাস্কবারে মেয়াদোত্তীর্ণের সংখ্যা</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Windows-এর সাথে চালু করুন</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>আজকের উইজেটে রিমাইন্ডারের শিরোনাম দেখান</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Windows সংযোগ</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>ট্রে আইকন বা শর্টকাট চালু করা যায়নি। অন্য অ্যাপ Ctrl+Alt+R ব্যবহার করতে পারে।</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>ক্যালেন্ডার</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>একাধিক রিমাইন্ডার সম্পাদনা করুন</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>সম্পন্ন করা বা মুছে ফেলা পূর্বাবস্থায় ফেরান</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>পতাকা সরান</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>সিস্টেম ট্রেতে সতর্কতা চালু রাখুন এবং যেকোনো অ্যাপ থেকে রিমাইন্ডার যোগ করতে Ctrl+Alt+R চাপুন।</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>তারিখ দেখতে, একাধিক রিমাইন্ডার বদলাতে বা সম্পন্ন করা বা মুছে ফেলা ফেরাতে … মেনু খুলুন।</value></data>
 </root>

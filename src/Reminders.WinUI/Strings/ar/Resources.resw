@@ -2099,4 +2099,24 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>يعيد التطبيق محاولة التنزيل عند انقطاعه ويخفي تحذير الاتصال عند نجاح المزامنة.</value>
   </data>
+  <data name="ExitApp" xml:space="preserve"><value>الخروج من التذكيرات</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>تحقق من تطبيقات بدء التشغيل في إعدادات Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>إكمال</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>تأجيل 10 دقائق</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>وقت تنبيه اليوم الكامل</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>صوت الإشعار</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>صوت Windows الافتراضي</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>متابعة التشغيل في علبة النظام عند الإغلاق</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>إضافة سريعة من أي تطبيق</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>عدد المتأخرات في شريط المهام</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>التشغيل مع Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>إظهار العناوين في عنصر واجهة اليوم</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>التكامل مع Windows</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>تعذر تفعيل الأيقونة أو الاختصار. ربما يستخدم تطبيق آخر Ctrl+Alt+R.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>التقويم</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>تحرير عدة تذكيرات</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>التراجع عن الإكمال أو الحذف</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>إزالة العلم</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>أبقِ التنبيهات نشطة في علبة النظام واستخدم Ctrl+Alt+R لإضافة تذكيرات من أي تطبيق.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>افتح قائمة … لتصفح التواريخ أو تعديل عدة تذكيرات أو التراجع عن الإكمال أو الحذف.</value></data>
 </root>

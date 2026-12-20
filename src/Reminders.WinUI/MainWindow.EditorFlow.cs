@@ -171,6 +171,12 @@ public sealed partial class MainWindow
     private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
     {
         if (_allowWindowClose || _syncDisposedForUpdate) return;
+        if (_desktop?.InTray == true && AuthGate.Visibility == Visibility.Collapsed)
+        {
+            args.Cancel = true;
+            AppWindow.Hide();
+            return;
+        }
         if (_savingDetail) { args.Cancel = true; return; }
         if (!_detailDirty) return;
         args.Cancel = true;

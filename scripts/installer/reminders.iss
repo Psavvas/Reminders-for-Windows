@@ -181,6 +181,9 @@ begin
   SetPreviousData(PreviousDataKey, 'AppLanguage', AppLanguageTags[AppLanguagePage.SelectedValueIndex]);
 end;
 
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "RemindersForWindows"; Flags: dontcreatekey uninsdeletevalue
+
 [UninstallDelete]
 Type: files; Name: "{app}\installer-installation.txt"
 ; Log files the app writes next to its data. Reminder content, settings and the

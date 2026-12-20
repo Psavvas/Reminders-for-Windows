@@ -78,7 +78,11 @@ try {
     $manifestXml.Package.Identity.SetAttribute('Version', $packageVersion)
     $manifestXml.Package.Identity.SetAttribute('ProcessorArchitecture', $processorArchitecture)
     if ($Store) { $manifestXml.Package.Properties.PublisherDisplayName = $PublisherDisplayName }
-    $manifestXml.Package.Applications.Application.SetAttribute('Executable', 'Reminders.exe')
+    foreach ($node in $manifestXml.SelectNodes('//*[@Executable]')) {
+    if ($node.GetAttribute('Executable') -eq '$targetnametoken$.exe') {
+        $node.SetAttribute('Executable', 'Reminders.exe')
+    }
+}
     $manifestXml.Package.Applications.Application.SetAttribute('EntryPoint', 'Windows.FullTrustApplication')
     $manifestXml.Save((Join-Path $staging 'AppxManifest.xml'))
     # Package identity changes MRT lookup: the portable Reminders.pri is not the

@@ -2099,4 +2099,24 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>डाउनलोड रुकने पर ऐप फिर से कोशिश करता है। सिंक सफल होने पर कनेक्शन की चेतावनी हट जाती है।</value>
   </data>
+  <data name="ExitApp" xml:space="preserve"><value>अनुस्मारक बंद करें</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Windows सेटिंग्स में स्टार्टअप ऐप जाँचें।</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>पूरा करें</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>10 मिनट टालें</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>पूरे दिन के अलर्ट का समय</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>सूचना की ध्वनि</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Windows डिफ़ॉल्ट</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>बंद करने पर सिस्टम ट्रे में चालू रखें</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>किसी भी ऐप से तुरंत जोड़ें</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>टास्कबार पर लंबित अनुस्मारकों की संख्या</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Windows के साथ शुरू करें</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>आज विजेट में अनुस्मारक के शीर्षक दिखाएँ</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Windows एकीकरण</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>ट्रे आइकन या शॉर्टकट चालू नहीं हुआ। कोई दूसरा ऐप Ctrl+Alt+R इस्तेमाल कर रहा हो सकता है।</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>कैलेंडर</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>कई अनुस्मारक संपादित करें</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>पूरा करना या हटाना पूर्ववत करें</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>फ़्लैग हटाएँ</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>सिस्टम ट्रे में अलर्ट चालू रखें और किसी भी ऐप से अनुस्मारक जोड़ने के लिए Ctrl+Alt+R दबाएँ।</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>तारीखें देखने, कई अनुस्मारक बदलने या पूरा करना या हटाना पूर्ववत करने के लिए … मेनू खोलें।</value></data>
 </root>

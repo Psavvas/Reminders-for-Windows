@@ -36,6 +36,10 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     [JsonPropertyName("dirty")] public long Dirty { get; set; }
     [JsonPropertyName("recurrence")] public RepeatSchedule? Recurrence { get; set; }
 
+    [JsonPropertyName("child_total")] public long ChildTotal { get; set; }
+    [JsonPropertyName("child_done")] public long ChildDone { get; set; }
+    [JsonIgnore] public string RowTitle => ChildTotal == 0 ? DisplayTitle : $"{DisplayTitle}   {ChildDone}/{ChildTotal}";
+
     private int _depth;
     private bool _hasChildren;
     private bool _expanded = true;
@@ -126,6 +130,7 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     {
         if (EqualityComparer<T>.Default.Equals(field, value)) return;
         field = value; PropertyChanged?.Invoke(this, new(name)); PropertyChanged?.Invoke(this, new(nameof(DisplayTitle)));
+        PropertyChanged?.Invoke(this, new(nameof(RowTitle)));
         RefreshTimeMetadata();
         PropertyChanged?.Invoke(this, new(nameof(DescriptionVisibility)));
         PropertyChanged?.Invoke(this, new(nameof(PriorityMarks)));
@@ -153,6 +158,8 @@ public sealed class RepeatSchedule
 
 public sealed class ConflictItem
 {
+    [JsonPropertyName("local")] public ReminderItem? Local { get; set; }
+    [JsonPropertyName("remote")] public ReminderItem? Remote { get; set; }
     [JsonPropertyName("id")] public long Id { get; set; }
     [JsonPropertyName("reminder_id")] public string ReminderId { get; set; } = "";
 }

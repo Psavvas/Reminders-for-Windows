@@ -35,6 +35,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\..\PRIVACY.md" LogicalName="Reminders.Windows.Privacy.md" />
+    <Content Include="Assets\Chime.wav" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\icon-v2.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\icon-v2.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

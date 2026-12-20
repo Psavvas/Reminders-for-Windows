@@ -122,6 +122,24 @@ public sealed partial class MainWindow
             paneSizing.SelectionChanged += (_, _) => customLayout.Visibility = paneSizing.SelectedIndex == 1 ? Visibility.Visible : Visibility.Collapsed;
             var animation = new ToggleSwitch { IsOn = _uiPreferences.CompletionAnimation, OnContent = "", OffContent = "", MinWidth = 0 };
             var notifications = new ToggleSwitch { IsOn = _settings.Flag("notifications_enabled"), OnContent = "", OffContent = "", MinWidth = 0 };
+            var alertTime = new TimePicker { Time = TimeSpan.FromMinutes(AllDayMinutes) };
+            var sounds = new List<string> { L10n.Get("SystemSound"), L10n.Get("Reminder"), "IM", L10n.Get("None") };
+            if (DesktopIntegration.Packaged) sounds.Add("Chime");
+            var sound = new ComboBox { Style = choiceStyle, ItemsSource = sounds,
+                SelectedIndex = (int)Math.Clamp(_settings.Number("sound"), 0, sounds.Count - 1) };
+            ToggleSwitch Option(string key) => new() { IsOn = _settings.Flag(key), OffContent = "", OnContent = "", MinWidth = 0 };
+            var tray = Option("tray");
+            var quick = Option("quick_add");
+            var badge = Option("overdue_badge");
+            var widget = Option("widget");
+            var startup = new ToggleSwitch { OffContent = "", OnContent = "", MinWidth = 0 };
+            var startupAvailable = !local && (DesktopIntegration.Packaged || AppUpdater.CanInstall);
+            if (startupAvailable)
+            {
+                try { startup.IsOn = await DesktopIntegration.StartupEnabledAsync(); }
+                catch (Exception error) { startupAvailable = false; AppLog.Error("Startup status unavailable", error); }
+            }
+            var wasEnabled = startup.IsOn;
             var sync = new NumberBox { Minimum = 1, Maximum = 60, MinWidth = 0, MinHeight = 40, Value = Math.Clamp(_settings.Number("sync_minutes"), 1, 60), SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Compact };
             var defaultList = new ComboBox { Style = choiceStyle, DisplayMemberPath = "Title", SelectedValuePath = "Id" };
             defaultList.ItemsSource = new[] { new ReminderList { Id = "", Title = L10n.Get("FirstListInSidebar") } }.Concat(OrderedLists()).ToList();
@@ -135,7 +153,22 @@ public sealed partial class MainWindow
             general.Children.Add(SettingsCard(L10n.Get("Reminders"),
                 SettingsRow(L10n.Get("DefaultList"), null, defaultList),
                 SettingsRow(L10n.Get("DueDateNotifications"), null, notifications, 48),
+                SettingsRow(L10n.Get("AllDayAlert"), null, alertTime, 260),
+                SettingsRow(L10n.Get("AlertSound"), null, sound),
                 SettingsRow(L10n.Get("CompletionAnimation"), L10n.Get("AnimateRemindersWhenCompleted"), animation, 48)));
+            if (!local)
+            {
+                var desktop = new List<FrameworkElement>
+                {
+                    SettingsRow(L10n.Get("TrayOption"), null, tray, 48),
+                    SettingsRow(L10n.Get("QuickAddOption"), "Ctrl+Alt+R", quick, 48),
+                    SettingsRow(L10n.Get("OverdueBadge"), null, badge, 48)
+                };
+                if (startupAvailable) desktop.Add(SettingsRow(L10n.Get("StartupOption"), null, startup, 48));
+                if (DesktopIntegration.Packaged && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000))
+                    desktop.Add(SettingsRow(L10n.Get("TodayWidget"), "Win+W", widget, 48));
+                general.Children.Add(SettingsCard(L10n.Get("DesktopSettings"), desktop.ToArray()));
+            }
             general.Children.Add(SettingsCard(L10n.Get("Layout"), SettingsRow(L10n.Get("DetailsPane"), null, paneSizing), customLayout));
 
             var syncPage = new StackPanel { Spacing = 12 };
@@ -500,13 +533,21 @@ public sealed partial class MainWindow
             if (action == "install_update") { await InstallUpdateAsync(); return; }
             if (result != ContentDialogResult.Primary || !double.IsFinite(sync.Value)) return;
             var themeValue = theme.SelectedIndex switch { 1 => "light", 2 => "dark", _ => "system" };
-            var values = new { theme = themeValue, sync_minutes = (int)Math.Clamp(sync.Value, 1, 60), notifications_enabled = notifications.IsOn, default_list_id = defaultList.SelectedValue as string };
+            var values = new { theme = themeValue, sync_minutes = (int)Math.Clamp(sync.Value, 1, 60), notifications_enabled = notifications.IsOn,
+                all_day_minutes = (int)alertTime.Time.TotalMinutes, sound = sound.SelectedIndex, tray = tray.IsOn, quick_add = quick.IsOn,
+                overdue_badge = badge.IsOn, widget = widget.IsOn, default_list_id = defaultList.SelectedValue as string };
             _settings = _demo ? JsonSerializer.SerializeToElement(values) : await _sync.CallAsync("set_settings", values);
             _uiPreferences.CompletionAnimation = animation.IsOn; _uiPreferences.DetailPaneFraction = paneSizing.SelectedIndex == 0 ? null : detailWidth.Value / 100;
             _uiPreferences.InterfaceStyle = interfaceStyle.SelectedStyle;
             if (language.SelectedValue is string selectedLanguage && selectedLanguage != savedLanguage)
                 UiPreferences.SaveLanguage(selectedLanguage);
             SaveUiPreferences(); ApplyTheme(themeValue); ApplyInterfaceStyle();
+            if (!local)
+            {
+                ConfigureDesktop();
+                await RefreshDesktopAsync();
+                if (startupAvailable && startup.IsOn != wasEnabled) await DesktopIntegration.SetStartupAsync(startup.IsOn);
+            }
         }
         catch (Exception error)
         {

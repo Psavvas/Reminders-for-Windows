@@ -139,6 +139,33 @@ Run `scripts\run-windows.ps1 -Demo`, then check:
 For persistence checks, run the regular app and restart after customizing a
 list. Demo mode intentionally does not write preferences.
 
+### Desktop integration checks
+
+Use the in-memory demo for list tools. For shell integration use a disposable
+profile with a test account and no other instance of this build running.
+
+- Under **…**, complete a parent and a selected child together. **Ctrl+Z**
+  restores only their prior states. While typing in a text field, verify
+  that undo stays in the editor. Completed repeating occurrences cannot be
+  undone. Direct child counts include completed children hidden by the view.
+- Browse the calendar, choose a marked date and open a reminder in Upcoming.
+  The calendar reads up to 10,000 open dated rows across all lists.
+- Review a sync conflict. The dialog always shows both titles, then only
+  differing notes, list, date, repeat, priority, flag and completion/deletion.
+- On an installed build, opt into startup, tray mode and quick add. Close the
+  main window, add a reminder with **Ctrl+Alt+R**, then reopen using the tray.
+  Check that launching the same build again opens the existing window.
+  Verify the tray's Exit command checks for unsaved changes.
+- Verify a single due alert can be completed, snoozed for ten minutes or
+  deferred to tomorrow. Check for retry after a failed Windows submission.
+  A reschedule invalidates old buttons. The planner acknowledges each
+  individual notification or group only after Windows assigns an ID.
+- Verify the overdue badge, system notification sounds and silent option.
+  MSIX also includes the Chime sound. On Windows 11, pin Today to the Widgets
+  board, enable titles and check that signing out clears them.
+- Confirm the next launch after an upgrade shows the new highlights once,
+  and a clean profile still starts at Welcome.
+
 ## Build
 
 Node.js and npm are not used. Run these commands from the repository root:

@@ -2099,4 +2099,24 @@
   <data name="WhatsNewSync" xml:space="preserve">
     <value>ڈاؤن لوڈ رکنے پر ایپ دوبارہ کوشش کرتی ہے۔ سنک کامیاب ہونے پر کنکشن کی تنبیہ ہٹ جاتی ہے۔</value>
   </data>
+  <data name="ExitApp" xml:space="preserve"><value>یاد دہانیاں بند کریں</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Windows کی ترتیبات میں اسٹارٹ اپ ایپس دیکھیں۔</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>مکمل کریں</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>۱۰ منٹ ملتوی کریں</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>پورے دن کے الرٹ کا وقت</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>اطلاع کی آواز</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Windows کی طے شدہ آواز</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>بند کرنے کے بعد سسٹم ٹرے میں چلتا رہنے دیں</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>کسی بھی ایپ سے فوری اضافہ</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>ٹاسک بار پر تاخیر کی تعداد</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Windows کے ساتھ شروع کریں</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>آج کے ویجٹ میں یاد دہانیوں کے عنوان دکھائیں</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Windows سے انضمام</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>ٹرے آئیکن یا شارٹ کٹ فعال نہیں ہو سکا۔ ممکن ہے کوئی دوسری ایپ Ctrl+Alt+R استعمال کر رہی ہو۔</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>کیلنڈر</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>متعدد یاد دہانیوں میں ترمیم کریں</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>تکمیل یا حذف کو کالعدم کریں</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>جھنڈا ہٹائیں</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>سسٹم ٹرے میں الرٹ فعال رکھیں اور کسی بھی ایپ سے یاد دہانی شامل کرنے کے لیے Ctrl+Alt+R دبائیں۔</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>تاریخیں دیکھنے، متعدد یاد دہانیاں بدلنے یا تکمیل یا حذف کو کالعدم کرنے کے لیے … مینو کھولیں۔</value></data>
 </root>

@@ -2099,4 +2099,24 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="WhatsNewSync" xml:space="preserve">
     <value>O aplicativo tenta baixar de novo os dados se houver uma interrupção. O aviso de conexão desaparece após a sincronização bem-sucedida.</value>
   </data>
+  <data name="ExitApp" xml:space="preserve"><value>Sair de Lembretes</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Confira os aplicativos de inicialização nas configurações do Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Concluir</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Adiar 10 min</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Hora do alerta de dia inteiro</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Som da notificação</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Padrão do Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Continuar na bandeja do sistema ao fechar</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Adição rápida de qualquer aplicativo</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Atrasados na barra de tarefas</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Iniciar com o Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Mostrar títulos no widget Hoje</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Integração com o Windows</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Não foi possível ativar o ícone ou o atalho. Outro aplicativo pode estar usando Ctrl+Alt+R.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Calendário</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Editar vários lembretes</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Desfazer conclusão ou exclusão</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Remover sinalização</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantenha os alertas ativos na bandeja e use Ctrl+Alt+R para adicionar lembretes de qualquer aplicativo.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Abra o menu … para consultar datas, editar vários lembretes ou desfazer uma conclusão ou exclusão.</value></data>
 </root>

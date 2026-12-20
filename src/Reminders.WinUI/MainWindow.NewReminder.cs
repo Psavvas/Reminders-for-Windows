@@ -72,7 +72,24 @@ public sealed partial class MainWindow
                 HorizontalContentAlignment = HorizontalAlignment.Stretch, Content = IsAppleStyle ? flagged : EditorPair(priority, flagged) };
             var panel = new StackPanel { Spacing = 16 };
             if (parent is not null) panel.Children.Add(new TextBlock { Text = L10n.Format("SubtaskOf", parent.DisplayTitle), TextWrapping = TextWrapping.Wrap });
-            panel.Children.Add(title); panel.Children.Add(notes); panel.Children.Add(list);
+            var suggestion = new Button { Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Stretch };
+            title.TextChanged += (_, _) =>
+            {
+                var parsed = QuickSchedule.Parse(title.Text, DateTime.Today);
+                suggestion.Visibility = parsed is null ? Visibility.Collapsed : Visibility.Visible;
+                suggestion.Content = parsed?.Preview;
+                suggestion.Tag = parsed;
+            };
+            suggestion.Click += (_, _) =>
+            {
+                if (suggestion.Tag is not QuickSchedule parsed) return;
+                scheduled.IsOn = true;
+                date.Date = new DateTimeOffset(parsed.Day);
+                allDay.IsOn = parsed.Time is null;
+                if (parsed.Time is { } clock) time.Time = clock;
+                title.Text = parsed.Title;
+            };
+            panel.Children.Add(title); panel.Children.Add(suggestion); panel.Children.Add(notes); panel.Children.Add(list);
             if (IsAppleStyle)
             {
                 panel.Children.Add(priority);

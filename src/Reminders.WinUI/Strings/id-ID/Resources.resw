@@ -2099,4 +2099,24 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="WhatsNewSync" xml:space="preserve">
     <value>Aplikasi mencoba lagi unduhan yang terputus dan menghilangkan peringatan koneksi setelah sinkronisasi berhasil.</value>
   </data>
+  <data name="ExitApp" xml:space="preserve"><value>Keluar dari Pengingat</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>Periksa aplikasi mulai otomatis di Pengaturan Windows.</value></data>
+  <data name="CompleteAction" xml:space="preserve"><value>Selesaikan</value></data>
+  <data name="SnoozeAction" xml:space="preserve"><value>Tunda 10 menit</value></data>
+  <data name="AllDayAlert" xml:space="preserve"><value>Waktu peringatan sepanjang hari</value></data>
+  <data name="AlertSound" xml:space="preserve"><value>Suara notifikasi</value></data>
+  <data name="SystemSound" xml:space="preserve"><value>Bawaan Windows</value></data>
+  <data name="TrayOption" xml:space="preserve"><value>Tetap berjalan di baki sistem saat ditutup</value></data>
+  <data name="QuickAddOption" xml:space="preserve"><value>Tambah cepat dari aplikasi apa pun</value></data>
+  <data name="OverdueBadge" xml:space="preserve"><value>Jumlah yang terlambat di bilah tugas</value></data>
+  <data name="StartupOption" xml:space="preserve"><value>Mulai bersama Windows</value></data>
+  <data name="TodayWidget" xml:space="preserve"><value>Tampilkan judul di widget Hari Ini</value></data>
+  <data name="DesktopSettings" xml:space="preserve"><value>Integrasi Windows</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Ikon baki atau pintasan tidak dapat diaktifkan. Aplikasi lain mungkin memakai Ctrl+Alt+R.</value></data>
+  <data name="CalendarView" xml:space="preserve"><value>Kalender</value></data>
+  <data name="BulkEdit" xml:space="preserve"><value>Edit beberapa pengingat</value></data>
+  <data name="UndoEdit" xml:space="preserve"><value>Batalkan penyelesaian atau penghapusan</value></data>
+  <data name="UnflagAction" xml:space="preserve"><value>Hapus bendera</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Biarkan peringatan aktif di baki sistem dan gunakan Ctrl+Alt+R untuk menambahkan pengingat dari aplikasi apa pun.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Buka menu … untuk melihat tanggal, mengedit beberapa pengingat, atau membatalkan penyelesaian atau penghapusan.</value></data>
 </root>
