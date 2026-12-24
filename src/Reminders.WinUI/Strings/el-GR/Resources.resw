@@ -163,7 +163,7 @@
     <value>Η σελίδα της Apple ολοκλήρωσε την επαλήθευση, αλλά η εφαρμογή δεν μπόρεσε να συνδεθεί στο iCloud για αποθήκευση της περιόδου σύνδεσης. Επαναλάβετε τη φόρτωση της σύνδεσης στην Apple και δοκιμάστε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Η Apple δεν έχει ολοκληρώσει την επαλήθευση αυτής της περιόδου σύνδεσης. Ολοκληρώστε τη σύνδεση στη σελίδα της Apple και, στη συνέχεια, επιλέξτε Συνέχεια στην εφαρμογή.</value>
+    <value>Η Apple εξακολουθεί να επαληθεύει τη συνεδρία. Ολοκληρώστε τη σύνδεση στη σελίδα της Apple και δοκιμάστε ξανά.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>Ο iCloud δεν αποδέχτηκε την περίοδο λειτουργίας που επιστράφηκε από τη σελίδα της Apple. Επαναλάβετε τη φόρτωση της σύνδεσης στην Apple και δοκιμάστε ξανά.</value>
@@ -172,7 +172,7 @@
     <value>Η Apple απαιτεί ενημερωμένους iCloud όρους. Ολοκληρώστε τα στη σελίδα της Apple και μετά δοκιμάστε ξανά.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Συνδεθείτε στην παρακάτω σελίδα της Apple. Επιλέξτε Trust όταν σας προσφέρεται να θυμάστε αυτόν τον υπολογιστή. Το παράθυρο θα κλείσει όταν συνδεθεί. εάν οι υπενθυμίσεις σας εμφανίζονται εδώ, επιλέξτε Συνέχεια στην εφαρμογή.</value>
+    <value>Μόλις εμφανιστούν οι υπομνήσεις σας, επιλέξτε «{0}».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Αυτή η σελίδα δεν μπορεί να ανοίξει κατά την είσοδο στην Apple. Επιστρέψτε στη σελίδα σύνδεσης ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
@@ -335,7 +335,7 @@
     <value>Επικοινωνήστε με τον Παύλο Σάββα</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Συνέχεια στην εφαρμογή</value>
+    <value>Άνοιγμα στην εφαρμογή</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@
   <data name="StartupOption" xml:space="preserve"><value>Εκκίνηση με τα Windows</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>Εμφάνιση τίτλων στο γραφικό στοιχείο Σήμερα</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Ενσωμάτωση στα Windows</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>Αποτυχία ενεργοποίησης εικονιδίου ή συντόμευσης. Ίσως άλλη εφαρμογή χρησιμοποιεί το Ctrl+Alt+R.</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Συντόμευση γρήγορης προσθήκης</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Πλήκτρα τροποποίησης</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Πλήκτρο συντόμευσης</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Επαναφορά σε {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>Η συντόμευση {0} δεν είναι διαθέσιμη. Επιλέξτε άλλη.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Δεν ήταν δυνατή η ενεργοποίηση του εικονιδίου ή της συντόμευσης.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Ημερολόγιο</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Επεξεργασία πολλών υπομνήσεων</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Αναίρεση ολοκλήρωσης ή διαγραφής</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Αφαίρεση σημαίας</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Διατηρήστε τις ειδοποιήσεις ενεργές και χρησιμοποιήστε Ctrl+Alt+R για προσθήκη υπομνήσεων από κάθε εφαρμογή.</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Διατηρήστε τις ειδοποιήσεις ενεργές στην περιοχή ειδοποιήσεων. Επιλέξτε συντόμευση για γρήγορη προσθήκη και πληκτρολογήστε !, !! ή !!! για να ορίσετε προτεραιότητα.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Ανοίξτε το μενού … για προβολή ημερομηνιών, ομαδική επεξεργασία ή αναίρεση ολοκλήρωσης ή διαγραφής.</value></data>
 </root>

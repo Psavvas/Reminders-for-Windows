@@ -9,13 +9,12 @@ namespace Reminders.Windows.Services;
 internal sealed class DesktopIntegration : IDisposable
 {
     private const uint TrayMessage = 0x8000 + 42;
-    private const int ShortcutId = 42;
     private readonly nint window;
     private readonly SubclassProc callback;
     private readonly Action open, add, quit;
     private readonly uint explorerStarted = RegisterWindowMessage("TaskbarCreated");
     private TrayIcon icon;
-    private bool shortcut;
+    public ShortcutRegistration Shortcut { get; }
     public bool InTray { get; private set; }
     public static bool Packaged
     {
@@ -25,6 +24,8 @@ internal sealed class DesktopIntegration : IDisposable
     public DesktopIntegration(nint handle, Action open, Action add, Action quit)
     {
         window = handle;
+        Shortcut = new((id, keys) => RegisterHotKey(window, id, keys.Flags, keys.VirtualKey),
+            id => UnregisterHotKey(window, id));
         this.open = open;
         this.add = add;
         this.quit = quit;
@@ -38,7 +39,7 @@ internal sealed class DesktopIntegration : IDisposable
         };
     }
 
-    public void Configure(bool tray, bool quickAdd)
+    public void SetTray(bool tray)
     {
         if (tray != InTray)
         {
@@ -46,23 +47,23 @@ internal sealed class DesktopIntegration : IDisposable
             if (!tray) Shell_NotifyIcon(2, ref icon);
             InTray = tray;
         }
-        if (quickAdd == shortcut) return;
-        if (quickAdd && !RegisterHotKey(window, ShortcutId, 0x4003, 'R')) throw new Win32Exception();
-        if (!quickAdd) UnregisterHotKey(window, ShortcutId);
-        shortcut = quickAdd;
     }
 
-    public void BringForward()
+    public void BringForward() => BringForward(window);
+
+    internal static bool BringForward(nint handle)
     {
-        ShowWindow(window, IsIconic(window) ? 9 : 5);
-        SetForegroundWindow(window);
+        ShowWindow(handle, IsIconic(handle) ? 9 : 5);
+        return GetForegroundWindow() == handle || SetForegroundWindow(handle);
     }
+
+    internal static bool IsForeground(nint handle) => GetForegroundWindow() == handle;
 
     private nint OnMessage(nint hwnd, uint message, nuint wParam, nint lParam, nuint id, nuint data)
     {
         try
         {
-            if (message == 0x312 && wParam == ShortcutId) { add(); return 0; }
+            if (message == 0x312 && Shortcut.Handles(wParam)) { add(); return 0; }
             if (message == explorerStarted && InTray && !Shell_NotifyIcon(0, ref icon))
             {
                 InTray = false;
@@ -102,7 +103,8 @@ internal sealed class DesktopIntegration : IDisposable
 
     public void Dispose()
     {
-        Configure(false, false);
+        Shortcut.Apply(null);
+        SetTray(false);
         RemoveWindowSubclass(window, callback, 42);
         if (icon.Icon != 0) DestroyIcon(icon.Icon);
     }
@@ -167,6 +169,7 @@ internal sealed class DesktopIntegration : IDisposable
     [DllImport("user32")] private static extern int TrackPopupMenu(nint menu, uint flags, int x, int y, int reserved, nint hwnd, nint rect);
     [DllImport("user32")] private static extern bool GetCursorPos(out Point point);
     [DllImport("user32")] private static extern bool SetForegroundWindow(nint hwnd);
+    [DllImport("user32")] private static extern nint GetForegroundWindow();
     [DllImport("user32")] private static extern bool ShowWindow(nint hwnd, int command);
     [DllImport("user32")] private static extern bool IsIconic(nint hwnd);
 }

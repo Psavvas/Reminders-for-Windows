@@ -6,9 +6,10 @@ shell is composed from Windows controls including `NavigationView`, `InfoBar`,
 `ToggleSwitch`, `InfoBadge`, and the platform theme resources.
 
 The reminder interface uses native Windows controls. Apple-device sign-in opens
-Apple's own page in an isolated Microsoft Edge WebView2 window and hands the
-verified session back to the native app. The WebView2 Runtime is needed for that
-sign-in route; native SMS sign-in remains available.
+Apple's page in a full-window WebView2 with an isolated profile. The toolbar
+shows the site, **Back**, **Reload** and **Open in app**. Native SMS sign-in
+remains available. A Debug build with `--preview-apple-popup` loads the
+account-free popup fixture for checking navigation and the return to the app.
 
 ## Integrated C# backend
 
@@ -156,6 +157,16 @@ profile with a test account and no other instance of this build running.
   main window, add a reminder with **Ctrl+Alt+R**, then reopen using the tray.
   Check that launching the same build again opens the existing window.
   Verify the tray's Exit command checks for unsaved changes.
+- Change the quick add shortcut in **General → Windows integration**.
+  Check that a collision keeps the dialog open and the old binding active.
+  Save a free combination, relaunch, verify only the new keys work, then
+  reset to the default. Disabling quick add should release the shortcut.
+- Open quick add while another app has focus. Type immediately, without
+  clicking, and press **Enter**. Try `Call the Doctor on 12/3 @ 4PM !!!`
+  in both forms. Check the saved title, local date order, time and priority.
+  Test unchecking the preview, overriding fields, Shift+Enter in notes,
+  repeating a reminder and pressing the shortcut again with a draft open.
+  A Debug build with `--preview-quick-add` opens the form with sample data.
 - Verify a single due alert can be completed, snoozed for ten minutes or
   deferred to tomorrow. Check for retry after a failed Windows submission.
   A reschedule invalidates old buttons. The planner acknowledges each

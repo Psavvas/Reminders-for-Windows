@@ -1,13 +1,71 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Globalization;
 using Reminders.Core;
 using Reminders.Windows.Services;
 
 internal static class DesktopChangesChecks
 {
+    private static void CheckShortcuts(Action<bool, string> check)
+    {
+        var original = QuickAddShortcut.Default;
+        check(original.ToString() == "Ctrl+Alt+R" && original.Flags == 0x4003 && original.VirtualKey == 'R',
+            "existing hotkey remains the default and ignores key repeat");
+        foreach (var invalid in new[] { "", "X", "Win+R", "Ctrl+Alt+", "Ctrl+Shift+F12", "Alt+F0", "Ctrl+Ctrl+X" })
+            check(QuickAddShortcut.FromSetting(invalid) == original, "invalid saved shortcut falls back safely");
+        var combinations = new HashSet<(uint, uint)>();
+        foreach (var modifiers in QuickAddShortcut.ModifierChoices)
+        foreach (var key in QuickAddShortcut.KeyChoices)
+        {
+            var choice = new QuickAddShortcut(modifiers, key);
+            check(QuickAddShortcut.FromSetting(choice.ToString()) == choice && combinations.Add((choice.Flags, choice.VirtualKey)),
+                "each shortcut round-trips with distinct Windows keys");
+        }
+        var replacement = QuickAddShortcut.FromSetting("Ctrl+Shift+F11");
+        var taken = QuickAddShortcut.FromSetting("Alt+Shift+Space");
+        check(replacement.Flags == 0x4006 && replacement.VirtualKey == 0x7A && taken.VirtualKey == 0x20, "function key and space codes");
+
+        var registered = new Dictionary<int, QuickAddShortcut>();
+        var binding = new ShortcutRegistration((id, keys) => keys != taken && registered.TryAdd(id, keys),
+            id => check(registered.Remove(id), "only release registered shortcuts"));
+        check(binding.Apply(original) && binding.Apply(original) && registered.Count == 1, "reapplying a shortcut is idempotent");
+        var first = (nuint)registered.Keys.Single();
+        check(!binding.TryReserve(taken) && binding.Handles(first) && registered.Values.Single() == original,
+            "collision keeps current shortcut active");
+        check(binding.TryReserve(replacement) && registered.Count == 2 && binding.Handles(first)
+            && registered.Keys.Count(id => binding.Handles((nuint)id)) == 1, "only old shortcut handles messages until saved");
+        binding.CancelReservation();
+        check(registered.Values.Single() == original && binding.Handles(first), "failed save releases only the new shortcut");
+        check(binding.TryReserve(replacement) && binding.Apply(replacement) && registered.Values.Single() == replacement
+            && !binding.Handles(first) && binding.Handles((nuint)registered.Keys.Single()), "remap releases the old key and ignores stale messages");
+        check(binding.Apply(original) && registered.Values.Single() == original, "reset restores default binding");
+        check(binding.TryReserve(replacement) && binding.Apply(null) && registered.Count == 0 && !binding.Handles(first),
+            "disabling quick add or closing the app releases both keys");
+    }
+
     internal static async Task RunAsync(string directory, Action<bool, string> check)
     {
+        CheckShortcuts(check);
         var today = new DateTime(2026, 12, 18);
+        var us = CultureInfo.GetCultureInfo("en-US");
+        var example = ReminderTitle.Parse("Call the Doctor on 12/3 @ 4PM", today, us);
+        check(example.Title == "Call the Doctor" && example.Schedule == new QuickSchedule("Call the Doctor",
+            new DateTime(2027, 12, 3), TimeSpan.FromHours(16)), "US date with on, @ and year rollover");
+        check(ReminderTitle.Parse("Visit 12/3 @4:15pm", today, CultureInfo.GetCultureInfo("en-GB")).Schedule
+            == new QuickSchedule("Visit", new DateTime(2027, 3, 12), new TimeSpan(16, 15, 0)), "regional date order");
+        check(ReminderTitle.Parse("Visit on 12/3/2025 at 09:30", today, us).Schedule?.Day == new DateTime(2025, 12, 3),
+            "explicit year is preserved");
+        check(ReminderTitle.Parse("Pay on 2/29", today, us).Schedule?.Day == new DateTime(2028, 2, 29), "next leap day");
+        check(ReminderTitle.Parse("Call 12/18", today, us).Schedule?.Day == today, "today does not roll over");
+        foreach (var (marker, expected) in new[] { ("!", 9L), ("!!", 5L), ("!!!", 1L) })
+        {
+            foreach (var raw in new[] { $"{marker} Call the Doctor on 12/3 @ 4PM", $"Call the Doctor {marker} on 12/3 @ 4PM", $"Call the Doctor on 12/3 @ 4PM {marker}" })
+                check(ReminderTitle.Parse(raw, today, us) == example with { Priority = expected }, "priority and date together");
+            check(ReminderTitle.Parse($"Get groceries {marker}", today) == new ReminderTitle("Get groceries", null, expected),
+                "priority without date");
+        }
+        foreach (var raw in new[] { "Great news!", "Wow!!!", "!!!", "What !!!!", "What ! !!", "Call on 2/30 @ 4PM", "Meet 12/3 @ 25:45" })
+            check(ReminderTitle.Parse(raw, today, us) == new ReminderTitle(raw, null, null), "literal or invalid title preserved");
         var parsed = QuickSchedule.Parse("Physics homework tomorrow at 8pm", today);
         check(parsed == new QuickSchedule("Physics homework", today.AddDays(1), new TimeSpan(20, 0, 0)), "quick add title and PM");
         check(QuickSchedule.Parse("Water plants Friday", today)?.Day == today.AddDays(7), "next weekday");
@@ -29,6 +87,12 @@ internal static class DesktopChangesChecks
             (await Call("create_reminder", new { title, list_id = "one", parent_id = parent, due_date = due, all_day = allDay })).Required("id");
         Task<JsonNode> Row(string id) => Call("reminder", new { id });
         Task<JsonNode> Plan(string now) => Call("due_notifications", new { now });
+        var defaults = await Call("settings");
+        check(!defaults.Flag("quick_add") && defaults.Text("quick_add_shortcut") == QuickAddShortcut.Default.ToString(),
+            "older profiles get opt-in quick add with the original combination");
+        await Call("set_settings", new { quick_add = true, quick_add_shortcut = "Ctrl+Shift+8" });
+        await Call("set_settings", new { quick_add = false });
+        check((await Call("settings")).Text("quick_add_shortcut") == "Ctrl+Shift+8", "disabling quick add preserves the chosen keys");
         var id = await Create("Alert", due: "2026-01-05", allDay: true);
         await Call("set_settings", new { all_day_minutes = 450 });
         check((await Plan("2026-01-05T07:29")).Array("toasts").Count == 0, "all-day custom alert waits");

@@ -163,7 +163,7 @@
     <value>La página de Apple finalizó la verificación, pero la aplicación no pudo conectarse a iCloud para guardar la sesión. Vuelva a cargar el inicio de sesión de Apple e inténtelo nuevamente, o cancele y use la verificación de texto.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple no ha terminado de verificar esta sesión. Termine de iniciar sesión en la página de Apple y luego elija Continuar en la aplicación.</value>
+    <value>Apple aún está verificando esta sesión. Termina de iniciar sesión en la página de Apple y vuelve a intentarlo.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud no aceptó la sesión devuelta por la página de Apple. Vuelva a cargar el inicio de sesión de Apple e inténtelo de nuevo.</value>
@@ -172,7 +172,7 @@
     <value>Apple requiere términos iCloud actualizados. Termine los de la página de Apple y vuelva a intentarlo.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Inicie sesión en la página de Apple a continuación. Elija Confiar cuando se le ofrezca recordar esta PC. La ventana se cerrará cuando esté conectado; Si tus recordatorios aparecen aquí, elige Continuar en la aplicación.</value>
+    <value>Cuando veas tus recordatorios, elige «{0}».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Esta página no se puede abrir al iniciar sesión en Apple. Regrese a la página de inicio de sesión o cancele y use la verificación de texto.</value>
@@ -334,7 +334,7 @@
     <value>Contactar con Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Continuar en la aplicación</value>
+    <value>Abrir en la aplicación</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2111,11 +2111,16 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="StartupOption" xml:space="preserve"><value>Iniciar con Windows</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>Mostrar títulos en el widget Hoy</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Integración con Windows</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>No se pudo activar el icono o el atajo. Otra aplicación podría usar Ctrl+Alt+R.</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Atajo para añadir rápidamente</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Teclas modificadoras</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Tecla del atajo</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Restablecer a {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} no está disponible. Elige otro atajo.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>No se pudo activar el icono de la bandeja o el atajo.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Editar varios recordatorios</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Deshacer finalización o eliminación</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Quitar marca</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantén los avisos en la bandeja del sistema y usa Ctrl+Alt+R para añadir recordatorios desde cualquier aplicación.</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantén los avisos activos en la bandeja del sistema. Elige un atajo para añadir recordatorios y escribe !, !! o !!! para fijar la prioridad.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú … para ver fechas, editar varios recordatorios o deshacer una finalización o eliminación.</value></data>
 </root>

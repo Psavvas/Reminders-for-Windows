@@ -163,7 +163,7 @@
     <value>Die Überprüfung der Apple-Seite wurde abgeschlossen, aber die App konnte keine Verbindung zu iCloud herstellen, um die Sitzung zu speichern. Laden Sie die Apple-Anmeldung neu und versuchen Sie es erneut, oder brechen Sie ab und verwenden Sie die Textbestätigung.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple hat die Überprüfung dieser Sitzung noch nicht abgeschlossen. Beenden Sie die Anmeldung auf der Apple-Seite und wählen Sie dann „In App fortfahren“ aus.</value>
+    <value>Apple überprüft die Sitzung noch. Schließe die Anmeldung bei Apple ab und versuche es erneut.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud hat die von der Apple-Seite zurückgegebene Sitzung nicht akzeptiert. Laden Sie die Apple-Anmeldung neu und versuchen Sie es erneut.</value>
@@ -172,7 +172,7 @@
     <value>Apple erfordert aktualisierte iCloud-Bedingungen. Beenden Sie diese auf der Apple-Seite und versuchen Sie es dann erneut.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Melden Sie sich unten auf der Apple-Seite an. Wählen Sie „Vertrauen“, wenn Sie aufgefordert werden, sich an diesen PC zu erinnern. Das Fenster wird geschlossen, sobald die Verbindung hergestellt ist. Wenn Ihre Erinnerungen hier angezeigt werden, wählen Sie „In App fortfahren“.</value>
+    <value>Sobald deine Erinnerungen erscheinen, wähle „{0}“.</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Diese Seite kann bei der Apple-Anmeldung nicht geöffnet werden. Kehren Sie zur Anmeldeseite zurück oder brechen Sie den Vorgang ab und verwenden Sie die Textbestätigung.</value>
@@ -335,7 +335,7 @@
     <value>Kontaktieren Sie Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Weiter in der App</value>
+    <value>In App öffnen</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="StartupOption" xml:space="preserve"><value>Mit Windows starten</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>Titel im Heute-Widget anzeigen</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Windows-Integration</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>Symbol oder Tastenkürzel konnte nicht aktiviert werden. Eine andere App nutzt möglicherweise Ctrl+Alt+R.</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Tastenkürzel für die Schnelleingabe</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Modifikatortasten</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Taste</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Auf {0} zurücksetzen</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} ist nicht verfügbar. Wähle ein anderes Tastenkürzel.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Das Symbol im Infobereich oder das Tastenkürzel konnte nicht aktiviert werden.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Kalender</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Mehrere Erinnerungen bearbeiten</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Abschluss oder Löschung rückgängig machen</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Markierung entfernen</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Lass Erinnerungen im Infobereich aktiv und füge mit Ctrl+Alt+R aus jeder App neue hinzu.</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Lass Benachrichtigungen im Infobereich aktiv. Wähle ein Tastenkürzel für die Schnelleingabe und lege mit !, !! oder !!! die Priorität fest.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Öffne das Menü …, um Termine anzusehen, mehrere Erinnerungen zu bearbeiten oder einen Abschluss oder eine Löschung rückgängig zu machen.</value></data>
 </root>

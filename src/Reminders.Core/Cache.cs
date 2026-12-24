@@ -297,7 +297,7 @@ internal sealed partial class Cache : IDisposable
     {
         get
         {
-            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, all_day_minutes = 540, sound = 0, tray = false, quick_add = false, overdue_badge = false, widget = false, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>(), reminder_order = new JsonObject() });
+            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, all_day_minutes = 540, sound = 0, tray = false, quick_add = false, quick_add_shortcut = "Ctrl+Alt+R", overdue_badge = false, widget = false, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>(), reminder_order = new JsonObject() });
             if (J.Parse(Meta("settings")) is JsonObject stored) foreach (var pair in stored) if (defaults.ContainsKey(pair.Key)) defaults[pair.Key] = pair.Value?.DeepClone();
             return defaults;
         }

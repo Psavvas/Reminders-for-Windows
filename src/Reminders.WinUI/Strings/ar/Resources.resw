@@ -163,7 +163,7 @@
     <value>انتهت صفحة Apple من التحقق، ولكن لم يتمكن التطبيق من الاتصال بـ iCloud لحفظ الجلسة. أعد تحميل تسجيل الدخول إلى Apple وحاول مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>لم تنته Apple من التحقق من هذه الجلسة. قم بإنهاء تسجيل الدخول في صفحة Apple، ثم اختر متابعة في التطبيق.</value>
+    <value>لا تزال Apple تتحقق من الجلسة. أكمل تسجيل الدخول في صفحة Apple ثم أعد المحاولة.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud لم يقبل الجلسة التي أعادتها صفحة Apple. أعد تحميل تسجيل الدخول إلى Apple وحاول مرة أخرى.</value>
@@ -172,7 +172,7 @@
     <value>تتطلب Apple شروط iCloud محدثة. قم بإنهاء تلك الموجودة على صفحة Apple، ثم حاول مرة أخرى.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>قم بتسجيل الدخول على صفحة Apple أدناه. اختر Trust عندما يُعرض عليك تذكر هذا الكمبيوتر. سيتم إغلاق النافذة عند الاتصال؛ إذا ظهرت تذكيراتك هنا، فاختر متابعة في التطبيق.</value>
+    <value>عند ظهور تذكيراتك، اختر «{0}».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>لا يمكن فتح هذه الصفحة عند تسجيل الدخول إلى Apple. ارجع إلى صفحة تسجيل الدخول أو قم بالإلغاء واستخدم التحقق النصي.</value>
@@ -335,7 +335,7 @@
     <value>اتصل ببول سافاس</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>المتابعة في التطبيق</value>
+    <value>فتح في التطبيق</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@
   <data name="StartupOption" xml:space="preserve"><value>التشغيل مع Windows</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>إظهار العناوين في عنصر واجهة اليوم</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>التكامل مع Windows</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>تعذر تفعيل الأيقونة أو الاختصار. ربما يستخدم تطبيق آخر Ctrl+Alt+R.</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>اختصار الإضافة السريعة</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>مفاتيح التعديل</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>مفتاح الاختصار</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>إعادة التعيين إلى {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>الاختصار {0} غير متاح. اختر اختصارًا آخر.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>تعذر تفعيل أيقونة علبة النظام أو الاختصار.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>التقويم</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>تحرير عدة تذكيرات</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>التراجع عن الإكمال أو الحذف</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>إزالة العلم</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>أبقِ التنبيهات نشطة في علبة النظام واستخدم Ctrl+Alt+R لإضافة تذكيرات من أي تطبيق.</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>أبقِ التنبيهات نشطة في علبة النظام. اختر اختصار الإضافة السريعة واكتب ! أو !! أو !!! لتحديد الأولوية.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>افتح قائمة … لتصفح التواريخ أو تعديل عدة تذكيرات أو التراجع عن الإكمال أو الحذف.</value></data>
 </root>

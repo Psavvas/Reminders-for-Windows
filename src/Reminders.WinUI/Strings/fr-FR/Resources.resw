@@ -163,7 +163,7 @@
     <value>La page Apple a terminé la vérification, mais l’application n’a pas pu se connecter à iCloud pour enregistrer la session. Rechargez la connexion Apple et réessayez, ou annulez et utilisez la vérification par texte.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple n’a pas fini de vérifier cette session. Terminez de vous connecter sur la page Apple, puis choisissez Continuer dans l’application.</value>
+    <value>Apple vérifie encore cette session. Terminez la connexion sur la page d’Apple et réessayez.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud n’a pas accepté la session renvoyée par la page Apple. Rechargez la connexion Apple et réessayez.</value>
@@ -172,7 +172,7 @@
     <value>Apple exige des conditions iCloud mises à jour. Terminez-les sur la page Apple, puis réessayez.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Connectez-vous sur la page Apple ci-dessous. Choisissez Trust lorsqu’on vous le propose pour vous souvenir de ce PC. La fenêtre se fermera une fois connectée ; si vos rappels apparaissent ici, choisissez Continuer dans l’application.</value>
+    <value>Lorsque vos rappels apparaissent, choisissez « {0} ».</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Cette page ne peut pas s’ouvrir dans la connexion Apple. Revenez à la page de connexion ou annulez et utilisez la vérification par texte.</value>
@@ -334,7 +334,7 @@
     <value>Contacter Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Continuer dans l’application</value>
+    <value>Ouvrir dans l’application</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2111,11 +2111,16 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="StartupOption" xml:space="preserve"><value>Démarrer avec Windows</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>Afficher les titres dans le widget Aujourd’hui</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Intégration Windows</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>Impossible d’activer l’icône ou le raccourci. Une autre application utilise peut-être Ctrl+Alt+R.</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Raccourci d’ajout rapide</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Touches de modification</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Touche du raccourci</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Rétablir {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>Le raccourci {0} est indisponible. Choisissez-en un autre.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Impossible d’activer l’icône de la zone de notification ou le raccourci.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendrier</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Modifier plusieurs rappels</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Annuler la validation ou la suppression</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Retirer le drapeau</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Gardez les alertes actives dans la zone de notification et utilisez Ctrl+Alt+R pour ajouter des rappels depuis toute application.</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Gardez les alertes actives dans la zone de notification. Choisissez un raccourci d’ajout rapide et tapez !, !! ou !!! pour définir la priorité.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Ouvrez le menu … pour parcourir les dates, modifier plusieurs rappels ou annuler une validation ou une suppression.</value></data>
 </root>

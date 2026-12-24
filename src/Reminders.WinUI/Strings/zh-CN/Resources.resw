@@ -163,7 +163,7 @@
     <value>Apple 页面已完成验证，但应用程序无法连接到 iCloud 来保存会话。重新加载 Apple 登录并重试，或取消并使用文本验证。</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple 尚未完成此会话的验证。在 Apple 页面上完成登录，然后选择“在应用中继续”。</value>
+    <value>Apple 仍在验证此会话。请在 Apple 页面上完成登录，然后重试。</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud 没有接受苹果页面返回的会话。重新加载 Apple 登录并重试。</value>
@@ -172,7 +172,7 @@
     <value>Apple 需要更新 iCloud 条款。完成 Apple 页面上的这些操作，然后重试。</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>在下面的 Apple 页面上登录。当要求记住这台电脑时，选择“信任”。连接后窗口将关闭；如果此处出现您的提醒，请选择在应用程序中继续。</value>
+    <value>看到提醒事项后，选择“{0}”。</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>此页面无法在 Apple 登录中打开。返回登录页面或取消并使用文本验证。</value>
@@ -335,7 +335,7 @@
     <value>联系保罗·萨瓦斯</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>在应用中继续</value>
+    <value>在应用中打开</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@
   <data name="StartupOption" xml:space="preserve"><value>随 Windows 启动</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>在“今天”小组件中显示提醒标题</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Windows 集成</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>无法启用托盘图标或快捷键。其他应用可能正在使用 Ctrl+Alt+R。</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>快速添加快捷键</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>修饰键</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>按键</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>重置为 {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} 不可用。请选择其他快捷键。</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>无法启用托盘图标或快捷键。</value></data>
   <data name="CalendarView" xml:space="preserve"><value>日历</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>批量编辑提醒事项</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>撤销完成或删除</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>取消旗标</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>在系统托盘中保持提醒运行，并使用 Ctrl+Alt+R 从任意应用添加提醒。</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>在系统托盘中保持提醒运行。自定义快速添加快捷键，输入 !、!! 或 !!! 设置优先级。</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>打开 … 菜单可浏览日期、批量编辑提醒或撤销完成或删除。</value></data>
 </root>

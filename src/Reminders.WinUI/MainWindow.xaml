@@ -280,7 +280,8 @@
   </NavigationView>
 
   <ContentControl x:Name="AuthGate" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-   <ScrollViewer Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" HorizontalScrollBarVisibility="Disabled"
+   <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+   <ScrollViewer x:Name="SignInChoices" HorizontalScrollBarVisibility="Disabled"
                  VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
    <Grid>
    <Border x:Name="AuthCard" Style="{StaticResource EntryCardStyle}" MaxWidth="456" Translation="0,0,24">
@@ -351,6 +352,24 @@
    </Border>
    </Grid>
    </ScrollViewer>
+   <Grid x:Name="AppleBrowser" Visibility="Collapsed" TabFocusNavigation="Cycle">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid x:Name="AppleToolbar" Padding="12,8" ColumnSpacing="10" BorderThickness="0,0,0,1"
+          BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" SizeChanged="AppleToolbar_SizeChanged">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+     </Grid.ColumnDefinitions>
+     <Button x:Name="AppleBack"/>
+     <TextBlock x:Name="AppleBrowserLabel" Grid.Column="1" FontSize="13" TextWrapping="Wrap"
+                VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+     <Button x:Name="AppleReload" Grid.Column="2"/>
+     <Button x:Name="AppleOpen" Grid.Column="3" Style="{ThemeResource AccentButtonStyle}"/>
+    </Grid>
+    <Grid x:Name="AppleWebHost" Grid.Row="1"/>
+    <ProgressBar x:Name="AppleBrowserProgress" Grid.Row="1" VerticalAlignment="Top" IsIndeterminate="True"/>
+   </Grid>
+   </Grid>
   </ContentControl>
 
   <Grid x:Name="WelcomeScreen" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" TabFocusNavigation="Cycle">

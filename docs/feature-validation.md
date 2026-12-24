@@ -101,7 +101,7 @@ iPhone tag propagation. Reintroduction requires the acceptance criteria in
 
 Apple-hosted sign-in uses isolated WebView2 windows, including popups with their
 opener/message relationship preserved. Successful account-login or validation
-responses can trigger handoff; Continue in app is a fallback. The native client
+responses can trigger handoff. **Open in app** is a fallback. The native client
 validates the imported cookies, user agent, account and challenge state before
 saving the session. A completed browser session without remembered trust also
 needs a successful read-only Reminders access check.

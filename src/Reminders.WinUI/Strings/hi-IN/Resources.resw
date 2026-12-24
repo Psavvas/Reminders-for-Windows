@@ -163,7 +163,7 @@
     <value>Apple के पेज का सत्यापन पूरा हो गया, लेकिन ऐप सत्र को सहेजने के लिए iCloud से कनेक्ट नहीं हो सका। Apple साइन-इन पुनः लोड करें और पुनः प्रयास करें, या रद्द करें और टेक्स्ट सत्यापन का उपयोग करें।</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple ने इस सत्र का सत्यापन पूरा नहीं किया है. Apple के पेज पर साइन इन करना समाप्त करें, फिर ऐप में जारी रखें चुनें।</value>
+    <value>Apple अभी भी इस सत्र की पुष्टि कर रहा है। Apple के पेज पर साइन इन पूरा करके दोबारा कोशिश करें।</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud ने Apple के पेज द्वारा लौटाए गए सत्र को स्वीकार नहीं किया। Apple साइन-इन पुनः लोड करें और पुनः प्रयास करें।</value>
@@ -172,7 +172,7 @@
     <value>Apple को अद्यतन iCloud शर्तों की आवश्यकता है। उन्हें Apple के पेज पर समाप्त करें, फिर पुनः प्रयास करें।</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>नीचे Apple के पेज पर साइन इन करें। जब इस पीसी को याद रखने की पेशकश की जाए तो ट्रस्ट चुनें। कनेक्ट होने पर विंडो बंद हो जाएगी; यदि आपके अनुस्मारक यहां दिखाई देते हैं, तो ऐप में जारी रखें चुनें।</value>
+    <value>अनुस्मारक दिखाई देने पर “{0}” चुनें।</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>यह पेज Apple साइन-इन में नहीं खुल सकता. साइन-इन पृष्ठ पर वापस लौटें या रद्द करें और पाठ सत्यापन का उपयोग करें।</value>
@@ -335,7 +335,7 @@
     <value>पॉल सव्वास से संपर्क करें</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>ऐप में जारी रखें</value>
+    <value>ऐप में खोलें</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@
   <data name="StartupOption" xml:space="preserve"><value>Windows के साथ शुरू करें</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>आज विजेट में अनुस्मारक के शीर्षक दिखाएँ</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Windows एकीकरण</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>ट्रे आइकन या शॉर्टकट चालू नहीं हुआ। कोई दूसरा ऐप Ctrl+Alt+R इस्तेमाल कर रहा हो सकता है।</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>तुरंत जोड़ने का शॉर्टकट</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>मॉडिफ़ायर कुंजियाँ</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>शॉर्टकट कुंजी</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>{0} पर रीसेट करें</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} उपलब्ध नहीं है। दूसरा शॉर्टकट चुनें।</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>ट्रे आइकन या शॉर्टकट चालू नहीं हो सका।</value></data>
   <data name="CalendarView" xml:space="preserve"><value>कैलेंडर</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>कई अनुस्मारक संपादित करें</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>पूरा करना या हटाना पूर्ववत करें</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>फ़्लैग हटाएँ</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>सिस्टम ट्रे में अलर्ट चालू रखें और किसी भी ऐप से अनुस्मारक जोड़ने के लिए Ctrl+Alt+R दबाएँ।</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>सिस्टम ट्रे में अलर्ट चालू रखें। तुरंत जोड़ने का शॉर्टकट चुनें और प्राथमिकता सेट करने के लिए !, !! या !!! टाइप करें।</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>तारीखें देखने, कई अनुस्मारक बदलने या पूरा करना या हटाना पूर्ववत करने के लिए … मेनू खोलें।</value></data>
 </root>

@@ -130,6 +130,10 @@ public sealed partial class MainWindow
             ToggleSwitch Option(string key) => new() { IsOn = _settings.Flag(key), OffContent = "", OnContent = "", MinWidth = 0 };
             var tray = Option("tray");
             var quick = Option("quick_add");
+            var shortcut = SavedShortcut;
+            var modifiers = new ComboBox { Style = choiceStyle, ItemsSource = QuickAddShortcut.ModifierChoices, SelectedItem = shortcut.Modifiers };
+            var key = new ComboBox { Style = choiceStyle, ItemsSource = QuickAddShortcut.KeyChoices, SelectedItem = shortcut.Key };
+            var shortcutError = new InfoBar { IsOpen = false, IsClosable = false, Severity = InfoBarSeverity.Warning };
             var badge = Option("overdue_badge");
             var widget = Option("widget");
             var startup = new ToggleSwitch { OffContent = "", OnContent = "", MinWidth = 0 };
@@ -158,10 +162,43 @@ public sealed partial class MainWindow
                 SettingsRow(L10n.Get("CompletionAnimation"), L10n.Get("AnimateRemindersWhenCompleted"), animation, 48)));
             if (!local)
             {
+                var picker = new Grid { ColumnSpacing = 6, FlowDirection = FlowDirection.LeftToRight };
+                picker.ColumnDefinitions.Add(new() { Width = new GridLength(5, GridUnitType.Star) });
+                picker.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+                picker.ColumnDefinitions.Add(new() { Width = new GridLength(3, GridUnitType.Star) });
+                picker.ColumnDefinitions.Add(new() { Width = GridLength.Auto });
+                var plus = new TextBlock { Text = "+", VerticalAlignment = VerticalAlignment.Center };
+                var reset = new Button { Content = new SymbolIcon(Symbol.Undo), Width = 36, Height = 36, Padding = new Thickness(0) };
+                var resetLabel = L10n.Format("ResetShortcut", QuickAddShortcut.Default);
+                ToolTipService.SetToolTip(reset, resetLabel);
+                AutomationProperties.SetName(reset, resetLabel);
+                AutomationProperties.SetName(modifiers, L10n.Get("ShortcutModifiers"));
+                AutomationProperties.SetName(key, L10n.Get("ShortcutKey"));
+                Grid.SetColumn(plus, 1); Grid.SetColumn(key, 2); Grid.SetColumn(reset, 3);
+                picker.Children.Add(modifiers); picker.Children.Add(plus); picker.Children.Add(key); picker.Children.Add(reset);
+                var shortcutRow = SettingsRow(L10n.Get("QuickAddShortcut"), null, picker, 326);
+                void UpdateShortcut()
+                {
+                    if (modifiers.SelectedItem is string combination && key.SelectedItem is string letter)
+                        shortcut = new(combination, letter);
+                    reset.IsEnabled = shortcut != QuickAddShortcut.Default;
+                    shortcutRow.Visibility = quick.IsOn ? Visibility.Visible : Visibility.Collapsed;
+                    shortcutError.IsOpen = false;
+                }
+                modifiers.SelectionChanged += (_, _) => UpdateShortcut();
+                key.SelectionChanged += (_, _) => UpdateShortcut();
+                quick.Toggled += (_, _) => UpdateShortcut();
+                reset.Click += (_, _) =>
+                {
+                    modifiers.SelectedItem = QuickAddShortcut.Default.Modifiers;
+                    key.SelectedItem = QuickAddShortcut.Default.Key;
+                };
+                UpdateShortcut();
                 var desktop = new List<FrameworkElement>
                 {
                     SettingsRow(L10n.Get("TrayOption"), null, tray, 48),
-                    SettingsRow(L10n.Get("QuickAddOption"), "Ctrl+Alt+R", quick, 48),
+                    SettingsRow(L10n.Get("QuickAddOption"), null, quick, 48),
+                    shortcutRow, shortcutError,
                     SettingsRow(L10n.Get("OverdueBadge"), null, badge, 48)
                 };
                 if (startupAvailable) desktop.Add(SettingsRow(L10n.Get("StartupOption"), null, startup, 48));
@@ -495,7 +532,25 @@ public sealed partial class MainWindow
             }
             dialog.PrimaryButtonClick += async (_, e) =>
             {
-                if (recoveryReview is not { } review) return;
+                if (recoveryReview is not { } review)
+                {
+                    if (local || !quick.IsOn) return;
+                    try
+                    {
+                        if (GetDesktop().Shortcut.TryReserve(shortcut)) return;
+                        shortcutError.Message = L10n.Format("ShortcutUnavailable", shortcut);
+                    }
+                    catch (Exception error)
+                    {
+                        AppLog.Error("Could not register quick add", error);
+                        shortcutError.Message = L10n.Get("ShellUnavailable");
+                    }
+                    e.Cancel = true;
+                    SelectCategory(0);
+                    shortcutError.IsOpen = true;
+                    DispatcherQueue.TryEnqueue(() => { key.Focus(FocusState.Keyboard); shortcutError.StartBringIntoView(); });
+                    return;
+                }
                 e.Cancel = true; var deferral = e.GetDeferral();
                 try { recoveryWork = DiscardSelection(review); await recoveryWork; }
                 finally { deferral.Complete(); }
@@ -535,6 +590,7 @@ public sealed partial class MainWindow
             var themeValue = theme.SelectedIndex switch { 1 => "light", 2 => "dark", _ => "system" };
             var values = new { theme = themeValue, sync_minutes = (int)Math.Clamp(sync.Value, 1, 60), notifications_enabled = notifications.IsOn,
                 all_day_minutes = (int)alertTime.Time.TotalMinutes, sound = sound.SelectedIndex, tray = tray.IsOn, quick_add = quick.IsOn,
+                quick_add_shortcut = shortcut.ToString(),
                 overdue_badge = badge.IsOn, widget = widget.IsOn, default_list_id = defaultList.SelectedValue as string };
             _settings = _demo ? JsonSerializer.SerializeToElement(values) : await _sync.CallAsync("set_settings", values);
             _uiPreferences.CompletionAnimation = animation.IsOn; _uiPreferences.DetailPaneFraction = paneSizing.SelectedIndex == 0 ? null : detailWidth.Value / 100;
@@ -556,6 +612,7 @@ public sealed partial class MainWindow
         }
         finally
         {
+            _desktop?.Shortcut.CancelReservation();
             _settingsSyncProgressChanged = null;
             _settingsSyncStatusChanged = null;
             updateCancellation.Cancel();

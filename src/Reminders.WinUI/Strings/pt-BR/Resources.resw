@@ -163,7 +163,7 @@
     <value>A página da Apple concluiu a verificação, mas o aplicativo não conseguiu se conectar a iCloud para salvar a sessão. Recarregue o login da Apple e tente novamente ou cancele e use a verificação de texto.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>A Apple não concluiu a verificação desta sessão. Conclua o login na página da Apple e escolha Continuar no aplicativo.</value>
+    <value>A Apple ainda está verificando esta sessão. Termine de iniciar sessão na página da Apple e tente novamente.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud não aceitou a sessão retornada pela página da Apple. Recarregue o login da Apple e tente novamente.</value>
@@ -172,7 +172,7 @@
     <value>A Apple exige termos iCloud atualizados. Conclua aqueles na página da Apple e tente novamente.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Faça login na página da Apple abaixo. Escolha Confiar quando solicitado a lembrar deste PC. A janela será fechada quando conectado; se seus lembretes aparecerem aqui, escolha Continuar no aplicativo.</value>
+    <value>Quando os lembretes aparecerem, escolha {0}.</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Esta página não pode abrir no login da Apple. Retorne à página de login ou cancele e use a verificação de texto.</value>
@@ -335,7 +335,7 @@
     <value>Contato Paulo Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Continuar no aplicativo</value>
+    <value>Abrir no aplicativo</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="StartupOption" xml:space="preserve"><value>Iniciar com o Windows</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>Mostrar títulos no widget Hoje</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Integração com o Windows</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>Não foi possível ativar o ícone ou o atalho. Outro aplicativo pode estar usando Ctrl+Alt+R.</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Atalho de adição rápida</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Teclas modificadoras</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Tecla de atalho</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Restaurar {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} não está disponível. Escolha outro atalho.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Não foi possível ativar o ícone da bandeja ou o atalho.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendário</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Editar vários lembretes</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Desfazer conclusão ou exclusão</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Remover sinalização</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantenha os alertas ativos na bandeja e use Ctrl+Alt+R para adicionar lembretes de qualquer aplicativo.</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantenha os alertas ativos na bandeja do sistema. Escolha um atalho de adição rápida e digite !, !! ou !!! para definir a prioridade.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Abra o menu … para consultar datas, editar vários lembretes ou desfazer uma conclusão ou exclusão.</value></data>
 </root>

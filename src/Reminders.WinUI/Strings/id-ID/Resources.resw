@@ -163,7 +163,7 @@
     <value>Halaman Apple menyelesaikan verifikasi, tetapi aplikasi tidak dapat terhubung ke iCloud untuk menyimpan sesi. Muat ulang proses masuk Apple dan coba lagi, atau batalkan dan gunakan verifikasi teks.</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>Apple belum selesai memverifikasi sesi ini. Selesaikan masuk di halaman Apple, lalu pilih Lanjutkan di aplikasi.</value>
+    <value>Apple masih memverifikasi sesi ini. Selesaikan proses masuk di halaman Apple dan coba lagi.</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud tidak menerima sesi yang dikembalikan oleh halaman Apple. Muat ulang proses masuk Apple dan coba lagi.</value>
@@ -172,7 +172,7 @@
     <value>Apple memerlukan persyaratan iCloud yang diperbarui. Selesaikan yang ada di halaman Apple, lalu coba lagi.</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>Masuk ke halaman Apple di bawah. Pilih Trust ketika ditawarkan untuk mengingat PC ini. Jendela akan tertutup saat terhubung; jika pengingat Anda muncul di sini, pilih Lanjutkan di aplikasi.</value>
+    <value>Setelah pengingat muncul, pilih {0}.</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>Halaman ini tidak dapat dibuka saat masuk dengan Apple. Kembali ke halaman masuk atau batalkan dan gunakan verifikasi teks.</value>
@@ -335,7 +335,7 @@
     <value>Hubungi Paul Savvas</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>Lanjutkan di aplikasi</value>
+    <value>Buka di aplikasi</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="StartupOption" xml:space="preserve"><value>Mulai bersama Windows</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>Tampilkan judul di widget Hari Ini</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Integrasi Windows</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>Ikon baki atau pintasan tidak dapat diaktifkan. Aplikasi lain mungkin memakai Ctrl+Alt+R.</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>Pintasan tambah cepat</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>Tombol pengubah</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>Tombol pintasan</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>Atur ulang ke {0}</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} tidak tersedia. Pilih pintasan lain.</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>Ikon baki atau pintasan tidak dapat diaktifkan.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Kalender</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Edit beberapa pengingat</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Batalkan penyelesaian atau penghapusan</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Hapus bendera</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Biarkan peringatan aktif di baki sistem dan gunakan Ctrl+Alt+R untuk menambahkan pengingat dari aplikasi apa pun.</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>Biarkan peringatan aktif di baki sistem. Pilih pintasan tambah cepat dan ketik !, !!, atau !!! untuk mengatur prioritas.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Buka menu … untuk melihat tanggal, mengedit beberapa pengingat, atau membatalkan penyelesaian atau penghapusan.</value></data>
 </root>

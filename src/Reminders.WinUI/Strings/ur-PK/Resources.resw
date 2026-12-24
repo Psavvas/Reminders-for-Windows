@@ -163,7 +163,7 @@
     <value>ایپل کے صفحہ نے تصدیق مکمل کر لی، لیکن ایپ سیشن کو محفوظ کرنے کے لیے iCloud سے منسلک نہیں ہو سکی۔ Apple سائن ان کو دوبارہ لوڈ کریں اور دوبارہ کوشش کریں، یا منسوخ کریں اور متن کی توثیق کا استعمال کریں۔</value>
   </data>
   <data name="AppleSignInImportPending" xml:space="preserve">
-    <value>ایپل نے اس سیشن کی توثیق مکمل نہیں کی ہے۔ ایپل کے صفحہ پر سائن ان کرنا مکمل کریں، پھر ایپ میں جاری رکھیں کو منتخب کریں۔</value>
+    <value>Apple اب بھی اس سیشن کی تصدیق کر رہا ہے۔ Apple کے صفحے پر سائن ان مکمل کر کے دوبارہ کوشش کریں۔</value>
   </data>
   <data name="AppleSignInImportRejected" xml:space="preserve">
     <value>iCloud نے ایپل کے صفحہ کے ذریعہ واپس کردہ سیشن کو قبول نہیں کیا۔ Apple سائن ان کو دوبارہ لوڈ کریں اور دوبارہ کوشش کریں۔</value>
@@ -172,7 +172,7 @@
     <value>Apple کو اپ ڈیٹ کردہ iCloud شرائط درکار ہیں۔ ایپل کے صفحہ پر ان کو ختم کریں، پھر دوبارہ کوشش کریں۔</value>
   </data>
   <data name="AppleSignInInstructions" xml:space="preserve">
-    <value>نیچے ایپل کے صفحے پر سائن ان کریں۔ جب اس پی سی کو یاد رکھنے کی پیشکش کی جائے تو اعتماد کا انتخاب کریں۔ منسلک ہونے پر ونڈو بند ہو جائے گی۔ اگر آپ کی یاد دہانیاں یہاں ظاہر ہوتی ہیں تو ایپ میں جاری رکھیں کو منتخب کریں۔</value>
+    <value>یاد دہانیاں نظر آنے پر «{0}» منتخب کریں۔</value>
   </data>
   <data name="AppleSignInNavigationBlocked" xml:space="preserve">
     <value>یہ صفحہ Apple سائن ان میں نہیں کھل سکتا۔ سائن ان صفحہ پر واپس جائیں یا منسوخ کریں اور متن کی تصدیق کا استعمال کریں۔</value>
@@ -335,7 +335,7 @@
     <value>پال ساواس سے رابطہ کریں۔</value>
   </data>
   <data name="ContinueInApp" xml:space="preserve">
-    <value>ایپ میں جاری رکھیں</value>
+    <value>ایپ میں کھولیں</value>
   </data>
   <data name="CopiedSignInError" xml:space="preserve">
     <value>Reminders for Windows {0}
@@ -2112,11 +2112,16 @@
   <data name="StartupOption" xml:space="preserve"><value>Windows کے ساتھ شروع کریں</value></data>
   <data name="TodayWidget" xml:space="preserve"><value>آج کے ویجٹ میں یاد دہانیوں کے عنوان دکھائیں</value></data>
   <data name="DesktopSettings" xml:space="preserve"><value>Windows سے انضمام</value></data>
-  <data name="ShellUnavailable" xml:space="preserve"><value>ٹرے آئیکن یا شارٹ کٹ فعال نہیں ہو سکا۔ ممکن ہے کوئی دوسری ایپ Ctrl+Alt+R استعمال کر رہی ہو۔</value></data>
+  <data name="QuickAddShortcut" xml:space="preserve"><value>فوری اضافے کا شارٹ کٹ</value></data>
+  <data name="ShortcutModifiers" xml:space="preserve"><value>موڈیفائر کلیدیں</value></data>
+  <data name="ShortcutKey" xml:space="preserve"><value>شارٹ کٹ کی کلید</value></data>
+  <data name="ResetShortcut" xml:space="preserve"><value>{0} پر بحال کریں</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} دستیاب نہیں۔ دوسرا شارٹ کٹ منتخب کریں۔</value></data>
+  <data name="ShellUnavailable" xml:space="preserve"><value>ٹرے کا آئیکن یا شارٹ کٹ فعال نہیں ہو سکا۔</value></data>
   <data name="CalendarView" xml:space="preserve"><value>کیلنڈر</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>متعدد یاد دہانیوں میں ترمیم کریں</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>تکمیل یا حذف کو کالعدم کریں</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>جھنڈا ہٹائیں</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>سسٹم ٹرے میں الرٹ فعال رکھیں اور کسی بھی ایپ سے یاد دہانی شامل کرنے کے لیے Ctrl+Alt+R دبائیں۔</value></data>
+  <data name="WhatsNewDesktop" xml:space="preserve"><value>سسٹم ٹرے میں الرٹ فعال رکھیں۔ فوری اضافے کا شارٹ کٹ منتخب کریں اور ترجیح مقرر کرنے کے لیے !، !! یا !!! ٹائپ کریں۔</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>تاریخیں دیکھنے، متعدد یاد دہانیاں بدلنے یا تکمیل یا حذف کو کالعدم کرنے کے لیے … مینو کھولیں۔</value></data>
 </root>

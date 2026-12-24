@@ -103,7 +103,7 @@ dotnet build .\src\Reminders.WinUI\Reminders.WinUI.csproj -c Release -p:Platform
 Choose **Sign in with an Apple device** for Apple's hosted verification page.
 Apple offers the methods available for your account. Choose **Trust** when offered;
 the app saves the verified session in Windows Credential Manager. After sign-in,
-the window returns to the native app; use **Continue in app** if needed. Native
+the window returns to the native app. Use **Open in app** if needed. Native
 email/password sign-in also supports **Text me a code**, using the latest SMS.
 App-specific passwords cannot replace this flow. See [sign-in options](authentication.md).
 

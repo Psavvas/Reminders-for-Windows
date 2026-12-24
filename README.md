@@ -198,11 +198,18 @@ Snoozing leaves the iCloud due date unchanged.
 - Turn on **Keep running in the system tray when closed** to keep alerts and
   sync running after closing the window. Right-click the tray icon and choose
   **Exit Reminders** to quit. Automatic startup is optional on installed builds.
-- Enable **Quick add from any app**, then press **Ctrl+Alt+R** while Reminders
-  is running. Enter a title such as `Submit physics homework tomorrow at 8pm`.
-  Uncheck the suggested schedule to keep the full text. The regular Add dialog
-  also offers the date as a button. Suggestions recognize English day names,
-  today, tomorrow and ISO dates, with optional 12-hour or 24-hour times.
+- Under **Windows integration**, enable **Quick add from any app**. Keep
+  **Ctrl+Alt+R** or choose a modifier combination and a letter, digit, Space,
+  or F1–F11. Use the reset button to restore the default. Save changes to
+  apply the shortcut while Reminders is running.
+- Press the shortcut and start typing. Add a date, time, repeat schedule,
+  priority, flag or notes as needed. **Enter** saves, **Shift+Enter** adds a
+  line in notes, and **Esc** closes quick add.
+- In either creation window, try `Call the Doctor on 12/3 @ 4PM !!!`. Slash
+  dates follow the Windows date order and use the next occurrence when the
+  year is omitted. English weekdays, today, tomorrow, ISO dates and 12-hour
+  or 24-hour times also work. A separate `!`, `!!` or `!!!` sets low, medium
+  or high priority. Uncheck the preview to keep the literal title.
 - Open **…** above the list for a calendar, bulk edits and **Ctrl+Z** undo.
   Bulk actions apply to selected open rows. Moving or completing a parent also
   affects its children. Rescheduling keeps existing local times. Undo covers
@@ -284,7 +291,7 @@ interoperability requires a disposable account; see [SECURITY_AUDIT.md](SECURITY
 
 ## Credits
 
-Maintained by Paul Savvas. Package publisher: [paulsavvas.com](https://paulsavvas.com).
+Maintained and published by [Paul Savvas](https://paulsavvas.com).
 Apple and iCloud are trademarks of Apple Inc., registered in the U.S. and other
 countries and regions. Windows is a trademark of Microsoft Corporation.
 Product names describe compatibility only; this project is not affiliated with
