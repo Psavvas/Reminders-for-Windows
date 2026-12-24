@@ -4,7 +4,7 @@ param(
     [string]$Architecture = 'x64',
     [ValidatePattern('^[A-Za-z0-9.-]{3,50}$')]
     [string]$IdentityName = 'RemindersForWindows',
-    [string]$Publisher = 'CN=paulsavvas.com',
+    [string]$Publisher = 'CN=Paul Savvas',
     [string]$PublisherDisplayName,
     [string]$CertificateThumbprint,
     [switch]$Store,
@@ -19,7 +19,7 @@ if ($Store) {
     if (-not $PSBoundParameters.ContainsKey('Publisher')) { $Publisher = $storeManifest.Package.Identity.Publisher }
     if (-not $PSBoundParameters.ContainsKey('PublisherDisplayName')) { $PublisherDisplayName = $storeManifest.Package.Properties.PublisherDisplayName }
     if ([string]::IsNullOrWhiteSpace($IdentityName) -or $IdentityName -eq 'RemindersForWindows' -or
-        [string]::IsNullOrWhiteSpace($PublisherDisplayName) -or $Publisher -eq 'CN=paulsavvas.com') {
+        [string]::IsNullOrWhiteSpace($PublisherDisplayName) -or $Publisher -in @('CN=Paul Savvas', 'CN=paulsavvas.com')) {
         throw 'Store submissions require the assigned Partner Center identity in Package.appxmanifest or explicit identity parameters.'
     }
     if ($CertificateThumbprint) { throw 'Store submissions are signed by Microsoft. Omit -CertificateThumbprint.' }

@@ -23,7 +23,7 @@
     <Version>1.4.1</Version>
     <Product>Reminders for Windows</Product>
     <Authors>Paul Savvas</Authors>
-    <Company>paulsavvas.com</Company>
+    <Company>Paul Savvas</Company>
     <Description>An independent native Windows client compatible with Apple iCloud Reminders.</Description>
     <PackageProjectUrl>https://paulsavvas.com</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Psavvas/Reminders-for-Windows</RepositoryUrl>
