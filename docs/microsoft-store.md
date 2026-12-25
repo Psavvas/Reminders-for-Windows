@@ -44,8 +44,14 @@ if the text exceeds the Store's 1,500-character limit.
 
 ### Monitor or retry
 
-The Actions run records the submission ID and checks ingestion. Certification
-and Store publication continue in Partner Center. If an earlier submission is
+The Actions run records the submission ID and checks for early rejections for
+about five minutes. If Microsoft is still processing the release (`CommitStarted`,
+`PreProcessing` or `PendingPublication`), the run succeeds and the summary
+reports that state. Check Partner Center for final certification and publication.
+Leave the submission in place while it processes. A draft stuck in `PendingCommit`,
+a rejection or an unknown status still fails the run.
+
+If an earlier submission is
 still in progress, run the workflow manually on `main` with the newer release
 tag after the earlier one finishes. If a run stops after updating its draft, a
 retry can resume that draft using the same GitHub assets. If it stops immediately
