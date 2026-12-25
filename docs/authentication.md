@@ -4,11 +4,12 @@ Current for v1.0.0, reviewed October 22, 2026.
 
 ## Apple-device sign-in
 
-Choose **Sign in with an Apple device** to open Apple's iCloud sign-in page in
-an isolated Microsoft Edge WebView2 window. Apple handles the password and offers
-the verification methods available for the account. Choose **Trust** when offered.
-After verification, the window closes and the native reminder interface opens;
-**Continue in app** can finish the handoff if the web window remains open.
+Choose **Sign in with an Apple device** to open Apple's iCloud page across the
+app window in an isolated Microsoft Edge WebView2 profile. Apple handles password
+entry and verification. The toolbar shows the site you are visiting. **Back**
+returns from a popup or takes you to the sign-in choices. **Reload** retries
+the page. After verification, the app opens your reminders automatically.
+If the web page still shows your reminders, choose **Open in app**.
 
 The app verifies the imported session before saving it. Cookies and session/trust
 tokens are kept in Windows Credential Manager. Startup tries the saved session

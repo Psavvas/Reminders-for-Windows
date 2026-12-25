@@ -21,10 +21,19 @@ internal sealed partial class Cache : IDisposable
         using var reader = new StreamReader(stream);
         Execute(reader.ReadToEnd());
         var columns = Query("PRAGMA table_info(reminders)").Select(r => r.Text("name")).ToHashSet();
-        foreach (var column in new[] { "recurrence", "recurrence_ids", "time_zone", "parent_id" })
+        foreach (var column in new[] { "recurrence", "recurrence_ids", "time_zone", "parent_id", "snooze_until", "alert_token" })
             if (!columns.Contains(column)) Execute($"ALTER TABLE reminders ADD COLUMN {column} TEXT");
         if (!columns.Contains("parent_id"))
             Execute("UPDATE reminders SET parent_id=(SELECT json_extract(json,'$.fields.ParentReminder.value.recordName') FROM related_records WHERE related_records.id=reminders.id)");
+        // Invalidate outstanding buttons and local snoozes whenever the occurrence changes.
+        Execute("""
+            CREATE TRIGGER IF NOT EXISTS reset_alert AFTER UPDATE OF due_date, all_day, completed, deleted ON reminders
+            WHEN OLD.due_date IS NOT NEW.due_date OR OLD.all_day <> NEW.all_day
+              OR OLD.completed <> NEW.completed OR OLD.deleted <> NEW.deleted
+            BEGIN
+                UPDATE reminders SET notified=0, snooze_until=NULL, alert_token=NULL WHERE id=NEW.id;
+            END
+            """);
         Execute("CREATE INDEX IF NOT EXISTS idx_reminders_parent ON reminders(parent_id)");
         if (Meta("schema_version") != "3" && Settings.Number("sync_minutes") == 10)
             SetSettings(new() { ["sync_minutes"] = 1 });
@@ -154,6 +163,19 @@ internal sealed partial class Cache : IDisposable
                     .ThenBy(item => item.Index)
                     .Select(item => item.Row.DeepClone()).ToArray());
             }
+            if (p.Flag("include_parents"))
+            {
+                var progress = Query("""
+                    SELECT parent_id, list_id, COUNT(*) AS total, SUM(completed) AS done
+                    FROM reminders WHERE parent_id IS NOT NULL AND deleted=0 GROUP BY parent_id, list_id
+                    """).ToDictionary(group => (group.Text("parent_id"), group.Text("list_id")));
+                foreach (var row in rows.OfType<JsonObject>())
+                    if (progress.TryGetValue((row.Text("id"), row.Text("list_id")), out var group))
+                    {
+                        row["child_total"] = group.Number("total");
+                        row["child_done"] = group.Number("done");
+                    }
+            }
             return rows;
         }
     }
@@ -275,7 +297,7 @@ internal sealed partial class Cache : IDisposable
     {
         get
         {
-            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>(), reminder_order = new JsonObject() });
+            var defaults = (JsonObject)J.Node(new { theme = "system", sync_minutes = 1, notifications_enabled = true, all_day_minutes = 540, sound = 0, tray = false, quick_add = false, quick_add_shortcut = "Ctrl+Alt+R", overdue_badge = false, widget = false, stale_after_minutes = 60, max_individual_toasts = 3, default_list_id = (string?)null, search_scope = "list", onboarded = false, print_group_by = "due", print_include_notes = true, print_include_completed = false, remember_password = true, sort_by = new { }, list_order = Array.Empty<string>(), reminder_order = new JsonObject() });
             if (J.Parse(Meta("settings")) is JsonObject stored) foreach (var pair in stored) if (defaults.ContainsKey(pair.Key)) defaults[pair.Key] = pair.Value?.DeepClone();
             return defaults;
         }
@@ -340,7 +362,11 @@ internal sealed partial class Cache : IDisposable
     public void SaveAccount(string account, ICloudRegion region, string errorKey, Action? saveSession = null) => Transaction(() =>
     {
         CheckAccountSwitch(account, region, errorKey);
-        if (IsDifferentAccount(account, region)) PurgeData();
+        if (IsDifferentAccount(account, region))
+        {
+            PurgeData();
+            SetSettings(new() { ["widget"] = false });
+        }
         saveSession?.Invoke();
         SetMeta("apple_id", account);
         SetMeta("icloud_region", region.Id);

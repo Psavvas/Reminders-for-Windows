@@ -34,7 +34,7 @@ AppId={{7C4E1E2A-9F3B-4D5C-8A61-2B0E7F9C4A13}
 AppName=Reminders for Windows
 AppVersion={#AppVersion}
 AppVerName=Reminders for Windows {#AppVersion}
-AppPublisher=paulsavvas.com
+AppPublisher=Paul Savvas
 AppPublisherURL=https://paulsavvas.com
 AppSupportURL=https://github.com/Psavvas/Reminders-for-Windows/issues
 AppUpdatesURL=https://github.com/Psavvas/Reminders-for-Windows/releases
@@ -180,6 +180,9 @@ procedure RegisterPreviousData(PreviousDataKey: Integer);
 begin
   SetPreviousData(PreviousDataKey, 'AppLanguage', AppLanguageTags[AppLanguagePage.SelectedValueIndex]);
 end;
+
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "RemindersForWindows"; Flags: dontcreatekey uninsdeletevalue
 
 [UninstallDelete]
 Type: files; Name: "{app}\installer-installation.txt"

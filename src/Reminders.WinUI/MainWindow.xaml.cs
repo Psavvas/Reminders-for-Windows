@@ -130,7 +130,7 @@ public sealed partial class MainWindow : Window
         _initializingPane = false;
         Activated += MainWindow_Activated;
         Closed += MainWindow_Closed;
-        try { AppNotificationManager.Default.Register(); _notificationsRegistered = true; } catch { }
+        InitializeTools();
     }
 
     private void SetWindowSize()
@@ -157,6 +157,14 @@ public sealed partial class MainWindow : Window
         }
         _bootStarted = true;
 #if DEBUG
+        if (Environment.GetCommandLineArgs().Contains("--preview-quick-add", StringComparer.OrdinalIgnoreCase))
+        {
+            LoadDemo();
+            ApplyTheme(Environment.GetCommandLineArgs().Contains("--preview-light", StringComparer.OrdinalIgnoreCase) ? "light" : "dark");
+            AppInfoBar.IsOpen = false;
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, OpenQuickAdd);
+            return;
+        }
         if (Environment.GetCommandLineArgs().Contains("--preview-welcome", StringComparer.OrdinalIgnoreCase))
         {
             ApplyTheme(Environment.GetCommandLineArgs().Contains("--preview-light", StringComparer.OrdinalIgnoreCase) ? "light" : "dark");
@@ -263,7 +271,10 @@ public sealed partial class MainWindow : Window
                 AuthGate.Visibility = Visibility.Collapsed;
                 await RefreshAllAsync();
                 if (_accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
+                ConfigureDesktop();
                 _statusTimer.Start(); _notificationTimer.Start(); _syncTimer.Start();
+                await DrainActionsAsync();
+                await CheckNotificationsAsync();
                 if (status.Flag("authenticated")) await RequestSyncAsync(automatic: true);
                 if (!status.Flag("authenticated") && !status.Flag("restoring")) ShowInfo(L10n.Get("SignInToResumeSyncing"), L10n.Get("CachedRemindersAvailable"), InfoBarSeverity.Warning);
                 OfferFirstAppTour(status.Flag("authenticated"));
@@ -451,6 +462,15 @@ public sealed partial class MainWindow : Window
 
     private void SetReminderRows(IEnumerable<ReminderItem> rows)
     {
+        if (_demo)
+        {
+            var children = _demoRows.Where(row => row.ParentId != null && !row.Deleted).ToLookup(row => row.ParentId);
+            foreach (var row in _demoRows)
+            {
+                row.ChildTotal = children[row.Id].Count();
+                row.ChildDone = children[row.Id].Count(child => child.Completed);
+            }
+        }
         var selectedId = _selected?.Id;
         var preserveEditor = _detailDirty && _selected is not null;
         _regrouping = true;
@@ -556,6 +576,7 @@ public sealed partial class MainWindow : Window
         var accountEpoch = _accountEpoch;
         try
         {
+            await RefreshDesktopAsync();
             var status = await _sync.CallAsync("sync_status", new { });
             if (_windowClosed || accountEpoch != _accountEpoch || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
             _settingsSyncStatusChanged?.Invoke(status);
@@ -571,25 +592,6 @@ public sealed partial class MainWindow : Window
         }
         catch { }
     }
-    private async Task CheckNotificationsAsync()
-    {
-        if (_demo || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || !_notificationsRegistered) return;
-        var accountEpoch = _accountEpoch;
-        try
-        {
-            var plan = await _sync.CallAsync("due_notifications", new { });
-            if (_windowClosed || accountEpoch != _accountEpoch || _accountBusy || AuthGate.Visibility != Visibility.Collapsed) return;
-            if (!plan.TryGetProperty("toasts", out var toasts)) return;
-            foreach (var toast in toasts.EnumerateArray())
-            {
-                var (title, body) = NotificationText(toast);
-                var notification = new AppNotificationBuilder().AddText(title).AddText(body).BuildNotification();
-                AppNotificationManager.Default.Show(notification);
-            }
-        }
-        catch { }
-    }
-
     private static (string Title, string Body) NotificationText(JsonElement toast)
     {
         if (toast.Property("names") is { ValueKind: JsonValueKind.Array } names)
@@ -946,7 +948,12 @@ public sealed partial class MainWindow : Window
         var saved = false;
         try
         {
-            if (_demo) CompleteDemoFamily(reminder, completed);
+            if (completed)
+            {
+                if (_demo) reminder.Completed = false;
+                await ApplyActionsAsync([reminder], "complete");
+            }
+            else if (_demo) CompleteDemoFamily(reminder, false);
             else await _sync.CallAsync("update_reminder", new { id = reminder.Id, completed });
             saved = true;
             if (completed) await AnimateCompletionAsync(reminder);
@@ -1060,12 +1067,7 @@ public sealed partial class MainWindow : Window
         {
             var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.Get("DeleteReminder"), Content = L10n.Format("DeleteReminderDetails", target.DisplayTitle), PrimaryButtonText = L10n.Get("Delete"), CloseButtonText = L10n.Get("Cancel"), DefaultButton = ContentDialogButton.Close };
             if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-            if (_demo)
-            {
-                var children = DemoDescendants(target.Id); target.Deleted = true;
-                foreach (var child in children) child.Deleted = true;
-            }
-            else await _sync.CallAsync("delete_reminder", new { id = target.Id });
+            await ApplyActionsAsync([target], "delete");
             if (_selected?.Id == target.Id) ShowDetail(null);
             await LoadRemindersAsync();
         }
@@ -1085,12 +1087,13 @@ public sealed partial class MainWindow : Window
             var conflicts = await _sync.CallAsync<List<ConflictItem>>("conflicts", new { });
             foreach (var conflict in conflicts)
             {
-                var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.Get("ResolveSyncConflict"), Content = L10n.Get("ResolveConflictDescription"), PrimaryButtonText = L10n.Get("KeepThisPC"), SecondaryButtonText = L10n.Get("KeepICloud"), CloseButtonText = L10n.Get("Later") };
+                var dialog = new ContentDialog { XamlRoot = Root.XamlRoot, Title = L10n.Get("ResolveSyncConflict"), RequestedTheme = Root.RequestedTheme, Content = ConflictComparison(conflict), PrimaryButtonText = L10n.Get("KeepThisPC"), SecondaryButtonText = L10n.Get("KeepICloud"), CloseButtonText = L10n.Get("Later") };
                 var result = await dialog.ShowAsync(); if (result == ContentDialogResult.None) break;
                 await _sync.CallAsync("resolve_conflict", new { id = conflict.Id, keep = result == ContentDialogResult.Primary ? "local" : "remote" });
             }
             await RefreshAllAsync();
         }
+        catch (Exception error) { ShowInfo(L10n.Get("ResolveSyncConflict"), L10n.Error(error), InfoBarSeverity.Error); }
         finally { _dialogOpen = false; }
     }
     private void ApplyTheme(string theme)
@@ -1316,7 +1319,16 @@ public sealed partial class MainWindow : Window
         EndAppTour(remember: false);
         _statusTimer.Stop(); _notificationTimer.Stop(); _syncTimer.Stop(); _paneHoverOpenTimer.Stop(); _paneHoverCloseTimer.Stop();
         _updateTimer.Stop(); _updateLifetime.Cancel();
-        if (_notificationsRegistered) { try { AppNotificationManager.Default.Unregister(); } catch { } }
+        ResetDesktop();
+        if (_notificationsRegistered)
+        {
+            try
+            {
+                AppNotificationManager.Default.NotificationInvoked -= AlertInvoked;
+                AppNotificationManager.Default.Unregister();
+            }
+            catch (Exception error) { AppLog.Error("Notification cleanup failed", error); }
+        }
         if (!_syncDisposedForUpdate) await _sync.DisposeAsync();
     }
 }
