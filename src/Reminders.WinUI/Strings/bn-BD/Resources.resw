@@ -2120,8 +2120,14 @@
   <data name="ShellUnavailable" xml:space="preserve"><value>ট্রে আইকন বা শর্টকাট চালু করা যায়নি।</value></data>
   <data name="CalendarView" xml:space="preserve"><value>ক্যালেন্ডার</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>একাধিক রিমাইন্ডার সম্পাদনা করুন</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0}টি নির্বাচিত</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>পতাকা দিন</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>তালিকায় সরান</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>সম্পন্ন করা বা মুছে ফেলা পূর্বাবস্থায় ফেরান</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>পতাকা সরান</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>সিস্টেম ট্রেতে সতর্কতা চালু রাখুন। দ্রুত যোগ করার শর্টকাট বেছে নিন এবং অগ্রাধিকার সেট করতে !, !! বা !!! লিখুন।</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>তারিখ দেখতে, একাধিক রিমাইন্ডার বদলাতে বা সম্পন্ন করা বা মুছে ফেলা ফেরাতে … মেনু খুলুন।</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>এখানে দেখতে তালিকা থেকে রিমাইন্ডারগুলো বেছে নিন।</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>{0} এর নির্বাচন বাতিল করুন</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>যেকোনো দিনের রিমাইন্ডার দেখতে বা যোগ করতে সাইডবার থেকে ক্যালেন্ডার বেছে নিন।</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>একাধিক রিমাইন্ডার একসঙ্গে বদলাতে বা সম্পন্ন করা বা মুছে ফেলা ফেরাতে … মেনু খুলুন।</value></data>
 </root>

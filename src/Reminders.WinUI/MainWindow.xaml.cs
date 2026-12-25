@@ -73,10 +73,13 @@ public sealed partial class MainWindow : Window
     private bool _updateBusy;
     private bool _syncDisposedForUpdate;
     private bool _accountBusy;
+    private readonly int _fixedNavigationCount;
 
     public MainWindow()
     {
         InitializeComponent();
+        _fixedNavigationCount = Navigation.MenuItems.Count;
+        CalendarNavigation.Content = L10n.Get("CalendarView");
         InitializeICloudRegionChoices();
         AutomationProperties.SetName(WindowsSyncItem, L10n.Get("SyncNow"));
         UpdateSidebarSync();
@@ -113,7 +116,7 @@ public sealed partial class MainWindow : Window
             if (_completing.Count == 0)
             {
                 if (_reminderDate != DateTime.Today) await LoadRemindersAsync();
-                else RebuildReminderSections();
+                else if (!IsCalendar) RebuildReminderSections();
             }
             await RefreshStatusAsync();
         };
@@ -414,7 +417,9 @@ public sealed partial class MainWindow : Window
         {
             var query = new Dictionary<string, object?> { ["include_completed"] = ShowCompleted.IsOn, ["include_parents"] = true, ["search"] = string.IsNullOrWhiteSpace(SearchBox.Text) ? null : SearchBox.Text.Trim(), ["sort"] = _sort };
             query[_view.Kind switch { NavKind.List => "list_id", NavKind.Tag => "tag", _ => "scope" }] = _view.Key;
-            await _reminderLoads.RunAsync(() => _sync.CallAsync<List<ReminderItem>>("reminders", query), rows =>
+            // Calendar covers every scheduled list regardless of the previous list's search and sort.
+            object request = IsCalendar ? new { scope = "upcoming", limit = 10000, sort = "due" } : query;
+            await _reminderLoads.RunAsync(() => _sync.CallAsync<List<ReminderItem>>("reminders", request), rows =>
             {
                 if (_windowClosed || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || _completing.Count > 0) return;
                 SetReminderRows(rows);
@@ -424,16 +429,16 @@ public sealed partial class MainWindow : Window
     }
     private void UpdateRows()
     {
-        ReminderList.CanReorderItems = _view.Kind == NavKind.List && _sort == "manual"
+        ReminderList.CanReorderItems = !_bulkEditing && _view.Kind == NavKind.List && _sort == "manual"
             && string.IsNullOrWhiteSpace(SearchBox.Text) && !ShowCompleted.IsOn;
         RebuildReminderSections(force: true);
-        EmptyState.Visibility = _reminders.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyState.Visibility = ReminderList.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var searching = !string.IsNullOrWhiteSpace(SearchBox.Text);
         var archived = _view.Kind == NavKind.Smart && _view.Key is "completed" or "deleted";
         var canAdd = _view.Kind == NavKind.List || (_view.Kind == NavKind.Smart && _view.Key is "today" or "all");
         EmptyStateIcon.Glyph = searching ? "\uE721" : archived ? (_view.Key == "completed" ? "\uE73E" : "\uE74D") : "\uE90C";
         EmptyStateAction.Content = L10n.Get(searching ? "ClearSearch" : "AddReminder");
-        EmptyStateAction.Visibility = searching || canAdd ? Visibility.Visible : Visibility.Collapsed;
+        EmptyStateAction.Visibility = searching || (canAdd && !_bulkEditing) ? Visibility.Visible : Visibility.Collapsed;
         EmptyStateTitle.Text = searching ? L10n.Get("NoMatchingReminders") : L10n.Get("NoRemindersHere");
         EmptyStateMessage.Text = searching ? L10n.Get("SearchEmptyDescription")
             : archived
@@ -476,6 +481,13 @@ public sealed partial class MainWindow : Window
         _regrouping = true;
         try { _reminders.Clear(); foreach (var row in rows) _reminders.Add(row); }
         finally { _regrouping = false; }
+        _reminderDate = DateTime.Today;
+        if (IsCalendar)
+        {
+            RefreshCalendar();
+            if (selectedId is not null && !preserveEditor) ShowDetail(_reminders.FirstOrDefault(row => row.Id == selectedId));
+            return;
+        }
         if (!string.IsNullOrWhiteSpace(SearchBox.Text) || _view.Kind == NavKind.Tag)
         {
             var byId = _reminders.ToDictionary(row => row.Id);
@@ -489,7 +501,6 @@ public sealed partial class MainWindow : Window
                 }
             }
         }
-        _reminderDate = DateTime.Today;
         UpdateRows();
         if (selectedId is not null)
         {
@@ -502,29 +513,44 @@ public sealed partial class MainWindow : Window
     }
     private void RebuildReminderSections(bool force = false)
     {
-        var families = ReminderHierarchy.Build(_reminders, _collapsedSubtasks);
+        var families = ReminderHierarchy.Build(_bulkEditing
+            ? _reminders.Where(row => !row.Deleted && !row.Completed) : _reminders, _collapsedSubtasks);
         List<ReminderItem> Visible(ReminderFamily<ReminderItem> family) => family.Rows.Where(row => !row.Hidden).Select(row =>
         {
-            row.Item.ConfigureHierarchy(row.Depth, row.HasChildren, !_collapsedSubtasks.Contains(row.Item.Id)); return row.Item;
+            row.Item.ConfigureHierarchy(row.Depth, row.HasChildren, !_collapsedSubtasks.Contains(row.Item.Id), _bulkEditing);
+            return row.Item;
         }).ToList();
+        string signature;
+        List<ReminderSection>? sections = null;
         if (_view.Kind != NavKind.Smart || _view.Key is not ("today" or "upcoming"))
         {
-            var flatSignature = ReminderHierarchy.FlatSignature(families);
-            if (!force && flatSignature == _sectionSignature) return;
-            _regrouping = true;
-            try { var visible = families.SelectMany(Visible).ToList(); SetReminderListItemsSource(visible); ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id); _sectionSignature = flatSignature; }
-            finally { _regrouping = false; }
-            return;
+            signature = ReminderHierarchy.FlatSignature(families);
+            if (!force && signature == _sectionSignature) return;
         }
-        var groups = ReminderGrouping.Group(families, _view.Key, _sort, DateTimeOffset.Now);
-        var signature = JsonSerializer.Serialize(groups.Select(group => new { group.Section, Ids = group.Items.SelectMany(family => family.Rows).Select(row => new { row.Item.Id, row.Hidden, row.Depth }) }));
-        if (!force && signature == _sectionSignature) return;
+        else
+        {
+            var groups = ReminderGrouping.Group(families, _view.Key, _sort, DateTimeOffset.Now);
+            signature = JsonSerializer.Serialize(groups.Select(group => new { group.Section, Ids = group.Items.SelectMany(family => family.Rows).Select(row => new { row.Item.Id, row.Hidden, row.Depth }) }));
+            if (!force && signature == _sectionSignature) return;
+            sections = groups.Select(group => new ReminderSection(L10n.Get($"ReminderSection{group.Section}"), group.Items.SelectMany(Visible))).ToList();
+        }
+        // The grouped view drops selection as soon as its source changes. Reapply
+        // only IDs still visible after a sync, search, sort or subtask collapse.
+        var checkedIds = _bulkEditing ? ReminderList.SelectedItems.OfType<ReminderItem>().Select(row => row.Id).ToHashSet() : null;
         _regrouping = true;
         try
         {
-            _sectionView.Source = groups.Select(group => new ReminderSection(L10n.Get($"ReminderSection{group.Section}"), group.Items.SelectMany(Visible))).ToList();
-            SetReminderListItemsSource(_sectionView.View);
-            ReminderList.SelectedItem = _reminders.FirstOrDefault(row => row.Id == _selected?.Id);
+            if (sections is not null) _sectionView.Source = sections;
+            SetReminderListItemsSource(sections is null ? families.SelectMany(Visible).ToList() : _sectionView.View);
+            var visible = ReminderList.Items.OfType<ReminderItem>();
+            if (checkedIds is null)
+                ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id);
+            else
+            {
+                ReminderList.SelectedItems.Clear();
+                foreach (var row in visible.Where(row => checkedIds.Contains(row.Id))) ReminderList.SelectedItems.Add(row);
+                UpdateBulkEditor();
+            }
             _sectionSignature = signature;
         }
         finally { _regrouping = false; }
@@ -824,8 +850,15 @@ public sealed partial class MainWindow : Window
             RestoreNavigationSelection();
             if (!await ConfirmLeaveDetailAsync()) return;
         }
+        SetBulkEditing(false);
         _reminderLoads.Invalidate();
+        if (IsCalendar) ClearCalendar();
         _view = target;
+        if (IsCalendar)
+        {
+            _searchTimer.Stop();
+            OpenCalendar();
+        }
         RestoreNavigationSelection();
         ViewTitle.Text = _view.Label;
         ViewSubtitle.Text = _view.Kind == NavKind.Tag ? L10n.Get("FilteredByTag") : "";
@@ -941,8 +974,9 @@ public sealed partial class MainWindow : Window
     private async void ShowCompleted_Toggled(object sender, RoutedEventArgs e) { if (Root.IsLoaded) await LoadRemindersAsync(); }
     private async void Complete_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not CheckBox checkbox || checkbox.DataContext is not ReminderItem reminder) return;
-        if (!_completing.Add(reminder.Id)) return;
+        if (sender is not CheckBox checkbox) return;
+        var reminder = checkbox.DataContext is AgendaItem entry ? entry.Reminder : checkbox.DataContext as ReminderItem;
+        if (reminder is null || !_completing.Add(reminder.Id)) return;
         checkbox.IsEnabled = false;
         var completed = reminder.Completed;
         var saved = false;
@@ -956,7 +990,7 @@ public sealed partial class MainWindow : Window
             else if (_demo) CompleteDemoFamily(reminder, false);
             else await _sync.CallAsync("update_reminder", new { id = reminder.Id, completed });
             saved = true;
-            if (completed) await AnimateCompletionAsync(reminder);
+            if (completed && !IsCalendar) await AnimateCompletionAsync(reminder);
             _completing.Remove(reminder.Id);
             if (_demo) LoadDemoRows(); else await RefreshAllAsync();
         }
@@ -967,7 +1001,8 @@ public sealed partial class MainWindow : Window
 
     private async void ReminderList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_regrouping) return;
+        if (_regrouping || IsCalendar) return;
+        if (_bulkEditing) { UpdateBulkEditor(); return; }
         var target = ReminderList.SelectedItem as ReminderItem;
         if (target?.Id == _selected?.Id) return;
         if (_savingDetail || _detailTransition || _dialogOpen) { RestoreReminderSelection(); return; }
@@ -1076,7 +1111,14 @@ public sealed partial class MainWindow : Window
     }
     private async void Add_Click(object sender, RoutedEventArgs e) => await ShowNewReminderAsync();
     private async void NewAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; await ShowNewReminderAsync(); }
-    private void SearchAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; if (AuthGate.Visibility == Visibility.Collapsed && SetupGuide.Visibility == Visibility.Collapsed && WelcomeScreen.Visibility == Visibility.Collapsed && !AppTourActive) RevealSearch(); }
+    private async void SearchAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        args.Handled = true;
+        if (AuthGate.Visibility != Visibility.Collapsed || SetupGuide.Visibility != Visibility.Collapsed
+            || WelcomeScreen.Visibility != Visibility.Collapsed || AppTourActive || _dialogOpen) return;
+        if (IsCalendar) await SelectViewAsync(new(L10n.Get("AllNavigationViewItem/Content"), "", NavKind.Smart, "all"));
+        if (!IsCalendar) RevealSearch();
+    }
     private async void SettingsAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args) { args.Handled = true; await ShowSettingsAsync(); }
     private async Task ResolveConflictsAsync()
     {

@@ -210,10 +210,16 @@ Snoozing leaves the iCloud due date unchanged.
   year is omitted. English weekdays, today, tomorrow, ISO dates and 12-hour
   or 24-hour times also work. A separate `!`, `!!` or `!!!` sets low, medium
   or high priority. Uncheck the preview to keep the literal title.
-- Open **…** above the list for a calendar, bulk edits and **Ctrl+Z** undo.
-  Bulk actions apply to selected open rows. Moving or completing a parent also
-  affects its children. Rescheduling keeps existing local times. Undo covers
-  the last completion or deletion in this session, except advancing repeats.
+- Choose **Calendar** in the sidebar. Dots mark days with open reminders.
+  Select a day to see its agenda, check off a reminder or open it to edit
+  its details. **+** starts a new reminder for the selected day.
+- Choose **… → Edit multiple reminders** and check open reminders directly
+  in the list. The side pane shows your selection. Use **×** to uncheck an
+  item. In a narrow window, choose an action below the list. Choose
+  **Save changes** to apply the action, or **Cancel** to leave
+  selection mode without applying it. Moving or completing a parent also
+  affects its children. Rescheduling keeps existing local times. Use **Ctrl+Z**
+  to undo the last completion or deletion in this session, except advancing repeats.
 - Enable the overdue badge to show a count on the taskbar. On Windows 11
   with the MSIX app, add **Today** to the Widgets board and enable reminder
   titles in Settings. The widget shows the first four open reminders due by

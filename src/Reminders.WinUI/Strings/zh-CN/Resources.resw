@@ -2120,8 +2120,14 @@
   <data name="ShellUnavailable" xml:space="preserve"><value>无法启用托盘图标或快捷键。</value></data>
   <data name="CalendarView" xml:space="preserve"><value>日历</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>批量编辑提醒事项</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>已选 {0:N0} 项</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>加旗标</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>移至列表</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>撤销完成或删除</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>取消旗标</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>在系统托盘中保持提醒运行。自定义快速添加快捷键，输入 !、!! 或 !!! 设置优先级。</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>打开 … 菜单可浏览日期、批量编辑提醒或撤销完成或删除。</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>勾选列表中的提醒事项即可在此查看。</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>取消选中“{0}”</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>在侧边栏选择“日历”，即可查看或添加任意一天的提醒事项。</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>使用 … 菜单批量编辑提醒事项，或撤销完成或删除操作。</value></data>
 </root>

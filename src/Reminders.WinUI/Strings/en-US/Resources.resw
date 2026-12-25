@@ -2120,8 +2120,14 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="ShellUnavailable" xml:space="preserve"><value>Couldn’t enable the tray icon or shortcut.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendar</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Edit multiple reminders</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} selected</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Flag</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Move to list</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Undo completion or deletion</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Remove flag</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Keep alerts running in the tray. Choose a quick add shortcut and type !, !! or !!! to set priority.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu to browse dates, edit several reminders or undo a completion or deletion.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Check reminders in the list to review them here.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Deselect {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Choose Calendar in the sidebar to see or add reminders for any day.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Use the … menu to edit several reminders together or undo a completion or deletion.</value></data>
 </root>

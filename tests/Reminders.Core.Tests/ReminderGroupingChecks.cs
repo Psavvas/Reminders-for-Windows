@@ -11,6 +11,17 @@ internal static class ReminderGroupingChecks
         Row At(string title, DateTimeOffset due, bool allDay = false, long priority = 0) => new(title, due.ToString("O"), allDay, Priority: priority);
         void Equal(string expected, string actual, string label) => check(expected == actual, $"{label}: expected {expected}, got {actual}");
         var now = Local(2026, 10, 5, 14, 30);
+        var days = ReminderGrouping.CalendarDays(new[]
+        {
+            At("Later", now), At("All day", now, true), At("Earlier", now.AddHours(-2)),
+            At("Next day", Local(2026, 10, 6, 0, 5).ToUniversalTime()),
+            new Row("No date", null), new Row("Bad date", "unknown"),
+            new Row("Done", now.ToString("O"), Completed: true), new Row("Deleted", now.ToString("O"), Deleted: true)
+        });
+        Equal("All day,Earlier,Later", string.Join(',', days[now.Date].Select(entry => entry.Item.Title)),
+            "calendar shows only active reminders with all-day items before chronological times");
+        check(days.Count == 2 && days[now.Date.AddDays(1)].Single().Item.Title == "Next day"
+            && !days.Contains(now.Date.AddDays(-1)), "calendar markers follow local dates including across midnight");
         var groups = ReminderGrouping.Group(new[]
         {
             At("Evening", Local(2026, 10, 5, 18)), At("Afternoon", Local(2026, 10, 5, 16)),

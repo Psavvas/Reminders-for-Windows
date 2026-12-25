@@ -2120,8 +2120,14 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="ShellUnavailable" xml:space="preserve"><value>Não foi possível ativar o ícone da bandeja ou o atalho.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendário</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Editar vários lembretes</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Seleção ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Sinalizar</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Mover para uma lista</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Desfazer conclusão ou exclusão</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Remover sinalização</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantenha os alertas ativos na bandeja do sistema. Escolha um atalho de adição rápida e digite !, !! ou !!! para definir a prioridade.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Abra o menu … para consultar datas, editar vários lembretes ou desfazer uma conclusão ou exclusão.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Marque lembretes na lista para revisá-los aqui.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Escolha Calendário na barra lateral para ver ou adicionar lembretes de qualquer dia.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Use o menu … para editar vários lembretes ou desfazer uma conclusão ou exclusão.</value></data>
 </root>

@@ -21,6 +21,22 @@ public static class ReminderGrouping
 {
     private sealed record Section(int Order, ReminderSectionId Id);
 
+    public static ILookup<DateTime, (T Item, DateTime Due)> CalendarDays<T>(IEnumerable<T> reminders)
+        where T : IScheduledReminder
+    {
+        IEnumerable<(T Item, DateTime Due)> Scheduled()
+        {
+            foreach (var item in reminders)
+                if (!item.Completed && !item.Deleted && DateTimeOffset.TryParse(item.DueDate,
+                    System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var due))
+                    yield return (item, due.LocalDateTime);
+        }
+
+        return Scheduled().OrderByDescending(entry => entry.Item.AllDay).ThenBy(entry => entry.Due)
+            .ThenBy(entry => entry.Item.Title, StringComparer.CurrentCultureIgnoreCase)
+            .ToLookup(entry => entry.Due.Date);
+    }
+
     public static IReadOnlyList<ReminderGroup<T>> Group<T>(IEnumerable<T> reminders, string scope, string sort, DateTimeOffset now)
         where T : IScheduledReminder
     {

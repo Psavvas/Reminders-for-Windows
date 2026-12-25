@@ -2120,8 +2120,14 @@ Terima persyaratan yang diperbarui, lalu periksa apakah daftar Anda muncul.</val
   <data name="ShellUnavailable" xml:space="preserve"><value>Ikon baki atau pintasan tidak dapat diaktifkan.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Kalender</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Edit beberapa pengingat</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} dipilih</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Tandai</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Pindahkan ke daftar</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Batalkan penyelesaian atau penghapusan</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Hapus bendera</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Biarkan peringatan aktif di baki sistem. Pilih pintasan tambah cepat dan ketik !, !!, atau !!! untuk mengatur prioritas.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Buka menu … untuk melihat tanggal, mengedit beberapa pengingat, atau membatalkan penyelesaian atau penghapusan.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Centang pengingat di daftar untuk meninjaunya di sini.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Batalkan pilihan {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Pilih Kalender di bilah sisi untuk melihat atau menambahkan pengingat untuk hari apa pun.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Gunakan menu … untuk mengedit beberapa pengingat atau membatalkan penyelesaian atau penghapusan.</value></data>
 </root>
