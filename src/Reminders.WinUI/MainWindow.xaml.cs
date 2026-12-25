@@ -424,16 +424,16 @@ public sealed partial class MainWindow : Window
     }
     private void UpdateRows()
     {
-        ReminderList.CanReorderItems = _view.Kind == NavKind.List && _sort == "manual"
+        ReminderList.CanReorderItems = !_bulkEditing && _view.Kind == NavKind.List && _sort == "manual"
             && string.IsNullOrWhiteSpace(SearchBox.Text) && !ShowCompleted.IsOn;
         RebuildReminderSections(force: true);
-        EmptyState.Visibility = _reminders.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyState.Visibility = ReminderList.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var searching = !string.IsNullOrWhiteSpace(SearchBox.Text);
         var archived = _view.Kind == NavKind.Smart && _view.Key is "completed" or "deleted";
         var canAdd = _view.Kind == NavKind.List || (_view.Kind == NavKind.Smart && _view.Key is "today" or "all");
         EmptyStateIcon.Glyph = searching ? "\uE721" : archived ? (_view.Key == "completed" ? "\uE73E" : "\uE74D") : "\uE90C";
         EmptyStateAction.Content = L10n.Get(searching ? "ClearSearch" : "AddReminder");
-        EmptyStateAction.Visibility = searching || canAdd ? Visibility.Visible : Visibility.Collapsed;
+        EmptyStateAction.Visibility = searching || (canAdd && !_bulkEditing) ? Visibility.Visible : Visibility.Collapsed;
         EmptyStateTitle.Text = searching ? L10n.Get("NoMatchingReminders") : L10n.Get("NoRemindersHere");
         EmptyStateMessage.Text = searching ? L10n.Get("SearchEmptyDescription")
             : archived
@@ -502,29 +502,44 @@ public sealed partial class MainWindow : Window
     }
     private void RebuildReminderSections(bool force = false)
     {
-        var families = ReminderHierarchy.Build(_reminders, _collapsedSubtasks);
+        var families = ReminderHierarchy.Build(_bulkEditing
+            ? _reminders.Where(row => !row.Deleted && !row.Completed) : _reminders, _collapsedSubtasks);
         List<ReminderItem> Visible(ReminderFamily<ReminderItem> family) => family.Rows.Where(row => !row.Hidden).Select(row =>
         {
-            row.Item.ConfigureHierarchy(row.Depth, row.HasChildren, !_collapsedSubtasks.Contains(row.Item.Id)); return row.Item;
+            row.Item.ConfigureHierarchy(row.Depth, row.HasChildren, !_collapsedSubtasks.Contains(row.Item.Id), _bulkEditing);
+            return row.Item;
         }).ToList();
+        string signature;
+        List<ReminderSection>? sections = null;
         if (_view.Kind != NavKind.Smart || _view.Key is not ("today" or "upcoming"))
         {
-            var flatSignature = ReminderHierarchy.FlatSignature(families);
-            if (!force && flatSignature == _sectionSignature) return;
-            _regrouping = true;
-            try { var visible = families.SelectMany(Visible).ToList(); SetReminderListItemsSource(visible); ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id); _sectionSignature = flatSignature; }
-            finally { _regrouping = false; }
-            return;
+            signature = ReminderHierarchy.FlatSignature(families);
+            if (!force && signature == _sectionSignature) return;
         }
-        var groups = ReminderGrouping.Group(families, _view.Key, _sort, DateTimeOffset.Now);
-        var signature = JsonSerializer.Serialize(groups.Select(group => new { group.Section, Ids = group.Items.SelectMany(family => family.Rows).Select(row => new { row.Item.Id, row.Hidden, row.Depth }) }));
-        if (!force && signature == _sectionSignature) return;
+        else
+        {
+            var groups = ReminderGrouping.Group(families, _view.Key, _sort, DateTimeOffset.Now);
+            signature = JsonSerializer.Serialize(groups.Select(group => new { group.Section, Ids = group.Items.SelectMany(family => family.Rows).Select(row => new { row.Item.Id, row.Hidden, row.Depth }) }));
+            if (!force && signature == _sectionSignature) return;
+            sections = groups.Select(group => new ReminderSection(L10n.Get($"ReminderSection{group.Section}"), group.Items.SelectMany(Visible))).ToList();
+        }
+        // The grouped view drops selection as soon as its source changes. Reapply
+        // only IDs still visible after a sync, search, sort or subtask collapse.
+        var checkedIds = _bulkEditing ? ReminderList.SelectedItems.OfType<ReminderItem>().Select(row => row.Id).ToHashSet() : null;
         _regrouping = true;
         try
         {
-            _sectionView.Source = groups.Select(group => new ReminderSection(L10n.Get($"ReminderSection{group.Section}"), group.Items.SelectMany(Visible))).ToList();
-            SetReminderListItemsSource(_sectionView.View);
-            ReminderList.SelectedItem = _reminders.FirstOrDefault(row => row.Id == _selected?.Id);
+            if (sections is not null) _sectionView.Source = sections;
+            SetReminderListItemsSource(sections is null ? families.SelectMany(Visible).ToList() : _sectionView.View);
+            var visible = ReminderList.Items.OfType<ReminderItem>();
+            if (checkedIds is null)
+                ReminderList.SelectedItem = visible.FirstOrDefault(row => row.Id == _selected?.Id);
+            else
+            {
+                ReminderList.SelectedItems.Clear();
+                foreach (var row in visible.Where(row => checkedIds.Contains(row.Id))) ReminderList.SelectedItems.Add(row);
+                UpdateBulkEditor();
+            }
             _sectionSignature = signature;
         }
         finally { _regrouping = false; }
@@ -824,6 +839,7 @@ public sealed partial class MainWindow : Window
             RestoreNavigationSelection();
             if (!await ConfirmLeaveDetailAsync()) return;
         }
+        SetBulkEditing(false);
         _reminderLoads.Invalidate();
         _view = target;
         RestoreNavigationSelection();
@@ -968,6 +984,7 @@ public sealed partial class MainWindow : Window
     private async void ReminderList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_regrouping) return;
+        if (_bulkEditing) { UpdateBulkEditor(); return; }
         var target = ReminderList.SelectedItem as ReminderItem;
         if (target?.Id == _selected?.Id) return;
         if (_savingDetail || _detailTransition || _dialogOpen) { RestoreReminderSelection(); return; }

@@ -2120,6 +2120,9 @@
   <data name="ShellUnavailable" xml:space="preserve"><value>ٹرے کا آئیکن یا شارٹ کٹ فعال نہیں ہو سکا۔</value></data>
   <data name="CalendarView" xml:space="preserve"><value>کیلنڈر</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>متعدد یاد دہانیوں میں ترمیم کریں</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} منتخب</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>جھنڈا لگائیں</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>فہرست میں منتقل کریں</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>تکمیل یا حذف کو کالعدم کریں</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>جھنڈا ہٹائیں</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>سسٹم ٹرے میں الرٹ فعال رکھیں۔ فوری اضافے کا شارٹ کٹ منتخب کریں اور ترجیح مقرر کرنے کے لیے !، !! یا !!! ٹائپ کریں۔</value></data>

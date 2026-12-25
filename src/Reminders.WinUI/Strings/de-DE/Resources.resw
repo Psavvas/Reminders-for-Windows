@@ -2120,6 +2120,9 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="ShellUnavailable" xml:space="preserve"><value>Das Symbol im Infobereich oder das Tastenkürzel konnte nicht aktiviert werden.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Kalender</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Mehrere Erinnerungen bearbeiten</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} ausgewählt</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Markieren</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>In Liste verschieben</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Abschluss oder Löschung rückgängig machen</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Markierung entfernen</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Lass Benachrichtigungen im Infobereich aktiv. Wähle ein Tastenkürzel für die Schnelleingabe und lege mit !, !! oder !!! die Priorität fest.</value></data>

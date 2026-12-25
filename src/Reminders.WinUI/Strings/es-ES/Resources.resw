@@ -2119,6 +2119,9 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="ShellUnavailable" xml:space="preserve"><value>No se pudo activar el icono de la bandeja o el atajo.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Editar varios recordatorios</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Selección ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Marcar</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Mover a una lista</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Deshacer finalización o eliminación</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Quitar marca</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantén los avisos activos en la bandeja del sistema. Elige un atajo para añadir recordatorios y escribe !, !! o !!! para fijar la prioridad.</value></data>

@@ -2119,6 +2119,9 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="ShellUnavailable" xml:space="preserve"><value>Impossible d’activer l’icône de la zone de notification ou le raccourci.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendrier</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Modifier plusieurs rappels</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Sélection ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Marquer</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Déplacer vers une liste</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Annuler la validation ou la suppression</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Retirer le drapeau</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Gardez les alertes actives dans la zone de notification. Choisissez un raccourci d’ajout rapide et tapez !, !! ou !!! pour définir la priorité.</value></data>

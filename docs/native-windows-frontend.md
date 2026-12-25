@@ -145,11 +145,20 @@ list. Demo mode intentionally does not write preferences.
 Use the in-memory demo for list tools. For shell integration use a disposable
 profile with a test account and no other instance of this build running.
 
-- Under **…**, complete a parent and a selected child together. **Ctrl+Z**
+- In each appearance, narrow the list pane with a long list name. The title
+  should shrink on one line and regain its normal size when the pane widens.
+- Choose **… → Edit multiple reminders**. Check that each open row has one
+  selection box and selecting it leaves completion unchanged. Select all,
+  filter the list, collapse a parent and check the count against visible rows.
+  Try **Cancel** and **Esc**. Check that moving and scheduling require a
+  destination and date respectively, including with the editor below the list.
+- Complete a parent and a selected child together. **Ctrl+Z**
   restores only their prior states. While typing in a text field, verify
   that undo stays in the editor. Completed repeating occurrences cannot be
   undone. Direct child counts include completed children hidden by the view.
-- Browse the calendar, choose a marked date and open a reminder in Upcoming.
+- Scroll between months and check that dots only appear on days with open
+  reminders. Check **Today**, an empty day and a day with enough reminders
+  to scroll the agenda. Open a reminder in Upcoming from a filtered list.
   The calendar reads up to 10,000 open dated rows across all lists.
 - Review a sync conflict. The dialog always shows both titles, then only
   differing notes, list, date, repeat, priority, flag and completion/deletion.

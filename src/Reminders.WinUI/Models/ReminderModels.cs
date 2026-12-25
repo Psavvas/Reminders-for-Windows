@@ -49,10 +49,12 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     [JsonIgnore] public Microsoft.UI.Xaml.Visibility SubtaskToggleVisibility => _hasChildren ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
     [JsonIgnore] public string SubtaskGlyph => _expanded ? "\uE70D" : "\uE76C";
     [JsonIgnore] public string SubtaskToggleLabel => L10n.Format(_expanded ? "CollapseSubtasksOf" : "ExpandSubtasksOf", DisplayTitle);
-    public void ConfigureHierarchy(int depth, bool hasChildren, bool expanded)
+    [JsonIgnore] public Microsoft.UI.Xaml.Visibility CompletionVisibility { get; private set; } = Microsoft.UI.Xaml.Visibility.Visible;
+    public void ConfigureHierarchy(int depth, bool hasChildren, bool expanded, bool selecting)
     {
         _depth = depth; _hasChildren = hasChildren; _expanded = expanded;
-        foreach (var name in new[] { nameof(HierarchyIndent), nameof(RowPadding), nameof(RowTitleWeight),
+        CompletionVisibility = selecting ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
+        foreach (var name in new[] { nameof(CompletionVisibility), nameof(HierarchyIndent), nameof(RowPadding), nameof(RowTitleWeight),
             nameof(SubtaskToggleVisibility), nameof(SubtaskGlyph), nameof(SubtaskToggleLabel), nameof(DescriptionVisibility) })
             PropertyChanged?.Invoke(this, new(name));
     }
@@ -188,6 +190,7 @@ public sealed class UnsyncedReminder
 }
 
 public sealed record NavEntry(string Label, string Glyph, NavKind Kind, string Key, long Count = 0, string? Color = null);
+public sealed record AgendaItem(ReminderItem Reminder, string Title, string Subtitle, Microsoft.UI.Xaml.Media.Brush ListBrush);
 public enum NavKind { Smart, List, Tag }
 
 public sealed class ReminderSection(string title, IEnumerable<ReminderItem> items)

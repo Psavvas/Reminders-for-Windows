@@ -2120,6 +2120,9 @@
   <data name="ShellUnavailable" xml:space="preserve"><value>Δεν ήταν δυνατή η ενεργοποίηση του εικονιδίου ή της συντόμευσης.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Ημερολόγιο</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Επεξεργασία πολλών υπομνήσεων</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Επιλεγμένα ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Σήμανση</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Μετακίνηση σε λίστα</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Αναίρεση ολοκλήρωσης ή διαγραφής</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Αφαίρεση σημαίας</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Διατηρήστε τις ειδοποιήσεις ενεργές στην περιοχή ειδοποιήσεων. Επιλέξτε συντόμευση για γρήγορη προσθήκη και πληκτρολογήστε !, !! ή !!! για να ορίσετε προτεραιότητα.</value></data>

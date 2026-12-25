@@ -16,6 +16,19 @@ public sealed partial class MainWindow
 
     private void ReminderLayout_SizeChanged(object sender, SizeChangedEventArgs args) => UpdatePaneLayout();
 
+    private void TitleLayoutChanged(object sender, SizeChangedEventArgs args)
+    {
+        if (HeaderButtons is null || ReminderHeader.ActualWidth <= 0) return;
+        // Viewbox measures the unscaled title. Give long names the whole row before
+        // falling back to ellipsis at body text size, even with the Apple toolbar.
+        var scale = 14 / ViewTitle.FontSize;
+        ViewTitle.MaxWidth = ReminderHeader.ActualWidth / scale;
+        var available = ReminderHeader.ActualWidth - HeaderButtons.ActualWidth - ReminderHeader.ColumnSpacing;
+        var stack = ViewTitle.ActualWidth * scale > available;
+        Grid.SetColumnSpan(TitleSlot, stack ? 2 : 1);
+        Grid.SetRow(HeaderButtons, stack ? 1 : 0);
+    }
+
     private void UpdatePaneLayout()
     {
         if (_updatingLayout || DetailsHost is null || ReminderLayout.ActualWidth <= 0) return;
@@ -33,7 +46,15 @@ public sealed partial class MainWindow
             ReminderHost.MaxWidth = sizes.List;
             DetailsHost.MaxWidth = sizes.Details;
             ReminderHost.Visibility = !sizes.Compact || _selected is null ? Visibility.Visible : Visibility.Collapsed;
-            DetailsHost.Visibility = (sizes.Compact ? _selected is not null : sizes.Details > 0) ? Visibility.Visible : Visibility.Collapsed;
+            DetailsHost.Visibility = !_bulkEditing && (sizes.Compact ? _selected is not null : sizes.Details > 0) ? Visibility.Visible : Visibility.Collapsed;
+            if (_bulkEditing)
+            {
+                var below = sizes.Compact || sizes.Details == 0;
+                Grid.SetColumn(BulkEditor, below ? 0 : 2);
+                Grid.SetRow(BulkEditor, below ? 1 : 0);
+                BulkEditor.MaxHeight = below ? ReminderLayout.ActualHeight * .45 : double.PositiveInfinity;
+                BulkHeading.Visibility = below ? Visibility.Collapsed : Visibility.Visible;
+            }
             PaneDivider.Visibility = sizes.Compact ? Visibility.Collapsed : Visibility.Visible;
             ApplePaneSeparator.Visibility = IsAppleStyle && !sizes.Compact && sizes.Details > 0
                 ? Visibility.Visible : Visibility.Collapsed;

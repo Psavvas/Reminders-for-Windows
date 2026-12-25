@@ -18,11 +18,12 @@ public sealed partial class MainWindow
         AutomationProperties.SetName(ToolsButton, L10n.Get("MoreOptions"));
         CalendarAction.Text = L10n.Get("CalendarView");
         BulkAction.Text = L10n.Get("BulkEdit");
+        InitializeBulkEditor();
         UndoAction.Text = L10n.Get("UndoEdit");
         var undo = new KeyboardAccelerator { Key = VirtualKey.Z, Modifiers = VirtualKeyModifiers.Control };
         undo.Invoked += (_, args) =>
         {
-            if (!UndoAction.IsEnabled || _dialogOpen || _detailDirty || AuthGate.Visibility != Visibility.Collapsed) return;
+            if (!UndoAction.IsEnabled || _bulkEditing || _dialogOpen || _detailDirty || AuthGate.Visibility != Visibility.Collapsed) return;
             if (FocusManager.GetFocusedElement(Root.XamlRoot) is TextBox or RichEditBox or Microsoft.UI.Xaml.Controls.PasswordBox or NumberBox or AutoSuggestBox) return;
             args.Handled = true;
             Undo_Click(this, new RoutedEventArgs());
@@ -100,102 +101,123 @@ public sealed partial class MainWindow
         SetUndo(action is "complete" or "delete" ? "demo" : null);
     }
 
-    private async void Bulk_Click(object sender, RoutedEventArgs args)
+    private bool _bulkEditing;
+
+    private void InitializeBulkEditor()
     {
-        if (_dialogOpen || _savingDetail || !await ConfirmLeaveDetailAsync()) return;
-        _dialogOpen = true;
-        try
-        {
-            var rows = ReminderList.Items.OfType<ReminderItem>().Where(row => !row.Deleted && !row.Completed).ToArray();
-            if (rows.Length == 0) { ShowInfo(L10n.Get("BulkEdit"), L10n.Get("NoMatchingReminders"), InfoBarSeverity.Informational); return; }
-            var selection = new ListView { ItemsSource = rows, DisplayMemberPath = "RowTitle", SelectionMode = ListViewSelectionMode.Multiple,
-                Height = Math.Clamp(Root.ActualHeight * .32, 100, 300) };
-            AutomationProperties.SetName(selection, L10n.Get("Reminders"));
-            var actions = new[] { "complete", "flag", "unflag", "move", "schedule" };
-            var operation = new ComboBox { ItemsSource = new[] { L10n.Get("CompleteAction"), L10n.Get("Flagged"), L10n.Get("UnflagAction"),
-                L10n.Get("List"), L10n.Get("DueDate") }, SelectedIndex = 0, HorizontalAlignment = HorizontalAlignment.Stretch };
-            AutomationProperties.SetName(operation, L10n.Get("BulkEdit"));
-            var list = new ComboBox { ItemsSource = OrderedLists(), DisplayMemberPath = "Title", SelectedValuePath = "Id",
-                HorizontalAlignment = HorizontalAlignment.Stretch };
-            AutomationProperties.SetName(list, L10n.Get("List"));
-            var date = new CalendarDatePicker { HorizontalAlignment = HorizontalAlignment.Stretch };
-            AutomationProperties.SetName(date, L10n.Get("DueDate"));
-            var panel = new StackPanel { Spacing = 10 };
-            var all = new CheckBox { Content = L10n.Get("SelectAll") };
-            all.Click += (_, _) => { if (all.IsChecked == true) selection.SelectAll(); else selection.SelectedItems.Clear(); };
-            panel.Children.Add(all); panel.Children.Add(selection); panel.Children.Add(operation);
-            panel.Children.Add(list); panel.Children.Add(date);
-            var dialog = MakeDialog(L10n.Get("BulkEdit"), panel, L10n.Get("SaveChanges"));
-            void Validate()
-            {
-                list.Visibility = operation.SelectedIndex == 3 ? Visibility.Visible : Visibility.Collapsed;
-                date.Visibility = operation.SelectedIndex == 4 ? Visibility.Visible : Visibility.Collapsed;
-                dialog.IsPrimaryButtonEnabled = selection.SelectedItems.Count > 0
-                    && (operation.SelectedIndex != 3 || list.SelectedValue is string)
-                    && (operation.SelectedIndex != 4 || date.Date.HasValue);
-            }
-            selection.SelectionChanged += (_, _) => { all.IsChecked = selection.SelectedItems.Count == rows.Length; Validate(); };
-            operation.SelectionChanged += (_, _) => Validate();
-            list.SelectionChanged += (_, _) => Validate();
-            date.DateChanged += (_, _) => Validate();
-            Validate();
-            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
-            await ApplyActionsAsync(selection.SelectedItems.Cast<ReminderItem>().ToArray(), actions[operation.SelectedIndex], list.SelectedValue as string, date.Date);
-            await RefreshAllAsync();
-        }
-        catch (Exception error) { ShowInfo(L10n.Get("CouldntUpdateReminder"), L10n.Error(error), InfoBarSeverity.Error); }
-        finally { _dialogOpen = false; }
+        BulkHeading.Text = BulkOperation.PlaceholderText = L10n.Get("BulkEdit");
+        BulkSelectAll.Content = L10n.Get("SelectAll");
+        BulkCancel.Content = L10n.Get("Cancel");
+        BulkSave.Content = L10n.Get("SaveChanges");
+        BulkDestination.PlaceholderText = L10n.Get("DetailList/PlaceholderText");
+        AutomationProperties.SetName(BulkOperation, L10n.Get("BulkEdit"));
+        AutomationProperties.SetName(BulkDestination, L10n.Get("List"));
+        AutomationProperties.SetName(BulkDate, L10n.Get("DueDate"));
+        foreach (var (action, label) in new[] { ("complete", "CompleteAction"), ("flag", "FlagAction"),
+                     ("unflag", "UnflagAction"), ("move", "MoveToList"), ("schedule", "DueDate") })
+            BulkOperation.Items.Add(new ComboBoxItem { Tag = action, Content = L10n.Get(label) });
     }
 
-    private async void Calendar_Click(object sender, RoutedEventArgs args)
+    private async void Bulk_Click(object sender, RoutedEventArgs args)
     {
-        if (_dialogOpen || _savingDetail || !await ConfirmLeaveDetailAsync()) return;
-        _dialogOpen = true;
+        if (_bulkEditing || _dialogOpen || _savingDetail || _accountBusy || _completing.Count > 0
+            || !await ConfirmLeaveDetailAsync()) return;
+        if (!ReminderList.Items.OfType<ReminderItem>().Any(row => !row.Deleted && !row.Completed))
+        {
+            ShowInfo(L10n.Get("BulkEdit"), L10n.Get("NoMatchingReminders"), InfoBarSeverity.Informational);
+            return;
+        }
+        ShowDetail(null);
+        SetBulkEditing(true);
+        BulkSelectAll.Focus(FocusState.Programmatic);
+    }
+
+    private void SetBulkEditing(bool active)
+    {
+        if (_bulkEditing == active) return;
+        _regrouping = true;
         try
         {
-            var rows = _demo ? _demoRows : await _sync.CallAsync<List<ReminderItem>>("reminders", new { scope = "upcoming", limit = 10000, sort = "due" });
-            var dated = rows.Where(row => !row.Deleted && !row.Completed && DateTimeOffset.TryParse(row.DueDate, out _))
-                .ToLookup(row => DateTimeOffset.Parse(row.DueDate!).LocalDateTime.Date);
-            var calendar = new CalendarView { SelectionMode = CalendarViewSelectionMode.Single, Height = 362 };
-            calendar.CalendarViewDayItemChanging += (_, e) =>
-            {
-                var count = dated[e.Item.Date.Date].Count();
-                e.Item.SetDensityColors(Enumerable.Repeat(Microsoft.UI.Colors.DodgerBlue, Math.Min(count, 6)));
-            };
-            var agenda = new StackPanel { Spacing = 8 };
-            var panel = new StackPanel { Spacing = 12 };
-            panel.Children.Add(calendar); panel.Children.Add(agenda);
-            var dialog = MakeDialog(L10n.Get("CalendarView"), panel, "");
-            dialog.DefaultButton = ContentDialogButton.Close;
-            dialog.CloseButtonText = L10n.Get("Close");
-            ReminderItem? selected = null;
-            void Render()
-            {
-                agenda.Children.Clear();
-                if (calendar.SelectedDates.Count == 0) return;
-                var day = calendar.SelectedDates[0].Date;
-                agenda.Children.Add(new TextBlock { Text = day.ToString("D"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
-                foreach (var row in dated[day].OrderBy(row => row.DueDate))
-                {
-                    var button = new Button { Content = new TextBlock { Text = row.RowTitle + "  ·  " + row.DueText, TextWrapping = TextWrapping.Wrap },
-                        HorizontalContentAlignment = HorizontalAlignment.Left, HorizontalAlignment = HorizontalAlignment.Stretch };
-                    button.Click += (_, _) => { selected = row; dialog.Hide(); };
-                    agenda.Children.Add(button);
-                }
-                if (!dated.Contains(day)) agenda.Children.Add(SettingsDescription(L10n.Get("NoRemindersHere")));
-            }
-            calendar.SelectedDatesChanged += (_, _) => Render();
-            calendar.SelectedDates.Add(DateTimeOffset.Now);
-            Render();
-            await dialog.ShowAsync();
-            if (selected is null) return;
-            _dialogOpen = false;
-            SearchBox.Text = "";
-            await SelectViewAsync(new(L10n.Get("UpcomingNavigationViewItem/Content"), "", NavKind.Smart, "upcoming"));
-            ShowDetail(_reminders.FirstOrDefault(row => row.Id == selected.Id) ?? selected);
-            RestoreReminderSelection();
+            ReminderList.SelectedItem = null;
+            _bulkEditing = active;
+            ReminderList.SelectionMode = active ? ListViewSelectionMode.Multiple : ListViewSelectionMode.Single;
+            // The custom Apple row has no multi-select presenter. Keep its content
+            // template and use the native selection boxes in both appearances.
+            UpdateReminderRowStyle();
+            ReminderList.CanDragItems = !active;
+            BulkEditor.Visibility = BulkSelectionBar.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+            ReminderFooter.Visibility = AddButton.Visibility = ToolsButton.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
+            BulkOperation.SelectedIndex = -1;
+            BulkDestination.ItemsSource = active ? OrderedLists() : null;
+            BulkDestination.SelectedIndex = -1;
+            BulkDate.Date = null;
+            UpdateCompletedControls();
         }
-        catch (Exception error) { ShowInfo(L10n.Get("CouldntLoadReminders"), L10n.Error(error), InfoBarSeverity.Error); }
-        finally { _dialogOpen = false; }
+        finally { _regrouping = false; }
+        UpdateRows();
+        UpdatePaneLayout();
+    }
+
+    private void BulkCancel_Click(object sender, RoutedEventArgs args)
+    {
+        SetBulkEditing(false);
+        ToolsButton.Focus(FocusState.Programmatic);
+    }
+
+    private void ReminderLayout_KeyDown(object sender, KeyRoutedEventArgs args)
+    {
+        if (args.Key != VirtualKey.Escape || !_bulkEditing || _savingDetail || _dialogOpen
+            || BulkOperation.IsDropDownOpen || BulkDestination.IsDropDownOpen || BulkDate.IsCalendarOpen) return;
+        args.Handled = true;
+        BulkCancel_Click(sender, args);
+    }
+
+    private void BulkSelectAll_Click(object sender, RoutedEventArgs args)
+    {
+        if (BulkSelectAll.IsChecked == true) ReminderList.SelectAll();
+        else ReminderList.SelectedItems.Clear();
+    }
+
+    private string? BulkOperationName => (BulkOperation.SelectedItem as ComboBoxItem)?.Tag as string;
+
+    private void BulkOptionChanged(object sender, object args) => UpdateBulkEditor();
+
+    private void UpdateBulkEditor()
+    {
+        if (!_bulkEditing) return;
+        var count = ReminderList.SelectedItems.Count;
+        BulkCount.Text = L10n.Format("BulkSelectedCount", count);
+        BulkSelectAll.IsEnabled = ReminderList.Items.Count > 0;
+        BulkSelectAll.IsChecked = count > 0 && count == ReminderList.Items.Count;
+        var action = BulkOperationName;
+        BulkDestination.Visibility = action == "move" ? Visibility.Visible : Visibility.Collapsed;
+        BulkDate.Visibility = action == "schedule" ? Visibility.Visible : Visibility.Collapsed;
+        BulkSave.IsEnabled = count > 0 && action is not null
+            && (action != "move" || BulkDestination.SelectedValue is string)
+            && (action != "schedule" || BulkDate.Date.HasValue);
+    }
+
+    private async void BulkSave_Click(object sender, RoutedEventArgs args)
+    {
+        if (!_bulkEditing || _savingDetail || _dialogOpen || _accountBusy || !BulkSave.IsEnabled
+            || BulkOperationName is not { } action) return;
+        var rows = ReminderList.SelectedItems.OfType<ReminderItem>().Where(row => !row.Deleted && !row.Completed).ToArray();
+        if (rows.Length == 0) return;
+        _savingDetail = true;
+        Navigation.IsEnabled = false;
+        var saved = false;
+        try
+        {
+            await ApplyActionsAsync(rows, action, action == "move" ? BulkDestination.SelectedValue as string : null,
+                action == "schedule" ? BulkDate.Date : null);
+            saved = true;
+            SetBulkEditing(false);
+            await RefreshAllAsync();
+        }
+        catch (Exception error)
+        {
+            ShowInfo(L10n.Get(saved ? "ReminderSavedRefreshFailed" : "CouldntUpdateReminder"), L10n.Error(error), InfoBarSeverity.Error);
+        }
+        finally { _savingDetail = false; Navigation.IsEnabled = true; }
     }
 }

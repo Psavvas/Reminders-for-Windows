@@ -24,13 +24,16 @@ public sealed partial class MainWindow
         return (Brush)palette[name];
     }
 
+    private void UpdateReminderRowStyle() =>
+        ReminderList.ItemContainerStyle = IsAppleStyle && !_bulkEditing ? (Style)Root.Resources["AppleRowStyle"] : _windowsReminderRowStyle;
+
     private void ApplyInterfaceStyle()
     {
         var apple = IsAppleStyle;
         Navigation.IsPaneVisible = !apple;
         Navigation.IsPaneToggleButtonVisible = !apple;
         ReminderList.ItemTemplate = apple ? (DataTemplate)Root.Resources["AppleReminderTemplate"] : _windowsReminderTemplate;
-        ReminderList.ItemContainerStyle = apple ? (Style)Root.Resources["AppleRowStyle"] : _windowsReminderRowStyle;
+        UpdateReminderRowStyle();
         ReminderList.Padding = apple ? new Thickness(18, 0, 22, 0) : new Thickness(8, 0, 8, 0);
         if (apple)
         {
@@ -346,7 +349,7 @@ public sealed partial class MainWindow
     private void ApplePane_Click(object sender, RoutedEventArgs e) { _appleSidebarOpen = !_appleSidebarOpen; UpdateAppleSidebarLayout(); }
     private void UpdateCompletedControls()
     {
-        var available = _view.Kind != NavKind.Smart || _view.Key != "completed";
+        var available = !_bulkEditing && (_view.Kind != NavKind.Smart || _view.Key != "completed");
         ShowCompleted.Visibility = !IsAppleStyle && available ? Visibility.Visible : Visibility.Collapsed;
         AppleShowCompleted.Visibility = IsAppleStyle && available ? Visibility.Visible : Visibility.Collapsed;
         AppleShowCompleted.IsChecked = ShowCompleted.IsOn;

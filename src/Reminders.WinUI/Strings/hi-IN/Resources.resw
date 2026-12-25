@@ -2120,6 +2120,9 @@
   <data name="ShellUnavailable" xml:space="preserve"><value>ट्रे आइकन या शॉर्टकट चालू नहीं हो सका।</value></data>
   <data name="CalendarView" xml:space="preserve"><value>कैलेंडर</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>कई अनुस्मारक संपादित करें</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} चुने गए</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>फ़्लैग लगाएँ</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>सूची में ले जाएँ</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>पूरा करना या हटाना पूर्ववत करें</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>फ़्लैग हटाएँ</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>सिस्टम ट्रे में अलर्ट चालू रखें। तुरंत जोड़ने का शॉर्टकट चुनें और प्राथमिकता सेट करने के लिए !, !! या !!! टाइप करें।</value></data>

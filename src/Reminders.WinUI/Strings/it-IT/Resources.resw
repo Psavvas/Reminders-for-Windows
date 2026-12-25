@@ -2120,6 +2120,9 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="ShellUnavailable" xml:space="preserve"><value>Impossibile attivare l’icona o la scorciatoia.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Modifica più promemoria</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Selezionati ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Contrassegna</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Sposta in un elenco</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Annulla completamento o eliminazione</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Rimuovi contrassegno</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantieni gli avvisi attivi nell’area di notifica. Scegli una scorciatoia per l’aggiunta rapida e digita !, !! o !!! per impostare la priorità.</value></data>
