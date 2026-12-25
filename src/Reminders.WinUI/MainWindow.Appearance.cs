@@ -25,7 +25,8 @@ public sealed partial class MainWindow
     }
 
     private void UpdateReminderRowStyle() =>
-        ReminderList.ItemContainerStyle = IsAppleStyle && !_bulkEditing ? (Style)Root.Resources["AppleRowStyle"] : _windowsReminderRowStyle;
+        ReminderList.ItemContainerStyle = _bulkEditing ? (Style)Root.Resources["BulkRowStyle"]
+            : IsAppleStyle ? (Style)Root.Resources["AppleRowStyle"] : _windowsReminderRowStyle;
 
     private void ApplyInterfaceStyle()
     {
@@ -37,17 +38,20 @@ public sealed partial class MainWindow
         ReminderList.Padding = apple ? new Thickness(18, 0, 22, 0) : new Thickness(8, 0, 8, 0);
         if (apple)
         {
-            ViewTitle.FontSize = 32;
-            ViewTitle.FontWeight = Microsoft.UI.Text.FontWeights.Bold;
+            CalendarTitle.FontSize = ViewTitle.FontSize = 32;
+            CalendarTitle.FontWeight = ViewTitle.FontWeight = Microsoft.UI.Text.FontWeights.Bold;
         }
         else
         {
-            ViewTitle.ClearValue(TextBlock.FontSizeProperty);
-            ViewTitle.ClearValue(TextBlock.FontWeightProperty);
-            ViewTitle.ClearValue(TextBlock.ForegroundProperty);
+            foreach (var title in new[] { ViewTitle, CalendarTitle })
+            {
+                title.ClearValue(TextBlock.FontSizeProperty);
+                title.ClearValue(TextBlock.FontWeightProperty);
+                title.ClearValue(TextBlock.ForegroundProperty);
+            }
         }
         ReminderHeader.Margin = apple ? new Thickness(28, 8, 24, 4) : new Thickness(24, 0, 24, 12);
-        foreach (var button in new[] { ApplePaneButton, AppleSearchButton, AppleSortButton })
+        foreach (var button in new[] { ApplePaneButton, CalendarSidebarToggle, AppleSearchButton, AppleSortButton })
             button.Visibility = apple ? Visibility.Visible : Visibility.Collapsed;
         SortButton.Visibility = apple ? Visibility.Collapsed : Visibility.Visible;
         UpdateCompletedControls();
@@ -161,6 +165,7 @@ public sealed partial class MainWindow
     private void ApplyAppleColors()
     {
         ReminderHost.Background = AppleBrush("AppleCanvasBrush");
+        CalendarTitle.Foreground = AppleBrush("AppleTextBrush");
         DetailsHost.Background = AppleBrush("AppleSidebarBrush");
         DetailFooter.Background = AppleBrush("AppleSidebarBrush");
         StyleAppleFields(AppleBrush("AppleFieldBrush"), DetailTitle, DetailNotes, DetailPriority, DetailList, DetailDate,
@@ -216,7 +221,7 @@ public sealed partial class MainWindow
             AppleTagsSection.Visibility = _tags.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             foreach (var (scope, color) in new[]
             {
-                ("today", "#3478F6"), ("upcoming", "#FF3B30"), ("all", "#8E8E93"),
+                ("today", "#3478F6"), ("upcoming", "#FF3B30"), ("calendar", "#FF9500"), ("all", "#8E8E93"),
                 ("completed", "#34C759"), ("deleted", "#8E8E93")
             })
             {
@@ -250,7 +255,7 @@ public sealed partial class MainWindow
 
     private ListViewItem AppleNavigationRow(NavEntry entry)
     {
-        var hideCount = entry.Kind == NavKind.Smart && entry.Key == "completed";
+        var hideCount = entry.Kind == NavKind.Smart && entry.Key is "completed" or "calendar";
         var grid = new Grid { MinHeight = 36, Padding = new Thickness(8, 0, 10, 0), ColumnSpacing = 9 };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
         grid.ColumnDefinitions.Add(new ColumnDefinition());

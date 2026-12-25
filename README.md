@@ -210,10 +210,13 @@ Snoozing leaves the iCloud due date unchanged.
   year is omitted. English weekdays, today, tomorrow, ISO dates and 12-hour
   or 24-hour times also work. A separate `!`, `!!` or `!!!` sets low, medium
   or high priority. Uncheck the preview to keep the literal title.
-- Open **… → Calendar** to see which days have reminders. Select a date
-  with a dot to see its agenda, then choose a reminder to open it in Upcoming.
+- Choose **Calendar** in the sidebar. Dots mark days with open reminders.
+  Select a day to see its agenda, check off a reminder or open it to edit
+  its details. **+** starts a new reminder for the selected day.
 - Choose **… → Edit multiple reminders** and check open reminders directly
-  in the list. Choose an action and **Save changes**, or **Cancel** to leave
+  in the list. The side pane shows your selection. Use **×** to uncheck an
+  item. In a narrow window, choose an action below the list. Choose
+  **Save changes** to apply the action, or **Cancel** to leave
   selection mode without applying it. Moving or completing a parent also
   affects its children. Rescheduling keeps existing local times. Use **Ctrl+Z**
   to undo the last completion or deletion in this session, except advancing repeats.

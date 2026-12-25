@@ -2125,5 +2125,8 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="UndoEdit" xml:space="preserve"><value>Deshacer finalización o eliminación</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Quitar marca</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantén los avisos activos en la bandeja del sistema. Elige un atajo para añadir recordatorios y escribe !, !! o !!! para fijar la prioridad.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú … para ver fechas, editar varios recordatorios o deshacer una finalización o eliminación.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Marca recordatorios en la lista para revisarlos aquí.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Elige Calendario en la barra lateral para ver o añadir recordatorios de cualquier día.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Usa el menú … para editar varios recordatorios o deshacer una finalización o eliminación.</value></data>
 </root>

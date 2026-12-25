@@ -2126,5 +2126,8 @@ Akzeptieren Sie alle aktualisierten Bedingungen und prüfen Sie dann, ob Ihre Li
   <data name="UndoEdit" xml:space="preserve"><value>Abschluss oder Löschung rückgängig machen</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Markierung entfernen</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Lass Benachrichtigungen im Infobereich aktiv. Wähle ein Tastenkürzel für die Schnelleingabe und lege mit !, !! oder !!! die Priorität fest.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Öffne das Menü …, um Termine anzusehen, mehrere Erinnerungen zu bearbeiten oder einen Abschluss oder eine Löschung rückgängig zu machen.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Markiere Erinnerungen in der Liste, um sie hier zu sehen.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Auswahl von „{0}“ aufheben</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Wähle in der Seitenleiste „Kalender“, um Erinnerungen für einen Tag anzusehen oder hinzuzufügen.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Im Menü … kannst du mehrere Erinnerungen bearbeiten oder einen Abschluss oder eine Löschung rückgängig machen.</value></data>
 </root>

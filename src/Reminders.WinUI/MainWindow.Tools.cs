@@ -16,7 +16,7 @@ public sealed partial class MainWindow
     {
         ToolTipService.SetToolTip(ToolsButton, L10n.Get("MoreOptions"));
         AutomationProperties.SetName(ToolsButton, L10n.Get("MoreOptions"));
-        CalendarAction.Text = L10n.Get("CalendarView");
+        InitializeCalendar();
         BulkAction.Text = L10n.Get("BulkEdit");
         InitializeBulkEditor();
         UndoAction.Text = L10n.Get("UndoEdit");
@@ -106,6 +106,9 @@ public sealed partial class MainWindow
     private void InitializeBulkEditor()
     {
         BulkHeading.Text = BulkOperation.PlaceholderText = L10n.Get("BulkEdit");
+        BulkHint.Text = L10n.Get("BulkHint");
+        AutomationProperties.SetName(BulkChoices, BulkHeading.Text);
+        AutomationProperties.SetName(BulkPreview, L10n.Get("Reminders"));
         BulkSelectAll.Content = L10n.Get("SelectAll");
         BulkCancel.Content = L10n.Get("Cancel");
         BulkSave.Content = L10n.Get("SaveChanges");
@@ -114,8 +117,11 @@ public sealed partial class MainWindow
         AutomationProperties.SetName(BulkDestination, L10n.Get("List"));
         AutomationProperties.SetName(BulkDate, L10n.Get("DueDate"));
         foreach (var (action, label) in new[] { ("complete", "CompleteAction"), ("flag", "FlagAction"),
-                     ("unflag", "UnflagAction"), ("move", "MoveToList"), ("schedule", "DueDate") })
+                     ("unflag", "UnflagAction"), ("move", "MoveToList"), ("schedule", "SetDueDate") })
+        {
+            BulkChoices.Items.Add(new RadioButton { Content = new TextBlock { Text = L10n.Get(label), TextWrapping = TextWrapping.Wrap } });
             BulkOperation.Items.Add(new ComboBoxItem { Tag = action, Content = L10n.Get(label) });
+        }
     }
 
     private async void Bulk_Click(object sender, RoutedEventArgs args)
@@ -141,13 +147,12 @@ public sealed partial class MainWindow
             ReminderList.SelectedItem = null;
             _bulkEditing = active;
             ReminderList.SelectionMode = active ? ListViewSelectionMode.Multiple : ListViewSelectionMode.Single;
-            // The custom Apple row has no multi-select presenter. Keep its content
-            // template and use the native selection boxes in both appearances.
             UpdateReminderRowStyle();
             ReminderList.CanDragItems = !active;
             BulkEditor.Visibility = BulkSelectionBar.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
             ReminderFooter.Visibility = AddButton.Visibility = ToolsButton.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
-            BulkOperation.SelectedIndex = -1;
+            BulkChoices.SelectedIndex = BulkOperation.SelectedIndex = -1;
+            BulkPreview.ItemsSource = null;
             BulkDestination.ItemsSource = active ? OrderedLists() : null;
             BulkDestination.SelectedIndex = -1;
             BulkDate.Date = null;
@@ -180,15 +185,33 @@ public sealed partial class MainWindow
 
     private string? BulkOperationName => (BulkOperation.SelectedItem as ComboBoxItem)?.Tag as string;
 
-    private void BulkOptionChanged(object sender, object args) => UpdateBulkEditor();
+    private void BulkRemove_Click(object sender, RoutedEventArgs args)
+    {
+        if (_bulkEditing && !_savingDetail && sender is FrameworkElement { DataContext: ReminderItem row })
+            ReminderList.SelectedItems.Remove(row);
+    }
 
-    private void UpdateBulkEditor()
+    private void BulkOptionChanged(object sender, object args)
+    {
+        // Both layouts edit the same operation, including across a window resize.
+        if (ReferenceEquals(sender, BulkChoices)) BulkOperation.SelectedIndex = BulkChoices.SelectedIndex;
+        else if (ReferenceEquals(sender, BulkOperation)) BulkChoices.SelectedIndex = BulkOperation.SelectedIndex;
+        UpdateBulkEditor(selectionChanged: false);
+    }
+
+    private void UpdateBulkEditor(bool selectionChanged = true)
     {
         if (!_bulkEditing) return;
         var count = ReminderList.SelectedItems.Count;
-        BulkCount.Text = L10n.Format("BulkSelectedCount", count);
-        BulkSelectAll.IsEnabled = ReminderList.Items.Count > 0;
-        BulkSelectAll.IsChecked = count > 0 && count == ReminderList.Items.Count;
+        if (selectionChanged)
+        {
+            BulkReviewHeading.Text = BulkCount.Text = L10n.Format("BulkSelectedCount", count);
+            BulkSelectAll.IsEnabled = ReminderList.Items.Count > 0;
+            BulkSelectAll.IsChecked = count > 0 && count == ReminderList.Items.Count;
+            BulkPreview.ItemsSource = ReminderList.SelectedItems.OfType<ReminderItem>().ToArray();
+            BulkPreview.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            BulkHint.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
         var action = BulkOperationName;
         BulkDestination.Visibility = action == "move" ? Visibility.Visible : Visibility.Collapsed;
         BulkDate.Visibility = action == "schedule" ? Visibility.Visible : Visibility.Collapsed;

@@ -2126,5 +2126,8 @@
   <data name="UndoEdit" xml:space="preserve"><value>التراجع عن الإكمال أو الحذف</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>إزالة العلم</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>أبقِ التنبيهات نشطة في علبة النظام. اختر اختصار الإضافة السريعة واكتب ! أو !! أو !!! لتحديد الأولوية.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>افتح قائمة … لتصفح التواريخ أو تعديل عدة تذكيرات أو التراجع عن الإكمال أو الحذف.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>حدد التذكيرات في القائمة لمراجعتها هنا.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>إلغاء تحديد {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>اختر التقويم في الشريط الجانبي لعرض تذكيرات أي يوم أو إضافتها.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>استخدم قائمة … لتعديل عدة تذكيرات أو التراجع عن الإكمال أو الحذف.</value></data>
 </root>

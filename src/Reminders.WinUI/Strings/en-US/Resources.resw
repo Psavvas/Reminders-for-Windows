@@ -2126,5 +2126,8 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="UndoEdit" xml:space="preserve"><value>Undo completion or deletion</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Remove flag</value></data>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Keep alerts running in the tray. Choose a quick add shortcut and type !, !! or !!! to set priority.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu to browse dates, edit several reminders or undo a completion or deletion.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Check reminders in the list to review them here.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Deselect {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Choose Calendar in the sidebar to see or add reminders for any day.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Use the … menu to edit several reminders together or undo a completion or deletion.</value></data>
 </root>

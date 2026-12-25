@@ -39,6 +39,9 @@ public sealed class ReminderItem : INotifyPropertyChanged, Services.IHierarchica
     [JsonPropertyName("child_total")] public long ChildTotal { get; set; }
     [JsonPropertyName("child_done")] public long ChildDone { get; set; }
     [JsonIgnore] public string RowTitle => ChildTotal == 0 ? DisplayTitle : $"{DisplayTitle}   {ChildDone}/{ChildTotal}";
+    [JsonIgnore] public string DeselectLabel => L10n.Format("DeselectReminder", DisplayTitle);
+    [JsonIgnore] public Microsoft.UI.Xaml.Visibility BulkDueVisibility => DueText.Length == 0
+        ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
 
     private int _depth;
     private bool _hasChildren;
