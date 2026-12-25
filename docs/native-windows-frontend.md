@@ -161,8 +161,10 @@ profile with a test account and no other instance of this build running.
   undone. Direct child counts include completed children hidden by the view.
 - Open **Calendar** below **Upcoming** in both sidebars, starting from a
   filtered list. Check that dots only appear on days with open reminders.
-  Try **Today**, an empty day and a day with enough reminders to scroll the
-  agenda. Narrow the window until the agenda moves below the month. Use **+**
+  Switch light and dark themes without closing Calendar and verify the dots
+  remain visible. Try **Today**, an empty day and a day with enough reminders
+  to scroll the agenda. Narrow the window until the agenda moves below the
+  month and verify the weekday headings and outer weeks fit. Use **+**
   to add a reminder for another date and open its editor. Change days with
   unsaved edits, cancel, then use Back. Complete the last reminder on that
   date and verify the dot disappears without resetting the month.

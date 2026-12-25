@@ -8,6 +8,19 @@
    <ResourceDictionary>
     <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="AppleTheme.xaml"/></ResourceDictionary.MergedDictionaries>
     <DataTemplate x:Key="WrappedButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate>
+    <Style x:Key="AgendaDayStyle" TargetType="CalendarViewDayItem">
+     <Setter Property="Template">
+      <Setter.Value>
+       <ControlTemplate TargetType="CalendarViewDayItem">
+        <!-- CalendarView draws the date and selection. Tag supplies the optional dot brush. -->
+        <Grid IsHitTestVisible="False">
+         <Ellipse Width="5" Height="5" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,4"
+                  Fill="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+        </Grid>
+       </ControlTemplate>
+      </Setter.Value>
+     </Setter>
+    </Style>
     <DataTemplate x:Key="AgendaTemplate" x:DataType="local:AgendaItem">
      <Grid Padding="8,10" ColumnSpacing="10">
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -186,7 +199,9 @@
         </Viewbox>
         <Button x:Name="CalendarToday" Grid.Column="2" VerticalAlignment="Center" Click="CalendarToday_Click"/>
        </Grid>
-       <Border x:Name="MonthFrame" HorizontalAlignment="Stretch"/>
+       <Border x:Name="MonthFrame" HorizontalAlignment="Stretch">
+        <Border.Resources><Thickness x:Key="CalendarViewWeekDayPadding">2,12</Thickness></Border.Resources>
+       </Border>
       </StackPanel>
      </ScrollViewer>
      <Grid x:Name="CalendarAgenda" Grid.Column="2" Visibility="Collapsed" Padding="16,0,16,12" RowSpacing="8">
@@ -194,7 +209,9 @@
       <Grid MinHeight="64" ColumnSpacing="12" Padding="8,8,0,0">
        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
        <StackPanel VerticalAlignment="Center" Spacing="3">
-        <TextBlock x:Name="AgendaDate" Style="{ThemeResource SubtitleTextBlockStyle}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly">
+         <TextBlock x:Name="AgendaDate" Style="{ThemeResource SubtitleTextBlockStyle}" MaxWidth="344" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        </Viewbox>
         <TextBlock x:Name="AgendaCount" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
        </StackPanel>
        <Button x:Name="AgendaAdd" Grid.Column="1" Width="36" Height="36" Padding="0" Style="{ThemeResource AccentButtonStyle}" Click="Add_Click"><FontIcon Glyph="&#xE710;" FontSize="14"/></Button>

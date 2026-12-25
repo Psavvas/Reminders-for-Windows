@@ -1,10 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Hosting;
 using Microsoft.UI.Xaml.Media;
 using Reminders.Windows.Services;
-using System.Numerics;
 
 namespace Reminders.Windows;
 
@@ -32,6 +30,7 @@ public sealed partial class MainWindow
             SelectionMode = CalendarViewSelectionMode.Single,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
             MaxWidth = double.PositiveInfinity, MaxHeight = double.PositiveInfinity,
+            CalendarViewDayItemStyle = (Style)Root.Resources["AgendaDayStyle"],
             CalendarItemCornerRadius = new CornerRadius(8), DayItemMargin = new Thickness(0, 0, 0, 5),
             DayItemFontSize = 16
         };
@@ -39,6 +38,7 @@ public sealed partial class MainWindow
         month.SelectedDatesChanged += CalendarDateChanged;
         month.CalendarViewDayItemChanging += CalendarDayChanging;
         month.ActualThemeChanged += CalendarThemeChanged;
+        month.SizeChanged += CalendarSizeChanged;
         month.SetDisplayDate(_calendarDay.AddDays(1 - _calendarDay.Day));
         MonthFrame.Child = month;
         AgendaDate.Text = _calendarDay.ToString("D");
@@ -52,6 +52,7 @@ public sealed partial class MainWindow
         month.SelectedDatesChanged -= CalendarDateChanged;
         month.CalendarViewDayItemChanging -= CalendarDayChanging;
         month.ActualThemeChanged -= CalendarThemeChanged;
+        month.SizeChanged -= CalendarSizeChanged;
         MonthFrame.Child = null;
         _calendarDays = ReminderGrouping.CalendarDays<ReminderItem>([]);
         AgendaList.ItemsSource = null;
@@ -60,7 +61,25 @@ public sealed partial class MainWindow
     private void CalendarDayChanging(CalendarView view, CalendarViewDayItemChangingEventArgs args) =>
         MarkCalendarDay(view, args.Item, args.InRecycleQueue ? 0 : _calendarDays[args.Item.Date.Date].Count());
 
-    private void CalendarThemeChanged(FrameworkElement sender, object args) => RefreshCalendarDots((CalendarView)sender, sender);
+    private void CalendarSizeChanged(object sender, SizeChangedEventArgs args)
+    {
+        if (args.PreviousSize.Height == 0 || args.PreviousSize.Height == args.NewSize.Height) return;
+        // CalendarView retains a partial week of scroll offset when its cell height changes.
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (MonthFrame.Child is CalendarView { DisplayMode: CalendarViewDisplayMode.Month } month && ReferenceEquals(sender, month))
+                month.SetDisplayDate(_calendarDay.AddDays(1 - _calendarDay.Day));
+        });
+    }
+
+    private void CalendarThemeChanged(FrameworkElement sender, object args)
+    {
+        // Read the calendar's accent brushes after it has applied the new theme.
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (MonthFrame.Child == sender) RefreshCalendarDots((CalendarView)sender, sender);
+        });
+    }
 
     // The native calendar only raises DayItemChanging as cells are realized or recycled.
     // Repaint the visible dates in place after a sync without resetting the month.
@@ -152,28 +171,9 @@ public sealed partial class MainWindow
     private static void MarkCalendarDay(CalendarView view, CalendarViewDayItem item, int count)
     {
         // Native day containers are recycled when scrolling or switching months.
-        if (count == 0)
-        {
-            ElementCompositionPreview.SetElementChildVisual(item, null);
-            AutomationProperties.SetHelpText(item, "");
-            ToolTipService.SetToolTip(item, null);
-            return;
-        }
-        var description = L10n.Format(count == 1 ? "ReminderCountOne" : "ReminderCountMany", count);
+        item.Tag = count == 0 ? null : item.Date.Date == DateTime.Today ? view.TodayForeground : view.SelectedBorderBrush;
+        var description = count == 0 ? "" : L10n.Format(count == 1 ? "ReminderCountOne" : "ReminderCountMany", count);
         AutomationProperties.SetHelpText(item, description);
-        ToolTipService.SetToolTip(item, description);
-        var compositor = ElementCompositionPreview.GetElementVisual(item).Compositor;
-        var circle = compositor.CreateEllipseGeometry();
-        circle.Center = circle.Radius = new Vector2(2.5f);
-        var dot = compositor.CreateSpriteShape(circle);
-        var brush = item.Date.Date == DateTime.Today ? view.TodayForeground : view.SelectedBorderBrush;
-        var color = (brush as SolidColorBrush ?? (SolidColorBrush)view.Foreground).Color;
-        dot.FillBrush = compositor.CreateColorBrush(color);
-        var marker = compositor.CreateShapeVisual();
-        marker.Size = new Vector2(5);
-        marker.RelativeOffsetAdjustment = new Vector3(.5f, 1, 0);
-        marker.Offset = new Vector3(-2.5f, -9, 0);
-        marker.Shapes.Add(dot);
-        ElementCompositionPreview.SetElementChildVisual(item, marker);
+        ToolTipService.SetToolTip(item, count == 0 ? null : description);
     }
 }
