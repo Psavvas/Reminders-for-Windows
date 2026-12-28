@@ -151,7 +151,7 @@
     <value>आपके Apple सत्र को ऐप से कनेक्ट किया जा रहा है...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple साइन-इन नहीं खुल सका. Microsoft Edge WebView2 Runtime जांचें, या रद्द करें और पाठ सत्यापन का उपयोग करें।</value>
+    <value>Apple साइन-इन नहीं खुल सका ({0})। फिर से कोशिश करने के लिए “पुनः लोड करें” या SMS से पुष्टि करने के लिए “वापस” चुनें।</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Apple साइन-इन · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple साइन-इन अनुरोधों (HTTP 429) को सीमित कर रहा है। थोड़ा इंतज़ार करें, फिर Apple साइन-इन पुनः लोड करें।</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Microsoft Edge WebView2 Runtime इंस्टॉल या अपडेट करें और “पुनः लोड करें” चुनें। आप SMS से पुष्टि करने के लिए वापस भी जा सकते हैं।</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Apple की साइन-इन सेवा ने HTTP {0} लौटाया। दोबारा प्रयास करने के लिए Apple साइन-इन पुनः लोड करें, या रद्द करें और टेक्स्ट सत्यापन का उपयोग करें।</value>

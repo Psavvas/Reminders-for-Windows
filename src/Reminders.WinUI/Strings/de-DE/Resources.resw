@@ -151,7 +151,7 @@
     <value>Verbinden Sie Ihre Apple-Sitzung mit der App…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Die Apple-Anmeldung konnte nicht geöffnet werden. Überprüfen Sie Microsoft Edge WebView2 Runtime oder brechen Sie ab und verwenden Sie die Textbestätigung.</value>
+    <value>Die Apple-Anmeldung konnte nicht geöffnet werden ({0}). Wähle „Neu laden“ für einen weiteren Versuch oder „Zurück“ für die Bestätigung per SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Apple-Anmeldung · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple beschränkt Anmeldeanfragen (HTTP 429). Warten Sie einen Moment und laden Sie dann die Apple-Anmeldung neu.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Installiere oder aktualisiere Microsoft Edge WebView2 Runtime und wähle „Neu laden“. Du kannst auch zur Bestätigung per SMS zurückkehren.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Der Anmeldedienst von Apple hat HTTP {0} zurückgegeben. Laden Sie die Apple-Anmeldung neu, um es erneut zu versuchen, oder brechen Sie ab und verwenden Sie die Textbestätigung.</value>

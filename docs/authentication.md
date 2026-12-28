@@ -11,6 +11,14 @@ returns from a popup or takes you to the sign-in choices. **Reload** retries
 the page. After verification, the app opens your reminders automatically.
 If the web page still shows your reminders, choose **Open in app**.
 
+If the page never opens, **Reload** restarts the browser. If the app reports
+that the runtime is unavailable, install or update the
+[Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download),
+then choose **Reload**. You can also choose **Back** and **Use text verification**.
+If the error persists, include the error code or just the
+`apple sign-in: stage=initialization` line from the [app log](getting-started.md#verification-and-troubleshooting)
+in your report.
+
 The app verifies the imported session before saving it. Cookies and session/trust
 tokens are kept in Windows Credential Manager. Startup tries the saved session
 before another sign-in. Apple can expire or revoke it, so remembering this PC

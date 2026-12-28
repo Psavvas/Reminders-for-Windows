@@ -151,7 +151,7 @@
     <value>Conectando sua sessão da Apple ao aplicativo…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>O login da Apple não pôde ser aberto. Marque Microsoft Edge WebView2 Runtime ou cancele e use a verificação de texto.</value>
+    <value>Não foi possível abrir a página de login da Apple ({0}). Selecione “Recarregar” para tentar de novo ou “Voltar” para verificar por SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Login da Apple · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>A Apple está limitando as solicitações de login (HTTP 429). Espere um pouco e recarregue o login da Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Instale ou atualize o Microsoft Edge WebView2 Runtime e selecione “Recarregar”. Você também pode voltar para verificar por SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>O serviço de login da Apple retornou HTTP {0}. Recarregue o login da Apple para tentar novamente ou cancele e use a verificação de texto.</value>

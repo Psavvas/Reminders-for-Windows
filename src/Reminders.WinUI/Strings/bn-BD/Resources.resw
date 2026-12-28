@@ -151,7 +151,7 @@
     <value>অ্যাপে আপনার Apple সেশন সংযুক্ত করা হচ্ছে...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple সাইন-ইন খুলতে পারেনি৷ Microsoft Edge WebView2 Runtime চেক করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন।</value>
+    <value>Apple সাইন-ইন খোলা যায়নি ({0})। আবার চেষ্টা করতে “পুনরায় লোড করুন” বা এসএমএস দিয়ে যাচাই করতে “ফিরে যান” বেছে নিন।</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>অ্যাপল সাইন-ইন · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>অ্যাপল সাইন-ইন অনুরোধ সীমিত করছে (HTTP 429)। একটু অপেক্ষা করুন, তারপর অ্যাপল সাইন-ইন রিলোড করুন।</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Microsoft Edge WebView2 Runtime ইনস্টল বা আপডেট করে “পুনরায় লোড করুন” বেছে নিন। এসএমএস দিয়ে যাচাই করতে ফিরেও যেতে পারেন।</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Apple-এর সাইন-ইন পরিষেবা HTTP {0} ফিরিয়ে দিয়েছে৷ আবার চেষ্টা করতে Apple সাইন-ইন পুনরায় লোড করুন, বা বাতিল করুন এবং পাঠ্য যাচাইকরণ ব্যবহার করুন৷</value>

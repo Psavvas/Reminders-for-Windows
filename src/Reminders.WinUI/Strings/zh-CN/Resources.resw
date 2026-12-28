@@ -151,7 +151,7 @@
     <value>将您的 Apple 会话连接到应用程序...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple 登录无法打开。检查Microsoft Edge WebView2 Runtime，或取消并使用文本验证。</value>
+    <value>无法打开 Apple 登录页面（{0}）。请选择“重新加载”重试，或选择“返回”以使用短信验证。</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Apple 登录 · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple 正在限制登录请求 (HTTP 429)。稍等片刻，然后重新加载 Apple 登录。</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>请安装或更新 Microsoft Edge WebView2 Runtime，然后选择“重新加载”。也可以返回并使用短信验证。</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Apple 的登录服务返回 HTTP {0}。重新加载 Apple 登录并重试，或取消并使用文本验证。</value>

@@ -151,7 +151,7 @@
     <value>Connecter votre session Apple à l’application…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>La connexion Apple n’a pas pu s’ouvrir. Cochez Microsoft Edge WebView2 Runtime ou annulez et utilisez la vérification par texte.</value>
+    <value>Impossible d’ouvrir la page de connexion Apple ({0}). Choisissez « Recharger » pour réessayer ou « Retour » pour la vérification par SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Connexion Apple · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple limite les demandes de connexion (HTTP 429). Attendez un peu, puis rechargez la connexion Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Installez ou mettez à jour Microsoft Edge WebView2 Runtime, puis choisissez « Recharger ». Vous pouvez aussi revenir en arrière pour la vérification par SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Le service de connexion d’Apple a renvoyé HTTP {0}. Actualisez la connexion Apple pour réessayer, ou annulez et utilisez la vérification par texte.</value>

@@ -151,7 +151,7 @@
     <value>Menghubungkan sesi Apple Anda ke aplikasi…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Proses masuk Apple tidak dapat dibuka. Centang Microsoft Edge WebView2 Runtime, atau batalkan dan gunakan verifikasi teks.</value>
+    <value>Halaman masuk Apple tidak dapat dibuka ({0}). Pilih “Muat ulang” untuk mencoba lagi atau “Kembali” untuk verifikasi lewat SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Masuk dengan Apple · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple membatasi permintaan masuk (HTTP 429). Tunggu sebentar, lalu muat ulang proses masuk Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Instal atau perbarui Microsoft Edge WebView2 Runtime, lalu pilih “Muat ulang”. Anda juga dapat kembali untuk verifikasi lewat SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Layanan masuk Apple mengembalikan HTTP {0}. Muat ulang proses masuk Apple untuk mencoba lagi, atau batalkan dan gunakan verifikasi teks.</value>

@@ -151,7 +151,7 @@
     <value>Σύνδεση της περιόδου λειτουργίας της Apple στην εφαρμογή…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Η σύνδεση της Apple δεν ήταν δυνατό να ανοίξει. Επιλέξτε Microsoft Edge WebView2 Runtime ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>
+    <value>Δεν ήταν δυνατό το άνοιγμα της σελίδας σύνδεσης της Apple ({0}). Φορτώστε ξανά τη σελίδα ή επιλέξτε «Πίσω» για επαλήθευση μέσω SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Είσοδος στην Apple · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Η Apple περιορίζει τα αιτήματα εισόδου (HTTP 429). Περιμένετε λίγο και, στη συνέχεια, φορτώστε ξανά τη σύνδεση Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Εγκαταστήστε ή ενημερώστε το Microsoft Edge WebView2 Runtime και φορτώστε ξανά τη σελίδα. Μπορείτε επίσης να επιστρέψετε για επαλήθευση μέσω SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Η υπηρεσία σύνδεσης της Apple επέστρεψε το HTTP {0}. Επαναλάβετε τη φόρτωση της σύνδεσης Apple για να προσπαθήσετε ξανά ή ακυρώστε και χρησιμοποιήστε την επαλήθευση κειμένου.</value>

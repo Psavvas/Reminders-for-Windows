@@ -151,7 +151,7 @@
     <value>جارٍ ربط جلسة Apple الخاصة بك بالتطبيق...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>تعذر فتح تسجيل الدخول إلى Apple. حدد Microsoft Edge WebView2 Runtime، أو ألغِ واستخدم التحقق النصي.</value>
+    <value>تعذر فتح تسجيل الدخول إلى Apple ‏({0}). اختر «إعادة تحميل» للمحاولة مجددًا أو «رجوع» للتحقق برسالة نصية.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>تسجيل الدخول إلى Apple · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>تقوم Apple بتقييد طلبات تسجيل الدخول (HTTP 429). انتظر قليلاً، ثم أعد تحميل تسجيل الدخول إلى Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>ثبّت Microsoft Edge WebView2 Runtime أو حدّثه، ثم اختر «إعادة تحميل». يمكنك أيضًا الرجوع للتحقق برسالة نصية.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>أعادت خدمة تسجيل الدخول من Apple HTTP {0}. أعد تحميل تسجيل الدخول إلى Apple للمحاولة مرة أخرى، أو قم بإلغاء واستخدام التحقق النصي.</value>
