@@ -1,8 +1,17 @@
-# Reminders for Windows website
+# Reminders and Notes for Windows website
 
 [remindersforwindows.paulsavvas.com](https://remindersforwindows.paulsavvas.com/)
-uses Astro, Bun, and the Vercel adapter. The site and the Windows application
+uses Astro, Bun, and the Vercel adapter. The site and the two Windows apps
 build independently from the same checkout.
+
+| Page | Landing page | Changelog | Privacy |
+| --- | --- | --- | --- |
+| Reminders | `/reminders` | `/changelog/` | `/privacy/` |
+| Notes | `/notes` | `/notes/changelog/` | `/notes/privacy/` |
+
+The home page at `/` introduces both apps. Existing links to `/#download`,
+`/#help`, and `/#features` open the shared sections. Each app page has its own
+`#download` section, screenshots and FAQ.
 
 ## Develop locally
 
@@ -19,13 +28,15 @@ Open the local URL printed by Astro. Run the following checks from `website/`
 before submitting a change.
 
 ```sh
+bun run test
 bun run check
 bun run build
 ```
 
 The [Website workflow](../.github/workflows/website.yml) runs these checks for
 changes to the site or its shared files. The build produces a Vercel function
-for the homepage and changelog and static files under `.vercel/output/static/`.
+for the app pages, home page and changelogs, plus static files under
+`.vercel/output/static/`.
 
 ## Deploy on Vercel
 
@@ -43,32 +54,42 @@ public release metadata.
 
 ## Shared files
 
-- The build renders [PRIVACY.md](../PRIVACY.md) at `/privacy/` and
-  [LEGAL.md](../LEGAL.md) at `/legal/`. Both pages work without a GitHub request.
-- The build serves the [WinUI icon](../src/Reminders.WinUI/Assets/icon-v2.png)
-  at `/reminders-icon.png`.
+- The [Reminders policy](../PRIVACY.md), [Notes policy](../Apps/Notes/PRIVACY.md)
+  and [shared legal notice](../LEGAL.md) at `/legal/` are rendered at build time.
+- The [Reminders](../src/Reminders.WinUI/Assets/icon-v2.png) and
+  [Notes](../Apps/Notes/src/Notes.WinUI/Assets/Notes.png) icons are served at
+  `/reminders-icon.png` and `/notes-icon.png`.
+- The [Notes sample screenshots](../Apps/Notes/docs/images) are served under
+  `/previews/notes/`.
 
 Edit these originals and rebuild the site to publish changes.
 
 ## Release updates
 
-Publish a stable [GitHub release](https://github.com/Psavvas/Reminders-for-Windows/releases)
-with the [expected asset names](../docs/ci.md). The homepage links to the latest
-x64 and ARM64 installers and portable ZIPs. The changelog lists up to 12 recent
-stable releases. Drafts and prereleases are excluded.
+The site reads the [shared GitHub release feed](https://github.com/Psavvas/Reminders-for-Windows/releases)
+and selects stable releases by tag. Use `vX.Y.Z` for Reminders and `notes-vX.Y.Z`
+for Notes. Keep the GitHub **Latest** designation for Reminders so installed
+clients continue to find updates. Each changelog lists up to 12 releases of
+its app. Drafts and prereleases are excluded.
 
-Vercel caches successful responses for 10 minutes and refreshes them in the
-background on subsequent visits. Publishing a release requires no site rebuild.
-If the GitHub API is unavailable, both pages link to GitHub Releases.
+The home and product pages link to x64 and ARM64 installers and portable ZIPs
+by exact asset name. The [Reminders](../docs/ci.md) and
+[Notes](../.github/workflows/notes.yml) builds produce these files.
+Until the first Notes release, the Notes download panel points to successful
+preview builds. Downloading preview artifacts requires a GitHub account.
+
+Vercel caches a successful feed for 10 minutes and refreshes in the background.
+Publishing a release requires no site rebuild. If the API is unavailable, the
+pages link directly to GitHub and retry after one minute.
 
 ## Screenshots and assets
 
-The gallery shows [v1.4.0](https://github.com/Psavvas/Reminders-for-Windows/releases/tag/v1.4.0)
+The Reminders gallery shows [v1.4.0](https://github.com/Psavvas/Reminders-for-Windows/releases/tag/v1.4.0)
 demo sessions. To refresh it on Windows, run `Reminders.exe --demo` and capture
 Today, Upcoming, All reminders, Task details, and New reminder at both window
 sizes. Save the PNGs in [public/previews/](public/previews/) with the `-compact`
 suffix for narrow windows. Check the dimensions and alt text in
-[ReminderPreview.astro](src/components/ReminderPreview.astro).
+[AppPreview.astro](src/components/AppPreview.astro).
 
 The Microsoft Store badge comes from the
 [Microsoft PowerToys repository](https://github.com/microsoft/PowerToys/blob/5978d89540f19caa708bf30a3c0511e7a1c88d34/doc/images/readme/StoreBadge-dark.png).

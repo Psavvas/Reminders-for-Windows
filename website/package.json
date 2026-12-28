@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "bun run --bun astro dev",
     "build": "bun run --bun astro build",
+    "test": "bun tests/releases.ts",
     "check": "bun run --bun astro check"
   },
   "dependencies": {

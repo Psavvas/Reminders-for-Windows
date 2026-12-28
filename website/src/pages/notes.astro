@@ -1,0 +1,151 @@
+---
+import { ArrowUpRight, ChevronDown, ChevronRight, Download, FilePenLine, Folder, LockKeyhole, Pin, Search } from '@lucide/astro';
+import AppPreview from '../components/AppPreview.astro';
+import Downloads from '../components/Downloads.astro';
+import Base from '../layouts/Base.astro';
+import { setGitHubContentCache } from '../lib/cache';
+import { issuesUrl, products } from '../lib/project';
+import { getReleases } from '../lib/releases';
+
+const app = products.notes;
+const releases = await getReleases('notes');
+const release = releases.notes[0] ?? null;
+setGitHubContentCache(Astro.response.headers, releases.loaded);
+---
+
+<Base product="notes" title="Notes for Windows — Your iCloud notes on Windows" description="Find, edit and pin your iCloud notes in a native Windows app. Explore the editor and download the free Notes for Windows preview.">
+  <section class="container hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <a class="release-link" href={release ? app.changelog : '#help'}>
+        {release ? `What’s new in v${release.version}` : 'About the preview'} <ChevronRight size={15} aria-hidden="true" />
+      </a>
+      <h1 id="hero-heading">Your iCloud notes. <span>On Windows.</span></h1>
+      <p>Find a note on your PC and pick up where you left off.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#download">
+          <Download size={19} aria-hidden="true" /> {release ? 'Download for Windows' : 'Get the Notes preview'}
+        </a>
+        <a class="button button-quiet" href="#features">Explore features</a>
+      </div>
+    </div>
+    <AppPreview product="notes" />
+  </section>
+
+  <section class="container notes-features" id="features" aria-labelledby="features-heading">
+    <span class="eyebrow">Features</span>
+    <h2 id="features-heading">From a quick list to a whole trip.</h2>
+    <div class="examples">
+      <article>
+        <div class="art find" aria-hidden="true">
+          <div class="sample">
+            <span class="search"><Search size={15} />Lisbon</span>
+            <strong><Pin size={15} />A weekend in Lisbon</strong>
+            <span><Folder size={14} />Travel</span>
+          </div>
+        </div>
+        <h3>Find a note</h3>
+        <p>Browse your iCloud folders, search titles and downloaded text, or pin a favorite on this PC.</p>
+      </article>
+      <article>
+        <div class="art write" aria-hidden="true">
+          <div class="paper">
+            <strong>Saturday in Lisbon</strong>
+            <span>• Catch the tram to Graça</span>
+            <span>• Pick up pastéis de nata</span>
+            <FilePenLine class="pen" size={35} />
+          </div>
+        </div>
+        <h3>Write in one place</h3>
+        <p>The first line becomes your title. Press Enter to keep writing, add bullets or start a checklist.</p>
+      </article>
+      <article>
+        <div class="art drafts" aria-hidden="true">
+          <div class="sample">
+            <strong>Before we leave</strong>
+            <span>Pack the film camera</span>
+            <span class="saved"><LockKeyhole size={14} />Draft on this PC</span>
+          </div>
+        </div>
+        <h3>Keep a draft offline</h3>
+        <p>Work on notes you’ve already opened. Drafts stay on your PC until you reconnect and choose Save.</p>
+      </article>
+    </div>
+  </section>
+
+  <Downloads product="notes" release={release} />
+
+  <section class="container help-section" id="help" aria-labelledby="help-heading">
+    <div class="help-intro">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="help-heading">About the preview</h2>
+      <p>Back up important notes before trying the editor with your iCloud account.</p>
+      <a class="text-link" href={app.privacy}>Read the Notes privacy policy <ChevronRight size={16} aria-hidden="true" /></a>
+      <a class="text-link" href={issuesUrl}>Get help on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Can I try Notes before signing in? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Choose <strong>Try with sample notes</strong> on the welcome screen. Your edits disappear when you leave the sample library.</p>
+      </details>
+      <details>
+        <summary>How do I connect iCloud? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Select your account region and choose <strong>Sign in with Apple</strong>. Complete verification on Apple’s page. If your notes appear there and the library hasn’t opened, choose <strong>Continue in app</strong>.</p>
+      </details>
+      <details>
+        <summary>Which notes can I edit? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>You can edit text and supported formatted notes directly. Use Apple’s editor for locked notes, tables, attachments and native checklists. Where available, <strong>Edit a text copy</strong> creates a separate plain-text draft.</p>
+      </details>
+      <details>
+        <summary>Can I write beside another app? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Snap Notes to one side of your screen. In a narrow window, choose a note from the <a href="/previews/notes/compact.png">compact list</a> to open the <a href="/previews/notes/compact-editor.png">editor</a>. Use the back arrow to return to the list.</p>
+      </details>
+      <details>
+        <summary>When do my edits reach iCloud? <ChevronDown size={19} aria-hidden="true" /></summary>
+        <p>Choose <strong>Save</strong> or press Ctrl+S to send a draft to iCloud. Use Refresh to see changes from other devices. If there’s a conflict, review the iCloud version or save a copy.</p>
+      </details>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notes-features { text-align: center; padding-block: var(--section-space); }
+  .examples {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+    text-align: left;
+  }
+  article h3 { font-size: 1.25rem; margin: 1.25rem 0 .5rem; }
+  article p { font-size: .97rem; }
+  .art {
+    display: grid;
+    place-items: center;
+    height: 12rem;
+    border-radius: 1.5rem;
+    font-size: .82rem;
+    letter-spacing: -.015em;
+  }
+  .find { background: linear-gradient(150deg, #d6ecff, #e9f5ff); }
+  .write { background: linear-gradient(145deg, #ffefbf, #fff8e3); }
+  .drafts { background: linear-gradient(140deg, #d4f2e7, #edfaf8); }
+  .sample,.paper {
+    background: white;
+    border-radius: .8rem;
+    padding: 1rem;
+    display: grid;
+    gap: .5rem;
+    width: min(85%, 13.5rem);
+    box-shadow: 0 12px 18px -5px #16334b20, 0 1px 4px #16334b09;
+  }
+  .paper { transform: rotate(-5deg); border-top: 1.15rem solid #ffcb33; }
+  .sample > *, .paper > span { display: flex; align-items: center; gap: .45rem; }
+  .sample span { color: var(--muted); }
+  .art :global(svg) { color: #2178dc; }
+  .find .search { padding: .4rem .5rem; background: #f3f6fa; border-radius: .4rem; }
+  .art strong { font-size: .94rem; }
+  .paper :global(.pen) { position: absolute; bottom: -.75rem; right: -.65rem; color: #a45d00; }
+  .sample .saved { margin-top: .2rem; padding-top: .65rem; border-top: 1px solid var(--line); color: #146346; }
+  .saved :global(svg) { color: inherit; }
+  @media(max-width: 52rem) { .examples { grid-template-columns: 1fr; max-width: 29rem; margin-inline: auto; gap: 2rem; } }
+</style>

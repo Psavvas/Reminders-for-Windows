@@ -1,0 +1,14 @@
+---
+import PolicyPage from '../../components/PolicyPage.astro';
+import markdown from '../../../../Apps/Notes/PRIVACY.md?raw';
+
+export const prerender = true;
+---
+
+<PolicyPage
+  name="privacy"
+  product="notes"
+  title="Privacy policy"
+  description="How Notes for Windows handles Apple Account information, notes, and local storage."
+  markdown={markdown}
+/>

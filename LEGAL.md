@@ -1,8 +1,8 @@
 # Legal and service notice
 
-Reminders for Windows is an independent community project maintained and
-published by Paul Savvas.
-It is not authorized, sponsored, endorsed, or otherwise approved by Apple Inc.
+Reminders for Windows and Notes for Windows are independent apps maintained
+and published by Paul Savvas.
+Neither app is authorized, sponsored, endorsed, or approved by Apple Inc.
 or Microsoft Corporation.
 
 The names Apple and iCloud are used only to identify compatibility with Apple
@@ -19,14 +19,14 @@ and applicable trademark rights.
 ## Unofficial service access
 
 This software communicates with private, undocumented interfaces used by the
-iCloud Reminders service. Those interfaces are not a public developer API and
+iCloud Reminders and Notes services. Those interfaces are not a public developer API and
 may change, be restricted, or stop working at any time. The maintainers do not
 represent that Apple supports this access method or that it will remain
 available.
 
 Users and distributors are responsible for reviewing and complying with the
 Apple terms that apply to their accounts, locations, and intended use. Use the
-software only with accounts and reminder data you are authorized to access. Do
+software only with accounts, reminders and notes you are authorized to access. Do
 not use it to bypass access controls, access another person's data, or interfere
 with Apple services.
 

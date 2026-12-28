@@ -1,18 +1,21 @@
 ---
 import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
-import { appName, githubUrl } from '../lib/project';
+import { products, githubUrl, siteName, type Product } from '../lib/project';
 import { renderProjectMarkdown } from '../lib/project-markdown';
 
 interface Props {
+  product?: Product;
   name: 'privacy' | 'legal';
   title: string;
   description: string;
   markdown: string;
 }
-const { name, title, description, markdown } = Astro.props;
+const { name, title, description, markdown, product } = Astro.props;
 
-const policyBase = `${githubUrl}/blob/main/`;
+const app = product && products[product];
+const ref = process.env.VERCEL_GIT_COMMIT_SHA || 'main';
+const policyBase = `${githubUrl}/blob/${ref}/${product === 'notes' ? 'Apps/Notes/' : ''}`;
 const sourceUrl = `${policyBase}${name.toUpperCase()}.md`;
 const article = renderProjectMarkdown(markdown, {
   baseUrl: policyBase,
@@ -20,9 +23,9 @@ const article = renderProjectMarkdown(markdown, {
 });
 ---
 
-<Base title={`${title} · ${appName}`} description={description} active={name}>
+<Base title={`${title} · ${app ? app.name + ' for Windows' : siteName}`} description={description} active={name} product={product}>
   <div class="container policy">
-    <a class="text-link" href="/"><ArrowLeft size={16} aria-hidden="true" /> Back to home</a>
+    <a class="text-link" href={app?.path ?? '/'}><ArrowLeft size={16} aria-hidden="true" /> Back to {app?.name ?? 'home'}</a>
     <article class="policy-body" set:html={article}></article>
     <a class="text-link policy-source" href={sourceUrl}>View the source on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
   </div>
