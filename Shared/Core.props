@@ -1,0 +1,6 @@
+<Project>
+  <!-- Compile into each app's existing Core assembly. No shared runtime or installer. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Core/*.cs" Link="Shared/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

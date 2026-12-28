@@ -9,12 +9,12 @@ before starting implementation.
 
 Open a [GitHub issue](https://github.com/Psavvas/Reminders-for-Windows/issues) with:
 
-- The app version, Windows version, and architecture (x64 or ARM64).
+- The app name and version, Windows version, and architecture (x64 or ARM64).
 - Steps to reproduce, expected behavior, and what actually happened.
 - The interface style and theme for UI issues, plus a screenshot if useful.
 - Relevant error messages or a short diagnostic log excerpt.
 
-Remove personal reminder contents, account identifiers, credentials, and session
+Remove personal note and reminder contents, account identifiers, credentials, and session
 tokens from reports and screenshots. Report suspected vulnerabilities privately to
 [hello@paulsavvas.com](mailto:hello@paulsavvas.com) rather than including sensitive
 details in a public issue.
@@ -44,6 +44,8 @@ connecting to iCloud. It is the preferred way to check UI changes. The separate
 For Visual Studio setup, isolated Debug data directories, and signing local MSIX
 packages, see [Getting started](docs/getting-started.md). The native Windows UI
 requires Windows; the account-free .NET test projects can also run on Linux.
+
+For [Notes](Apps/Notes/README.md), use `Apps/Notes/Notes.Windows.sln`. Run `dotnet run --project Apps/Notes/tests/Notes.Core.Tests -c Release` for account-free checks. Changes in `Shared/` affect both apps, so run both suites.
 
 ## Finding the code
 

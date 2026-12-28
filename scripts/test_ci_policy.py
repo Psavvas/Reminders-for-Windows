@@ -98,6 +98,32 @@ class CiPolicyTests(unittest.TestCase):
             assert 'secrets.' not in str(step)
         assert submit['run'] == 'python scripts/publish_microsoft_store.py'
 
+    def test_independent_release_channels(self):
+        notes = load('notes.yml')
+        self.assertEqual(notes['on']['push']['tags'], ['notes-v*'])
+        self.assertEqual(self.dispatcher['on']['push']['tags'], ['v*'])
+        self.assertIn("startsWith(github.ref, 'refs/tags/v')", load('microsoft-store.yml')['jobs']['submit']['if'])
+        self.assertEqual(notes['permissions'], {'contents': 'read'})
+        self.assertEqual(notes['cache-mode'], 'none')
+        for name, job in notes['jobs'].items():
+            if name != 'release':
+                self.assertNotIn('permissions', job)
+            for step in job.get('steps', []):
+                action = step.get('uses', '')
+                if action:
+                    self.assertRegex(action, r'^[\w-]+/[\w-]+@[0-9a-f]{40}$')
+                if 'checkout@' in action:
+                    self.assertNotEqual(name, 'release')
+                    self.assertEqual(step['with']['persist-credentials'], 'false')
+        release = notes['jobs']['release']
+        self.assertEqual(release['needs'], ['tests', 'windows'])
+        self.assertEqual(release['if'], "github.event_name == 'push' && startsWith(github.ref, 'refs/tags/notes-v')")
+        download, draft = release['steps']
+        self.assertEqual(download['with']['pattern'], 'Notes-for-Windows-*')
+        self.assertFalse({'run-id', 'repository', 'github-token'} & download['with'].keys())
+        self.assertIn('--verify-tag --draft --latest=false', draft['run'])
+        self.assertNotIn('Reminders-for-Windows-', draft['run'])
+
     def test_rejects_release_cache_restore(self):
         self.dispatcher['jobs']['tag']['with']['use-cache'] = 'true'
         with self.assertRaises(AssertionError):

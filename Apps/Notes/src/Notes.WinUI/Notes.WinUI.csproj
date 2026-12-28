@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../../Shared/WinUI.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>Notes.Windows</RootNamespace>
+    <AssemblyName>Notes</AssemblyName>
+    <ApplicationIcon>Assets\Notes.ico</ApplicationIcon>
+    <Version>0.2.1</Version>
+    <Product>Notes for Windows</Product>
+    <Authors>Paul Savvas</Authors>
+    <Company>paulsavvas.com</Company>
+    <Description>An independent native Windows client compatible with Apple iCloud Notes.</Description>
+    <PackageProjectUrl>https://paulsavvas.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Psavvas/Reminders-for-Windows</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Notes.Core\Notes.Core.csproj" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Notes.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Notes.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -25,6 +25,15 @@ Read the [Privacy Policy](PRIVACY.md) for account data, iCloud syncing, local
 storage, notifications, update checks, and removal instructions. The same policy
 is available offline from the sign-in screen and **Settings → About → Privacy policy**.
 
+## Two standalone Windows apps
+
+| App | Get the app | Develop |
+| --- | --- | --- |
+| Reminders for Windows | [Microsoft Store](https://apps.microsoft.com/detail/9PH6GW0M6G86) · [GitHub releases](https://github.com/Psavvas/Reminders-for-Windows/releases/latest) | [Reminders.Windows.sln](Reminders.Windows.sln) |
+| Notes for Windows | [Preview and setup](Apps/Notes/README.md#install-on-windows) · [Privacy](Apps/Notes/PRIVACY.md) | [Notes.Windows.sln](Apps/Notes/Notes.Windows.sln) |
+
+Install either app or both. Each has its own sign-in, settings, storage, executable and uninstaller. Both compile the common iCloud document code and WinUI settings from [Shared](Shared). The sections below cover Reminders. See the [Notes guide](Apps/Notes/README.md) for editing, sync and sample notes.
+
 ## Develop in Visual Studio
 
 Open **Reminders.Windows.sln** in Visual Studio 2022 or newer with .NET desktop
@@ -146,13 +155,15 @@ and the settings for those features.
 Install a build containing the updater once to enable it. Portable, development
 and MSIX builds offer a link to the release instead of running an installer.
 
-To ship an update, increase `<Version>` in the WinUI project and the MSIX version
+To ship a Reminders update, increase `<Version>` in the WinUI project and the MSIX version
 in `src/Reminders.Package/Package.appxmanifest` together, commit the changes,
 and push a matching tag (for
 example `v1.0.0`). The tagged commit must be on `main`. CI creates a draft with
 installers, portable ZIPs, and Store submission packages for both architectures. Review and publish
 that draft as a stable GitHub release; drafts and prereleases are ignored by
 the updater. Committing code alone does not distribute an update.
+
+For Notes, update the WinUI version in `Apps/Notes` and push a matching `notes-vX.Y.Z` tag from a commit on `main`. The [Notes workflow](.github/workflows/notes.yml) builds its installers and portable ZIPs and creates an unpublished draft. Publish it with **Set as the latest release** unchecked so older Reminders clients keep their update channel. Notes releases never submit to the Reminders Store listing. A manual Notes build can run the side-by-side install and removal checks.
 
 ## What works
 

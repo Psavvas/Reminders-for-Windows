@@ -16,4 +16,5 @@
     <EmbeddedResource Include="Schema.sql" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.26" />
   </ItemGroup>
+  <Import Project="../../Shared/Core.props" />
 </Project>

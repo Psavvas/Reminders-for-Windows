@@ -2,6 +2,7 @@ using System.Net;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
+using ICloud.Shared;
 using Reminders.Core;
 using Reminders.Windows.Services;
 
@@ -79,6 +80,21 @@ try
         return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Release(tag: $"v{AppUpdater.CurrentVersion.Major + 1}.0.0", arch: RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "arm64" : "x64").GetRawText()) };
     }));
     Assert(await new AppUpdater(releaseClient, directory).CheckAsync(CancellationToken.None) is not null, "parse API response end to end");
+    var notes = Release(tag: "notes-v80.1.2");
+    var reminders = Release(tag: "v79.2.0", arch: RuntimeInformation.ProcessArchitecture == Architecture.Arm64 ? "arm64" : "x64");
+    Assert(AppUpdater.ParseRelease(notes, current, Architecture.X64) is null, "ignore Notes even at a higher version");
+    Assert(WindowsReleases.StableVersion(reminders, WindowsReleases.NotesPrefix) is null, "Notes ignores Reminders");
+    using var mixed = new HttpClient(new FakeHandler(request =>
+    {
+        var data = request.RequestUri!.AbsolutePath.EndsWith("/latest") ? notes.GetRawText() :
+            JsonSerializer.Serialize(new[] { Release(tag: "notes-v81.0.0", draft: true),
+                Release(tag: "notes-v80.2.0", prerelease: true), notes, reminders });
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(data) };
+    }));
+    Assert((await new AppUpdater(mixed, directory).CheckAsync(default))?.Version == new Version(79, 2, 0),
+        "recover when GitHub latest belongs to Notes");
+    var notesUpdate = await WindowsReleases.LatestAsync(mixed, WindowsReleases.NotesPrefix, default);
+    Assert(notesUpdate?.GetProperty("tag_name").GetString() == "notes-v80.1.2", "Notes skips drafts and prereleases");
     using var limited = new HttpClient(new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.Forbidden)));
     try { await new AppUpdater(limited, directory).CheckAsync(CancellationToken.None); throw new Exception("API failure ignored"); }
     catch (HttpRequestException) { Assert(true, "surface API errors"); }

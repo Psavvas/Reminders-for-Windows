@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../Shared/WindowsReleases.cs" Link="WindowsReleases.cs" />
     <Compile Include="../../src/Reminders.WinUI/Services/AppUpdater.cs" Link="AppUpdater.cs" />
     <Compile Include="../../src/Reminders.Core/PresentationMessage.cs" Link="PresentationMessage.cs" />
   </ItemGroup>

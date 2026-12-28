@@ -1,9 +1,11 @@
+using ICloud.Shared;
+
 namespace Reminders.Core;
 
 public sealed class ICloudRegion
 {
-    public static ICloudRegion Worldwide { get; } = new("global", "icloud.com", "USA");
-    public static ICloudRegion MainlandChina { get; } = new("china", "icloud.com.cn", "CHN");
+    public static ICloudRegion Worldwide { get; } = new("global", ICloudHosts.Worldwide, "USA");
+    public static ICloudRegion MainlandChina { get; } = new("china", ICloudHosts.MainlandChina, "CHN");
 
     private ICloudRegion(string id, string domain, string accountCountry)
     {
@@ -27,15 +29,8 @@ public sealed class ICloudRegion
         _ => null
     };
 
-    private static bool IsDomain(string host, string domain) =>
-        host.Equals(domain, StringComparison.OrdinalIgnoreCase) ||
-        host.EndsWith("." + domain, StringComparison.OrdinalIgnoreCase);
-
-    private static bool IsSecure(Uri uri) =>
-        uri.IsAbsoluteUri && uri.Scheme == Uri.UriSchemeHttps && uri.IsDefaultPort && uri.UserInfo.Length == 0;
-
-    public bool IsAppleHost(string host) => IsDomain(host, "apple.com") || IsDomain(host, Domain);
-    public bool IsAppleUri(Uri uri) => IsSecure(uri) && IsAppleHost(uri.Host);
-    public bool IsSetupUri(Uri uri) => IsSecure(uri) && uri.Host == SetupHost;
-    internal bool IsCloudKitUri(Uri uri) => IsSecure(uri) && IsDomain(uri.Host, Domain);
+    public bool IsAppleHost(string host) => ICloudHosts.IsAppleHost(host, Domain);
+    public bool IsAppleUri(Uri uri) => ICloudHosts.IsSecure(uri) && IsAppleHost(uri.Host);
+    public bool IsSetupUri(Uri uri) => ICloudHosts.IsSecure(uri) && uri.Host == SetupHost;
+    internal bool IsCloudKitUri(Uri uri) => ICloudHosts.IsSecure(uri) && ICloudHosts.IsDomain(uri.Host, Domain);
 }

@@ -1,6 +1,6 @@
 using Reminders.Core;
 using System.Diagnostics;
-using System.Net;
+using ICloud.Shared;
 using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -12,7 +12,7 @@ internal sealed record AppUpdate(Version Version, Uri DownloadUri, string Sha256
 
 internal sealed class AppUpdater
 {
-    internal const string Repository = "Psavvas/Reminders-for-Windows";
+    internal const string Repository = WindowsReleases.Repository;
     private const long MaximumInstallerSize = 1024L * 1024 * 1024;
     private static readonly HttpClient Client = CreateClient();
     private readonly HttpClient _client;
@@ -40,18 +40,15 @@ internal sealed class AppUpdater
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(30));
-        using var response = await _client.GetAsync($"https://api.github.com/repos/{Repository}/releases/latest", timeout.Token);
-        if (response.StatusCode == HttpStatusCode.NotFound) return null;
-        response.EnsureSuccessStatusCode();
-        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(timeout.Token));
-        return ParseRelease(document.RootElement, CurrentVersion, RuntimeInformation.ProcessArchitecture);
+        var release = await WindowsReleases.LatestAsync(_client, WindowsReleases.RemindersPrefix, timeout.Token);
+        return release is null ? null : ParseRelease(release.Value, CurrentVersion, RuntimeInformation.ProcessArchitecture);
     }
 
     internal static AppUpdate? ParseRelease(JsonElement release, Version current, Architecture architecture)
     {
-        if (release.GetProperty("draft").GetBoolean() || release.GetProperty("prerelease").GetBoolean()) return null;
-        var tag = release.GetProperty("tag_name").GetString() ?? "";
-        if (!Version.TryParse(tag.TrimStart('v'), out var version) || Normalize(version) <= Normalize(current)) return null;
+        var version = WindowsReleases.StableVersion(release, WindowsReleases.RemindersPrefix);
+        if (version is null || Normalize(version) <= Normalize(current)) return null;
+        var tag = WindowsReleases.RemindersPrefix + version;
         var arch = architecture switch { Architecture.X64 => "x64", Architecture.Arm64 => "arm64", _ => throw new NotSupportedException("Unsupported update architecture.").WithPresentation("ErrorUnsupportedUpdateArchitecture") };
         var name = $"Reminders-for-Windows-{arch}-Setup.exe";
         foreach (var asset in release.GetProperty("assets").EnumerateArray())
