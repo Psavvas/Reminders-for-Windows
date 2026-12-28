@@ -23,15 +23,33 @@ public sealed partial class MainWindow
         ToolTipService.SetToolTip(AgendaAdd, L10n.Get("AddReminder"));
     }
 
+    private Style MonthStyle => (Style)Root.Resources[IsAppleStyle ? "AppleCalendarMonthStyle" : "CalendarMonthStyle"];
+
+    private void ApplyCalendarStyle(bool apple)
+    {
+        CalendarMonth.Style = (Style)Root.Resources[apple ? "AppleCalendarPaneStyle" : "WindowsCalendarPaneStyle"];
+        CalendarToday.Style = apple ? (Style)Root.Resources["AppleCalendarTodayStyle"] : null;
+        CalendarAgenda.Style = apple ? (Style)Root.Resources["AppleAgendaPaneStyle"] : null;
+        AgendaAdd.Style = apple ? (Style)Root.Resources["AppleAgendaAddStyle"] : (Style)Application.Current.Resources["AccentButtonStyle"];
+        AgendaList.ItemContainerStyle = (Style)Root.Resources[apple ? "AppleRowStyle" : "AgendaRowStyle"];
+        AgendaList.ItemTemplate = (DataTemplate)Root.Resources[apple ? "AppleAgendaTemplate" : "AgendaTemplate"];
+        if (MonthFrame.Child is CalendarView month)
+        {
+            month.Style = MonthStyle;
+            QueueCalendarDotRefresh(month);
+        }
+    }
+
     private void OpenCalendar()
     {
         var month = new CalendarView
         {
+            Style = MonthStyle,
             SelectionMode = CalendarViewSelectionMode.Single,
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
             MaxWidth = double.PositiveInfinity, MaxHeight = double.PositiveInfinity,
             CalendarViewDayItemStyle = (Style)Root.Resources["AgendaDayStyle"],
-            CalendarItemCornerRadius = new CornerRadius(8), DayItemMargin = new Thickness(0, 0, 0, 5),
+            DayItemMargin = new Thickness(0, 0, 0, 5),
             DayItemFontSize = 16
         };
         month.SelectedDates.Add(_calendarDay);
@@ -72,12 +90,14 @@ public sealed partial class MainWindow
         });
     }
 
-    private void CalendarThemeChanged(FrameworkElement sender, object args)
+    private void CalendarThemeChanged(FrameworkElement sender, object args) => QueueCalendarDotRefresh((CalendarView)sender);
+
+    private void QueueCalendarDotRefresh(CalendarView month)
     {
         // Read the calendar's accent brushes after it has applied the new theme.
         DispatcherQueue.TryEnqueue(() =>
         {
-            if (MonthFrame.Child == sender) RefreshCalendarDots((CalendarView)sender, sender);
+            if (MonthFrame.Child == month) RefreshCalendarDots(month, month);
         });
     }
 

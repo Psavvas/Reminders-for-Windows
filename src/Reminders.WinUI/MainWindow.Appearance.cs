@@ -35,6 +35,7 @@ public sealed partial class MainWindow
         Navigation.IsPaneToggleButtonVisible = !apple;
         ReminderList.ItemTemplate = apple ? (DataTemplate)Root.Resources["AppleReminderTemplate"] : _windowsReminderTemplate;
         UpdateReminderRowStyle();
+        ApplyCalendarStyle(apple);
         ReminderList.Padding = apple ? new Thickness(18, 0, 22, 0) : new Thickness(8, 0, 8, 0);
         if (apple)
         {
