@@ -151,7 +151,7 @@
     <value>Connecting your Apple session to the app…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple sign-in could not open. Check Microsoft Edge WebView2 Runtime, or cancel and use text verification.</value>
+    <value>Apple sign-in couldn’t open ({0}). Choose Reload to try again or Back to use text verification.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Apple sign-in · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple is limiting sign-in requests (HTTP 429). Wait a little, then reload Apple sign-in.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Install or update Microsoft Edge WebView2 Runtime, then choose Reload. Or go back to use text verification.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Apple's sign-in service returned HTTP {0}. Reload Apple sign-in to try again, or cancel and use text verification.</value>
@@ -551,6 +554,9 @@ Any subtasks will also be deleted.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Done</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Download WebView2 from Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Downloading update</value>
@@ -2120,8 +2126,14 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="ShellUnavailable" xml:space="preserve"><value>Couldn’t enable the tray icon or shortcut.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendar</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Edit multiple reminders</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} selected</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Flag</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Move to list</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Undo completion or deletion</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Remove flag</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Keep alerts running in the tray. Choose a quick add shortcut and type !, !! or !!! to set priority.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu to browse dates, edit several reminders or undo a completion or deletion.</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>If Apple sign-in cannot open, you can download WebView2 when needed and reload the page.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Check reminders in the list to review them here.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Deselect {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Pick a day in the sidebar calendar to see or add reminders. Dots match list colors. Gray means completed.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu, select reminders in the list and review your selection before saving.</value></data>
 </root>

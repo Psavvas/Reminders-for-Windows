@@ -53,6 +53,9 @@ public sealed partial class MainWindow
     private void ClearAccountView()
     {
         ResetDesktop();
+        SetBulkEditing(false);
+        ClearCalendar();
+        _calendarDay = DateTimeOffset.Now;
         _accountEpoch++; _reminderLoads.Invalidate(); _navigationLoads.Invalidate();
         ShowDetail(null); _lists.Clear(); _tags.Clear(); _demoRows.Clear(); _collapsedSubtasks.Clear();
         DetailListName.Text = "";

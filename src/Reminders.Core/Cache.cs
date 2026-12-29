@@ -123,13 +123,23 @@ internal sealed partial class Cache : IDisposable
             var sql = "SELECT DISTINCT r.* FROM reminders r ";
             if (p.Text("tag") is { } tag) sql += "JOIN tags t ON t.reminder_id=r.id AND t.name=" + Param(tag) + " ";
             sql += scope == "deleted" ? "WHERE r.deleted=1 " : "WHERE r.deleted=0 ";
-            sql += scope switch { "today" => "AND r.completed=0 AND r.due_date IS NOT NULL AND r.due_date<" + Param(TimeUtil.Tomorrow) + " ", "upcoming" => "AND r.completed=0 AND r.due_date IS NOT NULL ", "completed" => "AND r.completed=1 ", "deleted" => "", _ => p.Flag("include_completed") ? "" : "AND r.completed=0 " };
+            sql += scope switch
+            {
+                "today" => "AND r.completed=0 AND r.due_date IS NOT NULL AND r.due_date<" + Param(TimeUtil.Tomorrow) + " ",
+                "upcoming" => "AND r.completed=0 AND r.due_date IS NOT NULL ",
+                "calendar" => "AND r.due_date IS NOT NULL ",
+                "completed" => "AND r.completed=1 ",
+                "deleted" => "",
+                _ => p.Flag("include_completed") ? "" : "AND r.completed=0 "
+            };
             if (p.Text("list_id") is { } list) sql += "AND r.list_id=" + Param(list) + " ";
             if (p.Optional("search", 4096) is { Length: > 0 } search) sql += "AND (r.title LIKE " + Param("%" + search + "%") + " OR r.description LIKE " + Param("%" + search + "%") + ") ";
             var order = p.Text("sort") switch
             {
                 "title" => "r.title COLLATE NOCASE,r.due_date", "title_desc" => "r.title COLLATE NOCASE DESC", "due" => "r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE", "due_desc" => "r.due_date IS NULL,r.due_date DESC", "priority" => "CASE r.priority WHEN 1 THEN 0 WHEN 5 THEN 1 WHEN 9 THEN 2 ELSE 3 END,r.due_date IS NULL,r.due_date", "created" => "r.created DESC", "created_asc" => "r.created", _ => scope == "completed" ? "r.completed_date DESC NULLS LAST,r.modified DESC" : "r.completed,r.due_date IS NULL,r.due_date,r.title COLLATE NOCASE"
             };
+            // Keep open dates first and fill the remaining calendar capacity with the most recent history.
+            if (scope == "calendar") order = "r.completed,CASE WHEN r.completed=1 THEN r.due_date END DESC,r.due_date,r.title COLLATE NOCASE";
             var rows = Query(sql + "ORDER BY " + order + " LIMIT " + Param(Math.Clamp(p.Number("limit", 1000), 1, scope == "completed" ? 50 : 10000)), args.ToArray());
             foreach (var row in rows.OfType<JsonObject>()) AttachTags(row);
             if (p.Flag("include_parents"))

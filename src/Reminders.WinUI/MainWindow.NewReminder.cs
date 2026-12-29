@@ -66,9 +66,9 @@ public sealed partial class MainWindow
                 ? owner._view.Key : owner._settings.Text("default_list_id"));
             List.IsEnabled = parent is null;
             if (List.SelectedIndex < 0) List.SelectedIndex = 0;
-            if (!quick && owner._view.Kind == NavKind.Smart && owner._view.Key == "today")
+            if (!quick && owner._view.Kind == NavKind.Smart && (owner._view.Key == "today" || (owner.IsCalendar && parent is null)))
             {
-                Date.Date = DateTimeOffset.Now;
+                Date.Date = owner.IsCalendar ? owner._calendarDay : DateTimeOffset.Now;
                 Scheduled.IsOn = true;
             }
 

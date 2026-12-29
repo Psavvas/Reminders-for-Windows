@@ -151,7 +151,7 @@
     <value>Conectando su sesión de Apple a la aplicación...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>No se pudo abrir el inicio de sesión de Apple. Marque Microsoft Edge WebView2 Runtime o cancele y utilice la verificación de texto.</value>
+    <value>No se pudo abrir el inicio de sesión de Apple ({0}). Elige «Recargar» para volver a intentarlo o «Atrás» para verificar por SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Iniciar sesión con Apple · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple está limitando las solicitudes de inicio de sesión (HTTP 429). Espere un poco y luego vuelva a cargar el inicio de sesión de Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Instala o actualiza Microsoft Edge WebView2 Runtime y elige «Recargar». También puedes volver atrás para verificar por SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>El servicio de inicio de sesión de Apple devolvió HTTP {0}. Vuelve a cargar el inicio de sesión de Apple para volver a intentarlo, o cancela y usa la verificación de texto.</value>
@@ -550,6 +553,9 @@ También se eliminarán todas las subtareas.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Listo</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Descargar WebView2 de Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Descargando actualización</value>
@@ -2119,8 +2125,14 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="ShellUnavailable" xml:space="preserve"><value>No se pudo activar el icono de la bandeja o el atajo.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Editar varios recordatorios</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Selección ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Marcar</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Mover a una lista</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Deshacer finalización o eliminación</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Quitar marca</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantén los avisos activos en la bandeja del sistema. Elige un atajo para añadir recordatorios y escribe !, !! o !!! para fijar la prioridad.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú … para ver fechas, editar varios recordatorios o deshacer una finalización o eliminación.</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Si no se abre la página de inicio de sesión de Apple, puedes descargar WebView2 si hace falta y recargar la página.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Marca recordatorios en la lista para revisarlos aquí.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Elige un día en el calendario de la barra lateral para ver o añadir recordatorios. Los puntos usan los colores de tus listas. El gris indica que se han completado.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Abre el menú …, selecciona recordatorios en la lista y revisa tu selección antes de guardar.</value></data>
 </root>

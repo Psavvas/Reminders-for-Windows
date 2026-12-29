@@ -145,12 +145,35 @@ list. Demo mode intentionally does not write preferences.
 Use the in-memory demo for list tools. For shell integration use a disposable
 profile with a test account and no other instance of this build running.
 
-- Under **…**, complete a parent and a selected child together. **Ctrl+Z**
+- In each appearance, narrow the list pane with a long list name. The title
+  should shrink on one line and regain its normal size when the pane widens.
+- Choose **… → Edit multiple reminders**. Check that each open row has one
+  outlined selection box in light and dark modes. Selecting a row should
+  fill the box and highlight the row without completing it. Check all five
+  actions in the side pane, then remove a selection with **×**. Select all,
+  filter the list, collapse a parent and check the count against visible rows.
+  Try **Cancel** and **Esc**. Check that moving and scheduling require a
+  destination and date respectively. Resize with an action selected and check
+  that the dropdown below the list retains it.
+- Complete a parent and a selected child together. **Ctrl+Z**
   restores only their prior states. While typing in a text field, verify
   that undo stays in the editor. Completed repeating occurrences cannot be
   undone. Direct child counts include completed children hidden by the view.
-- Browse the calendar, choose a marked date and open a reminder in Upcoming.
-  The calendar reads up to 10,000 open dated rows across all lists.
+- Open **Calendar** below **Upcoming** in both sidebars, starting from a
+  filtered list. Check that dots match the distinct list colors of open
+  reminders and a gray dot marks completed reminders on their due date.
+  Switch light and dark themes without closing Calendar. Verify that today
+  stays readable and pressing a date keeps the number visible. In Apple
+  style, resize the window and check that both highlights stay circular.
+  Try **Today**, an empty day and a day with enough reminders
+  to scroll the agenda. Narrow the window until the agenda moves below the
+  month and verify the weekday headings and outer weeks fit. Use **+**
+  to add a reminder for another date and open its editor. Change days with
+  unsaved edits, cancel, then use Back. Complete the last reminder on that
+  date and verify its dot turns gray without resetting the month. Uncheck
+  the reminder to restore its list color. Delete it to clear the dot.
+  The calendar reads up to 10,000 dated rows across all lists, prioritizing
+  open reminders and then the most recent completed due dates.
 - Review a sync conflict. The dialog always shows both titles, then only
   differing notes, list, date, repeat, priority, flag and completion/deletion.
 - On an installed build, opt into startup, tray mode and quick add. Close the

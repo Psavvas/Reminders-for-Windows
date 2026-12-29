@@ -111,6 +111,15 @@ Manager. Native SMS delivery and verification use the same selected route/mode.
 Mocked checks cover header rotation, accepted/rejected codes, expired sessions,
 cookie-only restoration, cancellation and a fresh native password handshake.
 
+To check WebView2 startup on Windows without signing in, set `REMINDERS_DATA_DIR`
+to a new empty test directory. Create two empty **files** named `WebView2` and
+`WebView2-Recovery` there to block creation of both browser folders. Launch a
+Debug build with `--preview-apple-popup`. Check that **Reload** is enabled and
+**Open in app** is disabled. Rename just the `WebView2-Recovery` test file and
+choose **Reload**. The offline page should now open using the alternate folder.
+Choose **Open test popup**, then **Return test result**. Check for **PASS** on
+the original page and use **Back** to return to the sign-in choices.
+
 The user confirmed Apple-device handoff and a subsequent reopen without another
 verification prompt. Reboot restoration, live native SMS, security-key/account
 variations and expiry still require live validation. Apple controls session

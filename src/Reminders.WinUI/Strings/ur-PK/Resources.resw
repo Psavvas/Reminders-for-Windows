@@ -151,7 +151,7 @@
     <value>آپ کے Apple سیشن کو ایپ سے منسلک کیا جا رہا ہے…</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Apple سائن ان نہیں کھل سکا۔ Microsoft Edge WebView2 Runtime کو چیک کریں، یا منسوخ کریں اور متن کی تصدیق کا استعمال کریں۔</value>
+    <value>Apple سائن ان نہیں کھل سکا ({0})۔ دوبارہ کوشش کرنے کے لیے ”دوبارہ لوڈ کریں“ یا ایس ایم ایس کے ذریعے تصدیق کے لیے ”واپس“ منتخب کریں۔</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>ایپل سائن ان · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>ایپل سائن ان کی درخواستوں کو محدود کر رہا ہے (HTTP 429)۔ تھوڑا انتظار کریں، پھر ایپل سائن ان کو دوبارہ لوڈ کریں۔</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Microsoft Edge WebView2 Runtime انسٹال یا اپ ڈیٹ کریں، پھر ”دوبارہ لوڈ کریں“ منتخب کریں۔ آپ ایس ایم ایس کے ذریعے تصدیق کے لیے واپس بھی جا سکتے ہیں۔</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>ایپل کی سائن ان سروس نے HTTP {0} واپس کر دیا۔ دوبارہ کوشش کرنے کے لیے ایپل سائن ان کو دوبارہ لوڈ کریں، یا منسوخ کریں اور متن کی توثیق کا استعمال کریں۔</value>
@@ -551,6 +554,9 @@
   </data>
   <data name="Done" xml:space="preserve">
     <value>ہو گیا</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Microsoft سے WebView2 ڈاؤن لوڈ کریں</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>اپ ڈیٹ ڈاؤن لوڈ ہو رہا ہے۔</value>
@@ -2120,8 +2126,14 @@
   <data name="ShellUnavailable" xml:space="preserve"><value>ٹرے کا آئیکن یا شارٹ کٹ فعال نہیں ہو سکا۔</value></data>
   <data name="CalendarView" xml:space="preserve"><value>کیلنڈر</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>متعدد یاد دہانیوں میں ترمیم کریں</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>{0:N0} منتخب</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>جھنڈا لگائیں</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>فہرست میں منتقل کریں</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>تکمیل یا حذف کو کالعدم کریں</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>جھنڈا ہٹائیں</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>سسٹم ٹرے میں الرٹ فعال رکھیں۔ فوری اضافے کا شارٹ کٹ منتخب کریں اور ترجیح مقرر کرنے کے لیے !، !! یا !!! ٹائپ کریں۔</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>تاریخیں دیکھنے، متعدد یاد دہانیاں بدلنے یا تکمیل یا حذف کو کالعدم کرنے کے لیے … مینو کھولیں۔</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>اگر Apple کا سائن ان صفحہ نہ کھلے تو ضرورت کے مطابق WebView2 ڈاؤن لوڈ کریں اور صفحہ دوبارہ لوڈ کریں۔</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>یہاں جائزہ لینے کے لیے فہرست میں یاد دہانیاں منتخب کریں۔</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>{0} کا انتخاب ختم کریں</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>یاد دہانیاں دیکھنے یا شامل کرنے کے لیے سائیڈ بار کے کیلنڈر میں دن چنیں۔ نقطے فہرستوں کے رنگ دکھاتے ہیں۔ سرمئی رنگ تکمیل کی علامت ہے۔</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>… مینیو کھولیں، فہرست سے یاد دہانیاں منتخب کریں اور محفوظ کرنے سے پہلے اپنا انتخاب دیکھ لیں۔</value></data>
 </root>

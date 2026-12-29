@@ -151,7 +151,7 @@
     <value>Connetti la tua sessione Apple all'app...</value>
   </data>
   <data name="AppleSignInCouldNotOpen" xml:space="preserve">
-    <value>Impossibile aprire l'accesso ad Apple. Seleziona Microsoft Edge WebView2 Runtime oppure annulla e utilizza la verifica tramite testo.</value>
+    <value>Impossibile aprire la pagina di accesso Apple ({0}). Scegli “Ricaricare” per riprovare o “Indietro” per la verifica tramite SMS.</value>
   </data>
   <data name="AppleSignInDialogTitle" xml:space="preserve">
     <value>Accesso Apple · icloud.com</value>
@@ -185,6 +185,9 @@
   </data>
   <data name="AppleSignInRateLimited" xml:space="preserve">
     <value>Apple sta limitando le richieste di accesso (HTTP 429). Attendi qualche istante, quindi ricarica l'accesso Apple.</value>
+  </data>
+  <data name="AppleSignInRuntimeUnavailable" xml:space="preserve">
+    <value>Installa o aggiorna Microsoft Edge WebView2 Runtime, poi scegli “Ricaricare”. Puoi anche tornare indietro per la verifica tramite SMS.</value>
   </data>
   <data name="AppleSignInServiceUnavailable" xml:space="preserve">
     <value>Il servizio di accesso di Apple ha restituito HTTP {0}. Ricarica l'accesso Apple per riprovare oppure annulla e utilizza la verifica tramite testo.</value>
@@ -551,6 +554,9 @@ Verranno eliminate anche eventuali attività secondarie.</value>
   </data>
   <data name="Done" xml:space="preserve">
     <value>Fine</value>
+  </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Scarica WebView2 da Microsoft</value>
   </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Download dell'aggiornamento</value>
@@ -2120,8 +2126,14 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="ShellUnavailable" xml:space="preserve"><value>Impossibile attivare l’icona o la scorciatoia.</value></data>
   <data name="CalendarView" xml:space="preserve"><value>Calendario</value></data>
   <data name="BulkEdit" xml:space="preserve"><value>Modifica più promemoria</value></data>
+  <data name="BulkSelectedCount" xml:space="preserve"><value>Selezionati ({0:N0})</value></data>
+  <data name="FlagAction" xml:space="preserve"><value>Contrassegna</value></data>
+  <data name="MoveToList" xml:space="preserve"><value>Sposta in un elenco</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Annulla completamento o eliminazione</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Rimuovi contrassegno</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantieni gli avvisi attivi nell’area di notifica. Scegli una scorciatoia per l’aggiunta rapida e digita !, !! o !!! per impostare la priorità.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Apri il menu … per vedere le date, modificare più promemoria o annullare un completamento o un’eliminazione.</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Se la pagina di accesso Apple non si apre, puoi scaricare WebView2 se necessario e ricaricare la pagina.</value></data>
+  <data name="BulkHint" xml:space="preserve"><value>Seleziona i promemoria nell’elenco per vederli qui.</value></data>
+  <data name="DeselectReminder" xml:space="preserve"><value>Deseleziona {0}</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Scegli un giorno nel calendario della barra laterale per vedere o aggiungere promemoria. I puntini riprendono i colori degli elenchi. Il grigio indica i promemoria completati.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Apri il menu …, seleziona i promemoria nell’elenco e controlla la selezione prima di salvare.</value></data>
 </root>
