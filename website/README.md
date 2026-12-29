@@ -67,8 +67,8 @@ The gallery shows [v1.6.0](https://github.com/Psavvas/Reminders-for-Windows/rele
 in demo mode with custom sample data for a trip to Lisbon, work, and home.
 To refresh it on Windows, run `Reminders.exe --demo`, dismiss the demo banner,
 and set up sample reminders with subtasks, tags, and recurring due dates.
-Capture Today, Upcoming, Task details, and New reminder in the Windows layout.
-Use the Apple-style layout for Calendar in light mode and All in dark mode.
+Capture Today, Calendar, Upcoming, Task details, and New reminder in the Windows
+layout in light mode. Use the Apple-style layout in dark mode for All.
 
 Save the app windows as PNGs in [public/previews/](public/previews/) at
 1406 × 813 and 536 × 728, using the `-compact` suffix for narrow windows.
