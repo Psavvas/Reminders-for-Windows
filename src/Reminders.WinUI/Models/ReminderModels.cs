@@ -194,6 +194,8 @@ public sealed class UnsyncedReminder
 
 public sealed record NavEntry(string Label, string Glyph, NavKind Kind, string Key, long Count = 0, string? Color = null);
 public sealed record AgendaItem(ReminderItem Reminder, string Title, string Subtitle, Microsoft.UI.Xaml.Media.Brush ListBrush);
+public sealed record CalendarDayVisual(Microsoft.UI.Xaml.Visibility AppleHighlights, Microsoft.UI.Xaml.Visibility AppleToday,
+    Microsoft.UI.Xaml.Visibility AppleSelection, IReadOnlyList<Microsoft.UI.Xaml.Media.Brush> Dots);
 public enum NavKind { Smart, List, Tag }
 
 public sealed class ReminderSection(string title, IEnumerable<ReminderItem> items)

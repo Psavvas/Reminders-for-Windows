@@ -210,8 +210,9 @@ Snoozing leaves the iCloud due date unchanged.
   year is omitted. English weekdays, today, tomorrow, ISO dates and 12-hour
   or 24-hour times also work. A separate `!`, `!!` or `!!!` sets low, medium
   or high priority. Uncheck the preview to keep the literal title.
-- Choose **Calendar** in the sidebar. Dots mark days with open reminders.
-  Select a day to see its agenda, check off a reminder or open it to edit
+- Choose **Calendar** in the sidebar. Dots match the list colors of open
+  reminders. A gray dot marks completed reminders on their due date.
+  Select a day to see its agenda, check off or reopen a reminder, or edit
   its details. **+** starts a new reminder for the selected day.
 - Choose **… → Edit multiple reminders** and check open reminders directly
   in the list. The side pane shows your selection. Use **×** to uncheck an

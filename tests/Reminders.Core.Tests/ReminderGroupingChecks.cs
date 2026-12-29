@@ -16,12 +16,24 @@ internal static class ReminderGroupingChecks
             At("Later", now), At("All day", now, true), At("Earlier", now.AddHours(-2)),
             At("Next day", Local(2026, 10, 6, 0, 5).ToUniversalTime()),
             new Row("No date", null), new Row("Bad date", "unknown"),
-            new Row("Done", now.ToString("O"), Completed: true), new Row("Deleted", now.ToString("O"), Deleted: true)
-        });
-        Equal("All day,Earlier,Later", string.Join(',', days[now.Date].Select(entry => entry.Item.Title)),
-            "calendar shows only active reminders with all-day items before chronological times");
-        check(days.Count == 2 && days[now.Date.AddDays(1)].Single().Item.Title == "Next day"
-            && !days.Contains(now.Date.AddDays(-1)), "calendar markers follow local dates including across midnight");
+            new Row("Done", now.AddHours(-3).ToString("O"), Completed: true),
+            new Row("Done too", now.ToString("O"), Completed: true),
+            new Row("Past", now.AddDays(-2).ToString("O"), Completed: true),
+            new Row("Deleted", now.ToString("O"), Deleted: true),
+            new Row("Deleted done", now.ToString("O"), Completed: true, Deleted: true)
+        }, row => row.Title switch { "All day" => "#AF52DE", "Earlier" => "#3478F6", _ => "#af52de" });
+        Equal("All day,Earlier,Later,Done,Done too", string.Join(',', days[now.Date].Select(entry => entry.Item.Title)),
+            "calendar orders active all-day and timed reminders before completed reminders");
+        Equal("#AF52DE,#3478F6,#8E8E93", string.Join(',', ReminderGrouping.CalendarColors(days[now.Date])),
+            "one marker per distinct active list color followed by one gray completion marker");
+        Equal("#8E8E93", ReminderGrouping.CalendarColors(days[now.Date.AddDays(-2)]).Single(),
+            "a completed-only day keeps a gray marker on its due date");
+        var grayList = ReminderGrouping.CalendarDays(new[] { At("Open", now), At("Done", now) with { Completed = true } },
+            _ => ReminderGrouping.CompletedColor);
+        check(ReminderGrouping.CalendarColors(grayList[now.Date]).Count() == 2,
+            "a gray list cannot hide the separate completion marker");
+        check(days.Count == 3 && days[now.Date.AddDays(1)].Single().Item.Title == "Next day"
+            && !days.ContainsKey(now.Date.AddDays(-1)), "calendar markers follow local dates including across midnight");
         var groups = ReminderGrouping.Group(new[]
         {
             At("Evening", Local(2026, 10, 5, 18)), At("Afternoon", Local(2026, 10, 5, 16)),

@@ -2134,6 +2134,6 @@
   <data name="WhatsNewDesktop" xml:space="preserve"><value>सिस्टम ट्रे में अलर्ट चालू रखें। तुरंत जोड़ने का शॉर्टकट चुनें और प्राथमिकता सेट करने के लिए !, !! या !!! टाइप करें।</value></data>
   <data name="BulkHint" xml:space="preserve"><value>अनुस्मारकों को यहाँ देखने के लिए सूची में उन्हें चुनें।</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>{0} का चयन हटाएँ</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>किसी भी दिन के अनुस्मारक देखने या जोड़ने के लिए साइडबार में कैलेंडर चुनें।</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>कैलेंडर में बिंदु आपकी सूचियों के रंग दिखाते हैं। धूसर बिंदु पूरे हो चुके रिमाइंडर दिखाता है।</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>कई अनुस्मारक एक साथ बदलने या पूरा करना या हटाना पूर्ववत करने के लिए … मेनू खोलें।</value></data>
 </root>

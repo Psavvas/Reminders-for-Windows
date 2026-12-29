@@ -2134,6 +2134,6 @@
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Διατηρήστε τις ειδοποιήσεις ενεργές στην περιοχή ειδοποιήσεων. Επιλέξτε συντόμευση για γρήγορη προσθήκη και πληκτρολογήστε !, !! ή !!! για να ορίσετε προτεραιότητα.</value></data>
   <data name="BulkHint" xml:space="preserve"><value>Επιλέξτε υπομνήσεις στη λίστα για να τις δείτε εδώ.</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>Αποεπιλογή της υπόμνησης «{0}»</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>Επιλέξτε Ημερολόγιο στην πλαϊνή γραμμή για να δείτε ή να προσθέσετε υπομνήσεις για οποιαδήποτε ημέρα.</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Στο Ημερολόγιο οι κουκκίδες δείχνουν τα χρώματα των λιστών. Η γκρι κουκκίδα δηλώνει ολοκληρωμένες υπομνήσεις.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Χρησιμοποιήστε το μενού … για ομαδική επεξεργασία υπομνήσεων ή αναίρεση ολοκλήρωσης ή διαγραφής.</value></data>
 </root>

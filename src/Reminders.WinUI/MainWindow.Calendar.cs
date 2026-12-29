@@ -10,7 +10,7 @@ public sealed partial class MainWindow
 {
     private bool IsCalendar => _view is { Kind: NavKind.Smart, Key: "calendar" };
     private DateTimeOffset _calendarDay = DateTimeOffset.Now;
-    private ILookup<DateTime, (ReminderItem Item, DateTime Due)> _calendarDays = ReminderGrouping.CalendarDays<ReminderItem>([]);
+    private Dictionary<DateTime, CalendarEntry<ReminderItem>[]> _calendarDays = [];
     private bool _settingCalendarDate;
 
     private void InitializeCalendar()
@@ -36,7 +36,7 @@ public sealed partial class MainWindow
         if (MonthFrame.Child is CalendarView month)
         {
             month.Style = MonthStyle;
-            QueueCalendarDotRefresh(month);
+            RefreshCalendarDays(month);
         }
     }
 
@@ -49,13 +49,12 @@ public sealed partial class MainWindow
             HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch,
             MaxWidth = double.PositiveInfinity, MaxHeight = double.PositiveInfinity,
             CalendarViewDayItemStyle = (Style)Root.Resources["AgendaDayStyle"],
-            DayItemMargin = new Thickness(0, 0, 0, 5),
+            DayItemMargin = new Thickness(0, 0, 0, 8),
             DayItemFontSize = 16
         };
         month.SelectedDates.Add(_calendarDay);
         month.SelectedDatesChanged += CalendarDateChanged;
         month.CalendarViewDayItemChanging += CalendarDayChanging;
-        month.ActualThemeChanged += CalendarThemeChanged;
         month.SizeChanged += CalendarSizeChanged;
         month.SetDisplayDate(_calendarDay.AddDays(1 - _calendarDay.Day));
         MonthFrame.Child = month;
@@ -69,15 +68,14 @@ public sealed partial class MainWindow
         if (MonthFrame.Child is not CalendarView month) return;
         month.SelectedDatesChanged -= CalendarDateChanged;
         month.CalendarViewDayItemChanging -= CalendarDayChanging;
-        month.ActualThemeChanged -= CalendarThemeChanged;
         month.SizeChanged -= CalendarSizeChanged;
         MonthFrame.Child = null;
-        _calendarDays = ReminderGrouping.CalendarDays<ReminderItem>([]);
+        _calendarDays.Clear();
         AgendaList.ItemsSource = null;
     }
 
     private void CalendarDayChanging(CalendarView view, CalendarViewDayItemChangingEventArgs args) =>
-        MarkCalendarDay(view, args.Item, args.InRecycleQueue ? 0 : _calendarDays[args.Item.Date.Date].Count());
+        MarkCalendarDay(args.Item, args.InRecycleQueue);
 
     private void CalendarSizeChanged(object sender, SizeChangedEventArgs args)
     {
@@ -90,45 +88,39 @@ public sealed partial class MainWindow
         });
     }
 
-    private void CalendarThemeChanged(FrameworkElement sender, object args) => QueueCalendarDotRefresh((CalendarView)sender);
-
-    private void QueueCalendarDotRefresh(CalendarView month)
-    {
-        // Read the calendar's accent brushes after it has applied the new theme.
-        DispatcherQueue.TryEnqueue(() =>
-        {
-            if (MonthFrame.Child == month) RefreshCalendarDots(month, month);
-        });
-    }
-
     // The native calendar only raises DayItemChanging as cells are realized or recycled.
-    // Repaint the visible dates in place after a sync without resetting the month.
-    private void RefreshCalendarDots(CalendarView view, DependencyObject parent)
+    // Update the visible dates in place without resetting the displayed month.
+    private void RefreshCalendarDays(DependencyObject parent, DateTime? previousSelection = null)
     {
         for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
         {
             var child = VisualTreeHelper.GetChild(parent, i);
-            if (child is CalendarViewDayItem day) MarkCalendarDay(view, day, _calendarDays[day.Date.Date].Count());
-            else RefreshCalendarDots(view, child);
+            if (child is CalendarViewDayItem day)
+            {
+                if (previousSelection is null || day.Date.Date == previousSelection || day.Date.Date == _calendarDay.Date)
+                    MarkCalendarDay(day);
+            }
+            else RefreshCalendarDays(child, previousSelection);
         }
     }
 
     private void RefreshCalendar()
     {
-        _calendarDays = ReminderGrouping.CalendarDays(_reminders);
-        if (MonthFrame.Child is CalendarView month) RefreshCalendarDots(month, month);
+        var lists = _lists.ToDictionary(list => list.Id);
+        _calendarDays = ReminderGrouping.CalendarDays(_reminders, item => ListColor(lists.GetValueOrDefault(item.ListId)));
+        if (MonthFrame.Child is CalendarView month) RefreshCalendarDays(month);
         RenderAgenda();
     }
 
     private void RenderAgenda(bool resetScroll = false)
     {
         var lists = _lists.ToDictionary(list => list.Id);
-        var entries = _calendarDays[_calendarDay.Date].Select(entry =>
+        var entries = _calendarDays.GetValueOrDefault(_calendarDay.Date, []).Select(entry =>
         {
             var list = lists.GetValueOrDefault(entry.Item.ListId);
             var time = entry.Item.AllDay ? L10n.Get("AllDay") : entry.Due.ToString("t");
             var subtitle = list is null ? time : time + L10n.Get("ReminderMetadataSeparator") + list.Title;
-            return new AgendaItem(entry.Item, entry.Item.RowTitle, subtitle, ColorBrush(ListColor(list)));
+            return new AgendaItem(entry.Item, entry.Item.RowTitle, subtitle, ColorBrush(entry.Color));
         }).ToArray();
         AgendaDate.Text = _calendarDay.ToString("D");
         AgendaCount.Text = L10n.Format(entries.Length == 1 ? "ReminderCountOne" : "ReminderCountMany", entries.Length);
@@ -158,7 +150,9 @@ public sealed partial class MainWindow
         if (MonthFrame.Child != month) return;
         if (change)
         {
+            var previous = _calendarDay.Date;
             _calendarDay = day;
+            if (IsAppleStyle && previous != day.Date) RefreshCalendarDays(month, previous);
             if (_selected is not null) ShowDetail(null);
             if (showMonth)
             {
@@ -188,10 +182,17 @@ public sealed partial class MainWindow
             && !_completing.Contains(entry.Reminder.Id)) ShowDetail(entry.Reminder);
     }
 
-    private static void MarkCalendarDay(CalendarView view, CalendarViewDayItem item, int count)
+    private void MarkCalendarDay(CalendarViewDayItem item, bool recycled = false)
     {
         // Native day containers are recycled when scrolling or switching months.
-        item.Tag = count == 0 ? null : item.Date.Date == DateTime.Today ? view.TodayForeground : view.SelectedBorderBrush;
+        var date = item.Date.Date;
+        var entries = _calendarDays.GetValueOrDefault(date, []);
+        var count = recycled ? 0 : entries.Length;
+        item.Tag = recycled ? null : new CalendarDayVisual(
+            IsAppleStyle ? Visibility.Visible : Visibility.Collapsed,
+            date == DateTime.Today ? Visibility.Visible : Visibility.Collapsed,
+            date == _calendarDay.Date ? Visibility.Visible : Visibility.Collapsed,
+            count == 0 ? [] : ReminderGrouping.CalendarColors(entries).Select(ColorBrush).ToList());
         var description = count == 0 ? "" : L10n.Format(count == 1 ? "ReminderCountOne" : "ReminderCountMany", count);
         AutomationProperties.SetHelpText(item, description);
         ToolTipService.SetToolTip(item, count == 0 ? null : description);

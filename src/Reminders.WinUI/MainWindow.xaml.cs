@@ -418,7 +418,7 @@ public sealed partial class MainWindow : Window
             var query = new Dictionary<string, object?> { ["include_completed"] = ShowCompleted.IsOn, ["include_parents"] = true, ["search"] = string.IsNullOrWhiteSpace(SearchBox.Text) ? null : SearchBox.Text.Trim(), ["sort"] = _sort };
             query[_view.Kind switch { NavKind.List => "list_id", NavKind.Tag => "tag", _ => "scope" }] = _view.Key;
             // Calendar covers every scheduled list regardless of the previous list's search and sort.
-            object request = IsCalendar ? new { scope = "upcoming", limit = 10000, sort = "due" } : query;
+            object request = IsCalendar ? new { scope = "calendar", limit = 10000 } : query;
             await _reminderLoads.RunAsync(() => _sync.CallAsync<List<ReminderItem>>("reminders", request), rows =>
             {
                 if (_windowClosed || _accountBusy || AuthGate.Visibility != Visibility.Collapsed || _completing.Count > 0) return;

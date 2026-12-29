@@ -9,13 +9,41 @@
     <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="AppleTheme.xaml"/></ResourceDictionary.MergedDictionaries>
     <DataTemplate x:Key="WrappedButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/></DataTemplate>
     <Style x:Key="AgendaDayStyle" TargetType="CalendarViewDayItem">
+     <Setter Property="Padding" Value="0"/>
      <Setter Property="Template">
       <Setter.Value>
        <ControlTemplate TargetType="CalendarViewDayItem">
-        <!-- CalendarView draws the date and selection. Tag supplies the optional dot brush. -->
-        <Grid IsHitTestVisible="False">
-         <Ellipse Width="5" Height="5" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,4"
-                  Fill="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+        <!-- Keep the native date, focus and full hit area. Match the date's bottom inset. -->
+        <Grid IsHitTestVisible="False" MaxHeight="46" DataContext="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
+         <VisualStateManager.VisualStateGroups>
+          <VisualStateGroup x:Name="CommonStates">
+           <VisualState x:Name="Normal"/>
+           <VisualState x:Name="PointerOver">
+            <VisualState.Setters><Setter Target="DayHover.Opacity" Value="0.65"/></VisualState.Setters>
+           </VisualState>
+           <VisualState x:Name="Pressed">
+            <VisualState.Setters><Setter Target="DayHover.Opacity" Value="1"/></VisualState.Setters>
+           </VisualState>
+          </VisualStateGroup>
+         </VisualStateManager.VisualStateGroups>
+         <Viewbox Visibility="{Binding AppleHighlights, FallbackValue=Collapsed}" Margin="0,0,0,8"
+                  HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" StretchDirection="DownOnly">
+          <Grid Width="34" Height="34">
+           <Ellipse x:Name="DayHover" Fill="{ThemeResource AppleHoverBrush}" Opacity="0"/>
+           <Ellipse Visibility="{Binding AppleToday, FallbackValue=Collapsed}" Fill="{ThemeResource AppleCalendarTodayFillBrush}"/>
+           <Ellipse Visibility="{Binding AppleSelection, FallbackValue=Collapsed}" Stroke="{ThemeResource AppleCalendarBlueBrush}" StrokeThickness="1.5"/>
+          </Grid>
+         </Viewbox>
+         <Viewbox HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="1,0,1,1" StretchDirection="DownOnly">
+          <ItemsControl ItemsSource="{Binding Dots}">
+           <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="2"/></ItemsPanelTemplate>
+           </ItemsControl.ItemsPanel>
+           <ItemsControl.ItemTemplate>
+            <DataTemplate><Ellipse Width="5" Height="5" Fill="{Binding}" Stroke="{ThemeResource ControlStrokeColorDefaultBrush}" StrokeThickness="0.5"/></DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+         </Viewbox>
         </Grid>
        </ControlTemplate>
       </Setter.Value>

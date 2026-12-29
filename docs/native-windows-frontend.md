@@ -160,15 +160,20 @@ profile with a test account and no other instance of this build running.
   that undo stays in the editor. Completed repeating occurrences cannot be
   undone. Direct child counts include completed children hidden by the view.
 - Open **Calendar** below **Upcoming** in both sidebars, starting from a
-  filtered list. Check that dots only appear on days with open reminders.
-  Switch light and dark themes without closing Calendar and verify the dots
-  remain visible. Try **Today**, an empty day and a day with enough reminders
+  filtered list. Check that dots match the distinct list colors of open
+  reminders and a gray dot marks completed reminders on their due date.
+  Switch light and dark themes without closing Calendar. Verify that today
+  stays readable and pressing a date keeps the number visible. In Apple
+  style, resize the window and check that both highlights stay circular.
+  Try **Today**, an empty day and a day with enough reminders
   to scroll the agenda. Narrow the window until the agenda moves below the
   month and verify the weekday headings and outer weeks fit. Use **+**
   to add a reminder for another date and open its editor. Change days with
   unsaved edits, cancel, then use Back. Complete the last reminder on that
-  date and verify the dot disappears without resetting the month.
-  The calendar reads up to 10,000 open dated rows across all lists.
+  date and verify its dot turns gray without resetting the month. Uncheck
+  the reminder to restore its list color. Delete it to clear the dot.
+  The calendar reads up to 10,000 dated rows across all lists, prioritizing
+  open reminders and then the most recent completed due dates.
 - Review a sync conflict. The dialog always shows both titles, then only
   differing notes, list, date, repeat, priority, flag and completion/deletion.
 - On an installed build, opt into startup, tray mode and quick add. Close the

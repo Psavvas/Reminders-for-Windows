@@ -151,6 +151,7 @@ public sealed partial class MainWindow
             _uiPreferences.Lists[list.Id] = new() { Glyph = ((ComboBoxItem)icons.SelectedItem).Tag.ToString()!, Color = ((ComboBoxItem)colors.SelectedItem).Tag.ToString() };
             if (_uiPreferences.Lists[list.Id].Color == "") _uiPreferences.Lists[list.Id].Color = null;
             SaveUiPreferences(); RebuildListNavigation();
+            if (IsCalendar) RefreshCalendar();
         }
         catch (Exception error) { ShowInfo(L10n.Get("CouldntCustomizeList"), L10n.Error(error), InfoBarSeverity.Error); }
         finally { _dialogOpen = false; }
@@ -194,11 +195,12 @@ public sealed partial class MainWindow
         else if (_view.Kind == NavKind.Smart)
         {
             if (_view.Key == "today") rows = rows.Where(row => !row.Completed && DateTimeOffset.TryParse(row.DueDate, out var due) && due.LocalDateTime.Date <= DateTime.Today);
-            else if (_view.Key is "upcoming" or "calendar") rows = rows.Where(row => !row.Completed && row.DueDate is not null);
+            else if (_view.Key == "upcoming") rows = rows.Where(row => !row.Completed && row.DueDate is not null);
+            else if (_view.Key == "calendar") rows = rows.Where(row => row.DueDate is not null);
             else if (_view.Key == "completed") rows = rows.Where(row => row.Completed);
             else if (_view.Key == "deleted") rows = _demoRows.Where(row => row.Deleted);
         }
-        if (!ShowCompleted.IsOn && _view.Key != "completed") rows = rows.Where(row => !row.Completed);
+        if (!IsCalendar && !ShowCompleted.IsOn && _view.Key != "completed") rows = rows.Where(row => !row.Completed);
         if (!IsCalendar) rows = IncludeDemoFamily(rows.ToList());
         if (_view.Kind == NavKind.Tag) rows = rows.Where(row => row.Tags.Contains(_view.Key));
         if (!IsCalendar && !string.IsNullOrWhiteSpace(SearchBox.Text)) rows = rows.Where(row => (row.Title + " " + row.Description).Contains(SearchBox.Text, StringComparison.OrdinalIgnoreCase));

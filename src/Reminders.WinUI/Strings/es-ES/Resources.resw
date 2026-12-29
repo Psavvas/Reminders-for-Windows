@@ -2133,6 +2133,6 @@ Acepte los términos actualizados y luego verifique que aparezcan sus listas.</v
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantén los avisos activos en la bandeja del sistema. Elige un atajo para añadir recordatorios y escribe !, !! o !!! para fijar la prioridad.</value></data>
   <data name="BulkHint" xml:space="preserve"><value>Marca recordatorios en la lista para revisarlos aquí.</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>Elige Calendario en la barra lateral para ver o añadir recordatorios de cualquier día.</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Los puntos del calendario usan los colores de tus listas. Un punto gris indica recordatorios completados.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Usa el menú … para editar varios recordatorios o deshacer una finalización o eliminación.</value></data>
 </root>

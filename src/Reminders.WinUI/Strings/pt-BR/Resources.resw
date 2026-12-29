@@ -2134,6 +2134,6 @@ Aceite todos os termos atualizados e verifique se suas listas aparecem.</value>
   <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantenha os alertas ativos na bandeja do sistema. Escolha um atalho de adição rápida e digite !, !! ou !!! para definir a prioridade.</value></data>
   <data name="BulkHint" xml:space="preserve"><value>Marque lembretes na lista para revisá-los aqui.</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>Desmarcar {0}</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>Escolha Calendário na barra lateral para ver ou adicionar lembretes de qualquer dia.</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Os pontos no calendário usam as cores das suas listas. Um ponto cinza indica lembretes concluídos.</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>Use o menu … para editar vários lembretes ou desfazer uma conclusão ou exclusão.</value></data>
 </root>

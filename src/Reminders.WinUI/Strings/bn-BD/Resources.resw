@@ -2134,6 +2134,6 @@
   <data name="WhatsNewDesktop" xml:space="preserve"><value>সিস্টেম ট্রেতে সতর্কতা চালু রাখুন। দ্রুত যোগ করার শর্টকাট বেছে নিন এবং অগ্রাধিকার সেট করতে !, !! বা !!! লিখুন।</value></data>
   <data name="BulkHint" xml:space="preserve"><value>এখানে দেখতে তালিকা থেকে রিমাইন্ডারগুলো বেছে নিন।</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>{0} এর নির্বাচন বাতিল করুন</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>যেকোনো দিনের রিমাইন্ডার দেখতে বা যোগ করতে সাইডবার থেকে ক্যালেন্ডার বেছে নিন।</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>ক্যালেন্ডারে বিন্দুগুলো তালিকার রং দেখায়। ধূসর বিন্দু সম্পন্ন রিমাইন্ডার নির্দেশ করে।</value></data>
   <data name="WhatsNewTools" xml:space="preserve"><value>একাধিক রিমাইন্ডার একসঙ্গে বদলাতে বা সম্পন্ন করা বা মুছে ফেলা ফেরাতে … মেনু খুলুন।</value></data>
 </root>

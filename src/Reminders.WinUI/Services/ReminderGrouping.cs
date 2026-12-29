@@ -17,24 +17,41 @@ public enum ReminderSectionId
 
 public sealed record ReminderGroup<T>(ReminderSectionId Section, IReadOnlyList<T> Items);
 
+public sealed record CalendarEntry<T>(T Item, DateTime Due, string Color);
+
 public static class ReminderGrouping
 {
     private sealed record Section(int Order, ReminderSectionId Id);
+    public const string CompletedColor = "#8E8E93";
 
-    public static ILookup<DateTime, (T Item, DateTime Due)> CalendarDays<T>(IEnumerable<T> reminders)
+    public static Dictionary<DateTime, CalendarEntry<T>[]> CalendarDays<T>(IEnumerable<T> reminders, Func<T, string> listColor)
         where T : IScheduledReminder
     {
-        IEnumerable<(T Item, DateTime Due)> Scheduled()
+        IEnumerable<CalendarEntry<T>> Scheduled()
         {
             foreach (var item in reminders)
-                if (!item.Completed && !item.Deleted && DateTimeOffset.TryParse(item.DueDate,
+                if (!item.Deleted && DateTimeOffset.TryParse(item.DueDate,
                     System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var due))
-                    yield return (item, due.LocalDateTime);
+                    yield return new(item, due.LocalDateTime, item.Completed ? CompletedColor : listColor(item));
         }
 
-        return Scheduled().OrderByDescending(entry => entry.Item.AllDay).ThenBy(entry => entry.Due)
+        return Scheduled().OrderBy(entry => entry.Item.Completed)
+            .ThenByDescending(entry => entry.Item.AllDay).ThenBy(entry => entry.Due)
             .ThenBy(entry => entry.Item.Title, StringComparer.CurrentCultureIgnoreCase)
-            .ToLookup(entry => entry.Due.Date);
+            .GroupBy(entry => entry.Due.Date).ToDictionary(day => day.Key, day => day.ToArray());
+    }
+
+    public static IEnumerable<string> CalendarColors<T>(IEnumerable<CalendarEntry<T>> day) where T : IScheduledReminder
+    {
+        // A user can also choose gray as an active list color. Keep completion separate.
+        var active = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var completed = false;
+        foreach (var entry in day)
+        {
+            if (entry.Item.Completed) completed = true;
+            else if (active.Add(entry.Color)) yield return entry.Color;
+        }
+        if (completed) yield return CompletedColor;
     }
 
     public static IReadOnlyList<ReminderGroup<T>> Group<T>(IEnumerable<T> reminders, string scope, string sort, DateTimeOffset now)
