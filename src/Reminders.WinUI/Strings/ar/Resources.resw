@@ -2131,9 +2131,9 @@
   <data name="MoveToList" xml:space="preserve"><value>نقل إلى قائمة</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>التراجع عن الإكمال أو الحذف</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>إزالة العلم</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>أبقِ التنبيهات نشطة في علبة النظام. اختر اختصار الإضافة السريعة واكتب ! أو !! أو !!! لتحديد الأولوية.</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>إذا تعذّر فتح صفحة تسجيل الدخول إلى Apple، يمكنك تنزيل WebView2 عند الحاجة وإعادة تحميل الصفحة.</value></data>
   <data name="BulkHint" xml:space="preserve"><value>حدد التذكيرات في القائمة لمراجعتها هنا.</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>إلغاء تحديد {0}</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>تُظهر النقاط في التقويم ألوان القوائم. وتشير النقطة الرمادية إلى التذكيرات المكتملة.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>استخدم قائمة … لتعديل عدة تذكيرات أو التراجع عن الإكمال أو الحذف.</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>اختر يومًا من تقويم الشريط الجانبي لعرض التذكيرات أو إضافتها. تتطابق ألوان النقاط مع القوائم، والرمادي يعني اكتمال التذكير.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>افتح قائمة … وحدد التذكيرات في القائمة وراجع اختيارك قبل الحفظ.</value></data>
 </root>

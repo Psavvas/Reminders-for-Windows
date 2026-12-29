@@ -2131,9 +2131,9 @@
   <data name="MoveToList" xml:space="preserve"><value>移至列表</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>撤销完成或删除</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>取消旗标</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>在系统托盘中保持提醒运行。自定义快速添加快捷键，输入 !、!! 或 !!! 设置优先级。</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>如果 Apple 登录页面无法打开，你可以按需下载 WebView2，然后重新加载页面。</value></data>
   <data name="BulkHint" xml:space="preserve"><value>勾选列表中的提醒事项即可在此查看。</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>取消选中“{0}”</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>日历中的圆点与列表颜色一致。灰色圆点表示有已完成的提醒事项。</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>使用 … 菜单批量编辑提醒事项，或撤销完成或删除操作。</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>在侧边栏的日历中选择日期，即可查看或添加提醒事项。圆点颜色与列表一致，灰色表示已完成。</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>打开“…”菜单，在列表中选择提醒事项，保存前可核对所选内容。</value></data>
 </root>

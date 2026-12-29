@@ -2131,9 +2131,9 @@ Accetta eventuali termini aggiornati, quindi controlla che vengano visualizzati 
   <data name="MoveToList" xml:space="preserve"><value>Sposta in un elenco</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Annulla completamento o eliminazione</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Rimuovi contrassegno</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Mantieni gli avvisi attivi nell’area di notifica. Scegli una scorciatoia per l’aggiunta rapida e digita !, !! o !!! per impostare la priorità.</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Se la pagina di accesso Apple non si apre, puoi scaricare WebView2 se necessario e ricaricare la pagina.</value></data>
   <data name="BulkHint" xml:space="preserve"><value>Seleziona i promemoria nell’elenco per vederli qui.</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>Deseleziona {0}</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>I puntini nel calendario riprendono i colori dei tuoi elenchi. Un puntino grigio indica i promemoria completati.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Usa il menu … per modificare più promemoria o annullare un completamento o un’eliminazione.</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Scegli un giorno nel calendario della barra laterale per vedere o aggiungere promemoria. I puntini riprendono i colori degli elenchi. Il grigio indica i promemoria completati.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Apri il menu …, seleziona i promemoria nell’elenco e controlla la selezione prima di salvare.</value></data>
 </root>

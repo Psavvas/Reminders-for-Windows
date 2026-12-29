@@ -2131,9 +2131,9 @@
   <data name="MoveToList" xml:space="preserve"><value>فہرست میں منتقل کریں</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>تکمیل یا حذف کو کالعدم کریں</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>جھنڈا ہٹائیں</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>سسٹم ٹرے میں الرٹ فعال رکھیں۔ فوری اضافے کا شارٹ کٹ منتخب کریں اور ترجیح مقرر کرنے کے لیے !، !! یا !!! ٹائپ کریں۔</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>اگر Apple کا سائن ان صفحہ نہ کھلے تو ضرورت کے مطابق WebView2 ڈاؤن لوڈ کریں اور صفحہ دوبارہ لوڈ کریں۔</value></data>
   <data name="BulkHint" xml:space="preserve"><value>یہاں جائزہ لینے کے لیے فہرست میں یاد دہانیاں منتخب کریں۔</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>{0} کا انتخاب ختم کریں</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>کیلنڈر میں نقطے آپ کی فہرستوں کے رنگ دکھاتے ہیں۔ سرمئی نقطہ مکمل شدہ یاد دہانیوں کی نشاندہی کرتا ہے۔</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>متعدد یاد دہانیاں بدلنے یا تکمیل یا حذف کو کالعدم کرنے کے لیے … مینو کھولیں۔</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>یاد دہانیاں دیکھنے یا شامل کرنے کے لیے سائیڈ بار کے کیلنڈر میں دن چنیں۔ نقطے فہرستوں کے رنگ دکھاتے ہیں۔ سرمئی رنگ تکمیل کی علامت ہے۔</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>… مینیو کھولیں، فہرست سے یاد دہانیاں منتخب کریں اور محفوظ کرنے سے پہلے اپنا انتخاب دیکھ لیں۔</value></data>
 </root>

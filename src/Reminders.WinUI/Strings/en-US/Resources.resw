@@ -2131,9 +2131,9 @@ Accept any updated terms, then check that your lists appear.</value>
   <data name="MoveToList" xml:space="preserve"><value>Move to list</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Undo completion or deletion</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Remove flag</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Keep alerts running in the tray. Choose a quick add shortcut and type !, !! or !!! to set priority.</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>If Apple sign-in cannot open, you can download WebView2 when needed and reload the page.</value></data>
   <data name="BulkHint" xml:space="preserve"><value>Check reminders in the list to review them here.</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>Deselect {0}</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>Calendar dots match your list colors. A gray dot marks completed reminders.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Use the … menu to edit several reminders together or undo a completion or deletion.</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Pick a day in the sidebar calendar to see or add reminders. Dots match list colors. Gray means completed.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Open the … menu, select reminders in the list and review your selection before saving.</value></data>
 </root>

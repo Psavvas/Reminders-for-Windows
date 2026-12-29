@@ -2130,9 +2130,9 @@ Acceptez les conditions mises à jour, puis vérifiez que vos listes apparaissen
   <data name="MoveToList" xml:space="preserve"><value>Déplacer vers une liste</value></data>
   <data name="UndoEdit" xml:space="preserve"><value>Annuler la validation ou la suppression</value></data>
   <data name="UnflagAction" xml:space="preserve"><value>Retirer le drapeau</value></data>
-  <data name="WhatsNewDesktop" xml:space="preserve"><value>Gardez les alertes actives dans la zone de notification. Choisissez un raccourci d’ajout rapide et tapez !, !! ou !!! pour définir la priorité.</value></data>
+  <data name="WhatsNewSignIn" xml:space="preserve"><value>Si la page de connexion Apple ne s’ouvre pas, vous pouvez télécharger WebView2 si nécessaire et recharger la page.</value></data>
   <data name="BulkHint" xml:space="preserve"><value>Cochez des rappels dans la liste pour les voir ici.</value></data>
   <data name="DeselectReminder" xml:space="preserve"><value>Désélectionner {0}</value></data>
-  <data name="WhatsNewCalendar" xml:space="preserve"><value>Les points du calendrier reprennent les couleurs de vos listes. Un point gris indique les rappels terminés.</value></data>
-  <data name="WhatsNewTools" xml:space="preserve"><value>Utilisez le menu … pour modifier plusieurs rappels ou annuler une validation ou une suppression.</value></data>
+  <data name="WhatsNewCalendar" xml:space="preserve"><value>Choisissez un jour dans le calendrier de la barre latérale pour voir ou ajouter des rappels. Les points reprennent les couleurs des listes. Le gris indique les rappels terminés.</value></data>
+  <data name="WhatsNewTools" xml:space="preserve"><value>Ouvrez le menu …, sélectionnez des rappels dans la liste et vérifiez votre sélection avant d’enregistrer.</value></data>
 </root>
