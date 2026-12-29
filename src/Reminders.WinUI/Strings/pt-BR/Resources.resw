@@ -555,6 +555,9 @@ Quaisquer subtarefas também serão excluídas.</value>
   <data name="Done" xml:space="preserve">
     <value>Concluir</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Baixar o WebView2 da Microsoft</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Baixando atualização</value>
   </data>

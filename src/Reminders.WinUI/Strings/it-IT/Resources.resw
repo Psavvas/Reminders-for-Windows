@@ -555,6 +555,9 @@ Verranno eliminate anche eventuali attività secondarie.</value>
   <data name="Done" xml:space="preserve">
     <value>Fine</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Scarica WebView2 da Microsoft</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Download dell'aggiornamento</value>
   </data>

@@ -14,6 +14,15 @@ internal static class AppleSignInPolicyChecks
         check(Message(runtime).Contains("WebView2 Runtime") &&
             !AppleSignInPolicy.CanRetryWithAlternateFolder(AppleSignInStartupStep.Environment, missing),
             "a missing runtime prompts installation without retrying in another profile");
+        var uninstalled = new COMException("private path", unchecked((int)0x8007064E));
+        var absent = AppleSignInPolicy.InitializationFailure(AppleSignInStartupStep.Environment, uninstalled, runtimeDetected: false);
+        check(absent.Message.Key == "AppleSignInRuntimeUnavailable" && absent.RuntimeSetupCode == "0x8007064E" &&
+            absent.Diagnostic.Contains("0x8007064E") && absent.Diagnostic.Contains("runtime_detected=False"),
+            "an uninstalled runtime offers WebView2 setup and records the failed detection");
+        var detected = AppleSignInPolicy.InitializationFailure(AppleSignInStartupStep.Environment, missing, runtimeDetected: true);
+        check(detected.RuntimeSetupCode is null && Message(detected).Contains("0x80070002") &&
+            detected.Diagnostic.Contains("runtime_detected=True") && !detected.Diagnostic.Contains("private"),
+            "a different missing file with WebView2 present shows the original error without prompting installation");
         var sync = AppleSignInPolicy.InitializationFailure(AppleSignInStartupStep.Sync, missing);
         check(sync.Message.Key == "SyncServiceUnavailable" && !Message(sync).Contains("WebView2"),
             "the same file error during backend startup does not blame WebView2");

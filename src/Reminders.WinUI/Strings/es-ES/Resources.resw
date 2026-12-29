@@ -554,6 +554,9 @@ También se eliminarán todas las subtareas.</value>
   <data name="Done" xml:space="preserve">
     <value>Listo</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Descargar WebView2 de Microsoft</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Descargando actualización</value>
   </data>

@@ -555,6 +555,9 @@
   <data name="Done" xml:space="preserve">
     <value>تم</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>تنزيل WebView2 من Microsoft</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>جارٍ تنزيل التحديث</value>
   </data>

@@ -45,6 +45,15 @@ public sealed partial class MainWindow
         if (view.CoreWebView2 is null) throw new InvalidOperationException("WebView2 did not create a sign-in controller.");
     }
 
+    private static bool? DetectWebView2Runtime()
+    {
+        // ERROR_FILE_NOT_FOUND can also refer to another dependency. Probe
+        // only after a failure and keep the original HRESULT if probing fails.
+        try { return !string.IsNullOrWhiteSpace(CoreWebView2Environment.GetAvailableBrowserVersionString()); }
+        catch (Exception error) when (AppleSignInPolicy.IsRuntimeMissingError(error)) { return false; }
+        catch (Exception) { return null; }
+    }
+
     private async void BrowserSignIn_Click(object sender, RoutedEventArgs args)
     {
         if (_dialogOpen || _verificationBusy) return;
@@ -100,7 +109,14 @@ public sealed partial class MainWindow
             if (!closed && !finished)
             {
                 AppleBrowserProgress.Visibility = Visibility.Collapsed;
-                SetStatus(L10n.Message(failure.Message));
+                var message = L10n.Message(failure.Message);
+                if (failure.RuntimeSetupCode is { } code)
+                {
+                    SetStatus(code);
+                    AppleRuntimeHelp.Visibility = Visibility.Visible;
+                    AppleRuntimeMessage.Text = message;
+                }
+                else SetStatus(message);
             }
         }
 
@@ -300,6 +316,7 @@ public sealed partial class MainWindow
         async Task InitializeAsync()
         {
             AppleReload.IsEnabled = AppleOpen.IsEnabled = false;
+            AppleRuntimeHelp.Visibility = Visibility.Collapsed;
             AppleBrowserProgress.Visibility = Visibility.Visible;
             SetStatus(instructions);
             var step = AppleSignInStartupStep.Sync;
@@ -355,7 +372,8 @@ public sealed partial class MainWindow
             {
                 if (closed) return;
                 if (browser is not null) { RemoveView(browser); browser = null; }
-                ShowFailure(AppleSignInPolicy.InitializationFailure(step, error));
+                var detected = step == AppleSignInStartupStep.Environment ? DetectWebView2Runtime() : null;
+                ShowFailure(AppleSignInPolicy.InitializationFailure(step, error, detected));
                 AppleReload.IsEnabled = true;
             }
         }

@@ -555,6 +555,9 @@
   <data name="Done" xml:space="preserve">
     <value>Τέλος</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Λήψη του WebView2 από τη Microsoft</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Λήψη ενημέρωσης</value>
   </data>

@@ -546,6 +546,13 @@
      <Button x:Name="AppleOpen" Grid.Column="3" Style="{ThemeResource AccentButtonStyle}"/>
     </Grid>
     <Grid x:Name="AppleWebHost" Grid.Row="1"/>
+    <StackPanel x:Name="AppleRuntimeHelp" Grid.Row="1" Visibility="Collapsed" MaxWidth="420" Margin="24"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+     <TextBlock x:Name="AppleRuntimeMessage" TextAlignment="Center" TextWrapping="Wrap"
+                AutomationProperties.LiveSetting="Polite"/>
+     <HyperlinkButton x:Uid="DownloadWebView2" Style="{StaticResource GateLink}"
+                      NavigateUri="https://go.microsoft.com/fwlink/p/?LinkId=2124703"/>
+    </StackPanel>
     <ProgressBar x:Name="AppleBrowserProgress" Grid.Row="1" VerticalAlignment="Top" IsIndeterminate="True"/>
    </Grid>
    </Grid>

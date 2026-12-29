@@ -555,6 +555,9 @@ Subtugas apa pun juga akan dihapus.</value>
   <data name="Done" xml:space="preserve">
     <value>Selesai</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Unduh WebView2 dari Microsoft</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Mengunduh pembaruan</value>
   </data>

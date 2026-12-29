@@ -12,9 +12,12 @@ the page. After verification, the app opens your reminders automatically.
 If the web page still shows your reminders, choose **Open in app**.
 
 If the page never opens, **Reload** restarts the browser. If the app reports
-that the runtime is unavailable, install or update the
-[Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/#download),
+that the runtime is unavailable, choose **Download WebView2 from Microsoft**,
+run the [Evergreen Bootstrapper](https://go.microsoft.com/fwlink/p/?LinkId=2124703),
 then choose **Reload**. You can also choose **Back** and **Use text verification**.
+In Windows Sandbox, install WebView2 inside the running Sandbox, even if the
+host has it. Closing Sandbox discards the installation.
+
 If the error persists, include the error code or just the
 `apple sign-in: stage=initialization` line from the [app log](getting-started.md#verification-and-troubleshooting)
 in your report.

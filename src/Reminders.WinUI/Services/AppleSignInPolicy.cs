@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Reminders.Windows.Services;
 
-internal sealed record AppleSignInFailure(PresentationMessage Message, string Diagnostic);
+internal sealed record AppleSignInFailure(PresentationMessage Message, string Diagnostic, string? RuntimeSetupCode = null);
 internal enum AppleSignInStartupStep { Sync, Folder, Environment, Options, Controller, Configure, Navigate }
 
 internal static class AppleSignInPolicy
@@ -25,18 +25,24 @@ internal static class AppleSignInPolicy
         };
     }
 
-    public static AppleSignInFailure InitializationFailure(AppleSignInStartupStep step, Exception error)
+    public static bool IsRuntimeMissingError(Exception error) =>
+        (uint)error.HResult is 0x80070002 or 0x8007064E; // FILE_NOT_FOUND or PRODUCT_UNINSTALLED
+
+    public static AppleSignInFailure InitializationFailure(AppleSignInStartupStep step, Exception error, bool? runtimeDetected = null)
     {
         var hresult = $"0x{error.HResult:X8}";
+        var diagnostic = $"apple sign-in: stage=initialization step={step} type={error.GetType().Name} hresult={hresult}";
+        if (runtimeDetected.HasValue) diagnostic += $" runtime_detected={runtimeDetected.Value}";
+        if (step == AppleSignInStartupStep.Environment && runtimeDetected != true && IsRuntimeMissingError(error))
+            return new(new("AppleSignInRuntimeUnavailable"), diagnostic, hresult);
+
         var message = step switch
         {
             AppleSignInStartupStep.Sync => new PresentationMessage("SyncServiceUnavailable"),
-            AppleSignInStartupStep.Environment when (uint)error.HResult is 0x80070002 or 0x8007064E =>
-                new PresentationMessage("AppleSignInRuntimeUnavailable"),
             AppleSignInStartupStep.Navigate => new PresentationMessage("AppleSignInNavigationFailed"),
             _ => new PresentationMessage("AppleSignInCouldNotOpen", hresult)
         };
-        return new(message, $"apple sign-in: stage=initialization step={step} type={error.GetType().Name} hresult={hresult}");
+        return new(message, diagnostic);
     }
 
     public static bool IsRemindersResponse(Uri uri, int status, ICloudRegion? region = null)

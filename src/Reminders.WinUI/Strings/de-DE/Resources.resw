@@ -555,6 +555,9 @@ Eventuelle Unteraufgaben werden ebenfalls gelöscht.</value>
   <data name="Done" xml:space="preserve">
     <value>Fertig</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>WebView2 von Microsoft herunterladen</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Update wird heruntergeladen</value>
   </data>

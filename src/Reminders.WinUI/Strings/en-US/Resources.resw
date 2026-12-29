@@ -555,6 +555,9 @@ Any subtasks will also be deleted.</value>
   <data name="Done" xml:space="preserve">
     <value>Done</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Download WebView2 from Microsoft</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>Downloading update</value>
   </data>

@@ -555,6 +555,9 @@
   <data name="Done" xml:space="preserve">
     <value>সম্পন্ন</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Microsoft থেকে WebView2 ডাউনলোড করুন</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>আপডেট ডাউনলোড হচ্ছে</value>
   </data>

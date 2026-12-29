@@ -555,6 +555,9 @@
   <data name="Done" xml:space="preserve">
     <value>ہو گیا</value>
   </data>
+  <data name="DownloadWebView2.Content" xml:space="preserve">
+    <value>Microsoft سے WebView2 ڈاؤن لوڈ کریں</value>
+  </data>
   <data name="DownloadingUpdate" xml:space="preserve">
     <value>اپ ڈیٹ ڈاؤن لوڈ ہو رہا ہے۔</value>
   </data>
